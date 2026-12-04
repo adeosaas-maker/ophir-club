@@ -3,15 +3,19 @@
    à la volée grâce aux dictionnaires ci-dessous (y compris les textes ajoutés après le chargement).
    Pour ajouter une traduction : ajouter « 'texte français': 'traduction' » dans le dictionnaire de la langue. */
 (function () {
-  const LANGS = { fr: 'Français', en: 'English', es: 'Español', pt: 'Português', de: 'Deutsch', it: 'Italiano' };
+  const LANGS = { en: 'English', fr: 'Français', es: 'Español', pt: 'Português', de: 'Deutsch', it: 'Italiano' };
   const LOCALES = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', pt: 'pt-PT', de: 'de-DE', it: 'it-IT' };
-  let lang = 'fr';
-  try { const l = localStorage.getItem('ophir-lang'); if (LANGS[l]) lang = l; } catch (e) { /* stockage indisponible */ }
+  // Anglais par défaut ; le choix du visiteur est mémorisé (nouvelle clé : les anciens choix automatiques sont ignorés)
+  let lang = 'en';
+  try { const l = localStorage.getItem('ophir-language'); if (LANGS[l]) lang = l; } catch (e) { /* stockage indisponible */ }
   window.OPHIR_LANG = lang;
   window.OPHIR_LANGS = LANGS;
   window.OPHIR_LOCALE = LOCALES[lang];
   document.documentElement.lang = lang;
   if (lang === 'fr') return;
+  // Masque la page le temps de la traduire, pour éviter d'apercevoir le français
+  document.documentElement.classList.add('i18n-pending');
+  setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500);
 
   const EN = {
     /* En-tête, menus */
@@ -1671,6 +1675,7 @@
   }
 
   function start() {
+    requestAnimationFrame(() => document.documentElement.classList.remove('i18n-pending'));
     document.title = translate(document.title) || document.title.replace('Immobilier de prestige', 'Prestige real estate').replace('Automobiles de prestige', 'Prestige cars');
     walk(document.body);
     new MutationObserver((list) => list.forEach((m) => {

@@ -533,3 +533,6 @@ html.no-scroll { overflow: hidden; }
 :root[data-theme="light"] [data-theme-toggle] .ti-sun { opacity: 0; transform: rotate(90deg) scale(0.4); }
 :root[data-theme="dark"] [data-theme-toggle] .ti-moon { opacity: 0; transform: rotate(-90deg) scale(0.4); }
 @media (prefers-reduced-motion: reduce) { [data-theme-toggle] .ti { transition: opacity 200ms ease; transform: none !important; } }
+
+/* Pendant la traduction au chargement */
+html.i18n-pending body { visibility: hidden; }
