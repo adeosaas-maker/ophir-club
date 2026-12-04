@@ -18,6 +18,7 @@
   setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500);
 
   const EN = {
+    "Dès 150 000 FCFA": "From 150,000 FCFA",
     "Code postal (facultatif)": "Postal code (optional)",
     "Nom sur la carte": "Name on card",
     "Numéro de carte": "Card number",
@@ -627,6 +628,7 @@
   };
 
   const ES = {
+    "Dès 150 000 FCFA": "Desde 150.000 FCFA",
     "Code postal (facultatif)": "Código postal (opcional)",
     "Nom sur la carte": "Nombre en la tarjeta",
     "Numéro de carte": "Número de tarjeta",
@@ -1420,6 +1422,7 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Cuenta creada. Abra el correo de confirmación que le acabamos de enviar para activarla."
   };
   const PT = {
+    "Dès 150 000 FCFA": "A partir de 150 000 FCFA",
     "Code postal (facultatif)": "Código postal (opcional)",
     "Nom sur la carte": "Nome no cartão",
     "Numéro de carte": "Número do cartão",
@@ -2213,6 +2216,7 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Conta criada. Abra o e-mail de confirmação que acabámos de lhe enviar para a ativar."
   };
   const DE = {
+    "Dès 150 000 FCFA": "Ab 150.000 FCFA",
     "Code postal (facultatif)": "Postleitzahl (optional)",
     "Nom sur la carte": "Name auf der Karte",
     "Numéro de carte": "Kartennummer",
@@ -3006,6 +3010,7 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Konto erstellt. Öffnen Sie die Bestätigungs-E-Mail, die wir Ihnen gerade gesendet haben, um es zu aktivieren."
   };
   const IT = {
+    "Dès 150 000 FCFA": "Da 150.000 FCFA",
     "Code postal (facultatif)": "CAP (facoltativo)",
     "Nom sur la carte": "Nome sulla carta",
     "Numéro de carte": "Numero della carta",
