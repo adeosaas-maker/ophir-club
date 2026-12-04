@@ -115,6 +115,7 @@
     };
     opener.addEventListener('click', () => set(true));
     document.querySelectorAll('[data-drawer-close]').forEach((b) => b.addEventListener('click', () => set(false)));
+    drawer.addEventListener('click', (e) => { if (e.target.closest('a')) { drawer.hidden = true; veil.hidden = true; opener.setAttribute('aria-expanded', false); document.documentElement.classList.remove('no-scroll'); } });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) set(false); });
   }
   /* En-tête transparent par-dessus la grande photo (accueil), plein dès qu'on défile */
@@ -187,7 +188,7 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     <button type="button" class="icon-btn" data-drawer-close aria-label="Fermer le menu">${ICON.close}</button>
   </div>
   <nav class="drawer-main" aria-label="Menu principal">
-    <a href="/immobilier">Immobilier</a><a href="/automobiles">Automobiles</a><a href="/agences">Agences</a><a href="/magazine">Magazine</a><a href="/contact">Contact</a>
+    <a href="/immobilier">Immobilier</a><a href="/automobiles">Automobiles</a><a href="/agences">Trouver une agence</a><a href="/magazine">Magazine</a><a href="/#newsletter">Newsletter</a><a href="/contact">Contact</a>
   </nav>
   <nav class="drawer-sub" aria-label="Informations">
     <a href="/vendre">Vendre avec nous</a><a href="/solutions-publicitaires">Solutions publicitaires</a><a href="/acheter-en-toute-securite">Acheter en toute sécurité</a><a href="/a-propos">À propos</a><a href="/faq">FAQ</a>
