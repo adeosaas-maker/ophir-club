@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-theme')||'dark'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=8">
+<link rel="stylesheet" href="/assets/style.css?v=9">
 </head>
 <body data-page="accueil">
 <div id="site-header" data-nav="full"></div>
@@ -50,12 +50,10 @@
           <input type="range" aria-label="Prix maximum">
         </div>
         <div class="price-inputs">
-          <div class="pi"><label for="price-min-in">Minimum</label><span class="pi-box"><input type="text" inputmode="decimal" id="price-min-in" name="price_min" placeholder="Sans minimum" autocomplete="off"><span class="pi-unit" data-unit></span><button type="button" class="pi-x" data-clear="min" aria-label="Supprimer le minimum" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
+          <div class="pi"><label for="price-min-in">Minimum</label><span class="pi-box"><input type="text" inputmode="decimal" id="price-min-in" name="price_min" placeholder="Sans minimum" title="Ex. 250 M, 1,5 Md ou 300 000 000" autocomplete="off"><span class="pi-unit" data-unit></span><button type="button" class="pi-x" data-clear="min" aria-label="Supprimer le minimum" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
           <span class="pi-dash" aria-hidden="true">–</span>
-          <div class="pi"><label for="price-max-in">Maximum</label><span class="pi-box"><input type="text" inputmode="decimal" id="price-max-in" name="price_max" placeholder="Sans maximum" autocomplete="off"><span class="pi-unit" data-unit></span><button type="button" class="pi-x" data-clear="max" aria-label="Supprimer le maximum" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
+          <div class="pi"><label for="price-max-in">Maximum</label><span class="pi-box"><input type="text" inputmode="decimal" id="price-max-in" name="price_max" placeholder="Sans maximum" title="Ex. 250 M, 1,5 Md ou 300 000 000" autocomplete="off"><span class="pi-unit" data-unit></span><button type="button" class="pi-x" data-clear="max" aria-label="Supprimer le maximum" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
         </div>
-        <p class="pi-hint muted" id="price-hint">Écrivez par exemple 250 M, 1,5 Md ou 300 000 000.</p>
-        <div class="price-actions"><button type="button" id="price-reset" class="link-u">Tout effacer</button><button type="button" id="price-done" class="sb-mini">Valider</button></div>
       </div>
     </div>
     <button type="submit" class="sb-submit">Rechercher</button>
@@ -100,8 +98,8 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/assets/config.js?v=8"></script>
-<script src="/assets/app.js?v=8"></script>
+<script src="/assets/config.js?v=9"></script>
+<script src="/assets/app.js?v=9"></script>
 <script>
 document.addEventListener('ophir:ready', () => {
   /* Carrousel */
@@ -139,8 +137,6 @@ document.addEventListener('ophir:ready', () => {
   const out = document.getElementById('price-out');
   const minIn = document.getElementById('price-min-in');
   const maxIn = document.getElementById('price-max-in');
-  const hint = document.getElementById('price-hint');
-  const HINT = hint.textContent;
   let R = RANGES.Immobilier;
   let minV = null, maxV = null; // null = sans limite
   const UNIT = { XOF: 'FCFA', MAD: 'MAD', EUR: '€', USD: '$' };
@@ -204,8 +200,9 @@ document.addEventListener('ophir:ready', () => {
   function commit(which) {
     const inp = which === 'min' ? minIn : maxIn;
     const v = parseAmount(inp.value);
-    if (Number.isNaN(v)) { hint.textContent = 'Montant non reconnu. Exemples : 250 M, 1,5 Md, 300 000 000.'; hint.classList.add('error'); return; }
-    hint.textContent = HINT; hint.classList.remove('error');
+    inp.parentElement.classList.toggle('invalid', Number.isNaN(v));
+    inp.setAttribute('aria-invalid', Number.isNaN(v));
+    if (Number.isNaN(v)) return;
     if (which === 'min') minV = v; else maxV = v;
     if (minV != null && maxV != null && minV > maxV) [minV, maxV] = [maxV, minV];
     render();
@@ -240,8 +237,6 @@ document.addEventListener('ophir:ready', () => {
     if (on) minIn.focus();
   }
   pBtn.addEventListener('click', () => openPrice(pPanel.hidden));
-  document.getElementById('price-done').addEventListener('click', () => { openPrice(false); pBtn.focus(); });
-  document.getElementById('price-reset').addEventListener('click', () => { minV = null; maxV = null; render(); });
   document.getElementById('price-clear').addEventListener('click', () => { minV = null; maxV = null; render(); pBtn.focus(); });
   document.addEventListener('pointerdown', (e) => { if (!pPanel.hidden && !pWrap.contains(e.target)) openPrice(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pPanel.hidden) { openPrice(false); pBtn.focus(); } });
