@@ -8,99 +8,235 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=61">
+<link rel="stylesheet" href="/assets/style.css?v=62">
 </head>
-<body data-page="vendre">
+<body data-page="vendre" data-overlay-header>
 <div id="site-header" data-nav="full"></div>
 
-<main>
-<section class="wrap section split" style="align-items:center">
-  <div class="stack" style="flex:1 1 480px;gap:28px">
-    <p class="eyebrow">Publier une annonce · choisissez votre profil</p>
-    <h1 class="h1-sm serif">Vendez devant les acheteurs du monde entier.</h1>
-    <p class="lead" style="max-width:520px">Diaspora, investisseurs étrangers, expatriés et fortunes locales, réunis sur une seule plateforme.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:14px" id="profiles">
-      <button type="button" class="choice" data-p="agence" aria-pressed="true">Agence immobilière</button>
-      <button type="button" class="choice" data-p="auto" aria-pressed="false">Concessionnaire automobile</button>
-      <button type="button" class="choice" data-p="particulier" aria-pressed="false">Vendeur particulier</button>
-    </div>
-    <p class="note" id="profile-note" aria-live="polite">Agences immobilières : abonnement mensuel, annonces multiples, page agence dans l’annuaire.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:12px"><a href="/pro/annonce" class="btn">Déposer une annonce</a><a href="/pro" class="btn-ghost">Mon espace pro</a></div>
-  </div>
-  <div class="photo" style="flex:1 1 400px;aspect-ratio:4/5;max-height:640px"><img src="https://images.unsplash.com/photo-1706808849780-7a04fbac83ef?auto=format&fit=crop&w=1200&q=75" alt="Maison contemporaine avec piscine et chaises longues" loading="lazy"></div>
-</section>
-
-<section class="alt">
-  <div class="wrap section pillars">
-    <div class="stack" style="gap:18px">
-      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
-      <h2 class="serif" style="margin:0;font-size:30px">Présentez votre marque</h2>
-      <p style="margin:0;font-size:17px">Une vitrine de prestige qui valorise votre agence autant que vos biens.</p>
-      <ul><li>Présentation soignée des annonces</li><li>Photos HD et vidéos illimitées</li><li>Votre logo sur chaque annonce</li></ul>
-    </div>
-    <div class="stack" style="gap:18px">
-      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M12 16V8M8.5 11.5L12 8l3.5 3.5"/><circle cx="12" cy="12" r="9"/></svg>
-      <h2 class="serif" style="margin:0;font-size:30px">Promouvez vos annonces</h2>
-      <p style="margin:0;font-size:17px">Touchez les acheteurs là où ils sont : en Afrique, en Europe, en Amérique et dans le Golfe.</p>
-      <ul><li>Annonces en français et en anglais</li><li>Relais sur nos réseaux et notre newsletter</li><li>Places en tête des résultats</li></ul>
-    </div>
-    <div class="stack" style="gap:18px">
-      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M3 21h18M6 17V11M11 17V7M16 17V4"/></svg>
-      <h2 class="serif" style="margin:0;font-size:30px">Mesurez vos résultats</h2>
-      <p style="margin:0;font-size:17px">Suivez les vues, les demandes et l’origine de vos acheteurs, annonce par annonce.</p>
-      <ul><li>Rapport sur les annonces et les contacts</li><li>Pays d’origine des acheteurs</li><li>Vos annonces les plus performantes</li></ul>
-    </div>
+<main class="vx">
+<!-- Accroche -->
+<section class="hero vx-hero" aria-label="Vendre avec Ophir Club">
+  <div class="slides"><img class="slide on" src="https://images.unsplash.com/photo-1706808849780-7a04fbac83ef?auto=format&fit=crop&w=2000&q=75" alt="Maison contemporaine avec piscine et chaises longues" fetchpriority="high"></div>
+  <div class="wrap inner vx-hero-in">
+    <h1 class="h1 serif vx-h1">Touchez les acheteurs fortunés du monde entier</h1>
+    <ul class="vx-checks">
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Vos annonces devant la diaspora, les investisseurs et les expatriés</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Les demandes arrivent directement dans votre espace pro</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Annonces en 6 langues, prix affichés en 4 devises</span></li>
+    </ul>
+    <form class="vx-start" id="vx-start" novalidate>
+      <label class="sr-only" for="vx-email">E-mail professionnel</label>
+      <input class="input" id="vx-email" type="email" name="email" autocomplete="email" placeholder="Saisissez votre e-mail professionnel" required>
+      <button type="submit" class="btn">Commencer</button>
+    </form>
+    <p class="form-msg error" id="vx-msg" role="status" hidden></p>
+    <p class="vx-legal">Inscription gratuite et sans engagement. En continuant, vous acceptez nos <a href="/conditions" class="link-u">conditions</a> et notre <a href="/confidentialite" class="link-u">politique de confidentialité</a>.</p>
   </div>
 </section>
 
-<section class="wrap section stack" style="gap:48px" id="tarifs">
+<!-- Chiffres (vrais, propres à Ophir Club) -->
+<section class="vx-stats" aria-label="Ophir Club en chiffres">
+  <div class="wrap vx-stats-in">
+    <div><span class="serif">54</span><span>pays africains couverts</span></div>
+    <div><span class="serif">6</span><span>langues</span></div>
+    <div><span class="serif">4</span><span>devises</span></div>
+    <div><span class="serif">0 %</span><span>de commission sur vos ventes</span></div>
+  </div>
+</section>
+
+<!-- Confiance (logos à ajouter) -->
+<section class="vx-trust wrap" aria-label="Ils nous font confiance">
+  <p>Les agences qui nous rejoignent</p>
+  <div class="vx-logos"><span>[Logo partenaire]</span><span>[Logo partenaire]</span><span>[Logo partenaire]</span><span>[Logo partenaire]</span><span>[Logo partenaire]</span></div>
+</section>
+
+<!-- Où sont les acheteurs -->
+<section class="wrap section vx-where" id="pourquoi">
+  <p class="eyebrow">Pourquoi Ophir Club</p>
+  <h2 class="h2 serif">Les acheteurs de l’Afrique d’exception, sur quatre continents.</h2>
+  <p class="lead" style="max-width:640px">Ophir Club s’adresse à ceux qui achètent en Afrique depuis l’Afrique et depuis l’étranger : diaspora, investisseurs, expatriés et grandes fortunes locales.</p>
+  <div class="vx-regions">
+    <div><h3>Europe</h3><p>Paris, Londres, Bruxelles, Genève</p><span>Diaspora et investisseurs</span></div>
+    <div><h3>Amérique du Nord</h3><p>New York, Montréal, Washington, Houston</p><span>Diaspora et expatriés</span></div>
+    <div><h3>Golfe</h3><p>Dubaï, Doha, Riyad, Abou Dhabi</p><span>Investisseurs et expatriés</span></div>
+    <div><h3>Afrique</h3><p>Dakar, Abidjan, Lagos, Casablanca, Le Cap, Nairobi</p><span>Grandes fortunes locales</span></div>
+  </div>
+</section>
+
+<!-- Avantages (diaporama) -->
+<section class="alt" id="avantages">
+  <div class="wrap section vx-feat">
+    <div class="vx-dashes" role="tablist" aria-label="Avantages">
+      <button type="button" role="tab" aria-selected="true" aria-controls="vf-0" aria-label="Mise en route"></button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="vf-1" aria-label="Visibilité"></button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="vf-2" aria-label="Demandes"></button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="vf-3" aria-label="Résultats"></button>
+    </div>
+
+    <div class="vx-slide" role="tabpanel" id="vf-0">
+      <div class="vx-text">
+        <p class="vx-kicker">Mise en route</p>
+        <h2 class="h2 serif">En ligne en quelques minutes</h2>
+        <p class="lead">Créez votre compte, déposez votre première annonce avec ses photos, et elle est visible aussitôt. Aucun logiciel à installer.</p>
+        <a href="/pro/annonce" class="vx-link">Déposer une annonce <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vx-card">
+        <div class="vx-card-head"><span>Mise en route</span><span class="muted">3 étapes</span></div>
+        <ol class="vx-steps">
+          <li><span class="vx-n">1</span><div><strong>Créez votre compte</strong><span>Gratuit, avec votre e-mail ou Google</span></div></li>
+          <li><span class="vx-n">2</span><div><strong>Déposez vos annonces</strong><span>Photos, prix, caractéristiques et description</span></div></li>
+          <li><span class="vx-n">3</span><div><strong>Recevez les demandes</strong><span>Dans votre espace pro, avec les coordonnées de l’acheteur</span></div></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="vx-slide" role="tabpanel" id="vf-1" hidden>
+      <div class="vx-text">
+        <p class="vx-kicker">Visibilité</p>
+        <h2 class="h2 serif">Passez devant, quand vous le décidez</h2>
+        <p class="lead">Placez une annonce en tête des résultats, à la une de la page d’accueil, ou les deux avec le badge Premium.</p>
+        <a href="/pro/mise-en-avant" class="vx-link">Voir les mises en avant <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vx-card">
+        <div class="vx-card-head"><span>Mises en avant</span><span class="muted">Dès 25 000 FCFA</span></div>
+        <ul class="vx-lines">
+          <li><span>En tête des résultats</span><span>25 000 FCFA / sem.</span></li>
+          <li><span>À la une sur l’accueil</span><span>100 000 FCFA / sem.</span></li>
+          <li><span>Premium (les deux + badge)</span><span>400 000 FCFA / mois</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="vx-slide" role="tabpanel" id="vf-2" hidden>
+      <div class="vx-text">
+        <p class="vx-kicker">Demandes</p>
+        <h2 class="h2 serif">Des contacts directs, sans intermédiaire</h2>
+        <p class="lead">Chaque demande arrive dans votre espace pro avec le nom, l’e-mail et le téléphone de l’acheteur. Vous lui répondez directement.</p>
+      </div>
+      <div class="vx-card">
+        <div class="vx-card-head"><span>Nouvelle demande</span><span class="muted">Exemple</span></div>
+        <div class="vx-msg">
+          <p class="vx-msg-from"><strong>[Nom de l’acheteur]</strong> · Paris, France</p>
+          <p class="vx-msg-ad">Villa face à l’océan · Almadies, Dakar</p>
+          <p class="vx-msg-text">Bonjour, je souhaite avoir plus d’informations sur cette annonce.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="vx-slide" role="tabpanel" id="vf-3" hidden>
+      <div class="vx-text">
+        <p class="vx-kicker">Résultats</p>
+        <h2 class="h2 serif">Suivez ce que rapporte chaque annonce</h2>
+        <p class="lead">Vues, demandes et mises en avant actives, annonce par annonce, dans votre espace pro.</p>
+        <a href="/pro" class="vx-link">Ouvrir mon espace pro <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vx-card">
+        <div class="vx-card-head"><span>D’où viennent les demandes</span><span class="muted">Exemple</span></div>
+        <ul class="vx-bars">
+          <li><span>France</span><span class="vx-bar"><i style="width:34%"></i></span><span>34 %</span></li>
+          <li><span>Sénégal</span><span class="vx-bar"><i style="width:22%"></i></span><span>22 %</span></li>
+          <li><span>États-Unis</span><span class="vx-bar"><i style="width:15%"></i></span><span>15 %</span></li>
+          <li><span>Émirats arabes unis</span><span class="vx-bar"><i style="width:9%"></i></span><span>9 %</span></li>
+        </ul>
+        <p class="muted vx-note">Données d’exemple, pour illustrer le rapport.</p>
+      </div>
+    </div>
+
+    <a href="#vx-start" class="btn vx-cta" data-start>Commencer</a>
+  </div>
+</section>
+
+<!-- Tarifs -->
+<section class="wrap section" id="tarifs">
   <div class="stack" style="gap:14px;max-width:760px">
-    <h2 class="h2 serif">Tarifs</h2>
-    <p class="lead" style="font-size:16px">Offre de lancement : 3 à 6 mois offerts aux 20 premières agences, dès 5 biens publiés. Badge « Membre fondateur » et réduction à vie. Aucune commission sur vos ventes.</p>
+    <p class="eyebrow">Tarifs</p>
+    <h2 class="h2 serif">Une formule pour chaque vendeur</h2>
+    <p class="lead">Offre de lancement : 3 à 6 mois offerts aux 20 premières agences, dès 5 biens publiés. Badge « Membre fondateur » et réduction à vie. Aucune commission sur vos ventes.</p>
   </div>
-  <div class="plans">
-    <div class="plan"><h3>Particulier</h3><p class="price">75 000 <small>FCFA / bien</small></p><ul><li>Une annonce, en ligne 3 mois</li><li>Photos et vidéo</li><li>Contacts par e-mail et WhatsApp</li></ul></div>
-    <div class="plan"><h3>Essentiel</h3><p class="price">50 000 <small>FCFA / mois</small></p><ul><li>Jusqu’à 10 annonces</li><li>Logo sur chaque annonce</li><li>Contacts par e-mail et WhatsApp</li></ul></div>
-    <div class="plan featured"><h3>Prestige · le plus choisi</h3><p class="price">150 000 <small>FCFA / mois</small></p><ul><li>Jusqu’à 30 annonces</li><li>Page agence dans l’annuaire</li><li>Meilleur classement</li><li>Tableau de bord</li></ul></div>
-    <div class="plan"><h3>Élite</h3><p class="price">350 000 <small>FCFA / mois</small></p><ul><li>Annonces illimitées</li><li>2 biens épinglés en tête</li><li>Une vidéo relayée par mois</li><li>Rapport mensuel</li></ul></div>
+  <div class="vx-table-wrap">
+    <table class="vx-table">
+      <thead>
+        <tr>
+          <th scope="col" class="vx-incl">Ce qui est inclus</th>
+          <th scope="col"><span class="vx-plan">Particulier</span><span class="vx-price">75 000 <small>FCFA / bien</small></span></th>
+          <th scope="col"><span class="vx-plan">Essentiel</span><span class="vx-price">50 000 <small>FCFA / mois</small></span></th>
+          <th scope="col" class="vx-pop"><span class="vx-tag">Le plus choisi</span><span class="vx-plan">Prestige</span><span class="vx-price">150 000 <small>FCFA / mois</small></span></th>
+          <th scope="col"><span class="vx-plan">Élite</span><span class="vx-price">350 000 <small>FCFA / mois</small></span></th>
+        </tr>
+      </thead>
+      <tbody><tr><th scope="row">Annonces en ligne</th><td>1 (3 mois)</td><td>Jusqu’à 10</td><td>Jusqu’à 30</td><td>Illimitées</td></tr><tr><th scope="row">Photos et vidéo</th><td><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr><tr><th scope="row">Demandes par e-mail et WhatsApp</th><td><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr><tr><th scope="row">Espace pro et statistiques</th><td><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr><tr><th scope="row">Votre logo sur chaque annonce</th><td><span class="vx-no" aria-label="Non inclus">–</span></td><td><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr><tr><th scope="row">Page agence dans l’annuaire</th><td><span class="vx-no" aria-label="Non inclus">–</span></td><td><span class="vx-no" aria-label="Non inclus">–</span></td><td><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td><td><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr><tr><th scope="row">Placement dans la recherche</th><td>Standard</td><td>Standard</td><td>Boosté</td><td>Boosté</td></tr><tr><th scope="row">Annonces épinglées en tête</th><td><span class="vx-no" aria-label="Non inclus">–</span></td><td><span class="vx-no" aria-label="Non inclus">–</span></td><td><span class="vx-no" aria-label="Non inclus">–</span></td><td>2</td></tr><tr><th scope="row">Vidéo relayée sur nos réseaux</th><td><span class="vx-no" aria-label="Non inclus">–</span></td><td><span class="vx-no" aria-label="Non inclus">–</span></td><td><span class="vx-no" aria-label="Non inclus">–</span></td><td>1 par mois</td></tr><tr><th scope="row">Rapport mensuel</th><td><span class="vx-no" aria-label="Non inclus">–</span></td><td><span class="vx-no" aria-label="Non inclus">–</span></td><td><span class="vx-no" aria-label="Non inclus">–</span></td><td><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td></tr></tbody>
+      <tfoot><tr><td></td><td><a href="#vx-start" class="btn-ghost" data-start>Commencer</a></td><td><a href="#vx-start" class="btn-ghost" data-start>Commencer</a></td><td class="vx-pop"><a href="#vx-start" class="btn" data-start>Commencer</a></td><td><a href="/contact?type=pro" class="btn-ghost">Nous contacter</a></td></tr></tfoot>
+    </table>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px">
+  <div class="vx-extra">
     <div class="stack" style="gap:14px"><h3 class="serif" style="margin:0;font-size:28px">Options</h3>
       <dl class="kv"><dt>Annonce en tête des résultats</dt><dd>25 000 FCFA / sem.</dd><dt>Annonce « À la une » sur l’accueil</dt><dd>100 000 FCFA / sem.</dd><dt>Pack Premium (les deux + badge)</dt><dd>400 000 FCFA / mois</dd><dt>Newsletter acheteurs</dt><dd>30 000 FCFA</dd><dt>Tournage vidéo ou drone</dt><dd>150 000 – 300 000 FCFA</dd></dl></div>
     <div class="stack" style="gap:14px"><h3 class="serif" style="margin:0;font-size:28px">Seuils d’admission</h3>
-      <dl class="kv"><dt>Immobilier</dt><dd>dès 150 M FCFA (≈ 230 000 €)</dd><dt>Automobiles</dt><dd>dès 50 M FCFA (≈ 76 000 €)</dd></dl></div>
+      <dl class="kv"><dt>Immobilier</dt><dd>dès 150 M FCFA (≈ 230 000 €)</dd><dt>Automobiles</dt><dd>dès 50 M FCFA (≈ 76 000 €)</dd><dt>Maison de luxe à louer</dt><dd>dès 2 000 € / mois</dd><dt>Location véhicule</dt><dd>dès 300 € / jour</dd></dl></div>
   </div>
 </section>
 
-<section class="wrap" style="padding-bottom:64px">
-  <div class="alt stack" style="padding:72px 32px;align-items:center;gap:40px;text-align:center;border-radius:16px">
-    <h2 class="h2 serif">Ils nous font confiance</h2>
-    <div class="logos"><div>[Logo partenaire]</div><div>[Logo partenaire]</div><div>[Logo partenaire]</div><div>[Logo partenaire]</div></div>
-    <a href="/contact?type=pro" class="btn" style="letter-spacing:0.14em;text-transform:uppercase;font-size:13px">Devenir membre fondateur</a>
+<!-- FAQ -->
+<section class="alt" id="faq">
+  <div class="wrap section vx-faq">
+    <h2 class="h2 serif">Questions fréquentes</h2>
+    <div class="vx-qa">
+      <details><summary>Prenez-vous une commission sur les ventes ?</summary><p>Non. Vous payez votre formule et, si vous le souhaitez, des mises en avant. La vente se conclut directement entre vous et l’acheteur.</p></details>
+      <details><summary>Qui peut publier sur Ophir Club ?</summary><p>Les agences immobilières, les concessionnaires automobiles et les particuliers, dès lors que le bien respecte les seuils d’admission.</p></details>
+      <details><summary>Comment les acheteurs me contactent-ils ?</summary><p>Depuis la page de votre annonce. Leur demande arrive dans votre espace pro, avec leur nom, leur e-mail et, s’ils le donnent, leur téléphone.</p></details>
+      <details><summary>Comment payer une formule ou une mise en avant ?</summary><p>Par mobile money (Wave, Orange Money, MTN MoMo, Moov Money), par carte bancaire ou par virement.</p></details>
+      <details><summary>Dans quelles langues mes annonces sont-elles vues ?</summary><p>Le site est disponible en anglais, français, espagnol, portugais, allemand et italien, et les prix s’affichent en FCFA, euros, dollars ou dirhams.</p></details>
+    </div>
   </div>
+</section>
+
+<!-- Dernier appel -->
+<section class="wrap section vx-final">
+  <h2 class="h2 serif">Prêt à présenter vos biens au monde&nbsp;?</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center"><a href="#vx-start" class="btn" data-start>Commencer</a><a href="/contact?type=pro" class="btn-ghost">Parler à notre équipe</a></div>
 </section>
 </main>
 
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=61"></script>
-<script src="/assets/config.js?v=61"></script>
-<script src="/assets/app.js?v=61"></script>
+<script src="/assets/i18n.js?v=62"></script>
+<script src="/assets/config.js?v=62"></script>
+<script src="/assets/app.js?v=62"></script>
 <script>
-document.addEventListener('ophir:ready', () => {
-  const notes = {
-    agence: 'Agences immobilières : abonnement mensuel, annonces multiples, page agence dans l’annuaire.',
-    auto: 'Concessionnaires : mêmes formules, avec fiches véhicules détaillées (marque, modèle, kilométrage, options).',
-    particulier: 'Particuliers : une annonce à l’unité, idéale pour la diaspora qui vend un bien au pays.'
-  };
-  const box = document.getElementById('profiles');
-  box.addEventListener('click', (e) => {
-    const b = e.target.closest('.choice');
-    if (!b) return;
-    box.querySelectorAll('.choice').forEach((x) => x.setAttribute('aria-pressed', x === b));
-    document.getElementById('profile-note').textContent = notes[b.dataset.p];
+document.addEventListener('ophir:ready', async () => {
+  /* « Commencer » : déjà connecté → dépôt d'annonce ; sinon inscription avec l'e-mail saisi */
+  const session = window.ophirDb ? (await ophirDb.auth.getSession()).data.session : null;
+  const form = document.getElementById('vx-start');
+  const email = document.getElementById('vx-email');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (session) { location.href = '/pro/annonce'; return; }
+    const v = email.value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(v)) { const m = document.getElementById('vx-msg'); m.textContent = 'Entrez une adresse e-mail valide.'; m.hidden = false; email.focus(); return; }
+    location.href = '/connexion?next=' + encodeURIComponent('/pro/annonce') + '&email=' + encodeURIComponent(v) + '#inscription';
   });
+  document.querySelectorAll('[data-start]').forEach((a) => a.addEventListener('click', (e) => {
+    if (session) { e.preventDefault(); location.href = '/pro/annonce'; return; }
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => email.focus({ preventScroll: true }), 400);
+  }));
+
+  /* Diaporama des avantages : tirets cliquables, défilement toutes les 7 s */
+  const tabs = [...document.querySelectorAll('.vx-dashes [role=tab]')];
+  let cur = 0, timer = null;
+  const show = (i) => {
+    cur = (i + tabs.length) % tabs.length;
+    tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === cur); document.getElementById(t.getAttribute('aria-controls')).hidden = k !== cur; });
+  };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start = () => { clearInterval(timer); if (!still) timer = setInterval(() => show(cur + 1), 7000); };
+  tabs.forEach((t, k) => t.addEventListener('click', () => { show(k); start(); }));
+  const feat = document.querySelector('.vx-feat');
+  feat.addEventListener('mouseenter', () => clearInterval(timer));
+  feat.addEventListener('mouseleave', start);
+  start();
 });
 </script>
 </body>
