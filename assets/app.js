@@ -232,6 +232,21 @@
     if (h) renderHeader(h);
     const f = document.getElementById('site-footer');
     if (f) renderFooter(f);
+    const nav = document.getElementById('info-nav');
+    if (nav) {
+      const page = document.body.dataset.page || '';
+      nav.innerHTML = [
+        ['a-propos', '/a-propos', 'Ophir Club en un coup d’œil'],
+        ['vendre', '/vendre', 'Vendre avec nous'],
+        ['tarifs', '/vendre#tarifs', 'Tarifs'],
+        ['conditions', '/conditions', 'Conditions d’utilisation'],
+        ['confidentialite', '/confidentialite', 'Politique de confidentialité'],
+        ['faq', '/faq', 'FAQ'],
+        ['contact', '/contact', 'Contactez-nous']
+      ].map(([k, href, label]) => `<a href="${href}"${k === page ? ' aria-current="page"' : ''}>${label}</a>`).join('');
+      const cur = nav.querySelector('[aria-current]');
+      if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - 24;
+    }
     setTheme(getTheme());
     document.querySelectorAll('[data-theme-toggle]').forEach((b) =>
       b.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light')));
