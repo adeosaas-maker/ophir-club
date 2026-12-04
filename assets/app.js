@@ -253,7 +253,6 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     <h2 id="prefs-title" class="serif">Préférences</h2>
     <button type="button" class="icon-btn" data-prefs-close aria-label="Fermer">${ICON.close}</button>
   </div>
-  <p class="muted" style="margin:0;font-size:14px">Choisissez la langue, la devise des prix et l’unité des surfaces.</p>
   <div class="field">Langue<div class="dd" data-dd data-pref="lang" data-label="Langue" data-options='["Français","English"]'></div></div>
   <div class="field">Devise<div class="dd" data-dd data-pref="currency" data-label="Devise" data-value="${CUR_LABEL[getCurrency()]}" data-options='["Franc CFA (FCFA)","Dirham (MAD)","Euro (€)","Dollar ($)"]'></div></div>
   <div class="field">Unité de surface<div class="dd" data-dd data-pref="unit" data-label="Unité de surface" data-value="${UNIT_LABEL[getUnit()]}" data-options='["Mètres carrés (m²)","Hectares (ha)","Pieds carrés (ft²)","Acres (ac)"]'></div></div>
