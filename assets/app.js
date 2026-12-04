@@ -314,8 +314,8 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
   }
 
   function initDropdown(dd, n) {
-    const isCountry = dd.dataset.dd === 'country';
-    const items = isCountry ? COUNTRIES : JSON.parse(dd.dataset.options || '[]').map((o) => ({ label: o }));
+    const isCountry = dd.dataset.dd === 'country' || dd.dataset.dd === 'country-name'; // « country-name » : pays sans indicatif
+    const items = isCountry ? (dd.dataset.dd === 'country-name' ? COUNTRIES.map((c) => ({ label: c.label })) : COUNTRIES) : JSON.parse(dd.dataset.options || '[]').map((o) => ({ label: o }));
     const label = dd.dataset.label || '';
     let value = dd.dataset.value || (isCountry ? 'Sénégal' : items[0].label);
     const id = 'dd' + n;

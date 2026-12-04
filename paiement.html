@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=67">
+<link rel="stylesheet" href="/assets/style.css?v=68">
 </head>
 <body data-page="paiement">
 <div id="site-header" data-nav="full"></div>
@@ -59,10 +59,9 @@
           <label class="field">Adresse<input class="input" id="cc-addr" autocomplete="billing street-address" placeholder="Ex. Rue 10, Almadies" maxlength="200"></label>
           <div class="card-row">
             <label class="field">Ville<input class="input" id="cc-city" autocomplete="billing address-level2" placeholder="Ex. Dakar" maxlength="80"></label>
-            <label class="field">Code postal<input class="input" id="cc-zip" autocomplete="billing postal-code" placeholder="Ex. 10200" maxlength="12"></label>
+            <label class="field">Code postal (facultatif)<input class="input" id="cc-zip" autocomplete="billing postal-code" placeholder="Ex. 10200" maxlength="12"></label>
           </div>
-          <label class="field">Pays<input class="input" id="cc-country" autocomplete="billing country-name" list="pay-countries" placeholder="Ex. Sénégal" maxlength="80"></label>
-          <datalist id="pay-countries"><option value="Sénégal"><option value="Côte d’Ivoire"><option value="Maroc"><option value="France"><option value="Belgique"><option value="Suisse"><option value="Canada"><option value="États-Unis"><option value="Royaume-Uni"><option value="Nigeria"><option value="Ghana"><option value="Cameroun"><option value="Gabon"><option value="Afrique du Sud"><option value="Kenya"><option value="Émirats arabes unis"></datalist>
+          <div class="field">Pays<div class="dd" data-dd="country-name" id="cc-country" data-name="country" data-label="Pays"></div></div>
           <p class="muted pay-note">Vos données bancaires ne sont jamais enregistrées par Ophir Club.</p>
         </form>
       </div>
@@ -98,11 +97,11 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=67"></script>
-<script src="/assets/config.js?v=67"></script>
-<script src="/assets/listings.js?v=67"></script>
-<script src="/assets/pro.js?v=67"></script>
-<script src="/assets/app.js?v=67"></script>
+<script src="/assets/i18n.js?v=68"></script>
+<script src="/assets/config.js?v=68"></script>
+<script src="/assets/listings.js?v=68"></script>
+<script src="/assets/pro.js?v=68"></script>
+<script src="/assets/app.js?v=68"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const L = window.ophirListings, esc = L.esc;
@@ -193,7 +192,7 @@ document.addEventListener('ophir:ready', async () => {
       [cc('cc-cvc'), /^\d{3,4}$/.test(cc('cc-cvc').value), 'Le code de sécurité n’est pas valide.'],
       [cc('cc-addr'), cc('cc-addr').value.trim().length >= 3, 'Indiquez votre adresse de facturation.'],
       [cc('cc-city'), cc('cc-city').value.trim().length >= 2, 'Indiquez votre ville.'],
-      [cc('cc-country'), cc('cc-country').value.trim().length >= 2, 'Indiquez votre pays.']
+      [cc('cc-country').querySelector('.dd-trigger'), !!cc('cc-country').dataset.value, 'Indiquez votre pays.']
     ];
     document.querySelectorAll('#card-form .input').forEach((i) => i.classList.remove('invalid'));
     const bad = checks.find(([, ok]) => !ok);

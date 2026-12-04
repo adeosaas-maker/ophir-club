@@ -18,6 +18,7 @@
   setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500);
 
   const EN = {
+    "Code postal (facultatif)": "Postal code (optional)",
     "Nom sur la carte": "Name on card",
     "Numéro de carte": "Card number",
     "Date d’expiration": "Expiry date",
@@ -626,6 +627,7 @@
   };
 
   const ES = {
+    "Code postal (facultatif)": "Código postal (opcional)",
     "Nom sur la carte": "Nombre en la tarjeta",
     "Numéro de carte": "Número de tarjeta",
     "Date d’expiration": "Fecha de caducidad",
@@ -1418,6 +1420,7 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Cuenta creada. Abra el correo de confirmación que le acabamos de enviar para activarla."
   };
   const PT = {
+    "Code postal (facultatif)": "Código postal (opcional)",
     "Nom sur la carte": "Nome no cartão",
     "Numéro de carte": "Número do cartão",
     "Date d’expiration": "Data de validade",
@@ -2210,6 +2213,7 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Conta criada. Abra o e-mail de confirmação que acabámos de lhe enviar para a ativar."
   };
   const DE = {
+    "Code postal (facultatif)": "Postleitzahl (optional)",
     "Nom sur la carte": "Name auf der Karte",
     "Numéro de carte": "Kartennummer",
     "Date d’expiration": "Ablaufdatum",
@@ -3002,6 +3006,7 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Konto erstellt. Öffnen Sie die Bestätigungs-E-Mail, die wir Ihnen gerade gesendet haben, um es zu aktivieren."
   };
   const IT = {
+    "Code postal (facultatif)": "CAP (facoltativo)",
     "Nom sur la carte": "Nome sulla carta",
     "Numéro de carte": "Numero della carta",
     "Date d’expiration": "Data di scadenza",
@@ -3889,7 +3894,7 @@
   }
   window.ophirTranslate = translate; // utile aux tests
   const ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
-  const SKIP = 'script,style,[data-dd="country"] .dd-list';
+  const SKIP = 'script,style,[data-dd="country"] .dd-list,[data-dd="country-name"] .dd-list';
   function walk(root) {
     if (root.nodeType === 3) { fixText(root); return; }
     if (root.nodeType !== 1 || root.closest(SKIP)) return;
