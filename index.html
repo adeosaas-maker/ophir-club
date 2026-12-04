@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=49">
+<link rel="stylesheet" href="/assets/style.css?v=50">
 </head>
 <body data-page="accueil" data-overlay-header>
 <div id="site-header" data-nav="full"></div>
@@ -52,8 +52,8 @@
   <div class="listings" id="listings"></div>
 </section>
 
-<section class="alt" id="magazine" aria-labelledby="mag-title">
-  <div class="wrap section stack" style="gap:36px">
+<section id="magazine" aria-labelledby="mag-title">
+  <div class="wrap stack" style="gap:28px">
     <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end">
       <h2 class="h2 serif" id="mag-title">Le Magazine</h2>
       <a href="/magazine" class="link-u" style="font-size:14px">Tous les articles</a>
@@ -78,10 +78,10 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=49"></script>
-<script src="/assets/config.js?v=49"></script>
-<script src="/assets/magazine.js?v=49"></script>
-<script src="/assets/app.js?v=49"></script>
+<script src="/assets/i18n.js?v=50"></script>
+<script src="/assets/config.js?v=50"></script>
+<script src="/assets/magazine.js?v=50"></script>
+<script src="/assets/app.js?v=50"></script>
 <script>
 document.addEventListener('ophir:ready', () => {
   ophirMagGrid(document.getElementById('mag-grid'), OPHIR_MAG.slice(0, 5));
