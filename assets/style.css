@@ -138,10 +138,17 @@ textarea.input { min-height: 160px; padding: 14px 16px; resize: vertical; line-h
 .card { padding: 28px; border: 1px solid var(--line); border-radius: 16px; display: flex; flex-direction: column; gap: 14px; }
 .card h2, .card h3.label { margin: 0; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
 
+/* Photos */
+.photo { position: relative; overflow: hidden; background: var(--img); border-radius: 10px; }
+.photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo .credit-scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.6), rgba(0,0,0,0) 55%); }
+
 /* Accueil */
-.hero { position: relative; background: #1A1A1A; min-height: 640px; display: flex; align-items: flex-end; color: #EDEDEB; }
-.hero .ph-label { position: absolute; inset: 24px; border: 1px dashed #444; border-radius: 12px; display: flex; justify-content: flex-end; padding: 16px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #8E8E8A; transition: opacity 280ms ease; }
-.hero .inner { position: relative; width: 100%; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between; padding-top: 80px; padding-bottom: 56px; }
+.hero { position: relative; overflow: hidden; background: #1A1A1A; min-height: 680px; display: flex; align-items: flex-end; color: #F5F5F3; }
+.hero .slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 700ms ease; }
+.hero .slide.on { opacity: 1; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.25) 45%, rgba(0,0,0,0.1) 100%); pointer-events: none; }
+.hero .inner { z-index: 1; position: relative; width: 100%; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between; padding-top: 80px; padding-bottom: 56px; }
 .hero .facts { margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; }
 .hero .ctrls { display: flex; gap: 16px; align-items: center; }
 .hero .dots { display: flex; gap: 6px; }
@@ -159,15 +166,20 @@ textarea.input { min-height: 160px; padding: 14px 16px; resize: vertical; line-h
 .searchbar .submit { flex: 0 0 auto; min-height: 72px; padding: 0 40px; background: var(--btn); color: var(--on-btn); border: 0; border-radius: 0 13px 13px 0; font-weight: 500; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; }
 
 .cat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
-.cat-card { aspect-ratio: 4 / 3; background: var(--img); border-radius: 10px; display: flex; flex-direction: column; justify-content: flex-end; padding: 32px; }
+.cat-card { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--img); border-radius: 10px; display: flex; flex-direction: column; justify-content: flex-end; padding: 32px; color: #F5F5F3; }
+.cat-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms ease; }
+.cat-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0) 60%); }
+@media (hover: hover) { .cat-card:hover > img { transform: scale(1.03); } .cat-card:hover { opacity: 1; } }
+.cat-card .name, .cat-card .sub { position: relative; z-index: 1; }
 .cat-card .name { font-family: "Cormorant Garamond", Georgia, serif; font-size: 44px; }
-.cat-card .sub { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.cat-card .sub { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(245,245,243,0.85); }
 
 .listings { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
-.listing .pic { position: relative; aspect-ratio: 4 / 5; background: var(--img); border-radius: 10px; }
-.listing .badges { position: absolute; top: 14px; left: 14px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.listing .pic { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--img); border-radius: 10px; }
+.listing .pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.listing .badges { z-index: 1; position: absolute; top: 14px; left: 14px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .listing .badges span { background: var(--field); font-size: 12px; font-weight: 500; padding: 5px 9px; border-radius: 6px; }
-.listing .fav { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--field); display: flex; align-items: center; justify-content: center; }
+.listing .fav { z-index: 1; color: var(--text); position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--field); display: flex; align-items: center; justify-content: center; }
 .listing .fav[aria-pressed="true"] svg { fill: currentColor; }
 .listing .price { display: block; margin-top: 12px; font-size: 17px; font-weight: 500; }
 .listing .title { display: block; margin-top: 4px; font-size: 15px; color: var(--muted); }

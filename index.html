@@ -15,7 +15,9 @@
 
 <main>
 <section class="hero" aria-roledescription="carrousel" aria-label="Biens à la une">
-  <div class="ph-label" id="hero-ph">[Photo plein écran · villa face à l’océan]</div>
+  <img class="slide on" src="https://images.unsplash.com/photo-1757924382007-7b3228526d09?auto=format&fit=crop&w=2000&q=75" alt="Piscine face à l’océan au coucher du soleil" fetchpriority="high">
+  <img class="slide" src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=2000&q=75" alt="Villa contemporaine blanche avec piscine" loading="lazy">
+  <img class="slide" src="https://images.unsplash.com/photo-1750859464437-b66433efd869?auto=format&fit=crop&w=2000&q=75" alt="Patio de riad avec bassin" loading="lazy">
   <div class="wrap inner">
     <div class="stack" style="gap:24px;flex:1 1 560px">
       <h1 class="h1 serif">L’exception africaine, réunie en un seul lieu.</h1>
@@ -42,8 +44,8 @@
 </div>
 
 <section class="wrap section cat-cards" id="immobilier" aria-label="Catégories">
-  <a href="#" class="cat-card"><span class="name">Immobilier</span><span class="sub">Villas, penthouses, domaines<span aria-hidden="true">→</span></span></a>
-  <a href="#" class="cat-card" id="automobiles"><span class="name">Automobiles</span><span class="sub">Sportives, SUV de prestige, collection<span aria-hidden="true">→</span></span></a>
+  <a href="#" class="cat-card"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=75" alt="" loading="lazy"><span class="name">Immobilier</span><span class="sub">Villas, penthouses, domaines<span aria-hidden="true">→</span></span></a>
+  <a href="#" class="cat-card" id="automobiles"><img src="https://images.unsplash.com/photo-1601929862217-f1bf94503333?auto=format&fit=crop&w=1200&q=75" alt="" loading="lazy"><span class="name">Automobiles</span><span class="sub">Sportives, SUV de prestige, collection<span aria-hidden="true">→</span></span></a>
 </section>
 
 <section class="wrap stack" style="gap:40px;padding-bottom:96px" aria-labelledby="une-title">
@@ -93,7 +95,7 @@ document.addEventListener('ophir:ready', () => {
   const dots = document.querySelectorAll('.hero .dots span');
   function show(n) {
     i = (n + slides.length) % slides.length;
-    document.getElementById('hero-ph').textContent = '[Photo plein écran · ' + slides[i].label + ']';
+    document.querySelectorAll('.hero .slide').forEach((im, k) => im.classList.toggle('on', k === i));
     document.getElementById('hero-caption').textContent = slides[i].place + ' · [Prix du bien]';
     dots.forEach((d, k) => d.classList.toggle('on', k === i));
   }
@@ -102,10 +104,10 @@ document.addEventListener('ophir:ready', () => {
 
   /* Annonces d'exemple + favoris */
   const items = [
-    { id: 'a', price: '850 000 000 FCFA', title: 'Villa face à l’océan · Almadies, Dakar', badges: ['Vidéo', 'Nouveau'] },
-    { id: 'b', price: '1 300 000 000 FCFA', title: 'Villa d’architecte · Cocody, Abidjan', badges: ['Vidéo'] },
-    { id: 'c', price: '9 500 000 MAD', title: 'Riad contemporain · Palmeraie, Marrakech', badges: ['Promoteur'] },
-    { id: 'd', price: '95 000 000 FCFA', title: 'Range Rover Autobiography · Abidjan', badges: ['Nouveau'] }
+    { id: 'a', price: '850 000 000 FCFA', title: 'Villa face à l’océan · Almadies, Dakar', badges: ['Vidéo', 'Nouveau'], img: 'https://images.unsplash.com/photo-1758192838598-a1de4da5dcaf?auto=format&fit=crop&w=800&q=75' },
+    { id: 'b', price: '1 300 000 000 FCFA', title: 'Villa d’architecte · Cocody, Abidjan', badges: ['Vidéo'], img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=75' },
+    { id: 'c', price: '9 500 000 MAD', title: 'Riad contemporain · Palmeraie, Marrakech', badges: ['Promoteur'], img: 'https://images.unsplash.com/photo-1750859464437-b66433efd869?auto=format&fit=crop&w=800&q=75' },
+    { id: 'd', price: '95 000 000 FCFA', title: 'Range Rover Autobiography · Abidjan', badges: ['Nouveau'], img: 'https://images.unsplash.com/photo-1555404610-4f6162df064d?auto=format&fit=crop&w=800&q=75' }
   ];
   let favs = [];
   try { favs = JSON.parse(localStorage.getItem('ophir-favs') || '[]'); } catch (e) {}
@@ -113,6 +115,7 @@ document.addEventListener('ophir:ready', () => {
   box.innerHTML = items.map((l) => `
     <article class="listing">
       <div class="pic">
+        <img src="${l.img}" alt="" loading="lazy">
         <div class="badges">${l.badges.map((b) => `<span>${b}</span>`).join('')}</div>
         <button type="button" class="fav" data-id="${l.id}" aria-label="Sauvegarder" aria-pressed="${favs.includes(l.id)}">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>

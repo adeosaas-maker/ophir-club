@@ -44,3 +44,7 @@ N'importe quel serveur statique suffit, par exemple :
 ```bash
 npx serve .
 ```
+
+## Photos
+
+Les photos actuelles sont des illustrations temporaires issues d’[Unsplash](https://unsplash.com) (licence Unsplash, usage commercial gratuit). Elles ne montrent pas les lieux cités dans les annonces d’exemple : remplacez-les par les vraies photos des biens dès que les premières agences sont inscrites.
