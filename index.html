@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ophir Club — la place de marché du luxe africain</title>
-<meta name="description" content="Villas d'exception et voitures de prestige, de Dakar à Marrakech. Pour les acheteurs du monde entier et la diaspora.">
+<meta name="description" content="Villas d'exception et voitures de prestige en Afrique. Pour les acheteurs du monde entier et la diaspora.">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=31">
+<link rel="stylesheet" href="/assets/style.css?v=32">
 </head>
 <body data-page="accueil">
 <div id="site-header" data-nav="full"></div>
@@ -23,7 +23,7 @@
   <div class="wrap inner">
     <h1 class="h1 serif" style="max-width:900px">L’exception africaine, réunie en un seul lieu.</h1>
     <div class="hero-foot">
-      <p class="facts">Villas d’exception et voitures de prestige · Dakar · Abidjan · Marrakech · Casablanca</p>
+      <p class="facts">Villas d’exception et voitures de prestige · Partout en Afrique</p>
       <div class="stack" style="gap:12px;align-items:flex-end">
         <div class="ctrls">
           <div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
@@ -54,8 +54,8 @@
 
 <section class="alt" id="explorer">
   <div class="wrap section explore">
-    <div class="col"><h3>Pays</h3><a href="/immobilier?pays=senegal">Sénégal</a><a href="/immobilier?pays=cote-divoire">Côte d’Ivoire</a><a href="/immobilier?pays=maroc">Maroc</a></div>
-    <div class="col"><h3>Quartiers prisés</h3><a href="/immobilier?destination=almadies">Almadies, Dakar</a><a href="/immobilier?destination=saly">Saly, Petite Côte</a><a href="/immobilier?destination=cocody">Cocody, Abidjan</a><a href="/immobilier?destination=assinie">Assinie</a><a href="/immobilier?destination=palmeraie">Palmeraie, Marrakech</a><a href="/immobilier?destination=casablanca">Anfa, Casablanca</a></div>
+    <div class="col"><h3>Destinations</h3><a href="/immobilier?destination=dakar">Dakar</a><a href="/immobilier?destination=lagos">Lagos</a><a href="/immobilier?destination=le-cap">Le Cap</a><a href="/immobilier?destination=nairobi">Nairobi</a><a href="/immobilier?destination=marrakech">Marrakech</a><a href="/immobilier?destination=maurice">Île Maurice</a></div>
+    <div class="col"><h3>Quartiers prisés</h3><a href="/immobilier?q=Almadies">Almadies, Dakar</a><a href="/immobilier?q=Ikoyi">Ikoyi, Lagos</a><a href="/immobilier?q=Clifton">Clifton, Le Cap</a><a href="/immobilier?q=Karen">Karen, Nairobi</a><a href="/immobilier?q=Cocody">Cocody, Abidjan</a><a href="/immobilier?q=Palmeraie">Palmeraie, Marrakech</a></div>
     <div class="col"><h3>Marques</h3><a href="/automobiles?marque=mercedes-benz">Mercedes-Benz</a><a href="/automobiles?marque=range-rover">Range Rover</a><a href="/automobiles?marque=porsche">Porsche</a><a href="/automobiles?marque=bmw">BMW</a><a href="/automobiles?marque=bentley">Bentley</a><a href="/automobiles?marque=lamborghini">Lamborghini</a></div>
     <div class="col" style="justify-content:flex-end;align-items:flex-start;gap:20px"><a href="/immobilier" class="btn">Voir tous les biens →</a><a href="/automobiles" class="btn-ghost">Voir toutes les voitures →</a></div>
   </div>
@@ -77,8 +77,8 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/config.js?v=31"></script>
-<script src="/assets/app.js?v=31"></script>
+<script src="/assets/config.js?v=32"></script>
+<script src="/assets/app.js?v=32"></script>
 <script>
 document.addEventListener('ophir:ready', () => {
   /* Carrousel */
@@ -108,7 +108,7 @@ document.addEventListener('ophir:ready', () => {
   /* Annonces d'exemple + favoris */
   const items = [
     { id: 'a', amount: 850000000, cur: 'XOF', title: 'Villa face à l’océan · Almadies, Dakar', badges: ['Vidéo', 'Nouveau'], beds: 6, area: 650, img: 'https://images.unsplash.com/photo-1758192838598-a1de4da5dcaf?auto=format&fit=crop&w=800&q=75' },
-    { id: 'b', amount: 1300000000, cur: 'XOF', title: 'Villa d’architecte · Cocody, Abidjan', badges: ['Vidéo'], beds: 5, area: 480, img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=75' },
+    { id: 'b', amount: 2400000, cur: 'USD', title: 'Villa d’architecte · Ikoyi, Lagos', badges: ['Vidéo'], beds: 5, area: 480, img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=75' },
     { id: 'c', amount: 9500000, cur: 'MAD', title: 'Riad contemporain · Palmeraie, Marrakech', badges: ['Promoteur'], beds: 7, area: 900, img: 'https://images.unsplash.com/photo-1750859464437-b66433efd869?auto=format&fit=crop&w=800&q=75' },
     { id: 'd', amount: 95000000, cur: 'XOF', title: 'Range Rover Autobiography · Abidjan', badges: ['Nouveau'], img: 'https://images.unsplash.com/photo-1555404610-4f6162df064d?auto=format&fit=crop&w=800&q=75' }
   ];

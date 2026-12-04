@@ -396,3 +396,4 @@ textarea.input { min-height: 160px; padding: 14px 16px; resize: vertical; line-h
 
 /* Barre de recherche sur la page Immobilier */
 .catalog-bar.searchbar, [data-catalog] .searchbar { margin-top: 8px; transform: none; }
+.mega-title { white-space: nowrap; }

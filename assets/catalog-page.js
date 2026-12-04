@@ -7,13 +7,11 @@
 
   /* Filtres disponibles : [nom du paramètre, id du menu, libellé « tous », fonction qui lit la valeur d'une annonce] */
   const TYPE_SLUGS = { residences: 'Résidences de prestige', suv: 'SUV de luxe', collection: 'Voitures de collection' };
-  const FILTERS = KIND === 'immobilier'
-    ? [['pays', 'dd-pays', 'Tous les pays', (l) => l.country],
-       ['type', 'dd-type', 'Tous les types', (l) => l.type],
-       ['chambres', 'dd-beds', 'Toutes', null]]
-    : [['pays', 'dd-pays', 'Tous les pays', (l) => l.country],
-       ['marque', 'dd-marque', 'Toutes les marques', (l) => l.brand],
-       ['type', 'dd-type', 'Toutes les catégories', (l) => l.type]];
+  const FILTERS = (KIND === 'immobilier'
+    ? [['type', 'dd-type', 'Tous les types', (l) => l.type]]
+    : [['marque', 'dd-marque', 'Toutes les marques', (l) => l.brand],
+       ['type', 'dd-type', 'Toutes les catégories', (l) => l.type]])
+    .filter(([, id]) => document.getElementById(id));
 
   const qs = new URLSearchParams(location.search);
   const ddOf = (id) => document.getElementById(id);
@@ -27,7 +25,8 @@
     if (match) ddOf(id).dataset.value = match;
   });
   const SORTS = ['Plus récents', 'Prix croissant', 'Prix décroissant'];
-  if (qs.get('tri')) { const s = SORTS.find((o) => slug(o) === qs.get('tri')); if (s) ddOf('dd-sort').dataset.value = s; }
+  const sortDd = ddOf('dd-sort');
+  if (sortDd && qs.get('tri')) { const s = SORTS.find((o) => slug(o) === qs.get('tri')); if (s) sortDd.dataset.value = s; }
 
   /* Filtres venus de la recherche ou des menus, sans menu dédié : destination, texte, prix */
   let dest = qs.get('destination') || '';
@@ -37,7 +36,7 @@
 
   const toXof = (l) => l.amount * ((((window.OPHIR_CONFIG || {}).rates || {})[l.cur]) || 1);
   const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  const DEST_LABEL = { almadies: 'Almadies', ngor: 'Ngor', saly: 'Saly', cocody: 'Cocody', riviera: 'Riviera', assinie: 'Assinie', palmeraie: 'Palmeraie', casablanca: 'Casablanca', tanger: 'Tanger', plateau: 'Plateau', mermoz: 'Mermoz', hivernage: 'Hivernage' };
+  const DEST_LABEL = { dakar: 'Dakar', abidjan: 'Abidjan', lagos: 'Lagos', accra: 'Accra', marrakech: 'Marrakech', casablanca: 'Casablanca', 'le-caire': 'Le Caire', hammamet: 'Hammamet', 'le-cap': 'Le Cap', nairobi: 'Nairobi', zanzibar: 'Zanzibar', kigali: 'Kigali', maurice: 'Île Maurice' };
 
   let favs = [];
   try { favs = JSON.parse(localStorage.getItem('ophir-favs') || '[]'); } catch (e) {}
@@ -82,7 +81,7 @@
     if (q) { const nq = norm(q); list = list.filter((l) => norm(`${l.title} ${l.place} ${l.country} ${l.brand || ''} ${l.type}`).includes(nq)); }
     if (pmin) list = list.filter((l) => toXof(l) >= pmin);
     if (pmax) list = list.filter((l) => toXof(l) <= pmax);
-    const sort = ddOf('dd-sort').dataset.value || SORTS[0];
+    const sort = (sortDd && sortDd.dataset.value) || SORTS[0];
     list.sort(sort === 'Prix croissant' ? (a, b) => toXof(a) - toXof(b)
       : sort === 'Prix décroissant' ? (a, b) => toXof(b) - toXof(a)
       : (a, b) => b.added - a.added);
@@ -133,7 +132,7 @@
       });
     }
     FILTERS.forEach(([, id]) => ddOf(id).addEventListener('dd:change', render));
-    ddOf('dd-sort').addEventListener('dd:change', render);
+    if (sortDd) sortDd.addEventListener('dd:change', render);
     document.getElementById('cat-chips').addEventListener('click', (e) => {
       const c = e.target.closest('[data-chip]');
       if (!c) return;

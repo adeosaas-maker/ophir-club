@@ -83,9 +83,9 @@
       ['Catégories', [['SUV de luxe', '/automobiles?type=suv'], ['Berlines', '/automobiles?type=berlines'], ['Sportives', '/automobiles?type=sportives'], ['Voitures de collection', '/automobiles?type=collection']]]
     ] },
     destinations: { href: '/#explorer', label: 'Destinations', groups: [
-      ['Sénégal', [['Dakar · Almadies', '/immobilier?destination=almadies'], ['Dakar · Ngor', '/immobilier?destination=ngor'], ['Saly · Petite Côte', '/immobilier?destination=saly']]],
-      ['Côte d’Ivoire', [['Abidjan · Cocody', '/immobilier?destination=cocody'], ['Abidjan · Riviera', '/immobilier?destination=riviera'], ['Assinie', '/immobilier?destination=assinie']]],
-      ['Maroc', [['Marrakech · Palmeraie', '/immobilier?destination=palmeraie'], ['Casablanca', '/immobilier?destination=casablanca'], ['Tanger', '/immobilier?destination=tanger']]]
+      ['Afrique de l’Ouest', [['Dakar', '/immobilier?destination=dakar'], ['Abidjan', '/immobilier?destination=abidjan'], ['Lagos', '/immobilier?destination=lagos'], ['Accra', '/immobilier?destination=accra']]],
+      ['Afrique du Nord', [['Marrakech', '/immobilier?destination=marrakech'], ['Casablanca', '/immobilier?destination=casablanca'], ['Le Caire', '/immobilier?destination=le-caire'], ['Hammamet', '/immobilier?destination=hammamet']]],
+      ['Afrique de l’Est et australe', [['Le Cap', '/immobilier?destination=le-cap'], ['Nairobi', '/immobilier?destination=nairobi'], ['Zanzibar', '/immobilier?destination=zanzibar'], ['Kigali', '/immobilier?destination=kigali'], ['Île Maurice', '/immobilier?destination=maurice']]]
     ] }
   };
   function megaItem(key) {

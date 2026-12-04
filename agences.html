@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Annuaire des agences — Ophir Club</title>
-<meta name="description" content="Agences immobilières et concessionnaires partenaires d'Ophir Club, à Dakar, Abidjan, Marrakech et Casablanca.">
+<meta name="description" content="Agences immobilières et concessionnaires partenaires d'Ophir Club, partout en Afrique.">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=31">
+<link rel="stylesheet" href="/assets/style.css?v=32">
 </head>
 <body data-page="agences">
 <div id="site-header" data-nav="full"></div>
@@ -19,7 +19,7 @@
   <h1 class="h1-sm serif">Agences et concessionnaires</h1>
   <form role="search" id="dir-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
     <div class="field muted" style="font-size:12px">Catégorie<div class="dd" data-dd id="dd-cat" data-name="category" data-label="Catégorie" data-options='["Toutes les catégories","Immobilier","Automobiles"]'></div></div>
-    <label class="field muted" style="font-size:12px">Ville<input class="input" type="text" name="city" placeholder="Dakar, Abidjan…" style="min-height:56px"></label>
+    <label class="field muted" style="font-size:12px">Ville<input class="input" type="text" name="city" placeholder="Ville ou pays" style="min-height:56px"></label>
     <label class="field muted" style="font-size:12px">Nom<input class="input" type="text" name="name" placeholder="Nom de l’agence" style="min-height:56px"></label>
     <button type="submit" class="btn" style="align-self:end;min-height:56px">Rechercher</button>
   </form>
@@ -38,15 +38,15 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/config.js?v=31"></script>
-<script src="/assets/app.js?v=31"></script>
+<script src="/assets/config.js?v=32"></script>
+<script src="/assets/app.js?v=32"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const EXAMPLES = [
     { name: '[Agence partenaire]', category: 'Immobilier', listings_count: null, city: 'Almadies, Dakar', country: 'Sénégal', phone: null },
-    { name: '[Agence partenaire]', category: 'Immobilier', listings_count: null, city: 'Cocody, Abidjan', country: 'Côte d’Ivoire', phone: null },
-    { name: '[Concessionnaire partenaire]', category: 'Automobiles', listings_count: null, city: 'Abidjan', country: 'Côte d’Ivoire', phone: null },
-    { name: '[Agence partenaire]', category: 'Immobilier', listings_count: null, city: 'Hivernage, Marrakech', country: 'Maroc', phone: null }
+    { name: '[Agence partenaire]', category: 'Immobilier', listings_count: null, city: 'Ikoyi, Lagos', country: 'Nigeria', phone: null },
+    { name: '[Concessionnaire partenaire]', category: 'Automobiles', listings_count: null, city: 'Johannesburg', country: 'Afrique du Sud', phone: null },
+    { name: '[Agence partenaire]', category: 'Immobilier', listings_count: null, city: 'Karen, Nairobi', country: 'Kenya', phone: null }
   ];
   let rows = EXAMPLES, isExample = true;
   if (window.ophirDb) {
