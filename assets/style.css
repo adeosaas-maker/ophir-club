@@ -331,8 +331,6 @@ textarea.input { min-height: 160px; padding: 14px 16px; resize: vertical; line-h
 .cat-nav { align-items: center; }
 .mega { position: relative; }
 .mega-trigger { display: inline-flex; align-items: center; gap: 6px; }
-.mega-trigger svg { opacity: .55; transition: transform .2s ease; }
-.mega-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
 /* zone invisible qui relie le lien au menu, pour ne pas le fermer en descendant la souris */
 .mega::after { content: ""; position: absolute; left: -12px; right: -12px; top: 100%; height: 18px; }
 .mega-panel { position: absolute; top: calc(100% + 14px); left: -18px; z-index: 40; padding: 18px 18px 14px; background: var(--field); color: var(--text); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); width: max-content; max-width: min(640px, 92vw); animation: mega-in .18s ease-out; }
@@ -346,4 +344,4 @@ textarea.input { min-height: 160px; padding: 14px 16px; resize: vertical; line-h
 .mega-all { margin-top: 10px; padding-top: 12px !important; border-top: 1px solid var(--line); border-radius: 0 !important; color: var(--muted) !important; font-size: 14px !important; }
 .mega-all:hover { background: transparent !important; color: var(--text) !important; }
 @media (prefers-reduced-motion: reduce) { .mega-panel { animation: none; } }
-@media (hover: none), (pointer: coarse) { .mega-trigger svg { display: none; } .mega-panel { display: none !important; } }
+@media (hover: none), (pointer: coarse) { .mega-panel { display: none !important; } }

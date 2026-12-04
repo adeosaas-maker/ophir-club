@@ -91,7 +91,7 @@
   function megaItem(key) {
     const m = MEGA[key];
     return `<div class="mega" data-mega>
-      <a href="${m.href}" class="mega-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="mega-${key}">${m.label}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+      <a href="${m.href}" class="mega-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="mega-${key}">${m.label}</a>
       <div class="mega-panel" id="mega-${key}" hidden>
         <div class="mega-cols">${m.groups.map(([t, links]) => `<div class="mega-col"><p class="mega-title">${t}</p>${links.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</div>`).join('')}</div>
       </div>
