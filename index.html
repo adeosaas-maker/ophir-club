@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ophir Club — la place de marché du luxe africain</title>
+<meta name="description" content="Villas d'exception et voitures de prestige, de Dakar à Marrakech. Pour les acheteurs du monde entier et la diaspora.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-theme')||'dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-page="accueil">
+<div id="site-header" data-nav="full"></div>
+
+<main>
+<section class="hero" aria-roledescription="carrousel" aria-label="Biens à la une">
+  <div class="ph-label" id="hero-ph">[Photo plein écran · villa face à l’océan]</div>
+  <div class="wrap inner">
+    <div class="stack" style="gap:24px;flex:1 1 560px">
+      <h1 class="h1 serif">L’exception africaine, réunie en un seul lieu.</h1>
+      <p class="facts">Immobilier · Automobiles · Dakar · Abidjan · Marrakech · Casablanca</p>
+    </div>
+    <div class="stack" style="gap:16px;align-items:flex-end">
+      <div class="ctrls">
+        <div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+        <button type="button" class="arrow" id="hero-prev" aria-label="Bien précédent">←</button>
+        <button type="button" class="arrow" id="hero-next" aria-label="Bien suivant">→</button>
+      </div>
+      <p class="caption" id="hero-caption" aria-live="polite">Almadies, Dakar · [Prix du bien]</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <form class="searchbar" role="search" action="#" id="search-form">
+    <div class="cell"><span>Catégorie</span><div class="dd" data-dd data-name="category" data-label="Catégorie" data-options='["Immobilier","Automobiles"]'></div></div>
+    <label class="cell wide">Ville, quartier ou marque<input type="text" name="q" placeholder="Almadies, Cocody, Porsche…"></label>
+    <div class="cell"><span>Budget</span><div class="dd" data-dd data-name="budget" data-label="Budget" data-options='["Tous les prix","150 à 300 M FCFA","300 M à 1 Md FCFA","Plus de 1 Md FCFA"]'></div></div>
+    <button type="submit" class="submit">Rechercher</button>
+  </form>
+</div>
+
+<section class="wrap section cat-cards" id="immobilier" aria-label="Catégories">
+  <a href="#" class="cat-card"><span class="name">Immobilier</span><span class="sub">Villas, penthouses, domaines<span aria-hidden="true">→</span></span></a>
+  <a href="#" class="cat-card" id="automobiles"><span class="name">Automobiles</span><span class="sub">Sportives, SUV de prestige, collection<span aria-hidden="true">→</span></span></a>
+</section>
+
+<section class="wrap stack" style="gap:40px;padding-bottom:96px" aria-labelledby="une-title">
+  <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end">
+    <h2 class="h2 serif" id="une-title">À la une</h2>
+    <span class="muted" style="font-size:13px">Annonces d’exemple</span>
+  </div>
+  <div class="listings" id="listings"></div>
+</section>
+
+<section class="alt" id="explorer">
+  <div class="wrap section explore">
+    <div class="col"><h3>Pays</h3><a href="#">Sénégal</a><a href="#">Côte d’Ivoire</a><a href="#">Maroc</a></div>
+    <div class="col"><h3>Quartiers prisés</h3><a href="#">Almadies, Dakar</a><a href="#">Saly, Petite Côte</a><a href="#">Cocody, Abidjan</a><a href="#">Assinie</a><a href="#">Palmeraie, Marrakech</a><a href="#">Anfa, Casablanca</a></div>
+    <div class="col"><h3>Marques</h3><a href="#">Mercedes-Benz</a><a href="#">Range Rover</a><a href="#">Porsche</a><a href="#">BMW</a><a href="#">Bentley</a><a href="#">Lamborghini</a></div>
+    <div class="col" style="justify-content:flex-end;align-items:flex-start;gap:20px"><a href="#" class="btn">Voir tous les biens →</a><a href="#" class="btn-ghost">Voir toutes les voitures →</a></div>
+  </div>
+</section>
+
+<section class="wrap section" style="display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between" aria-labelledby="nl-title">
+  <div class="stack" style="flex:1 1 420px;gap:16px">
+    <h2 class="h2 serif" id="nl-title">Les plus beaux biens, chaque semaine.</h2>
+    <p class="lead">Recevez notre sélection et les nouveautés du marché africain du luxe.</p>
+  </div>
+  <form class="stack" style="flex:1 1 420px;gap:16px" id="newsletter-form" novalidate>
+    <label class="field muted" style="font-size:13px">Adresse e-mail<input class="input" type="email" name="email" required autocomplete="email" placeholder="vous@exemple.com"></label>
+    <button type="submit" class="btn">S’abonner à la newsletter</button>
+    <p class="form-msg" id="newsletter-msg" role="status" hidden></p>
+  </form>
+</section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/config.js"></script>
+<script src="/assets/app.js"></script>
+<script>
+document.addEventListener('ophir:ready', () => {
+  /* Carrousel */
+  const slides = [
+    { label: 'villa face à l’océan', place: 'Almadies, Dakar' },
+    { label: 'villa d’architecte sur la lagune', place: 'Cocody, Abidjan' },
+    { label: 'riad contemporain', place: 'Palmeraie, Marrakech' }
+  ];
+  let i = 0;
+  const dots = document.querySelectorAll('.hero .dots span');
+  function show(n) {
+    i = (n + slides.length) % slides.length;
+    document.getElementById('hero-ph').textContent = '[Photo plein écran · ' + slides[i].label + ']';
+    document.getElementById('hero-caption').textContent = slides[i].place + ' · [Prix du bien]';
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+  }
+  document.getElementById('hero-prev').addEventListener('click', () => show(i - 1));
+  document.getElementById('hero-next').addEventListener('click', () => show(i + 1));
+
+  /* Annonces d'exemple + favoris */
+  const items = [
+    { id: 'a', price: '850 000 000 FCFA', title: 'Villa face à l’océan · Almadies, Dakar', badges: ['Vidéo', 'Nouveau'] },
+    { id: 'b', price: '1 300 000 000 FCFA', title: 'Villa d’architecte · Cocody, Abidjan', badges: ['Vidéo'] },
+    { id: 'c', price: '9 500 000 MAD', title: 'Riad contemporain · Palmeraie, Marrakech', badges: ['Promoteur'] },
+    { id: 'd', price: '95 000 000 FCFA', title: 'Range Rover Autobiography · Abidjan', badges: ['Nouveau'] }
+  ];
+  let favs = [];
+  try { favs = JSON.parse(localStorage.getItem('ophir-favs') || '[]'); } catch (e) {}
+  const box = document.getElementById('listings');
+  box.innerHTML = items.map((l) => `
+    <article class="listing">
+      <div class="pic">
+        <div class="badges">${l.badges.map((b) => `<span>${b}</span>`).join('')}</div>
+        <button type="button" class="fav" data-id="${l.id}" aria-label="Sauvegarder" aria-pressed="${favs.includes(l.id)}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        </button>
+      </div>
+      <span class="price">${l.price}</span>
+      <span class="title">${l.title}</span>
+    </article>`).join('');
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('.fav');
+    if (!b) return;
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on);
+    favs = on ? [...favs, b.dataset.id] : favs.filter((x) => x !== b.dataset.id);
+    try { localStorage.setItem('ophir-favs', JSON.stringify(favs)); } catch (e2) {}
+  });
+
+  document.getElementById('search-form').addEventListener('submit', (e) => e.preventDefault());
+
+  /* Newsletter */
+  const form = document.getElementById('newsletter-form');
+  const msg = document.getElementById('newsletter-msg');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = form.email.value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) return ophirForm(form, msg, 'Entrez une adresse e-mail valide.', true);
+    if (ophirNeedsDb(msg)) return;
+    form.querySelector('[type=submit]').disabled = true;
+    const { error } = await ophirDb.from('newsletter_subscribers').insert({ email });
+    if (error && error.code !== '23505') return ophirForm(form, msg, 'Une erreur est survenue. Réessayez dans un instant.', true);
+    form.reset();
+    ophirForm(form, msg, error ? 'Vous êtes déjà inscrit. Merci !' : 'Merci, vous êtes inscrit à la newsletter.');
+  });
+});
+</script>
+</body>
+</html>

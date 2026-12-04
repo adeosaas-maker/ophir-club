@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Ophir Club</title>
+<meta name="description" content="Acheteur, agence ou concessionnaire : contactez l'équipe Ophir Club.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-theme')||'dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-page="contact">
+<div id="site-header" data-nav="full"></div>
+
+<main class="wrap stack" style="gap:56px;padding-top:72px;padding-bottom:96px">
+  <div class="stack" style="gap:16px;max-width:760px">
+    <p class="eyebrow">Contact</p>
+    <h1 class="h1-sm serif">Parlons de votre projet.</h1>
+    <p class="lead">Acheteur, agence ou concessionnaire : écrivez-nous, nous vous répondons sous 24 heures ouvrées.</p>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+    <section class="stack" style="flex:1 1 520px;gap:24px" aria-label="Formulaire de contact">
+      <div class="segmented" role="tablist" aria-label="Vous êtes" style="max-width:460px">
+        <button type="button" role="tab" aria-selected="true" data-who="buyer">Je suis acheteur</button>
+        <button type="button" role="tab" aria-selected="false" data-who="pro">Je suis professionnel</button>
+      </div>
+
+      <div class="card" id="sent-box" role="status" hidden>
+        <p class="serif" style="margin:0;font-size:32px">Merci, votre message est bien envoyé.</p>
+        <p class="lead" style="font-size:16px">Un membre de l’équipe vous répond sous 24 heures ouvrées, par e-mail ou sur WhatsApp.</p>
+        <button type="button" class="btn-ghost" id="again-btn" style="align-self:flex-start">Envoyer un autre message</button>
+      </div>
+
+      <form id="contact-form" novalidate style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px">
+        <label class="field">Nom complet<input class="input" type="text" name="full_name" required autocomplete="name" placeholder="Prénom Nom"></label>
+        <label class="field">Adresse e-mail<input class="input" type="email" name="email" required autocomplete="email" placeholder="vous@exemple.com"></label>
+        <label class="field">Téléphone ou WhatsApp<input class="input" type="tel" name="phone" autocomplete="tel" placeholder="+221 77 123 45 67"></label>
+        <label class="field pro-only" hidden>Agence ou entreprise<input class="input" type="text" name="company" autocomplete="organization" placeholder="Nom de la société"></label>
+        <div class="field" style="grid-column:1/-1"><span>Sujet</span><div class="dd" data-dd id="dd-subject" data-name="subject" data-label="Sujet" data-options='["Je cherche un bien immobilier","Je cherche une voiture","Question sur une annonce","Signaler un problème","Autre demande"]'></div></div>
+        <label class="field" style="grid-column:1/-1">Message<textarea class="input" name="message" rows="6" required placeholder="Décrivez ce que vous recherchez : ville, budget, type de bien ou de véhicule…"></textarea></label>
+        <label class="check" style="grid-column:1/-1"><input type="checkbox" name="consent" required>J’accepte qu’Ophir Club utilise ces informations pour répondre à ma demande.</label>
+        <!-- Champ piège anti-robots : invisible pour les humains -->
+        <label class="sr-only" aria-hidden="true">Ne pas remplir<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <button type="submit" class="btn" style="grid-column:1/-1;justify-self:start;padding:0 32px;min-height:56px">Envoyer le message</button>
+        <p class="form-msg" id="contact-msg" role="status" hidden style="grid-column:1/-1"></p>
+      </form>
+    </section>
+
+    <aside class="stack" style="flex:1 1 360px;gap:16px" aria-label="Nos coordonnées">
+      <div class="card"><h2>Écrivez-nous</h2>
+        <div class="stack" style="gap:4px"><span class="muted" style="font-size:13px">Acheteurs et questions générales</span><a data-c="email" class="link-u" style="font-size:17px"></a></div>
+        <div class="stack" style="gap:4px"><span class="muted" style="font-size:13px">Agences, concessionnaires et partenariats</span><a data-c="partnersEmail" class="link-u" style="font-size:17px"></a></div>
+      </div>
+      <div class="card"><h2>Appelez-nous</h2>
+        <a data-c="phone" class="link-u" style="font-size:17px"></a>
+        <a data-c="whatsapp" class="btn-ghost" style="align-self:flex-start;min-height:44px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Écrire sur WhatsApp</a>
+        <span class="muted" style="font-size:14px" data-c="hours"></span>
+      </div>
+      <div class="card"><h2>Notre adresse</h2>
+        <address style="font-style:normal;font-size:17px;line-height:1.6" data-c="address"></address>
+        <div class="ph" style="height:160px;align-items:center;justify-content:center">[Carte]</div>
+      </div>
+      <div class="card"><h2>Suivez-nous</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:10px" id="social-links"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/config.js"></script>
+<script src="/assets/app.js"></script>
+<script>
+document.addEventListener('ophir:ready', () => {
+  /* Coordonnées depuis config.js */
+  const c = (window.OPHIR_CONFIG || {}).contact || {};
+  const set = (key, text, href) => document.querySelectorAll(`[data-c="${key}"]`).forEach((el) => {
+    el.innerHTML = text;
+    if (href && el.tagName === 'A') el.href = href;
+  });
+  set('email', c.email || '[e-mail de contact]', 'mailto:' + (c.email || ''));
+  set('partnersEmail', c.partnersEmail || c.email || '[e-mail partenaires]', 'mailto:' + (c.partnersEmail || c.email || ''));
+  set('phone', c.phone || '[numéro de téléphone]', 'tel:' + (c.phone || '').replace(/\s/g, ''));
+  document.querySelector('[data-c="whatsapp"]').href = c.whatsapp ? 'https://wa.me/' + c.whatsapp : '#';
+  set('hours', c.hours || '[Jours et horaires d’ouverture]');
+  set('address', c.address || '[Adresse du siège]<br>[Quartier, ville]<br>[Pays]');
+  const s = (window.OPHIR_CONFIG || {}).social || {};
+  document.getElementById('social-links').innerHTML = ['Instagram', 'LinkedIn', 'Facebook', 'TikTok', 'YouTube']
+    .map((n) => `<a class="btn-ghost" style="min-height:44px;font-size:14px" href="${s[n.toLowerCase()] || '#'}">${n}</a>`).join('');
+
+  /* Acheteur / professionnel */
+  const subjects = {
+    buyer: ['Je cherche un bien immobilier', 'Je cherche une voiture', 'Question sur une annonce', 'Signaler un problème', 'Autre demande'],
+    pro: ['Publier mes annonces', 'Tarifs et abonnements', 'Devenir membre fondateur', 'Partenariat ou presse', 'Autre demande']
+  };
+  const hints = {
+    buyer: 'Décrivez ce que vous recherchez : ville, budget, type de bien ou de véhicule…',
+    pro: 'Parlez-nous de votre agence : ville, nombre de biens, type de clientèle…'
+  };
+  const form = document.getElementById('contact-form');
+  const msg = document.getElementById('contact-msg');
+  const subjectDd = document.getElementById('dd-subject');
+  let who = 'buyer';
+  function setWho(w) {
+    who = w;
+    document.querySelectorAll('[data-who]').forEach((b) => b.setAttribute('aria-selected', b.dataset.who === w));
+    document.querySelectorAll('.pro-only').forEach((el) => { el.hidden = w !== 'pro'; });
+    subjectDd.ophirSetOptions(subjects[w]);
+    form.message.placeholder = hints[w];
+  }
+  document.querySelectorAll('[data-who]').forEach((b) => b.addEventListener('click', () => setWho(b.dataset.who)));
+  if (new URLSearchParams(location.search).get('type') === 'pro') setWho('pro');
+
+  /* Envoi */
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (form.website.value) return; // robot
+    const data = {
+      audience: who,
+      full_name: form.full_name.value.trim(),
+      email: form.email.value.trim(),
+      phone: form.phone.value.trim() || null,
+      company: who === 'pro' ? (form.company.value.trim() || null) : null,
+      subject: form.subject.value,
+      message: form.message.value.trim()
+    };
+    if (!data.full_name) return ophirForm(form, msg, 'Indiquez votre nom complet.', true);
+    if (!/^\S+@\S+\.\S+$/.test(data.email)) return ophirForm(form, msg, 'Entrez une adresse e-mail valide.', true);
+    if (data.message.length < 10) return ophirForm(form, msg, 'Votre message est un peu court : précisez votre demande.', true);
+    if (!form.consent.checked) return ophirForm(form, msg, 'Cochez la case d’accord pour que nous puissions vous répondre.', true);
+    if (ophirNeedsDb(msg)) return;
+    form.querySelector('[type=submit]').disabled = true;
+    const { error } = await ophirDb.from('contact_messages').insert(data);
+    if (error) return ophirForm(form, msg, 'L’envoi a échoué. Réessayez dans un instant.', true);
+    form.reset();
+    msg.hidden = true;
+    form.hidden = true;
+    document.getElementById('sent-box').hidden = false;
+  });
+  document.getElementById('again-btn').addEventListener('click', () => {
+    document.getElementById('sent-box').hidden = true;
+    form.hidden = false;
+    form.querySelector('[type=submit]').disabled = false;
+  });
+});
+</script>
+</body>
+</html>

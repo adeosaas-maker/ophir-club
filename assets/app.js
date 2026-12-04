@@ -1,0 +1,224 @@
+/* Ophir Club — scripts partagés */
+(function () {
+  'use strict';
+
+  /* ---------- Thème clair / sombre ---------- */
+  const THEME_KEY = 'ophir-theme';
+  function getTheme() {
+    try { return localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) { return 'dark'; }
+  }
+  function setTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* stockage indisponible */ }
+    document.querySelectorAll('[data-theme-toggle]').forEach((b) => {
+      b.setAttribute('aria-label', t === 'light' ? 'Passer en mode sombre' : 'Passer en mode clair');
+    });
+  }
+
+  /* ---------- Supabase ---------- */
+  const cfg = window.OPHIR_CONFIG || {};
+  const sb = (cfg.supabaseUrl && cfg.supabaseKey && window.supabase)
+    ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey)
+    : null;
+  window.ophirDb = sb;
+
+  /* ---------- Icônes ---------- */
+  const ICON = {
+    theme: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>',
+    user: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+    chevron: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+  };
+
+  /* ---------- En-tête et pied de page ---------- */
+  function renderHeader(el) {
+    const full = el.dataset.nav === 'full';
+    const page = document.body.dataset.page || '';
+    el.outerHTML = `
+<header class="site-header">
+  <div class="wrap top">
+    <a href="/" class="logo" aria-label="Ophir Club, accueil">OPHIR CLUB</a>
+    <div class="header-actions">
+      ${full ? '<a href="/vendre" class="plain">Vendre avec nous</a>' : '<a href="/" class="plain">← Retour à l’accueil</a>'}
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Changer de thème">${ICON.theme}</button>
+      ${page === 'connexion' ? '' : `<a href="/connexion" class="btn-ghost" data-account-link>${ICON.user}<span>Se connecter</span></a>`}
+    </div>
+  </div>
+  ${full ? `<nav class="wrap cat-nav" aria-label="Catégories">
+    <a href="/#immobilier">Immobilier</a>
+    <a href="/#automobiles">Automobiles</a>
+    <a href="/#explorer">Destinations</a>
+    <a href="/agences"${page === 'agences' ? ' aria-current="page"' : ''}>Agences</a>
+    <a href="/contact"${page === 'contact' ? ' aria-current="page"' : ''}>Contact</a>
+    <span class="muted">Magazine · bientôt</span>
+  </nav>` : ''}
+</header>`;
+  }
+
+  function renderFooter(el) {
+    const c = cfg.contact || {};
+    el.outerHTML = `
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div class="col"><h3>OPHIR CLUB</h3><a href="/contact">Contact</a><a href="/vendre">Vendre avec nous</a><a href="/agences">Annuaire des agences</a></div>
+    <div class="col"><h3>CATÉGORIES</h3><a href="/#immobilier">Immobilier</a><a href="/#automobiles">Automobiles</a></div>
+    <div class="col"><h3>NOUS CONTACTER</h3>
+      <a href="mailto:${c.email || ''}">${c.email || '[e-mail de contact]'}</a>
+      <a href="tel:${(c.phone || '').replace(/\s/g, '')}">${c.phone || '[téléphone]'} · WhatsApp</a>
+      <address>${c.address || '[Adresse du siège]<br>[Ville, pays]'}</address>
+      <a href="/contact" class="link-u">Formulaire de contact</a>
+    </div>
+    <div class="col"><h3>RÉGLAGES</h3>
+      <div class="field" style="font-size:12px;color:#9A9A96">Langue<div class="dd" data-dd data-name="lang" data-label="Langue" data-options='["Français","English"]'></div></div>
+      <div class="field" style="font-size:12px;color:#9A9A96">Devise<div class="dd" data-dd data-name="currency" data-label="Devise" data-options='["Franc CFA (FCFA)","Dirham (MAD)","Euro (€)","Dollar ($)"]'></div></div>
+    </div>
+  </div>
+  <div class="wrap bottom">
+    <span>© ${new Date().getFullYear()} Ophir Club</span>
+    <nav class="social" aria-label="Réseaux sociaux">
+      <a href="${(cfg.social || {}).instagram || '#'}">Instagram</a>
+      <a href="${(cfg.social || {}).linkedin || '#'}">LinkedIn</a>
+      <a href="${(cfg.social || {}).facebook || '#'}">Facebook</a>
+      <a href="${(cfg.social || {}).tiktok || '#'}">TikTok</a>
+      <a href="${(cfg.social || {}).youtube || '#'}">YouTube</a>
+    </nav>
+  </div>
+</footer>`;
+  }
+
+  /* ---------- Listes déroulantes ---------- */
+  const COUNTRIES = 'Afghanistan +93|Afrique du Sud +27|Albanie +355|Algérie +213|Allemagne +49|Andorre +376|Angola +244|Antigua-et-Barbuda +1|Arabie saoudite +966|Argentine +54|Arménie +374|Australie +61|Autriche +43|Azerbaïdjan +994|Bahamas +1|Bahreïn +973|Bangladesh +880|Barbade +1|Belgique +32|Belize +501|Bénin +229|Bhoutan +975|Biélorussie +375|Birmanie +95|Bolivie +591|Bosnie-Herzégovine +387|Botswana +267|Brésil +55|Brunei +673|Bulgarie +359|Burkina Faso +226|Burundi +257|Cambodge +855|Cameroun +237|Canada +1|Cap-Vert +238|Centrafrique +236|Chili +56|Chine +86|Chypre +357|Colombie +57|Comores +269|Congo +242|Corée du Nord +850|Corée du Sud +82|Costa Rica +506|Côte d’Ivoire +225|Croatie +385|Cuba +53|Danemark +45|Djibouti +253|Dominique +1|Égypte +20|Émirats arabes unis +971|Équateur +593|Érythrée +291|Espagne +34|Estonie +372|Eswatini +268|États-Unis +1|Éthiopie +251|Fidji +679|Finlande +358|France +33|Gabon +241|Gambie +220|Géorgie +995|Ghana +233|Grèce +30|Grenade +1|Guadeloupe +590|Guatemala +502|Guinée +224|Guinée équatoriale +240|Guinée-Bissau +245|Guyana +592|Guyane française +594|Haïti +509|Honduras +504|Hong Kong +852|Hongrie +36|Inde +91|Indonésie +62|Irak +964|Iran +98|Irlande +353|Islande +354|Israël +972|Italie +39|Jamaïque +1|Japon +81|Jordanie +962|Kazakhstan +7|Kenya +254|Kirghizistan +996|Kiribati +686|Kosovo +383|Koweït +965|La Réunion +262|Laos +856|Lesotho +266|Lettonie +371|Liban +961|Liberia +231|Libye +218|Liechtenstein +423|Lituanie +370|Luxembourg +352|Macédoine du Nord +389|Madagascar +261|Malaisie +60|Malawi +265|Maldives +960|Mali +223|Malte +356|Maroc +212|Martinique +596|Maurice +230|Mauritanie +222|Mayotte +262|Mexique +52|Micronésie +691|Moldavie +373|Monaco +377|Mongolie +976|Monténégro +382|Mozambique +258|Namibie +264|Nauru +674|Népal +977|Nicaragua +505|Niger +227|Nigeria +234|Norvège +47|Nouvelle-Calédonie +687|Nouvelle-Zélande +64|Oman +968|Ouganda +256|Ouzbékistan +998|Pakistan +92|Palaos +680|Palestine +970|Panama +507|Papouasie-Nouvelle-Guinée +675|Paraguay +595|Pays-Bas +31|Pérou +51|Philippines +63|Pologne +48|Polynésie française +689|Porto Rico +1|Portugal +351|Qatar +974|RD Congo +243|République dominicaine +1|République tchèque +420|Roumanie +40|Royaume-Uni +44|Russie +7|Rwanda +250|Saint-Kitts-et-Nevis +1|Saint-Marin +378|Saint-Vincent-et-les-Grenadines +1|Sainte-Lucie +1|Salomon +677|Salvador +503|Samoa +685|São Tomé-et-Príncipe +239|Sénégal +221|Serbie +381|Seychelles +248|Sierra Leone +232|Singapour +65|Slovaquie +421|Slovénie +386|Somalie +252|Soudan +249|Soudan du Sud +211|Sri Lanka +94|Suède +46|Suisse +41|Suriname +597|Syrie +963|Tadjikistan +992|Taïwan +886|Tanzanie +255|Tchad +235|Thaïlande +66|Timor oriental +670|Togo +228|Tonga +676|Trinité-et-Tobago +1|Tunisie +216|Turkménistan +993|Turquie +90|Tuvalu +688|Ukraine +380|Uruguay +598|Vanuatu +678|Vatican +39|Venezuela +58|Viêt Nam +84|Yémen +967|Zambie +260|Zimbabwe +263'
+    .split('|').map((x) => { const i = x.lastIndexOf(' '); return { label: x.slice(0, i), code: x.slice(i + 1) }; });
+
+  const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  let openDd = null;
+
+  function closeDd(dd, focusTrigger) {
+    if (!dd) return;
+    dd.classList.remove('open');
+    dd.querySelector('.dd-panel').hidden = true;
+    dd.querySelector('.dd-trigger').setAttribute('aria-expanded', 'false');
+    if (focusTrigger) dd.querySelector('.dd-trigger').focus();
+    if (openDd === dd) openDd = null;
+  }
+
+  function initDropdown(dd, n) {
+    const isCountry = dd.dataset.dd === 'country';
+    const items = isCountry ? COUNTRIES : JSON.parse(dd.dataset.options || '[]').map((o) => ({ label: o }));
+    const label = dd.dataset.label || '';
+    let value = dd.dataset.value || (isCountry ? 'Sénégal' : items[0].label);
+    const id = 'dd' + n;
+
+    dd.innerHTML = `
+<button type="button" class="dd-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}" aria-label="${label}"><span></span>${ICON.chevron}</button>
+<div class="dd-panel" hidden>
+  ${isCountry ? '<input type="search" class="dd-search" placeholder="Rechercher un pays" aria-label="Rechercher un pays">' : ''}
+  <div class="dd-list" role="listbox" id="${id}" aria-label="${label}"></div>
+</div>
+<input type="hidden" name="${dd.dataset.name || ''}">`;
+
+    const trigger = dd.querySelector('.dd-trigger');
+    const panel = dd.querySelector('.dd-panel');
+    const list = dd.querySelector('.dd-list');
+    const search = dd.querySelector('.dd-search');
+    const hidden = dd.querySelector('input[type=hidden]');
+
+    function current() { return items.find((i) => i.label === value) || items[0]; }
+    function paint() {
+      const c = current();
+      trigger.querySelector('span').textContent = c.code ? `${c.label} ${c.code}` : c.label;
+      hidden.value = c.code ? c.code : c.label;
+      dd.dataset.value = c.label;
+    }
+    function renderList(q) {
+      const nq = norm(q || '');
+      const shown = items.filter((i) => !nq || norm(i.label).includes(nq) || (i.code || '').includes(nq));
+      list.innerHTML = shown.length
+        ? shown.map((i) => `<button type="button" class="dd-option" role="option" aria-selected="${i.label === value}" data-v="${i.label.replace(/"/g, '&quot;')}">${i.label}${i.code ? `<span class="code">${i.code}</span>` : ''}</button>`).join('')
+        : '<p class="dd-empty">Aucun pays trouvé</p>';
+    }
+    function open() {
+      if (openDd && openDd !== dd) closeDd(openDd);
+      renderList('');
+      if (search) search.value = '';
+      panel.hidden = false;
+      dd.classList.add('open');
+      trigger.setAttribute('aria-expanded', 'true');
+      openDd = dd;
+      const sel = list.querySelector('[aria-selected="true"]');
+      if (sel) sel.scrollIntoView({ block: 'nearest' });
+      (search || sel || list.querySelector('.dd-option'))?.focus();
+    }
+
+    trigger.addEventListener('click', () => (dd.classList.contains('open') ? closeDd(dd) : open()));
+    list.addEventListener('click', (e) => {
+      const b = e.target.closest('.dd-option');
+      if (!b) return;
+      value = b.dataset.v;
+      paint();
+      closeDd(dd, true);
+      dd.dispatchEvent(new CustomEvent('dd:change', { detail: { value } }));
+    });
+    if (search) search.addEventListener('input', () => renderList(search.value));
+    panel.addEventListener('keydown', (e) => {
+      const opts = [...list.querySelectorAll('.dd-option')];
+      const i = opts.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); (opts[i + 1] || opts[0])?.focus(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); (opts[i - 1] || search || opts[opts.length - 1])?.focus(); }
+    });
+    dd.ophirSetOptions = (labels) => {
+      items.length = 0;
+      labels.forEach((l) => items.push({ label: l }));
+      value = items[0].label;
+      paint();
+    };
+    paint();
+  }
+
+  // Fermer en touchant à l'extérieur, ou avec Échap
+  document.addEventListener('pointerdown', (e) => { if (openDd && !openDd.contains(e.target)) closeDd(openDd); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openDd) closeDd(openDd, true); });
+
+  /* ---------- Session ---------- */
+  async function paintAccount() {
+    if (!sb) return;
+    const { data } = await sb.auth.getSession();
+    const link = document.querySelector('[data-account-link]');
+    if (!link || !data.session) return;
+    link.querySelector('span').textContent = 'Se déconnecter';
+    link.addEventListener('click', async (e) => {
+      e.preventDefault();
+      await sb.auth.signOut();
+      location.reload();
+    }, { once: true });
+  }
+
+  /* ---------- Aide formulaires ---------- */
+  window.ophirForm = function (form, msgEl, text, isError) {
+    msgEl.textContent = text;
+    msgEl.className = 'form-msg' + (isError ? ' error' : '');
+    msgEl.hidden = !text;
+    const btn = form.querySelector('[type=submit]');
+    if (btn) btn.disabled = false;
+  };
+  window.ophirNeedsDb = function (msgEl) {
+    if (sb) return false;
+    msgEl.hidden = false;
+    msgEl.className = 'form-msg error';
+    msgEl.textContent = 'Le site n’est pas encore relié à sa base de données. Réessayez bientôt.';
+    return true;
+  };
+
+  /* ---------- Démarrage ---------- */
+  document.addEventListener('DOMContentLoaded', () => {
+    const h = document.getElementById('site-header');
+    if (h) renderHeader(h);
+    const f = document.getElementById('site-footer');
+    if (f) renderFooter(f);
+    setTheme(getTheme());
+    document.querySelectorAll('[data-theme-toggle]').forEach((b) =>
+      b.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light')));
+    document.querySelectorAll('[data-dd]').forEach((dd, n) => initDropdown(dd, n));
+    paintAccount();
+    document.dispatchEvent(new Event('ophir:ready'));
+  });
+})();

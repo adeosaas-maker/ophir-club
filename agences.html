@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annuaire des agences — Ophir Club</title>
+<meta name="description" content="Agences immobilières et concessionnaires partenaires d'Ophir Club, à Dakar, Abidjan, Marrakech et Casablanca.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-theme')||'dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-page="agences">
+<div id="site-header" data-nav="full"></div>
+
+<main>
+<section class="wrap stack" style="gap:32px;padding-top:72px;padding-bottom:40px">
+  <p class="eyebrow">Annuaire</p>
+  <h1 class="h1-sm serif">Agences et concessionnaires</h1>
+  <form role="search" id="dir-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+    <div class="field muted" style="font-size:12px">Catégorie<div class="dd" data-dd id="dd-cat" data-name="category" data-label="Catégorie" data-options='["Toutes les catégories","Immobilier","Automobiles"]'></div></div>
+    <label class="field muted" style="font-size:12px">Ville<input class="input" type="text" name="city" placeholder="Dakar, Abidjan…" style="min-height:56px"></label>
+    <label class="field muted" style="font-size:12px">Nom<input class="input" type="text" name="name" placeholder="Nom de l’agence" style="min-height:56px"></label>
+    <button type="submit" class="btn" style="align-self:end;min-height:56px">Rechercher</button>
+  </form>
+</section>
+
+<section class="wrap" style="padding-bottom:96px">
+  <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)">
+    <span style="font-size:17px;font-weight:500" id="dir-count" aria-live="polite"></span>
+    <div style="display:flex;align-items:center;gap:10px;font-size:13px" class="muted">Trier<div class="dd right" data-dd id="dd-sort" data-name="sort" data-label="Trier" data-options='["Ordre alphabétique","Nombre d’annonces","Plus récents"]' style="min-width:220px"></div></div>
+  </div>
+  <div id="dir-list"></div>
+  <p class="muted" id="dir-note" style="font-size:13px;margin-top:20px" hidden>Annuaire d’exemple · les fiches réelles arriveront avec les premiers partenaires.</p>
+</section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/config.js"></script>
+<script src="/assets/app.js"></script>
+<script>
+document.addEventListener('ophir:ready', async () => {
+  const EXAMPLES = [
+    { name: '[Agence partenaire]', category: 'Immobilier', listings_count: null, city: 'Almadies, Dakar', country: 'Sénégal', phone: null },
+    { name: '[Agence partenaire]', category: 'Immobilier', listings_count: null, city: 'Cocody, Abidjan', country: 'Côte d’Ivoire', phone: null },
+    { name: '[Concessionnaire partenaire]', category: 'Automobiles', listings_count: null, city: 'Abidjan', country: 'Côte d’Ivoire', phone: null },
+    { name: '[Agence partenaire]', category: 'Immobilier', listings_count: null, city: 'Hivernage, Marrakech', country: 'Maroc', phone: null }
+  ];
+  let rows = EXAMPLES, isExample = true;
+  if (window.ophirDb) {
+    const { data, error } = await ophirDb.from('agencies').select('id,name,category,city,country,phone,listings_count,created_at').eq('published', true);
+    if (!error && data && data.length) { rows = data; isExample = false; }
+  }
+  document.getElementById('dir-note').hidden = !isExample;
+
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const form = document.getElementById('dir-form');
+  const catDd = document.getElementById('dd-cat');
+  const sortDd = document.getElementById('dd-sort');
+
+  function render() {
+    const cat = catDd.dataset.value;
+    const city = form.city.value.trim().toLowerCase();
+    const name = form.name.value.trim().toLowerCase();
+    let list = rows.filter((r) =>
+      (cat === 'Toutes les catégories' || r.category === cat) &&
+      (!city || `${r.city} ${r.country}`.toLowerCase().includes(city)) &&
+      (!name || r.name.toLowerCase().includes(name)));
+    const sort = sortDd.dataset.value;
+    if (sort === 'Ordre alphabétique') list.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+    if (sort === 'Nombre d’annonces') list.sort((a, b) => (b.listings_count || 0) - (a.listings_count || 0));
+    if (sort === 'Plus récents') list.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
+    document.getElementById('dir-count').textContent = list.length + (list.length > 1 ? ' résultats' : ' résultat');
+    document.getElementById('dir-list').innerHTML = list.map((r, k) => `
+      <article class="dir-row">
+        <div style="display:flex;gap:20px;align-items:center">
+          <div class="logo-box">Logo</div>
+          <div class="stack" style="gap:6px">
+            <h2>${esc(r.name)}</h2>
+            <span style="font-size:15px">${esc(r.category)} · ${r.listings_count == null ? '[N] annonces' : esc(r.listings_count) + ' annonces'}</span>
+            <span class="muted" style="font-size:14px">${esc(r.city)} · ${esc(r.country)}</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <button type="button" class="btn-ghost" style="min-width:180px;min-height:52px" data-phone="${esc(r.phone || '')}">Voir le numéro</button>
+          <a href="/contact" class="btn-ghost" style="min-width:140px;min-height:52px;border-color:var(--text)">Message</a>
+        </div>
+      </article>`).join('') || '<p class="muted" style="padding:32px 0">Aucune agence ne correspond à votre recherche.</p>';
+  }
+
+  document.getElementById('dir-list').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-phone]');
+    if (!b) return;
+    b.textContent = b.dataset.phone || 'Numéro bientôt disponible';
+  });
+  form.addEventListener('submit', (e) => { e.preventDefault(); render(); });
+  catDd.addEventListener('dd:change', render);
+  sortDd.addEventListener('dd:change', render);
+  render();
+});
+</script>
+</body>
+</html>
