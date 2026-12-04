@@ -300,6 +300,8 @@ textarea.input { min-height: 160px; padding: 14px 16px; resize: vertical; line-h
 .info-main .updated { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
 .prose { font-size: 17px; line-height: 1.8; color: var(--text); }
 .prose h2 { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 23px; letter-spacing: -0.01em; margin: 52px 0 14px; }
+.prose h3 { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 18px; margin: 28px 0 10px; }
+.prose h2 + h3 { margin-top: 8px; }
 .prose p { margin: 0 0 18px; }
 .prose ul { margin: 0 0 18px; padding-left: 22px; }
 .prose li { margin-bottom: 8px; }
@@ -320,3 +322,4 @@ textarea.input { min-height: 160px; padding: 14px 16px; resize: vertical; line-h
   .info-nav a { padding: 12px 0 14px; border-bottom: 1px solid transparent; margin-bottom: -1px; font-size: 15px; }
   .info-nav a[aria-current="page"] { border-bottom-color: var(--text); }
 }
+.field > .dd { width: 100%; }

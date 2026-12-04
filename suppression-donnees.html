@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demande de suppression des données — Ophir Club</title>
+<meta name="robots" content="noindex">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-theme')||'dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=16">
+</head>
+<body data-page="suppression-donnees">
+<div id="site-header" data-nav="full"></div>
+
+<main class="wrap info-layout">
+  <nav id="info-nav" class="info-nav" aria-label="Informations Ophir Club"></nav>
+  <article class="info-main">
+    <h1>Demande de suppression des données</h1>
+    <div class="prose">
+      <p class="lead">Vous pouvez à tout moment demander la suppression de votre compte et de vos données, en recevoir une copie ou retirer votre consentement.</p>
+      <p>Remplissez ce formulaire avec l’adresse e-mail liée à votre compte ou à vos échanges avec nous. Pour éviter les abus, nous pouvons vous demander de confirmer votre identité. Nous vous répondons dans un délai d’un mois au plus.</p>
+      <p>Certaines données doivent être conservées plus longtemps pour respecter la loi, par exemple les factures. Dans ce cas, nous vous l’indiquons. Plus de détails dans notre <a href="/confidentialite" class="link-u">politique de confidentialité</a>.</p>
+    </div>
+
+    <div class="card" id="del-sent" role="status" hidden style="margin-top:32px">
+      <p class="serif" style="margin:0;font-size:30px">Votre demande est bien enregistrée.</p>
+      <p class="lead" style="font-size:16px">Nous vous écrivons à l’adresse indiquée dans un délai d’un mois au plus.</p>
+    </div>
+
+    <form id="del-form" novalidate style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:32px">
+      <label class="field">Nom complet<input class="input" type="text" name="full_name" required autocomplete="name" placeholder="Prénom Nom"></label>
+      <label class="field">Adresse e-mail du compte<input class="input" type="email" name="email" required autocomplete="email" placeholder="vous@exemple.com"></label>
+      <div class="field" style="grid-column:1/-1"><span>Vous êtes</span><div class="dd" data-dd id="dd-who" data-name="who" data-label="Vous êtes" data-options='["Acheteur ou visiteur","Annonceur (agence, concessionnaire, particulier)","Candidat","Autre"]'></div></div>
+      <div class="field" style="grid-column:1/-1"><span>Votre demande</span><div class="dd" data-dd id="dd-request" data-name="request" data-label="Votre demande" data-options='["Supprimer mon compte et mes données","Supprimer certaines données","Recevoir une copie de mes données","Corriger mes données","Me désinscrire de la newsletter et des e-mails"]'></div></div>
+      <label class="field" style="grid-column:1/-1">Précisions (facultatif)<textarea class="input" name="details" rows="4" placeholder="Par exemple : les données concernées, un autre e-mail utilisé…"></textarea></label>
+      <label class="check" style="grid-column:1/-1"><input type="checkbox" name="confirm" required>Je confirme être la personne concernée par ces données, ou être autorisé à agir pour elle.</label>
+      <label class="sr-only" aria-hidden="true">Ne pas remplir<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <button type="submit" class="btn" style="grid-column:1/-1;justify-self:start;padding:0 32px;min-height:56px">Envoyer ma demande</button>
+      <p class="form-msg" id="del-msg" role="status" hidden style="grid-column:1/-1"></p>
+    </form>
+  </article>
+</main>
+
+<div id="site-footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/config.js?v=16"></script>
+<script src="/assets/app.js?v=16"></script>
+<script>
+document.addEventListener('ophir:ready', () => {
+  const form = document.getElementById('del-form');
+  const msg = document.getElementById('del-msg');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (form.website.value) return;
+    const name = form.full_name.value.trim();
+    const email = form.email.value.trim();
+    if (!name) return ophirForm(form, msg, 'Indiquez votre nom complet.', true);
+    if (!/^\S+@\S+\.\S+$/.test(email)) return ophirForm(form, msg, 'Entrez une adresse e-mail valide.', true);
+    if (!form.confirm.checked) return ophirForm(form, msg, 'Cochez la case de confirmation.', true);
+    if (ophirNeedsDb(msg)) return;
+    const who = form.who.value;
+    const request = form.request.value;
+    const details = form.details.value.trim();
+    form.querySelector('[type=submit]').disabled = true;
+    const { error } = await ophirDb.from('contact_messages').insert({
+      audience: who.startsWith('Annonceur') ? 'pro' : 'buyer',
+      full_name: name,
+      email,
+      subject: 'Données personnelles : ' + request,
+      message: `Demande : ${request}\nProfil : ${who}\nPrécisions : ${details || 'aucune'}`
+    });
+    if (error) { form.querySelector('[type=submit]').disabled = false; return ophirForm(form, msg, 'L’envoi a échoué. Réessayez dans un instant.', true); }
+    form.hidden = true;
+    document.getElementById('del-sent').hidden = false;
+  });
+});
+</script>
+</body>
+</html>

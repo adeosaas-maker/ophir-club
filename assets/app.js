@@ -238,10 +238,12 @@
       nav.innerHTML = [
         ['a-propos', '/a-propos', 'Ophir Club en un coup d’œil'],
         ['vendre', '/vendre', 'Vendre avec nous'],
+        ['acheter-en-toute-securite', '/acheter-en-toute-securite', 'Acheter en toute sécurité'],
         ['solutions-publicitaires', '/solutions-publicitaires', 'Solutions publicitaires'],
         ['conditions', '/conditions', 'Conditions d’utilisation'],
         ['conditions-achat', '/conditions-achat', 'Conditions d’achat'],
         ['confidentialite', '/confidentialite', 'Politique de confidentialité'],
+        ['suppression-donnees', '/suppression-donnees', 'Demande de suppression des données'],
         ['faq', '/faq', 'FAQ'],
         ['contact', '/contact', 'Contactez-nous']
       ].map(([k, href, label]) => `<a href="${href}"${k === page ? ' aria-current="page"' : ''}>${label}</a>`).join('');
