@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-theme')||'dark'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=18">
+<link rel="stylesheet" href="/assets/style.css?v=19">
 </head>
 <body data-page="suppression-donnees">
 <div id="site-header" data-nav="full"></div>
@@ -23,12 +23,12 @@
       <p>Certaines données doivent être conservées plus longtemps pour respecter la loi, par exemple les factures. Dans ce cas, nous vous l’indiquons. Plus de détails dans notre <a href="/confidentialite" class="link-u">politique de confidentialité</a>.</p>
     </div>
 
-    <div class="card" id="del-sent" role="status" hidden style="margin-top:32px">
+    <div class="card" id="del-sent" role="status" hidden style="margin-top:20px">
       <p class="serif" style="margin:0;font-size:30px">Votre demande est bien enregistrée.</p>
       <p class="lead" style="font-size:16px">Nous vous écrivons à l’adresse indiquée dans un délai d’un mois au plus.</p>
     </div>
 
-    <form id="del-form" novalidate style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:32px">
+    <form id="del-form" novalidate style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:20px">
       <label class="field">Nom complet<input class="input" type="text" name="full_name" required autocomplete="name" placeholder="Prénom Nom"></label>
       <label class="field">Adresse e-mail du compte<input class="input" type="email" name="email" required autocomplete="email" placeholder="vous@exemple.com"></label>
       <div class="field" style="grid-column:1/-1"><span>Vous êtes</span><div class="dd" data-dd id="dd-who" data-name="who" data-label="Vous êtes" data-options='["Acheteur ou visiteur","Annonceur (agence, concessionnaire, particulier)","Candidat","Autre"]'></div></div>
@@ -44,8 +44,8 @@
 
 <div id="site-footer"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/assets/config.js?v=18"></script>
-<script src="/assets/app.js?v=18"></script>
+<script src="/assets/config.js?v=19"></script>
+<script src="/assets/app.js?v=19"></script>
 <script>
 document.addEventListener('ophir:ready', () => {
   const form = document.getElementById('del-form');

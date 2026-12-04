@@ -291,33 +291,34 @@ textarea.input { min-height: 160px; padding: 14px 16px; resize: vertical; line-h
 }
 
 /* ---------- Pages d'information (À propos, FAQ, Conditions, Vie privée) ---------- */
-.info-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 64px; padding-top: 72px; padding-bottom: 112px; align-items: start; }
-.info-nav { position: sticky; top: 150px; display: flex; flex-direction: column; gap: 4px; }
-.info-nav a { color: var(--muted); font-size: 16px; line-height: 1.4; padding: 10px 0; transition: color .2s ease; }
+.info-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 56px; padding-top: 44px; padding-bottom: 80px; align-items: start; }
+/* Le menu reste exactement à sa place pendant le défilement : il colle dès le départ, sous l'en-tête */
+.info-nav { position: sticky; top: calc(var(--hdr, 130px) + 44px); display: flex; flex-direction: column; gap: 0; }
+.info-nav a { color: var(--muted); font-size: 15px; line-height: 1.35; padding: 6px 0; transition: color .2s ease; }
 .info-nav a:hover { color: var(--text); opacity: 1; }
 .info-nav a[aria-current="page"] { color: var(--text); font-weight: 500; }
 .info-main { max-width: 820px; min-width: 0; }
-.info-main h1 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(38px, 4.4vw, 60px); line-height: 1.08; letter-spacing: -0.01em; margin: 0 0 12px; }
-.info-main .updated { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
-.prose { font-size: 17px; line-height: 1.8; color: var(--text); }
-.prose h2 { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 23px; letter-spacing: -0.01em; margin: 52px 0 14px; }
-.prose h3 { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 18px; margin: 28px 0 10px; }
-.prose h2 + h3 { margin-top: 8px; }
-.prose p { margin: 0 0 18px; }
-.prose ul { margin: 0 0 18px; padding-left: 22px; }
-.prose li { margin-bottom: 8px; }
-.prose .lead { font-size: 20px; line-height: 1.6; margin: 28px 0 8px; }
+.info-main h1 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(38px, 4.4vw, 60px); line-height: 1.05; letter-spacing: -0.01em; margin: -6px 0 8px; }
+.info-main .updated { margin: 0 0 4px; font-size: 14px; color: var(--muted); }
+.prose { font-size: 16px; line-height: 1.6; color: var(--text); }
+.prose h2 { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 21px; letter-spacing: -0.01em; margin: 32px 0 8px; }
+.prose h3 { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 17px; margin: 18px 0 6px; }
+.prose h2 + h3 { margin-top: 4px; }
+.prose p { margin: 0 0 10px; }
+.prose ul { margin: 0 0 10px; padding-left: 20px; }
+.prose li { margin-bottom: 4px; }
+.prose .lead { font-size: 18px; line-height: 1.55; margin: 16px 0 8px; }
 .prose a, .faq a { color: var(--text); }
-.faq { margin-top: 12px; }
-.faq-group { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 23px; margin: 52px 0 6px; }
+.faq { margin-top: 4px; }
+.faq-group { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 21px; margin: 32px 0 2px; }
 .faq details { border-bottom: 1px solid var(--line); }
-.faq summary { list-style: none; cursor: pointer; padding: 20px 40px 20px 0; position: relative; font-size: 17px; }
+.faq summary { list-style: none; cursor: pointer; padding: 14px 40px 14px 0; position: relative; font-size: 17px; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: '+'; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 22px; font-weight: 300; color: var(--muted); transition: transform .25s ease; }
 .faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
-.faq details p { margin: 0 0 22px; color: var(--muted); font-size: 16px; line-height: 1.75; max-width: 700px; }
+.faq details p { margin: 0 0 14px; color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 700px; }
 @media (max-width: 900px) {
-  .info-layout { grid-template-columns: 1fr; gap: 28px; padding-top: 32px; }
+  .info-layout { grid-template-columns: 1fr; gap: 20px; padding-top: 16px; }
   .info-nav { position: relative; top: 0; flex-direction: row; gap: 24px; overflow-x: auto; white-space: nowrap; border-bottom: 1px solid var(--line); margin: 0 -24px; padding: 0 24px; scrollbar-width: none; }
   .info-nav::-webkit-scrollbar { display: none; }
   .info-nav a { padding: 12px 0 14px; border-bottom: 1px solid transparent; margin-bottom: -1px; font-size: 15px; }

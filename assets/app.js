@@ -230,6 +230,9 @@
   document.addEventListener('DOMContentLoaded', () => {
     const h = document.getElementById('site-header');
     if (h) renderHeader(h);
+    const setHdr = () => { const hh = document.querySelector('.site-header'); if (hh) document.documentElement.style.setProperty('--hdr', hh.offsetHeight + 'px'); };
+    setHdr();
+    window.addEventListener('resize', setHdr);
     const f = document.getElementById('site-footer');
     if (f) renderFooter(f);
     const nav = document.getElementById('info-nav');
