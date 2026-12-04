@@ -370,3 +370,10 @@ textarea.input { min-height: 160px; padding: 14px 16px; resize: vertical; line-h
 .cat-full .cat-card { aspect-ratio: 1 / 1; min-height: 0; border-radius: 0; padding: clamp(28px, 4vw, 64px); }
 .cat-full .cat-card .name { font-size: clamp(44px, 5.5vw, 84px); }
 @media (max-width: 700px) { .cat-full { grid-template-columns: 1fr; margin-top: 48px; } }
+
+/* La barre de recherche est centrée sur la jonction entre la première zone et les deux grandes images */
+.sb-wrap { position: relative; z-index: 5; height: 0; }
+.sb-wrap .searchbar { margin-top: 0; transform: translateY(-50%); }
+.cat-full { margin-top: 0; }
+@media (max-width: 700px) { .cat-full { margin-top: 0; } }
+@media (max-width: 720px) { .hero .inner { padding-bottom: 124px; } }
