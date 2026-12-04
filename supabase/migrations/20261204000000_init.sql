@@ -108,3 +108,6 @@ alter table public.agencies enable row level security;
 create policy "Fiches publiées visibles par tous"
   on public.agencies for select to anon, authenticated
   using (published = true);
+
+-- La fonction du déclencheur ne doit pas être appelable directement depuis l'API
+revoke execute on function public.handle_new_user() from public, anon, authenticated;

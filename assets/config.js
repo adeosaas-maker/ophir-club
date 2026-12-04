@@ -5,8 +5,8 @@
   Ne mettez JAMAIS ici la clé « service_role » / « secret ».
 */
 window.OPHIR_CONFIG = {
-  supabaseUrl: '',   // ex. https://xxxxxxxx.supabase.co
-  supabaseKey: '',   // ex. sb_publishable_...
+  supabaseUrl: 'https://apluidqufaadstaenhhz.supabase.co',
+  supabaseKey: 'sb_publishable_30AHN-ln4AtIBq7QtRRIFQ_bC7BXk9D',   // clé publique : protégée par les règles RLS
   contact: {
     email: '',       // ex. contact@ophirclub.com
     partnersEmail: '',
