@@ -438,3 +438,29 @@ textarea.input { min-height: 160px; padding: 14px 16px; resize: vertical; line-h
 
 /* Magazine : images à angles droits */
 .mag-lead, .mag-item .pic, .art-hero { border-radius: 0; }
+
+/* ---------- En-tête compact : logo, menu et actions sur une seule ligne ---------- */
+.site-header .top { padding-top: 12px; padding-bottom: 12px; gap: 10px 36px; flex-wrap: wrap; }
+.logo { font-size: 28px; }
+.site-header .cat-nav { order: 1; flex: 1 1 auto; padding-bottom: 0; gap: 26px; font-size: 15px; }
+.header-actions { order: 2; gap: 8px; }
+.header-actions .btn-ghost { min-height: 40px; padding: 0 16px; font-size: 14px; }
+.header-actions .icon-btn { min-width: 40px; min-height: 40px; }
+.mega-panel { top: calc(100% + 22px); }
+.mega::after { height: 26px; }
+@media (max-width: 1100px) {
+  .site-header .cat-nav { order: 3; flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px 0 2px; }
+  .site-header .cat-nav::-webkit-scrollbar { display: none; }
+  .site-header .cat-nav > * { flex: none; }
+  .header-actions { margin-left: auto; }
+}
+@media (max-width: 600px) {
+  .header-actions .plain { display: none; }
+  .header-actions .btn-ghost span { display: none; }
+  .header-actions .btn-ghost { width: 40px; padding: 0; }
+  .logo { font-size: 24px; }
+  .site-header .cat-nav { gap: 22px; font-size: 14px; }
+}
+
+/* ---------- Espacements généraux resserrés ---------- */
+.section { padding-top: 64px; padding-bottom: 64px; }

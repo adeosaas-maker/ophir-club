@@ -130,19 +130,19 @@
 <header class="site-header">
   <div class="wrap top">
     <a href="/" class="logo" aria-label="Ophir Club, accueil"><span aria-hidden="true">O<small>PHIR</small> C<small>LUB</small></span></a>
+    ${full ? `<nav class="cat-nav" aria-label="Catégories">
+      ${megaItem('immobilier')}
+      ${megaItem('automobiles')}
+      <a href="/agences"${page === 'agences' ? ' aria-current="page"' : ''}>Agences</a>
+      <a href="/contact"${page === 'contact' ? ' aria-current="page"' : ''}>Contact</a>
+      <a href="/magazine"${page === 'magazine' || page === 'article' ? ' aria-current="page"' : ''}>Magazine</a>
+    </nav>` : ''}
     <div class="header-actions">
       ${full ? '<a href="/vendre" class="plain">Vendre avec nous</a>' : '<a href="/" class="plain">← Retour à l’accueil</a>'}
       <button type="button" class="icon-btn" data-theme-toggle aria-label="Changer de thème">${ICON.theme}</button>
       ${page === 'connexion' ? '' : `<a href="/connexion" class="btn-ghost" data-account-link>${ICON.user}<span>Se connecter</span></a>`}
     </div>
   </div>
-  ${full ? `<nav class="wrap cat-nav" aria-label="Catégories">
-    ${megaItem('immobilier')}
-    ${megaItem('automobiles')}
-    <a href="/agences"${page === 'agences' ? ' aria-current="page"' : ''}>Agences</a>
-    <a href="/contact"${page === 'contact' ? ' aria-current="page"' : ''}>Contact</a>
-    <a href="/magazine"${page === 'magazine' || page === 'article' ? ' aria-current="page"' : ''}>Magazine</a>
-  </nav>` : ''}
 </header>`;
   }
 

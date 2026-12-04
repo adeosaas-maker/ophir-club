@@ -8,13 +8,13 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=35">
+<link rel="stylesheet" href="/assets/style.css?v=36">
 </head>
 <body data-page="agences">
 <div id="site-header" data-nav="full"></div>
 
 <main>
-<section class="wrap stack" style="gap:32px;padding-top:72px;padding-bottom:40px">
+<section class="wrap stack" style="gap:32px;padding-top:48px;padding-bottom:40px">
   <p class="eyebrow">Annuaire</p>
   <h1 class="h1-sm serif">Agences et concessionnaires</h1>
   <form role="search" id="dir-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
@@ -25,7 +25,7 @@
   </form>
 </section>
 
-<section class="wrap" style="padding-bottom:96px">
+<section class="wrap" style="padding-bottom:64px">
   <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)">
     <span style="font-size:17px;font-weight:500" id="dir-count" aria-live="polite"></span>
     <div style="display:flex;align-items:center;gap:10px;font-size:13px" class="muted">Trier<div class="dd right" data-dd id="dd-sort" data-name="sort" data-label="Trier" data-options='["Ordre alphabétique","Nombre d’annonces","Plus récents"]' style="min-width:220px"></div></div>
@@ -38,8 +38,8 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/config.js?v=35"></script>
-<script src="/assets/app.js?v=35"></script>
+<script src="/assets/config.js?v=36"></script>
+<script src="/assets/app.js?v=36"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const EXAMPLES = [
