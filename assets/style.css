@@ -509,3 +509,16 @@ html.no-scroll { overflow: hidden; }
   .site-header .cat-nav > * { flex: none; }
   body[data-overlay-header] .hero .inner { padding-top: 150px; }
 }
+
+/* Bouton réglages du menu ☰ */
+.drawer-settings { width: 100%; border: 0; border-top: 1px solid transparent; background: transparent; text-align: left; cursor: pointer; font: inherit; font-size: 16px; }
+/* Fenêtre Préférences, au centre de l'écran */
+.prefs-veil { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.45); }
+.prefs-veil[hidden], .prefs[hidden] { display: none; }
+.prefs { position: fixed; z-index: 61; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(440px, calc(100vw - 32px)); background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 16px; animation: prefs-in .2s ease-out; }
+@keyframes prefs-in { from { opacity: 0; transform: translate(-50%, -48%); } to { opacity: 1; transform: translate(-50%, -50%); } }
+.prefs-head { display: flex; align-items: center; justify-content: space-between; }
+.prefs-head h2 { margin: 0; font-size: 30px; font-weight: 500; }
+.prefs .field { font-size: 13px; color: var(--muted); }
+.prefs .btn { margin-top: 6px; min-height: 48px; }
+@media (prefers-reduced-motion: reduce) { .prefs { animation: none; } }

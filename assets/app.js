@@ -78,7 +78,7 @@
   const DI = {
     user: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'),
     home: svg('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),
-    car: svg('<path d="M3 16v-3l2-5h14l2 5v3"/><path d="M3 16h18v2H3z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/><path d="M5 13h14"/>'),
+    car: svg('<path d="M2.5 15.5v-2.2c0-.5.3-.9.8-1l2.4-.6 2.4-3.1c.4-.5 1-.8 1.6-.8h4.9c.6 0 1.1.3 1.5.7l2.6 3.2 2 .5c.5.1.8.5.8 1v2.3c0 .3-.2.5-.5.5h-1.6"/><path d="M8.9 15.5h6.2"/><path d="M5.2 15.5H3"/><circle cx="7" cy="15.8" r="1.9"/><circle cx="17" cy="15.8" r="1.9"/><path d="M6 11.7h12.6"/><path d="M12 8.3v3.4"/>'),
     tag: svg('<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>'),
     receipt: svg('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),
     mega: svg('<path d="M3 10v4h3l7 4V6L6 10z"/><path d="M16 9a4 4 0 0 1 0 6"/>'),
@@ -137,6 +137,19 @@
     };
     opener.addEventListener('click', () => set(true));
     document.querySelectorAll('[data-drawer-close]').forEach((b) => b.addEventListener('click', () => set(false)));
+    const modal = document.querySelector('.prefs');
+    const mveil = document.querySelector('.prefs-veil');
+    const setPrefs = (on) => {
+      modal.hidden = !on; mveil.hidden = !on;
+      document.documentElement.classList.toggle('no-scroll', on);
+      if (on) modal.querySelector('.dd-trigger').focus();
+    };
+    drawer.querySelector('[data-prefs-open]').addEventListener('click', () => {
+      drawer.hidden = true; veil.hidden = true; opener.setAttribute('aria-expanded', false);
+      setPrefs(true);
+    });
+    document.querySelectorAll('[data-prefs-close]').forEach((b) => b.addEventListener('click', () => setPrefs(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden && !document.querySelector('.prefs .dd.open')) setPrefs(false); });
     drawer.addEventListener('click', (e) => { if (e.target.closest('a')) { drawer.hidden = true; veil.hidden = true; opener.setAttribute('aria-expanded', false); document.documentElement.classList.remove('no-scroll'); } });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) set(false); });
   }
@@ -232,8 +245,20 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     <a href="/a-propos">À propos</a>
     <a href="/contact">Contact</a>
   </nav>
-  <a href="#reglages" class="drawer-settings" data-drawer-settings>${DI.globe}<span data-drawer-prefs></span></a>
-</aside>` : ''}`;
+  <button type="button" class="drawer-settings" data-prefs-open>${DI.globe}<span data-drawer-prefs></span></button>
+</aside>
+<div class="prefs-veil" data-prefs-close hidden></div>
+<div class="prefs" role="dialog" aria-modal="true" aria-labelledby="prefs-title" hidden>
+  <div class="prefs-head">
+    <h2 id="prefs-title" class="serif">Préférences</h2>
+    <button type="button" class="icon-btn" data-prefs-close aria-label="Fermer">${ICON.close}</button>
+  </div>
+  <p class="muted" style="margin:0;font-size:14px">Choisissez la langue, la devise des prix et l’unité des surfaces.</p>
+  <div class="field">Langue<div class="dd" data-dd data-pref="lang" data-label="Langue" data-options='["Français","English"]'></div></div>
+  <div class="field">Devise<div class="dd" data-dd data-pref="currency" data-label="Devise" data-value="${CUR_LABEL[getCurrency()]}" data-options='["Franc CFA (FCFA)","Dirham (MAD)","Euro (€)","Dollar ($)"]'></div></div>
+  <div class="field">Unité de surface<div class="dd" data-dd data-pref="unit" data-label="Unité de surface" data-value="${UNIT_LABEL[getUnit()]}" data-options='["Mètres carrés (m²)","Hectares (ha)","Pieds carrés (ft²)","Acres (ac)"]'></div></div>
+  <button type="button" class="btn" data-prefs-close>Terminé</button>
+</div>` : ''}`;
   }
 
   function renderFooter(el) {
@@ -245,9 +270,9 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     <div class="col"><h3>CATALOGUE</h3><a href="/immobilier">Toutes les destinations</a><a href="/automobiles">Toutes les marques</a><a href="/agences">Toutes les agences</a></div>
     <div class="col"><h3>ENTREPRISES</h3><a href="/vendre">Vendre avec nous</a><a href="/vendre#tarifs">Tarifs</a><a href="/contact?type=pro">Devenir partenaire</a><a href="/agences">Annuaire des agences</a></div>
     <div class="col" id="reglages"><h3>RÉGLAGES</h3>
-      <div class="field" style="font-size:12px;color:#9A9A96">Langue<div class="dd" data-dd data-name="lang" data-label="Langue" data-options='["Français","English"]'></div></div>
-      <div class="field" style="font-size:12px;color:#9A9A96">Devise<div class="dd" data-dd id="dd-currency" data-name="currency" data-label="Devise" data-value="${CUR_LABEL[getCurrency()]}" data-options='["Franc CFA (FCFA)","Dirham (MAD)","Euro (€)","Dollar ($)"]'></div></div>
-      <div class="field" style="font-size:12px;color:#9A9A96">Unité de surface<div class="dd" data-dd id="dd-unit" data-name="unit" data-label="Unité de surface" data-value="${UNIT_LABEL[getUnit()]}" data-options='["Mètres carrés (m²)","Hectares (ha)","Pieds carrés (ft²)","Acres (ac)"]'></div></div>
+      <div class="field" style="font-size:12px;color:#9A9A96">Langue<div class="dd" data-dd data-pref="lang" data-name="lang" data-label="Langue" data-options='["Français","English"]'></div></div>
+      <div class="field" style="font-size:12px;color:#9A9A96">Devise<div class="dd" data-dd id="dd-currency" data-pref="currency" data-name="currency" data-label="Devise" data-value="${CUR_LABEL[getCurrency()]}" data-options='["Franc CFA (FCFA)","Dirham (MAD)","Euro (€)","Dollar ($)"]'></div></div>
+      <div class="field" style="font-size:12px;color:#9A9A96">Unité de surface<div class="dd" data-dd id="dd-unit" data-pref="unit" data-name="unit" data-label="Unité de surface" data-value="${UNIT_LABEL[getUnit()]}" data-options='["Mètres carrés (m²)","Hectares (ha)","Pieds carrés (ft²)","Acres (ac)"]'></div></div>
     </div>
   </div>
   <div class="wrap bottom">
@@ -421,18 +446,22 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     document.querySelectorAll('[data-theme-toggle]').forEach((b) =>
       b.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true)));
     document.querySelectorAll('[data-dd]').forEach((dd, n) => initDropdown(dd, n));
-    const curDd = document.getElementById('dd-currency');
-    if (curDd) curDd.addEventListener('dd:change', (e) => {
+    /* Réglages (bas de page et fenêtre Préférences) : chaque changement est appliqué partout */
+    const prefDds = (k) => [...document.querySelectorAll(`[data-pref="${k}"]`)];
+    const syncPref = (k, value, from) => prefDds(k).forEach((d) => { if (d !== from && d.ophirSetOptions) d.ophirSetOptions(JSON.parse(d.dataset.options), value); });
+    prefDds('currency').forEach((d) => d.addEventListener('dd:change', (e) => {
       const code = Object.keys(CUR_LABEL).find((k) => CUR_LABEL[k] === e.detail.value) || 'XOF';
       try { localStorage.setItem('ophir-currency', code); } catch (err) { /* stockage indisponible */ }
+      syncPref('currency', e.detail.value, d);
       document.dispatchEvent(new CustomEvent('ophir:currency', { detail: { code } }));
-    });
-    const unitDd = document.getElementById('dd-unit');
-    if (unitDd) unitDd.addEventListener('dd:change', (e) => {
+    }));
+    prefDds('unit').forEach((d) => d.addEventListener('dd:change', (e) => {
       const code = Object.keys(UNIT_LABEL).find((k) => UNIT_LABEL[k] === e.detail.value) || 'm2';
       try { localStorage.setItem('ophir-unit', code); } catch (err) { /* stockage indisponible */ }
+      syncPref('unit', e.detail.value, d);
       document.dispatchEvent(new CustomEvent('ophir:unit', { detail: { code } }));
-    });
+    }));
+    prefDds('lang').forEach((d) => d.addEventListener('dd:change', (e) => syncPref('lang', e.detail.value, d)));
     paintAccount();
     document.dispatchEvent(new Event('ophir:ready'));
   });
