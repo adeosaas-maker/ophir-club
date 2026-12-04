@@ -53,7 +53,7 @@ img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 a, button { transition: transform 120ms ease-out, opacity 120ms ease-out, background-color 300ms ease, color 300ms ease, border-color 300ms ease; }
 a:active, button:active { transform: scale(0.97); opacity: 0.85; }
-@media (hover: hover) { a:hover { opacity: 0.8; } }
+@media (hover: hover) { a:not(.cat-card):hover { opacity: 0.8; } }
 button { font: inherit; color: inherit; cursor: pointer; }
 button, input, textarea, .r { border-radius: 10px; }
 input, textarea { font: 400 16px Inter, sans-serif; }
@@ -169,14 +169,14 @@ textarea.input { min-height: 160px; padding: 14px 16px; resize: vertical; line-h
 .cat-card { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--img); border-radius: 10px; display: flex; flex-direction: column; justify-content: flex-end; padding: 32px; color: #F5F5F3; }
 .cat-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms ease; }
 .cat-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0) 60%); }
-@media (hover: hover) { .cat-card:hover > img { transform: scale(1.03); } .cat-card:hover { opacity: 1; } }
+@media (hover: hover) { .cat-card:hover > img, .listing:hover .pic > img { transform: scale(1.04); } }
 .cat-card .name, .cat-card .sub { position: relative; z-index: 1; }
 .cat-card .name { font-family: "Cormorant Garamond", Georgia, serif; font-size: 44px; }
 .cat-card .sub { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(245,245,243,0.85); }
 
 .listings { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
 .listing .pic { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--img); border-radius: 10px; }
-.listing .pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.listing .pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms ease; }
 .listing .badges { z-index: 1; position: absolute; top: 14px; left: 14px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .listing .badges span { background: var(--field); font-size: 12px; font-weight: 500; padding: 5px 9px; border-radius: 6px; }
 .listing .fav { z-index: 1; color: var(--text); position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--field); display: flex; align-items: center; justify-content: center; }
