@@ -37,9 +37,9 @@
       const p = Math.pow(10, Math.max(0, Math.floor(Math.log10(v)) - 3)); // 4 chiffres significatifs
       v = Math.round(v / p) * p;
     }
-    const n = Math.round(v).toLocaleString('fr-FR').replace(/ /g, ' ');
+    const n = Math.round(v).toLocaleString(window.OPHIR_LOCALE || 'fr-FR').replace(/ /g, ' ');
     return { text: n + ' ' + CUR_SIGN[to], converted: from !== to,
-      original: Math.round(amount).toLocaleString('fr-FR').replace(/ /g, ' ') + ' ' + CUR_SIGN[from] };
+      original: Math.round(amount).toLocaleString(window.OPHIR_LOCALE || 'fr-FR').replace(/ /g, ' ') + ' ' + CUR_SIGN[from] };
   };
 
   /* ---------- Unité de surface ---------- */
@@ -54,7 +54,7 @@
     const [per, sym] = UNIT_DEF[getUnit()];
     const v = m2 / per;
     const digits = v >= 100 ? 0 : v >= 10 ? 1 : 2;
-    return v.toLocaleString('fr-FR', { maximumFractionDigits: digits }) + ' ' + sym;
+    return v.toLocaleString(window.OPHIR_LOCALE || 'fr-FR', { maximumFractionDigits: digits }) + ' ' + sym;
   };
 
   /* ---------- Supabase ---------- */
@@ -123,7 +123,7 @@
     if (!drawer) return;
     const UNIT_SHORT = { m2: 'm²', ha: 'ha', ft2: 'ft²', ac: 'ac' };
     const CUR_SHORT = { XOF: 'FCFA', MAD: 'MAD', EUR: 'EUR', USD: 'USD' };
-    const prefs = () => { drawer.querySelector('[data-drawer-prefs]').textContent = `Français · ${CUR_SHORT[getCurrency()]} · ${UNIT_SHORT[getUnit()]}`; };
+    const prefs = () => { drawer.querySelector('[data-drawer-prefs]').textContent = `${window.OPHIR_LANG === 'en' ? 'English' : 'Français'} · ${CUR_SHORT[getCurrency()]} · ${UNIT_SHORT[getUnit()]}`; };
     prefs();
     document.addEventListener('ophir:currency', prefs);
     document.addEventListener('ophir:unit', prefs);
@@ -253,7 +253,7 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     <h2 id="prefs-title" class="serif">Préférences</h2>
     <button type="button" class="icon-btn" data-prefs-close aria-label="Fermer">${ICON.close}</button>
   </div>
-  <div class="field">Langue<div class="dd" data-dd data-pref="lang" data-label="Langue" data-options='["Français","English"]'></div></div>
+  <div class="field">Langue<div class="dd" data-dd data-pref="lang" data-label="Langue" data-value="${window.OPHIR_LANG === 'en' ? 'English' : 'Français'}" data-options='["Français","English"]'></div></div>
   <div class="field">Devise<div class="dd" data-dd data-pref="currency" data-label="Devise" data-value="${CUR_LABEL[getCurrency()]}" data-options='["Franc CFA (FCFA)","Dirham (MAD)","Euro (€)","Dollar ($)"]'></div></div>
   <div class="field">Unité de surface<div class="dd" data-dd data-pref="unit" data-label="Unité de surface" data-value="${UNIT_LABEL[getUnit()]}" data-options='["Mètres carrés (m²)","Hectares (ha)","Pieds carrés (ft²)","Acres (ac)"]'></div></div>
   <button type="button" class="btn" data-prefs-close>Terminé</button>
@@ -269,7 +269,7 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     <div class="col"><h3>CATALOGUE</h3><a href="/immobilier">Toutes les destinations</a><a href="/automobiles">Toutes les marques</a><a href="/agences">Toutes les agences</a></div>
     <div class="col"><h3>ENTREPRISES</h3><a href="/vendre">Vendre avec nous</a><a href="/vendre#tarifs">Tarifs</a><a href="/contact?type=pro">Devenir partenaire</a><a href="/agences">Annuaire des agences</a></div>
     <div class="col" id="reglages"><h3>RÉGLAGES</h3>
-      <div class="field" style="font-size:12px;color:#9A9A96">Langue<div class="dd" data-dd data-pref="lang" data-name="lang" data-label="Langue" data-options='["Français","English"]'></div></div>
+      <div class="field" style="font-size:12px;color:#9A9A96">Langue<div class="dd" data-dd data-pref="lang" data-name="lang" data-label="Langue" data-value="${window.OPHIR_LANG === 'en' ? 'English' : 'Français'}" data-options='["Français","English"]'></div></div>
       <div class="field" style="font-size:12px;color:#9A9A96">Devise<div class="dd" data-dd id="dd-currency" data-pref="currency" data-name="currency" data-label="Devise" data-value="${CUR_LABEL[getCurrency()]}" data-options='["Franc CFA (FCFA)","Dirham (MAD)","Euro (€)","Dollar ($)"]'></div></div>
       <div class="field" style="font-size:12px;color:#9A9A96">Unité de surface<div class="dd" data-dd id="dd-unit" data-pref="unit" data-name="unit" data-label="Unité de surface" data-value="${UNIT_LABEL[getUnit()]}" data-options='["Mètres carrés (m²)","Hectares (ha)","Pieds carrés (ft²)","Acres (ac)"]'></div></div>
     </div>
@@ -460,7 +460,12 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
       syncPref('unit', e.detail.value, d);
       document.dispatchEvent(new CustomEvent('ophir:unit', { detail: { code } }));
     }));
-    prefDds('lang').forEach((d) => d.addEventListener('dd:change', (e) => syncPref('lang', e.detail.value, d)));
+    prefDds('lang').forEach((d) => d.addEventListener('dd:change', (e) => {
+      const code = e.detail.value === 'English' ? 'en' : 'fr';
+      if (code === (window.OPHIR_LANG || 'fr')) return;
+      try { localStorage.setItem('ophir-lang', code); } catch (err) { /* stockage indisponible */ }
+      location.reload();
+    }));
     paintAccount();
     document.dispatchEvent(new Event('ophir:ready'));
   });

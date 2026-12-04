@@ -44,7 +44,7 @@
   function card(l) {
     const detail = KIND === 'immobilier'
       ? `<span class="title" data-area="${l.area}" data-beds="${l.beds}"></span>`
-      : `<span class="title">${l.year} · ${l.km.toLocaleString('fr-FR')} km</span>`;
+      : `<span class="title">${l.year} · ${l.km.toLocaleString(window.OPHIR_LOCALE || 'fr-FR')} km</span>`;
     return `<article class="listing">
       <div class="pic">
         <img src="${l.img}" alt="${l.title}, ${l.place}" loading="lazy">

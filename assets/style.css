@@ -522,3 +522,6 @@ html.no-scroll { overflow: hidden; }
 .prefs .field { font-size: 13px; color: var(--muted); }
 .prefs .btn { margin-top: 6px; min-height: 48px; }
 @media (prefers-reduced-motion: reduce) { .prefs { animation: none; } }
+
+/* Note « page en français uniquement » */
+.lang-note { margin: 0 0 20px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; color: var(--muted); }

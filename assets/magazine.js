@@ -95,7 +95,7 @@
     }
   ];
 
-  window.ophirMagDate = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' }).replace('.', '');
+  window.ophirMagDate = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString(window.OPHIR_LOCALE || 'fr-FR', { day: '2-digit', month: 'short', year: 'numeric' }).replace('.', '');
   window.ophirMagImg = U;
 })();
 

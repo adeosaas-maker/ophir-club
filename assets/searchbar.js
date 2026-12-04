@@ -20,8 +20,8 @@ window.ophirPriceRange = function (kind) {
   const clamp = (v) => Math.min(R.max, Math.max(R.min, v));
   const fmt = (vXof) => {
     const v = vXof / rate();
-    const [n, suf] = v >= 1e9 ? [v / 1e9, ' Md'] : v >= 1e6 ? [v / 1e6, ' M'] : v >= 1e3 ? [v / 1e3, ' k'] : [v, ''];
-    return n.toLocaleString('fr-FR', { maximumFractionDigits: n >= 100 ? 0 : n >= 10 ? 1 : 2 }) + suf;
+    const [n, suf] = v >= 1e9 ? [v / 1e9, window.OPHIR_LANG === 'en' ? 'bn' : ' Md'] : v >= 1e6 ? [v / 1e6, window.OPHIR_LANG === 'en' ? 'M' : ' M'] : v >= 1e3 ? [v / 1e3, ' k'] : [v, ''];
+    return n.toLocaleString(window.OPHIR_LOCALE || 'fr-FR', { maximumFractionDigits: n >= 100 ? 0 : n >= 10 ? 1 : 2 }) + suf;
   };
   function parseAmount(str) {
     let t = str.toLowerCase().replace(/[\s\u202f\u00a0]/g, '').replace(/fcfa|cfa|xof|mad|dh|eur|€|usd|\$/g, '');
