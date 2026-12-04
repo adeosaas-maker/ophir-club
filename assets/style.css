@@ -81,7 +81,7 @@ input, textarea { font: 400 16px Inter, sans-serif; }
 /* En-tête */
 .site-header { position: sticky; top: 0; z-index: 10; background: var(--glass); border-bottom: 1px solid var(--line); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); }
 .site-header .top { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; padding-top: 20px; padding-bottom: 20px; }
-.logo { font-family: "Cormorant Garamond", Georgia, serif; font-size: 26px; letter-spacing: 0.32em; }
+.logo { font-family: "Cormorant Garamond", Georgia, serif; font-size: 28px; font-weight: 700; letter-spacing: 0.04em; }
 .header-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .header-actions .plain { font-size: 14px; padding: 12px 8px; }
 .cat-nav { display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px; padding-bottom: 18px; }
