@@ -364,3 +364,9 @@ textarea.input { min-height: 160px; padding: 14px 16px; resize: vertical; line-h
 .cat-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); row-gap: 40px; }
 .cat-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 40px 0; }
 .cat-empty[hidden] { display: none; }
+
+/* ---------- Accueil : deux grandes images carrées, d'un bord à l'autre de l'écran ---------- */
+.cat-full { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 72px; margin-bottom: 96px; }
+.cat-full .cat-card { aspect-ratio: 1 / 1; min-height: 0; border-radius: 0; padding: clamp(28px, 4vw, 64px); }
+.cat-full .cat-card .name { font-size: clamp(44px, 5.5vw, 84px); }
+@media (max-width: 700px) { .cat-full { grid-template-columns: 1fr; margin-top: 48px; } }
