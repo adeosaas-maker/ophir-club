@@ -482,15 +482,20 @@ body[data-overlay-header] .hero { min-height: max(640px, min(100vh, 940px)); }
 body[data-overlay-header] .hero .inner { padding-top: 180px; }
 
 /* Menu latéral (☰) */
-.drawer-veil { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.4); }
+.drawer-veil { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.45); }
 .drawer-veil[hidden], .drawer[hidden] { display: none; }
-.drawer { position: fixed; top: 0; bottom: 0; left: 0; z-index: 51; width: min(360px, 88vw); background: var(--bg); color: var(--text); display: flex; flex-direction: column; gap: 28px; padding: 18px 28px 28px; overflow-y: auto; box-shadow: var(--shadow); animation: drawer-in .25s ease-out; }
+.drawer { position: fixed; top: 0; bottom: 0; left: 0; z-index: 51; width: min(420px, 90vw); background: var(--bg); color: var(--text); display: flex; flex-direction: column; padding: 14px 32px 0; overflow-y: auto; scrollbar-width: none; box-shadow: var(--shadow); animation: drawer-in .25s ease-out; }
+.drawer::-webkit-scrollbar { display: none; }
 @keyframes drawer-in { from { transform: translateX(-24px); opacity: 0; } to { transform: none; opacity: 1; } }
-.drawer-head { display: flex; align-items: center; justify-content: space-between; }
-.drawer-main { display: flex; flex-direction: column; gap: 4px; }
-.drawer-main a { font-family: "Cormorant Garamond", Georgia, serif; font-size: 30px; padding: 4px 0; }
-.drawer-sub { display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
-.drawer-sub a { color: var(--muted); }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; }
+.drawer-group { display: flex; flex-direction: column; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.drawer-title { margin: 6px 0 8px; font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.drawer-group a { display: flex; align-items: center; gap: 16px; padding: 11px 0; font-size: 17px; color: var(--text); }
+.drawer-group a svg { flex: none; color: var(--text); opacity: 0.85; }
+.drawer-plain a { padding: 10px 0; }
+.drawer-settings { display: flex; align-items: center; gap: 14px; padding: 22px 0 26px; margin-top: auto; font-size: 16px; color: var(--text); }
+.drawer-settings svg { color: var(--muted); }
+@media (hover: hover) { .drawer-group a:hover, .drawer-settings:hover { opacity: 0.7; } }
 html.no-scroll { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .drawer { animation: none; } }
 

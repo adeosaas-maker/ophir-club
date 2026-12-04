@@ -73,6 +73,22 @@
     chevron: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
   };
 
+  /* Icônes du menu ☰ (trait fin) */
+  const svg = (d) => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const DI = {
+    user: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'),
+    home: svg('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),
+    car: svg('<path d="M3 16v-3l2-5h14l2 5v3"/><path d="M3 16h18v2H3z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/><path d="M5 13h14"/>'),
+    tag: svg('<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>'),
+    receipt: svg('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),
+    mega: svg('<path d="M3 10v4h3l7 4V6L6 10z"/><path d="M16 9a4 4 0 0 1 0 6"/>'),
+    mail: svg('<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/>'),
+    book: svg('<path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1z"/><path d="M21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z"/>'),
+    building: svg('<rect x="4" y="3" width="10" height="18"/><path d="M14 9h6v12h-6"/><path d="M7 7h1M10 7h1M7 11h1M10 11h1M7 15h1M10 15h1"/>'),
+    shield: svg('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
+    globe: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>')
+  };
+
   /* ---------- En-tête et pied de page ---------- */
 
   /* ---------- Menus déroulants de la barre de catégories ---------- */
@@ -105,6 +121,12 @@
   function initDrawer() {
     const drawer = document.getElementById('drawer');
     if (!drawer) return;
+    const UNIT_SHORT = { m2: 'm²', ha: 'ha', ft2: 'ft²', ac: 'ac' };
+    const CUR_SHORT = { XOF: 'FCFA', MAD: 'MAD', EUR: 'EUR', USD: 'USD' };
+    const prefs = () => { drawer.querySelector('[data-drawer-prefs]').textContent = `Français · ${CUR_SHORT[getCurrency()]} · ${UNIT_SHORT[getUnit()]}`; };
+    prefs();
+    document.addEventListener('ophir:currency', prefs);
+    document.addEventListener('ophir:unit', prefs);
     const veil = document.querySelector('.drawer-veil');
     const opener = document.querySelector('[data-drawer-open]');
     const set = (on) => {
@@ -187,13 +209,30 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     <a href="/" class="logo" aria-label="Ophir Club, accueil"><span aria-hidden="true">O<small>PHIR</small> C<small>LUB</small></span></a>
     <button type="button" class="icon-btn" data-drawer-close aria-label="Fermer le menu">${ICON.close}</button>
   </div>
-  <nav class="drawer-main" aria-label="Menu principal">
-    <a href="/immobilier">Immobilier</a><a href="/automobiles">Automobiles</a><a href="/agences">Trouver une agence</a><a href="/magazine">Magazine</a><a href="/#newsletter">Newsletter</a><a href="/contact">Contact</a>
+  <nav class="drawer-group" aria-label="Compte et catégories">
+    <a href="/connexion" data-drawer-account>${DI.user}<span>Se connecter ou s’inscrire</span></a>
+    <a href="/immobilier">${DI.home}<span>Immobilier</span></a>
+    <a href="/automobiles">${DI.car}<span>Automobiles</span></a>
   </nav>
-  <nav class="drawer-sub" aria-label="Informations">
-    <a href="/vendre">Vendre avec nous</a><a href="/solutions-publicitaires">Solutions publicitaires</a><a href="/acheter-en-toute-securite">Acheter en toute sécurité</a><a href="/a-propos">À propos</a><a href="/faq">FAQ</a>
+  <nav class="drawer-group" aria-labelledby="dg-pro">
+    <p class="drawer-title" id="dg-pro">Pour les professionnels</p>
+    <a href="/vendre">${DI.tag}<span>Vendre avec nous</span></a>
+    <a href="/vendre#tarifs">${DI.receipt}<span>Tarifs</span></a>
+    <a href="/solutions-publicitaires">${DI.mega}<span>Solutions publicitaires</span></a>
   </nav>
-  <a href="/connexion" class="btn" style="margin-top:auto">Se connecter ou s’inscrire</a>
+  <nav class="drawer-group" aria-labelledby="dg-disc">
+    <p class="drawer-title" id="dg-disc">Découvrir</p>
+    <a href="/#newsletter">${DI.mail}<span>Newsletter hebdomadaire</span></a>
+    <a href="/magazine">${DI.book}<span>Le Magazine</span></a>
+    <a href="/agences">${DI.building}<span>Trouver une agence</span></a>
+    <a href="/acheter-en-toute-securite">${DI.shield}<span>Acheter en toute sécurité</span></a>
+  </nav>
+  <nav class="drawer-group drawer-plain" aria-label="Informations">
+    <a href="/faq">Aide et FAQ</a>
+    <a href="/a-propos">À propos</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <a href="#reglages" class="drawer-settings" data-drawer-settings>${DI.globe}<span data-drawer-prefs></span></a>
 </aside>` : ''}`;
   }
 
@@ -205,7 +244,7 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     <div class="col"><h3>CATÉGORIES</h3><a href="/immobilier">Immobilier</a><a href="/automobiles">Automobiles</a></div>
     <div class="col"><h3>CATALOGUE</h3><a href="/immobilier">Toutes les destinations</a><a href="/automobiles">Toutes les marques</a><a href="/agences">Toutes les agences</a></div>
     <div class="col"><h3>ENTREPRISES</h3><a href="/vendre">Vendre avec nous</a><a href="/vendre#tarifs">Tarifs</a><a href="/contact?type=pro">Devenir partenaire</a><a href="/agences">Annuaire des agences</a></div>
-    <div class="col"><h3>RÉGLAGES</h3>
+    <div class="col" id="reglages"><h3>RÉGLAGES</h3>
       <div class="field" style="font-size:12px;color:#9A9A96">Langue<div class="dd" data-dd data-name="lang" data-label="Langue" data-options='["Français","English"]'></div></div>
       <div class="field" style="font-size:12px;color:#9A9A96">Devise<div class="dd" data-dd id="dd-currency" data-name="currency" data-label="Devise" data-value="${CUR_LABEL[getCurrency()]}" data-options='["Franc CFA (FCFA)","Dirham (MAD)","Euro (€)","Dollar ($)"]'></div></div>
       <div class="field" style="font-size:12px;color:#9A9A96">Unité de surface<div class="dd" data-dd id="dd-unit" data-name="unit" data-label="Unité de surface" data-value="${UNIT_LABEL[getUnit()]}" data-options='["Mètres carrés (m²)","Hectares (ha)","Pieds carrés (ft²)","Acres (ac)"]'></div></div>
@@ -324,7 +363,7 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     const link = document.querySelector('[data-account-link]');
     if (!link || !data.session) return;
     link.querySelector('span').textContent = 'Se déconnecter';
-    const dl = document.querySelector('.drawer .btn'); if (dl) dl.textContent = 'Mon compte';
+    const dl = document.querySelector('[data-drawer-account] span'); if (dl) dl.textContent = 'Se déconnecter';
     link.addEventListener('click', async (e) => {
       e.preventDefault();
       await sb.auth.signOut();
