@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-theme')||'dark'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=21">
+<link rel="stylesheet" href="/assets/style.css?v=22">
 </head>
 <body data-page="accueil">
 <div id="site-header" data-nav="full"></div>
@@ -98,8 +98,8 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/config.js?v=21"></script>
-<script src="/assets/app.js?v=21"></script>
+<script src="/assets/config.js?v=22"></script>
+<script src="/assets/app.js?v=22"></script>
 <script>
 document.addEventListener('ophir:ready', () => {
   /* Carrousel */
@@ -243,10 +243,10 @@ document.addEventListener('ophir:ready', () => {
 
   /* Annonces d'exemple + favoris */
   const items = [
-    { id: 'a', price: '850 000 000 FCFA', title: 'Villa face à l’océan · Almadies, Dakar', badges: ['Vidéo', 'Nouveau'], beds: 6, area: 650, img: 'https://images.unsplash.com/photo-1758192838598-a1de4da5dcaf?auto=format&fit=crop&w=800&q=75' },
-    { id: 'b', price: '1 300 000 000 FCFA', title: 'Villa d’architecte · Cocody, Abidjan', badges: ['Vidéo'], beds: 5, area: 480, img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=75' },
-    { id: 'c', price: '9 500 000 MAD', title: 'Riad contemporain · Palmeraie, Marrakech', badges: ['Promoteur'], beds: 7, area: 900, img: 'https://images.unsplash.com/photo-1750859464437-b66433efd869?auto=format&fit=crop&w=800&q=75' },
-    { id: 'd', price: '95 000 000 FCFA', title: 'Range Rover Autobiography · Abidjan', badges: ['Nouveau'], img: 'https://images.unsplash.com/photo-1555404610-4f6162df064d?auto=format&fit=crop&w=800&q=75' }
+    { id: 'a', amount: 850000000, cur: 'XOF', title: 'Villa face à l’océan · Almadies, Dakar', badges: ['Vidéo', 'Nouveau'], beds: 6, area: 650, img: 'https://images.unsplash.com/photo-1758192838598-a1de4da5dcaf?auto=format&fit=crop&w=800&q=75' },
+    { id: 'b', amount: 1300000000, cur: 'XOF', title: 'Villa d’architecte · Cocody, Abidjan', badges: ['Vidéo'], beds: 5, area: 480, img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=75' },
+    { id: 'c', amount: 9500000, cur: 'MAD', title: 'Riad contemporain · Palmeraie, Marrakech', badges: ['Promoteur'], beds: 7, area: 900, img: 'https://images.unsplash.com/photo-1750859464437-b66433efd869?auto=format&fit=crop&w=800&q=75' },
+    { id: 'd', amount: 95000000, cur: 'XOF', title: 'Range Rover Autobiography · Abidjan', badges: ['Nouveau'], img: 'https://images.unsplash.com/photo-1555404610-4f6162df064d?auto=format&fit=crop&w=800&q=75' }
   ];
   let favs = [];
   try { favs = JSON.parse(localStorage.getItem('ophir-favs') || '[]'); } catch (e) {}
@@ -260,7 +260,7 @@ document.addEventListener('ophir:ready', () => {
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
         </button>
       </div>
-      <span class="price">${l.price}</span>
+      <span class="price" data-amount="${l.amount}" data-cur="${l.cur}"></span>
       <span class="title">${l.title}</span>
       ${l.area ? `<span class="title" data-area="${l.area}" data-beds="${l.beds}"></span>` : ''}
     </article>`).join('');
@@ -271,6 +271,15 @@ document.addEventListener('ophir:ready', () => {
   }
   paintAreas();
   document.addEventListener('ophir:unit', paintAreas);
+  function paintPrices() {
+    box.querySelectorAll('[data-amount]').forEach((el) => {
+      const p = ophirPrice(+el.dataset.amount, el.dataset.cur);
+      el.textContent = p.text;
+      el.title = p.converted ? 'Prix indicatif. Prix fixé par le vendeur : ' + p.original : '';
+    });
+  }
+  paintPrices();
+  document.addEventListener('ophir:currency', paintPrices);
   box.addEventListener('click', (e) => {
     const b = e.target.closest('.fav');
     if (!b) return;

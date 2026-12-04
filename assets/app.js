@@ -21,6 +21,24 @@
     try { const c = localStorage.getItem('ophir-currency'); return CUR_LABEL[c] ? c : 'XOF'; } catch (e) { return 'XOF'; }
   }
   window.ophirCurrency = getCurrency;
+  /* Prix d'une annonce dans la devise choisie par le visiteur.
+     amount : prix fixé par le vendeur ; cur : sa devise (XOF, MAD, EUR, USD).
+     Les taux (config.js) expriment la valeur d'une unité en FCFA. */
+  const CUR_SIGN = { XOF: 'FCFA', MAD: 'MAD', EUR: '€', USD: '$' };
+  window.ophirPrice = function (amount, cur) {
+    const rates = (window.OPHIR_CONFIG || {}).rates || {};
+    const to = getCurrency();
+    const from = cur || 'XOF';
+    let v = amount;
+    if (from !== to) {
+      v = amount * (rates[from] || 1) / (rates[to] || 1);
+      const p = Math.pow(10, Math.max(0, Math.floor(Math.log10(v)) - 3)); // 4 chiffres significatifs
+      v = Math.round(v / p) * p;
+    }
+    const n = Math.round(v).toLocaleString('fr-FR').replace(/ /g, ' ');
+    return { text: n + ' ' + CUR_SIGN[to], converted: from !== to,
+      original: Math.round(amount).toLocaleString('fr-FR').replace(/ /g, ' ') + ' ' + CUR_SIGN[from] };
+  };
 
   /* ---------- Unité de surface ---------- */
   const UNIT_LABEL = { m2: 'Mètres carrés (m²)', ha: 'Hectares (ha)', ft2: 'Pieds carrés (ft²)', ac: 'Acres (ac)' };
