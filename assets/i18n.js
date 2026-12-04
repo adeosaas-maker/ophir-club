@@ -18,6 +18,14 @@
   setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500);
 
   const EN = {
+    "Site en 6 langues, prix affichés en 4 devises": "Site in 6 languages, prices shown in 4 currencies",
+    "Annonces d’exemple · Biens à partir de 150 M FCFA (≈ 230 000 €). Les prix convertis dans une autre devise sont indicatifs.": "Sample listings · Properties from 150M FCFA (≈ €230,000). Prices converted into another currency are indicative.",
+    "Annonces d’exemple · Véhicules à partir de 50 M FCFA (≈ 76 000 €). Les prix convertis dans une autre devise sont indicatifs.": "Sample listings · Vehicles from 50M FCFA (≈ €76,000). Prices converted into another currency are indicative.",
+    "Au moins 5 photos et jusqu’à 20 (JPEG, PNG ou WebP, 1200 × 800 pixels minimum). La première est la photo principale.": "At least 5 photos and up to 20 (JPEG, PNG or WebP, 1200 × 800 pixels minimum). The first one is the main photo.",
+    "Je certifie être propriétaire de ce bien ou autorisé par son propriétaire à le proposer. Ophir Club peut me demander une preuve de propriété.": "I certify that I own this property or am authorised by its owner to offer it. Ophir Club may ask me for proof of ownership.",
+    "Photo trop petite : 1200 × 800 pixels minimum.": "Photo too small: 1200 × 800 pixels minimum.",
+    "Ajoutez au moins 5 photos.": "Add at least 5 photos.",
+    "Cochez l’attestation de propriété pour publier.": "Tick the ownership statement to publish.",
     "Dès 150 000 FCFA": "From 150,000 FCFA",
     "Code postal (facultatif)": "Postal code (optional)",
     "Nom sur la carte": "Name on card",
@@ -628,6 +636,14 @@
   };
 
   const ES = {
+    "Site en 6 langues, prix affichés en 4 devises": "Sitio en 6 idiomas, precios en 4 divisas",
+    "Annonces d’exemple · Biens à partir de 150 M FCFA (≈ 230 000 €). Les prix convertis dans une autre devise sont indicatifs.": "Anuncios de ejemplo · Propiedades desde 150 M FCFA (≈ 230.000 €). Los precios convertidos a otra divisa son orientativos.",
+    "Annonces d’exemple · Véhicules à partir de 50 M FCFA (≈ 76 000 €). Les prix convertis dans une autre devise sont indicatifs.": "Anuncios de ejemplo · Vehículos desde 50 M FCFA (≈ 76.000 €). Los precios convertidos a otra divisa son orientativos.",
+    "Au moins 5 photos et jusqu’à 20 (JPEG, PNG ou WebP, 1200 × 800 pixels minimum). La première est la photo principale.": "Al menos 5 fotos y hasta 20 (JPEG, PNG o WebP, mínimo 1200 × 800 píxeles). La primera es la foto principal.",
+    "Je certifie être propriétaire de ce bien ou autorisé par son propriétaire à le proposer. Ophir Club peut me demander une preuve de propriété.": "Certifico que soy el propietario de este bien o que estoy autorizado por su propietario para ofrecerlo. Ophir Club puede pedirme una prueba de propiedad.",
+    "Photo trop petite : 1200 × 800 pixels minimum.": "Foto demasiado pequeña: mínimo 1200 × 800 píxeles.",
+    "Ajoutez au moins 5 photos.": "Añada al menos 5 fotos.",
+    "Cochez l’attestation de propriété pour publier.": "Marque la declaración de propiedad para publicar.",
     "Dès 150 000 FCFA": "Desde 150.000 FCFA",
     "Code postal (facultatif)": "Código postal (opcional)",
     "Nom sur la carte": "Nombre en la tarjeta",
@@ -1422,6 +1438,14 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Cuenta creada. Abra el correo de confirmación que le acabamos de enviar para activarla."
   };
   const PT = {
+    "Site en 6 langues, prix affichés en 4 devises": "Site em 6 línguas, preços em 4 moedas",
+    "Annonces d’exemple · Biens à partir de 150 M FCFA (≈ 230 000 €). Les prix convertis dans une autre devise sont indicatifs.": "Anúncios de exemplo · Imóveis a partir de 150 M FCFA (≈ 230 000 €). Os preços convertidos noutra moeda são indicativos.",
+    "Annonces d’exemple · Véhicules à partir de 50 M FCFA (≈ 76 000 €). Les prix convertis dans une autre devise sont indicatifs.": "Anúncios de exemplo · Veículos a partir de 50 M FCFA (≈ 76 000 €). Os preços convertidos noutra moeda são indicativos.",
+    "Au moins 5 photos et jusqu’à 20 (JPEG, PNG ou WebP, 1200 × 800 pixels minimum). La première est la photo principale.": "Pelo menos 5 fotos e até 20 (JPEG, PNG ou WebP, mínimo 1200 × 800 píxeis). A primeira é a foto principal.",
+    "Je certifie être propriétaire de ce bien ou autorisé par son propriétaire à le proposer. Ophir Club peut me demander une preuve de propriété.": "Certifico que sou o proprietário deste bem ou que estou autorizado pelo proprietário a propô-lo. A Ophir Club pode pedir-me uma prova de propriedade.",
+    "Photo trop petite : 1200 × 800 pixels minimum.": "Foto demasiado pequena: mínimo 1200 × 800 píxeis.",
+    "Ajoutez au moins 5 photos.": "Adicione pelo menos 5 fotos.",
+    "Cochez l’attestation de propriété pour publier.": "Assinale a declaração de propriedade para publicar.",
     "Dès 150 000 FCFA": "A partir de 150 000 FCFA",
     "Code postal (facultatif)": "Código postal (opcional)",
     "Nom sur la carte": "Nome no cartão",
@@ -2216,6 +2240,14 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Conta criada. Abra o e-mail de confirmação que acabámos de lhe enviar para a ativar."
   };
   const DE = {
+    "Site en 6 langues, prix affichés en 4 devises": "Website in 6 Sprachen, Preise in 4 Währungen",
+    "Annonces d’exemple · Biens à partir de 150 M FCFA (≈ 230 000 €). Les prix convertis dans une autre devise sont indicatifs.": "Beispielanzeigen · Immobilien ab 150 Mio. FCFA (≈ 230.000 €). In andere Währungen umgerechnete Preise sind Richtwerte.",
+    "Annonces d’exemple · Véhicules à partir de 50 M FCFA (≈ 76 000 €). Les prix convertis dans une autre devise sont indicatifs.": "Beispielanzeigen · Fahrzeuge ab 50 Mio. FCFA (≈ 76.000 €). In andere Währungen umgerechnete Preise sind Richtwerte.",
+    "Au moins 5 photos et jusqu’à 20 (JPEG, PNG ou WebP, 1200 × 800 pixels minimum). La première est la photo principale.": "Mindestens 5 und bis zu 20 Fotos (JPEG, PNG oder WebP, mindestens 1200 × 800 Pixel). Das erste ist das Hauptfoto.",
+    "Je certifie être propriétaire de ce bien ou autorisé par son propriétaire à le proposer. Ophir Club peut me demander une preuve de propriété.": "Ich bestätige, Eigentümer dieses Objekts oder vom Eigentümer zum Angebot berechtigt zu sein. Ophir Club kann einen Eigentumsnachweis verlangen.",
+    "Photo trop petite : 1200 × 800 pixels minimum.": "Foto zu klein: mindestens 1200 × 800 Pixel.",
+    "Ajoutez au moins 5 photos.": "Fügen Sie mindestens 5 Fotos hinzu.",
+    "Cochez l’attestation de propriété pour publier.": "Bestätigen Sie die Eigentumserklärung, um zu veröffentlichen.",
     "Dès 150 000 FCFA": "Ab 150.000 FCFA",
     "Code postal (facultatif)": "Postleitzahl (optional)",
     "Nom sur la carte": "Name auf der Karte",
@@ -3010,6 +3042,14 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Konto erstellt. Öffnen Sie die Bestätigungs-E-Mail, die wir Ihnen gerade gesendet haben, um es zu aktivieren."
   };
   const IT = {
+    "Site en 6 langues, prix affichés en 4 devises": "Sito in 6 lingue, prezzi in 4 valute",
+    "Annonces d’exemple · Biens à partir de 150 M FCFA (≈ 230 000 €). Les prix convertis dans une autre devise sont indicatifs.": "Annunci di esempio · Immobili da 150 M FCFA (≈ 230.000 €). I prezzi convertiti in un’altra valuta sono indicativi.",
+    "Annonces d’exemple · Véhicules à partir de 50 M FCFA (≈ 76 000 €). Les prix convertis dans une autre devise sont indicatifs.": "Annunci di esempio · Veicoli da 50 M FCFA (≈ 76.000 €). I prezzi convertiti in un’altra valuta sono indicativi.",
+    "Au moins 5 photos et jusqu’à 20 (JPEG, PNG ou WebP, 1200 × 800 pixels minimum). La première est la photo principale.": "Almeno 5 foto e fino a 20 (JPEG, PNG o WebP, minimo 1200 × 800 pixel). La prima è la foto principale.",
+    "Je certifie être propriétaire de ce bien ou autorisé par son propriétaire à le proposer. Ophir Club peut me demander une preuve de propriété.": "Certifico di essere proprietario di questo bene o autorizzato dal proprietario a proporlo. Ophir Club può chiedermi una prova di proprietà.",
+    "Photo trop petite : 1200 × 800 pixels minimum.": "Foto troppo piccola: minimo 1200 × 800 pixel.",
+    "Ajoutez au moins 5 photos.": "Aggiungi almeno 5 foto.",
+    "Cochez l’attestation de propriété pour publier.": "Spunta la dichiarazione di proprietà per pubblicare.",
     "Dès 150 000 FCFA": "Da 150.000 FCFA",
     "Code postal (facultatif)": "CAP (facoltativo)",
     "Nom sur la carte": "Nome sulla carta",

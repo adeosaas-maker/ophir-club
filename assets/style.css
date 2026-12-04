@@ -1026,3 +1026,4 @@ a.pro-row-title:hover { text-decoration: underline; text-underline-offset: 3px; 
 .cc-box .input { padding-right: 110px; }
 .cc-brand { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: .02em; }
 @media (max-width: 480px) { .card-row { grid-template-columns: 1fr; } }
+.ed-owner { margin-top: 24px; align-items: flex-start; font-size: 14px; line-height: 1.5; } .ed-owner input { margin-top: 1px; }
