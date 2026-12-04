@@ -98,20 +98,12 @@
 
   /* ---------- Menus déroulants de la barre de catégories ---------- */
   const MEGA = {
-    pro: { href: '/vendre', label: 'Pour les professionnels', groups: [
-      ['Agences et concessionnaires', [['Vendre avec nous', '/vendre'], ['Tarifs', '/vendre#tarifs'], ['Solutions publicitaires', '/solutions-publicitaires'], ['Devenir partenaire', '/contact?type=pro'], ['Annuaire des agences', '/agences']]]
-    ] },
     immobilier: { href: '/immobilier', label: 'Immobilier', groups: [
       ['Types de biens', [['Villas', '/immobilier?type=villas'], ['Appartements', '/immobilier?type=appartements'], ['Riads', '/immobilier?type=riads'], ['Penthouses', '/immobilier?type=penthouses'], ['Résidences de prestige', '/immobilier?type=residences']]]
     ] },
     automobiles: { href: '/automobiles', label: 'Automobiles', groups: [
       ['Marques', [['Mercedes-Benz', '/automobiles?marque=mercedes-benz'], ['Range Rover', '/automobiles?marque=range-rover'], ['Porsche', '/automobiles?marque=porsche'], ['BMW', '/automobiles?marque=bmw'], ['Bentley', '/automobiles?marque=bentley'], ['Lamborghini', '/automobiles?marque=lamborghini']]],
       ['Catégories', [['SUV de luxe', '/automobiles?type=suv'], ['Berlines', '/automobiles?type=berlines'], ['Sportives', '/automobiles?type=sportives'], ['Voitures de collection', '/automobiles?type=collection']]]
-    ] },
-    destinations: { href: '/#explorer', label: 'Destinations', groups: [
-      ['Afrique de l’Ouest', [['Dakar', '/immobilier?destination=dakar'], ['Abidjan', '/immobilier?destination=abidjan'], ['Lagos', '/immobilier?destination=lagos'], ['Accra', '/immobilier?destination=accra']]],
-      ['Afrique du Nord', [['Marrakech', '/immobilier?destination=marrakech'], ['Casablanca', '/immobilier?destination=casablanca'], ['Le Caire', '/immobilier?destination=le-caire'], ['Hammamet', '/immobilier?destination=hammamet']]],
-      ['Afrique de l’Est et australe', [['Le Cap', '/immobilier?destination=le-cap'], ['Nairobi', '/immobilier?destination=nairobi'], ['Zanzibar', '/immobilier?destination=zanzibar'], ['Kigali', '/immobilier?destination=kigali'], ['Île Maurice', '/immobilier?destination=maurice']]]
     ] }
   };
   function megaItem(key) {
@@ -205,7 +197,7 @@
         <a href="/" class="logo" aria-label="Ophir Club, accueil"><span aria-hidden="true">O<small>PHIR</small> C<small>LUB</small></span></a>
       </div>
       <div class="header-actions">
-        ${full ? '<a href="/vendre" class="plain hdr-hide-sm">Vendre avec nous</a>' + `<div class="hdr-hide-sm hdr-pro">${megaItem('pro')}</div>` : '<a href="/" class="plain">← Retour à l’accueil</a>'}
+        ${full ? `<a href="/vendre" class="plain hdr-hide-sm"${page === 'vendre' ? ' aria-current="page"' : ''}>Vendre avec nous</a>` : '<a href="/" class="plain">← Retour à l’accueil</a>'}
         <button type="button" class="icon-btn" data-theme-toggle aria-label="Changer de thème"><span class="ti ti-moon">${ICON.moon}</span><span class="ti ti-sun">${ICON.sun}</span></button>
         ${page === 'connexion' ? '' : `<a href="/connexion" class="btn-ghost hdr-login" data-account-link>${ICON.user}<span>Se connecter ou s’inscrire</span></a>`}
       </div>
@@ -232,26 +224,25 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     <a href="/immobilier">${DI.home}<span>Immobilier</span></a>
     <a href="/automobiles">${DI.car}<span>Automobiles</span></a>
   </nav>
-  <nav class="drawer-group" aria-labelledby="dg-pro">
-    <p class="drawer-title" id="dg-pro">Pour les professionnels</p>
-    <a href="/vendre">${DI.tag}<span>Vendre avec nous</span></a>
-    <a href="/vendre#tarifs">${DI.receipt}<span>Tarifs</span></a>
-    <a href="/solutions-publicitaires">${DI.mega}<span>Solutions publicitaires</span></a>
-  </nav>
   <nav class="drawer-group" aria-labelledby="dg-rent">
     <p class="drawer-title" id="dg-rent">Location</p>
     <a href="/location-vacances">${DI.palm}<span>Maison de luxe à louer</span></a>
     <a href="/location-vehicules">${DI.key}<span>Location véhicule</span></a>
   </nav>
+  <nav class="drawer-group" aria-labelledby="dg-pro">
+    <p class="drawer-title" id="dg-pro">Professionnels</p>
+    <a href="/vendre">${DI.tag}<span>Vendre avec nous</span></a>
+    <a href="/solutions-publicitaires">${DI.mega}<span>Solutions publicitaires</span></a>
+  </nav>
   <nav class="drawer-group" aria-labelledby="dg-disc">
     <p class="drawer-title" id="dg-disc">Découvrir</p>
-    <a href="/#newsletter">${DI.mail}<span>Newsletter hebdomadaire</span></a>
+    <a href="/agences">${DI.building}<span>Agences</span></a>
     <a href="/magazine">${DI.book}<span>Magazine</span></a>
-    <a href="/agences">${DI.building}<span>Trouver une agence</span></a>
+    <a href="/#newsletter">${DI.mail}<span>Newsletter</span></a>
     <a href="/acheter-en-toute-securite">${DI.shield}<span>Acheter en toute sécurité</span></a>
   </nav>
   <nav class="drawer-group drawer-plain" aria-label="Informations">
-    <a href="/faq">Aide et FAQ</a>
+    <a href="/faq">FAQ</a>
     <a href="/a-propos">À propos</a>
     <a href="/contact">Contact</a>
   </nav>
@@ -274,10 +265,9 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     el.outerHTML = `
 <footer class="site-footer">
   <div class="wrap cols">
-    <div class="col"><h3>OPHIR CLUB</h3><a href="/a-propos">À propos</a><a href="/faq">FAQ</a><a href="/contact">Contact</a><a href="/conditions">Conditions</a><a href="/confidentialite">Vie privée</a></div>
-    <div class="col"><h3>CATÉGORIES</h3><a href="/immobilier">Immobilier</a><a href="/automobiles">Automobiles</a></div>
-    <div class="col"><h3>CATALOGUE</h3><a href="/immobilier">Toutes les destinations</a><a href="/automobiles">Toutes les marques</a><a href="/agences">Toutes les agences</a></div>
-    <div class="col"><h3>ENTREPRISES</h3><a href="/vendre">Vendre avec nous</a><a href="/vendre#tarifs">Tarifs</a><a href="/contact?type=pro">Devenir partenaire</a><a href="/agences">Annuaire des agences</a></div>
+    <div class="col"><h3>OPHIR CLUB</h3><a href="/a-propos">À propos</a><a href="/magazine">Magazine</a><a href="/vendre">Vendre avec nous</a><a href="/solutions-publicitaires">Solutions publicitaires</a><a href="/contact">Contact</a></div>
+    <div class="col"><h3>ACHETER</h3><a href="/immobilier">Immobilier</a><a href="/automobiles">Automobiles</a><a href="/location-vacances">Maison de luxe à louer</a><a href="/location-vehicules">Location véhicule</a><a href="/agences">Agences</a></div>
+    <div class="col"><h3>AIDE</h3><a href="/faq">FAQ</a><a href="/acheter-en-toute-securite">Acheter en toute sécurité</a><a href="/conditions">Conditions d’utilisation</a><a href="/conditions-achat">Conditions d’achat</a><a href="/confidentialite">Confidentialité</a></div>
     <div class="col" id="reglages"><h3>RÉGLAGES</h3>
       <div class="field" style="font-size:12px;color:#9A9A96">Langue<div class="dd" data-dd data-pref="lang" data-name="lang" data-label="Langue" data-value="${(window.OPHIR_LANGS || {})[window.OPHIR_LANG] || 'English'}" data-options='["English","Français","Español","Português","Deutsch","Italiano"]'></div></div>
       <div class="field" style="font-size:12px;color:#9A9A96">Devise<div class="dd" data-dd id="dd-currency" data-pref="currency" data-name="currency" data-label="Devise" data-value="${CUR_LABEL[getCurrency()]}" data-options='["Franc CFA (FCFA)","Dirham (MAD)","Euro (€)","Dollar ($)"]'></div></div>
@@ -398,7 +388,7 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     /* Connecté : le bouton du compte mène à l'espace pro (la déconnexion s'y trouve) */
     document.querySelectorAll('[data-account-link], [data-drawer-account]').forEach((a) => {
       a.href = '/pro';
-      a.querySelector('span').textContent = 'Mon espace';
+      a.querySelector('span').textContent = 'Espace pro';
     });
   }
 
@@ -431,16 +421,16 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     if (nav) {
       const page = document.body.dataset.page || '';
       nav.innerHTML = [
-        ['a-propos', '/a-propos', 'Ophir Club en un coup d’œil'],
+        ['a-propos', '/a-propos', 'À propos'],
         ['vendre', '/vendre', 'Vendre avec nous'],
         ['acheter-en-toute-securite', '/acheter-en-toute-securite', 'Acheter en toute sécurité'],
         ['solutions-publicitaires', '/solutions-publicitaires', 'Solutions publicitaires'],
         ['conditions', '/conditions', 'Conditions d’utilisation'],
         ['conditions-achat', '/conditions-achat', 'Conditions d’achat'],
-        ['confidentialite', '/confidentialite', 'Politique de confidentialité'],
-        ['suppression-donnees', '/suppression-donnees', 'Demande de suppression des données'],
+        ['confidentialite', '/confidentialite', 'Confidentialité'],
+        ['suppression-donnees', '/suppression-donnees', 'Suppression des données'],
         ['faq', '/faq', 'FAQ'],
-        ['contact', '/contact', 'Contactez-nous']
+        ['contact', '/contact', 'Contact']
       ].map(([k, href, label]) => `<a href="${href}"${k === page ? ' aria-current="page"' : ''}>${label}</a>`).join('');
       const cur = nav.querySelector('[aria-current]');
       if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - 24;

@@ -18,6 +18,11 @@
   setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500);
 
   const EN = {
+    "Professionnels": "Professionals",
+    "ACHETER": "BUY",
+    "AIDE": "HELP",
+    "Newsletter": "Newsletter",
+    "Suppression des données": "Data deletion",
     "Site en 6 langues, prix affichés en 4 devises": "Site in 6 languages, prices shown in 4 currencies",
     "Annonces d’exemple · Biens à partir de 150 M FCFA (≈ 230 000 €). Les prix convertis dans une autre devise sont indicatifs.": "Sample listings · Properties from 150M FCFA (≈ €230,000). Prices converted into another currency are indicative.",
     "Annonces d’exemple · Véhicules à partir de 50 M FCFA (≈ 76 000 €). Les prix convertis dans une autre devise sont indicatifs.": "Sample listings · Vehicles from 50M FCFA (≈ €76,000). Prices converted into another currency are indicative.",
@@ -636,6 +641,11 @@
   };
 
   const ES = {
+    "Professionnels": "Profesionales",
+    "ACHETER": "COMPRAR",
+    "AIDE": "AYUDA",
+    "Newsletter": "Boletín",
+    "Suppression des données": "Eliminación de datos",
     "Site en 6 langues, prix affichés en 4 devises": "Sitio en 6 idiomas, precios en 4 divisas",
     "Annonces d’exemple · Biens à partir de 150 M FCFA (≈ 230 000 €). Les prix convertis dans une autre devise sont indicatifs.": "Anuncios de ejemplo · Propiedades desde 150 M FCFA (≈ 230.000 €). Los precios convertidos a otra divisa son orientativos.",
     "Annonces d’exemple · Véhicules à partir de 50 M FCFA (≈ 76 000 €). Les prix convertis dans une autre devise sont indicatifs.": "Anuncios de ejemplo · Vehículos desde 50 M FCFA (≈ 76.000 €). Los precios convertidos a otra divisa son orientativos.",
@@ -1438,6 +1448,11 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Cuenta creada. Abra el correo de confirmación que le acabamos de enviar para activarla."
   };
   const PT = {
+    "Professionnels": "Profissionais",
+    "ACHETER": "COMPRAR",
+    "AIDE": "AJUDA",
+    "Newsletter": "Newsletter",
+    "Suppression des données": "Eliminação de dados",
     "Site en 6 langues, prix affichés en 4 devises": "Site em 6 línguas, preços em 4 moedas",
     "Annonces d’exemple · Biens à partir de 150 M FCFA (≈ 230 000 €). Les prix convertis dans une autre devise sont indicatifs.": "Anúncios de exemplo · Imóveis a partir de 150 M FCFA (≈ 230 000 €). Os preços convertidos noutra moeda são indicativos.",
     "Annonces d’exemple · Véhicules à partir de 50 M FCFA (≈ 76 000 €). Les prix convertis dans une autre devise sont indicatifs.": "Anúncios de exemplo · Veículos a partir de 50 M FCFA (≈ 76 000 €). Os preços convertidos noutra moeda são indicativos.",
@@ -2240,6 +2255,11 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Conta criada. Abra o e-mail de confirmação que acabámos de lhe enviar para a ativar."
   };
   const DE = {
+    "Professionnels": "Profis",
+    "ACHETER": "KAUFEN",
+    "AIDE": "HILFE",
+    "Newsletter": "Newsletter",
+    "Suppression des données": "Datenlöschung",
     "Site en 6 langues, prix affichés en 4 devises": "Website in 6 Sprachen, Preise in 4 Währungen",
     "Annonces d’exemple · Biens à partir de 150 M FCFA (≈ 230 000 €). Les prix convertis dans une autre devise sont indicatifs.": "Beispielanzeigen · Immobilien ab 150 Mio. FCFA (≈ 230.000 €). In andere Währungen umgerechnete Preise sind Richtwerte.",
     "Annonces d’exemple · Véhicules à partir de 50 M FCFA (≈ 76 000 €). Les prix convertis dans une autre devise sont indicatifs.": "Beispielanzeigen · Fahrzeuge ab 50 Mio. FCFA (≈ 76.000 €). In andere Währungen umgerechnete Preise sind Richtwerte.",
@@ -3042,6 +3062,11 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Konto erstellt. Öffnen Sie die Bestätigungs-E-Mail, die wir Ihnen gerade gesendet haben, um es zu aktivieren."
   };
   const IT = {
+    "Professionnels": "Professionisti",
+    "ACHETER": "ACQUISTA",
+    "AIDE": "AIUTO",
+    "Newsletter": "Newsletter",
+    "Suppression des données": "Cancellazione dei dati",
     "Site en 6 langues, prix affichés en 4 devises": "Sito in 6 lingue, prezzi in 4 valute",
     "Annonces d’exemple · Biens à partir de 150 M FCFA (≈ 230 000 €). Les prix convertis dans une autre devise sont indicatifs.": "Annunci di esempio · Immobili da 150 M FCFA (≈ 230.000 €). I prezzi convertiti in un’altra valuta sono indicativi.",
     "Annonces d’exemple · Véhicules à partir de 50 M FCFA (≈ 76 000 €). Les prix convertis dans une autre devise sont indicatifs.": "Annunci di esempio · Veicoli da 50 M FCFA (≈ 76.000 €). I prezzi convertiti in un’altra valuta sono indicativi.",
