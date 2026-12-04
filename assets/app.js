@@ -22,6 +22,21 @@
   }
   window.ophirCurrency = getCurrency;
 
+  /* ---------- Unité de surface ---------- */
+  const UNIT_LABEL = { m2: 'Mètres carrés (m²)', ha: 'Hectares (ha)', ft2: 'Pieds carrés (ft²)', ac: 'Acres (ac)' };
+  const UNIT_DEF = { m2: [1, 'm²'], ha: [10000, 'ha'], ft2: [0.09290304, 'ft²'], ac: [4046.8564224, 'ac'] };
+  function getUnit() {
+    try { const u = localStorage.getItem('ophir-unit'); return UNIT_LABEL[u] ? u : 'm2'; } catch (e) { return 'm2'; }
+  }
+  window.ophirUnit = getUnit;
+  // Surface stockée en m², affichée dans l'unité choisie
+  window.ophirArea = function (m2) {
+    const [per, sym] = UNIT_DEF[getUnit()];
+    const v = m2 / per;
+    const digits = v >= 100 ? 0 : v >= 10 ? 1 : 2;
+    return v.toLocaleString('fr-FR', { maximumFractionDigits: digits }) + ' ' + sym;
+  };
+
   /* ---------- Supabase ---------- */
   const cfg = window.OPHIR_CONFIG || {};
   const sb = (cfg.supabaseUrl && cfg.supabaseKey && window.supabase)
@@ -77,6 +92,7 @@
     <div class="col"><h3>RÉGLAGES</h3>
       <div class="field" style="font-size:12px;color:#9A9A96">Langue<div class="dd" data-dd data-name="lang" data-label="Langue" data-options='["Français","English"]'></div></div>
       <div class="field" style="font-size:12px;color:#9A9A96">Devise<div class="dd" data-dd id="dd-currency" data-name="currency" data-label="Devise" data-value="${CUR_LABEL[getCurrency()]}" data-options='["Franc CFA (FCFA)","Dirham (MAD)","Euro (€)","Dollar ($)"]'></div></div>
+      <div class="field" style="font-size:12px;color:#9A9A96">Unité de surface<div class="dd" data-dd id="dd-unit" data-name="unit" data-label="Unité de surface" data-value="${UNIT_LABEL[getUnit()]}" data-options='["Mètres carrés (m²)","Hectares (ha)","Pieds carrés (ft²)","Acres (ac)"]'></div></div>
     </div>
   </div>
   <div class="wrap bottom">
@@ -230,6 +246,12 @@
       const code = Object.keys(CUR_LABEL).find((k) => CUR_LABEL[k] === e.detail.value) || 'XOF';
       try { localStorage.setItem('ophir-currency', code); } catch (err) { /* stockage indisponible */ }
       document.dispatchEvent(new CustomEvent('ophir:currency', { detail: { code } }));
+    });
+    const unitDd = document.getElementById('dd-unit');
+    if (unitDd) unitDd.addEventListener('dd:change', (e) => {
+      const code = Object.keys(UNIT_LABEL).find((k) => UNIT_LABEL[k] === e.detail.value) || 'm2';
+      try { localStorage.setItem('ophir-unit', code); } catch (err) { /* stockage indisponible */ }
+      document.dispatchEvent(new CustomEvent('ophir:unit', { detail: { code } }));
     });
     paintAccount();
     document.dispatchEvent(new Event('ophir:ready'));
