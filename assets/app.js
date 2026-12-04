@@ -14,6 +14,8 @@
     if (save) { try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* stockage indisponible */ } }
     document.querySelectorAll('[data-theme-toggle]').forEach((b) => {
       b.setAttribute('aria-label', t === 'light' ? 'Passer en mode sombre' : 'Passer en mode clair');
+      // Mode clair : une lune (pour passer en sombre) ; mode sombre : un soleil (pour passer en clair)
+      if (typeof ICON !== 'undefined') b.innerHTML = t === 'light' ? ICON.moon : ICON.sun;
     });
   }
 
@@ -66,6 +68,8 @@
 
   /* ---------- Icônes ---------- */
   const ICON = {
+    sun: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>',
+    moon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
     theme: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>',
     user: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
     menu: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',
@@ -123,7 +127,7 @@
     if (!drawer) return;
     const UNIT_SHORT = { m2: 'm²', ha: 'ha', ft2: 'ft²', ac: 'ac' };
     const CUR_SHORT = { XOF: 'FCFA', MAD: 'MAD', EUR: 'EUR', USD: 'USD' };
-    const prefs = () => { drawer.querySelector('[data-drawer-prefs]').textContent = `${window.OPHIR_LANG === 'en' ? 'English' : 'Français'} · ${CUR_SHORT[getCurrency()]} · ${UNIT_SHORT[getUnit()]}`; };
+    const prefs = () => { drawer.querySelector('[data-drawer-prefs]').textContent = `${(window.OPHIR_LANGS || {})[window.OPHIR_LANG] || 'Français'} · ${CUR_SHORT[getCurrency()]} · ${UNIT_SHORT[getUnit()]}`; };
     prefs();
     document.addEventListener('ophir:currency', prefs);
     document.addEventListener('ophir:unit', prefs);
@@ -253,7 +257,7 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     <h2 id="prefs-title" class="serif">Préférences</h2>
     <button type="button" class="icon-btn" data-prefs-close aria-label="Fermer">${ICON.close}</button>
   </div>
-  <div class="field">Langue<div class="dd" data-dd data-pref="lang" data-label="Langue" data-value="${window.OPHIR_LANG === 'en' ? 'English' : 'Français'}" data-options='["Français","English"]'></div></div>
+  <div class="field">Langue<div class="dd" data-dd data-pref="lang" data-label="Langue" data-value="${(window.OPHIR_LANGS || {})[window.OPHIR_LANG] || 'Français'}" data-options='["Français","English","Español","Português"]'></div></div>
   <div class="field">Devise<div class="dd" data-dd data-pref="currency" data-label="Devise" data-value="${CUR_LABEL[getCurrency()]}" data-options='["Franc CFA (FCFA)","Dirham (MAD)","Euro (€)","Dollar ($)"]'></div></div>
   <div class="field">Unité de surface<div class="dd" data-dd data-pref="unit" data-label="Unité de surface" data-value="${UNIT_LABEL[getUnit()]}" data-options='["Mètres carrés (m²)","Hectares (ha)","Pieds carrés (ft²)","Acres (ac)"]'></div></div>
   <button type="button" class="btn" data-prefs-close>Terminé</button>
@@ -269,7 +273,7 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     <div class="col"><h3>CATALOGUE</h3><a href="/immobilier">Toutes les destinations</a><a href="/automobiles">Toutes les marques</a><a href="/agences">Toutes les agences</a></div>
     <div class="col"><h3>ENTREPRISES</h3><a href="/vendre">Vendre avec nous</a><a href="/vendre#tarifs">Tarifs</a><a href="/contact?type=pro">Devenir partenaire</a><a href="/agences">Annuaire des agences</a></div>
     <div class="col" id="reglages"><h3>RÉGLAGES</h3>
-      <div class="field" style="font-size:12px;color:#9A9A96">Langue<div class="dd" data-dd data-pref="lang" data-name="lang" data-label="Langue" data-value="${window.OPHIR_LANG === 'en' ? 'English' : 'Français'}" data-options='["Français","English"]'></div></div>
+      <div class="field" style="font-size:12px;color:#9A9A96">Langue<div class="dd" data-dd data-pref="lang" data-name="lang" data-label="Langue" data-value="${(window.OPHIR_LANGS || {})[window.OPHIR_LANG] || 'Français'}" data-options='["Français","English","Español","Português"]'></div></div>
       <div class="field" style="font-size:12px;color:#9A9A96">Devise<div class="dd" data-dd id="dd-currency" data-pref="currency" data-name="currency" data-label="Devise" data-value="${CUR_LABEL[getCurrency()]}" data-options='["Franc CFA (FCFA)","Dirham (MAD)","Euro (€)","Dollar ($)"]'></div></div>
       <div class="field" style="font-size:12px;color:#9A9A96">Unité de surface<div class="dd" data-dd id="dd-unit" data-pref="unit" data-name="unit" data-label="Unité de surface" data-value="${UNIT_LABEL[getUnit()]}" data-options='["Mètres carrés (m²)","Hectares (ha)","Pieds carrés (ft²)","Acres (ac)"]'></div></div>
     </div>
@@ -461,7 +465,8 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
       document.dispatchEvent(new CustomEvent('ophir:unit', { detail: { code } }));
     }));
     prefDds('lang').forEach((d) => d.addEventListener('dd:change', (e) => {
-      const code = e.detail.value === 'English' ? 'en' : 'fr';
+      const LG = window.OPHIR_LANGS || { fr: 'Français' };
+      const code = Object.keys(LG).find((k) => LG[k] === e.detail.value) || 'fr';
       if (code === (window.OPHIR_LANG || 'fr')) return;
       try { localStorage.setItem('ophir-lang', code); } catch (err) { /* stockage indisponible */ }
       location.reload();
