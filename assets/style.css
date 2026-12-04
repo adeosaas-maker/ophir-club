@@ -996,3 +996,21 @@ a.pro-row-title:hover { text-decoration: underline; text-underline-offset: 3px; 
 /* Options et seuils : le prix juste à côté de son libellé */
 .vx-extra { grid-template-columns: repeat(auto-fit, minmax(340px, max-content)); column-gap: 96px; }
 .vx-extra .kv { grid-template-columns: max-content max-content; column-gap: 40px; }
+/* Formule dans l'espace pro */
+.pro-plan { display: grid; grid-template-columns: minmax(180px, auto) 1fr auto; align-items: center; gap: 24px 40px; margin-top: 28px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 10px; }
+.pro-plan[hidden] { display: none; }
+.pro-plan-main { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.pro-plan-main strong { font-size: 30px; font-weight: 400; line-height: 1.1; }
+.pro-plan-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px 32px; font-size: 14px; }
+.pro-plan-facts > div { display: flex; flex-direction: column; gap: 4px; }
+.pro-plan-facts .muted { font-size: 13px; }
+.btn.sm-btn { min-height: 38px; padding: 0 16px; font-size: 13px; }
+.pro-row-actions .btn.sm-btn { min-height: 34px; }
+.pill-pending { background: #f6ecd2; color: #7a5a12; }
+[data-theme="dark"] .pill-pending { background: #3a311b; color: #e8cf8e; }
+@media (max-width: 760px) { .pro-plan { grid-template-columns: 1fr; } }
+.plans-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 32px; }
+.plans-pick .boost-price small { font-size: 14px; }
+.plans-pick .boost.wanted { box-shadow: inset 0 0 0 1px var(--text); border-color: var(--text); }
+.boost-left { margin: -6px 0 0; font-size: 13px; }
+.vx-sub { margin: -4px 0 4px; font-size: 14px; max-width: 420px; }

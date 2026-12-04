@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formules — Ophir Club</title>
+<meta name="robots" content="noindex">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=64">
+</head>
+<body data-page="pro-formule">
+<div id="site-header" data-nav="full"></div>
+
+<main class="wrap pro" style="padding-top:40px;padding-bottom:72px">
+  <a href="/pro" class="pro-back">← Espace pro</a>
+  <h1 class="h1-sm serif" style="margin-top:12px">Formules</h1>
+  <p class="lead" style="margin-top:12px;max-width:680px">Les agences et concessionnaires publient plusieurs annonces avec un abonnement mensuel, mises en avant comprises. Sans formule, chaque annonce se paie à l’unité.</p>
+  <p class="pro-flash" id="pf-current" hidden></p>
+
+  <div class="plans-pick" id="plans-pick"></div>
+  <p class="muted" style="font-size:13px;margin-top:20px">Prix en FCFA, toutes taxes comprises, pour 30 jours. Une mise en avant incluse dure 7 jours ; le compteur repart à chaque mois de formule. Sans commission sur vos ventes.</p>
+  <p class="form-msg" id="pf-msg" role="status" hidden></p>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/i18n.js?v=64"></script>
+<script src="/assets/config.js?v=64"></script>
+<script src="/assets/listings.js?v=64"></script>
+<script src="/assets/pro.js?v=64"></script>
+<script src="/assets/app.js?v=64"></script>
+<script>
+document.addEventListener('ophir:ready', async () => {
+  const L = window.ophirListings;
+  const user = await ophirRequireUser();
+  if (!user) return;
+  const plan = await ophirMyPlan();
+  const want = new URLSearchParams(location.search).get('formule');
+  if (plan.plan) {
+    const c = document.getElementById('pf-current');
+    c.textContent = `Formule actuelle : ${OPHIR_PLANS[plan.plan].name}, jusqu’au ${ophirDate(plan.until)}.`;
+    c.hidden = false;
+  }
+  const CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const li = (t) => `<li>${CHECK}<span>${t}</span></li>`;
+  const cards = [
+    `<article class="boost">
+      <h2>Particulier</h2>
+      <p class="muted">Une annonce à l’unité, idéale pour vendre un bien ou un véhicule.</p>
+      <ul>${li('Une annonce en ligne pendant 3 mois')}${li('Photos, description et demandes')}${li('Mises en avant en option')}</ul>
+      <p class="boost-price"><span data-amount="${OPHIR_LISTING_PRICE}" data-cur="XOF"></span> <small class="muted">/ annonce</small></p>
+      <a href="/pro/annonce" class="btn-ghost">Déposer une annonce</a>
+    </article>`,
+    ...Object.entries(OPHIR_PLANS).map(([k, P]) => `
+    <article class="boost${k === 'prestige' ? ' featured' : ''}${k === want ? ' wanted' : ''}" data-plan="${k}">
+      ${k === 'prestige' ? '<span class="boost-tag">Le plus choisi</span>' : ''}
+      <h2>${P.name}</h2>
+      <p class="muted">${k === 'essentiel' ? 'Pour démarrer avec plusieurs annonces.' : k === 'prestige' ? 'Pour les agences actives, avec de la visibilité chaque mois.' : 'Pour les grandes agences et concessionnaires.'}</p>
+      <ul>
+        ${li(P.limit ? `Jusqu’à ${P.limit} annonces en ligne` : 'Annonces illimitées')}
+        ${P.top ? li(`${P.top} mises en avant « En tête » par mois`) : ''}
+        ${P.une ? li(`${P.une} mise en avant « À la une » par mois`) : ''}
+        ${k !== 'essentiel' ? li('Page agence dans l’annuaire') : ''}
+        ${li('Mises en avant supplémentaires en option')}
+      </ul>
+      <p class="boost-price"><span data-amount="${P.price}" data-cur="XOF"></span> <small class="muted">/ mois</small></p>
+      <button type="button" class="btn${k === 'prestige' ? '' : '-ghost'}" data-buy="${k}">${plan.plan === k ? 'Renouveler' : 'Choisir'}</button>
+    </article>`)
+  ];
+  const box = document.getElementById('plans-pick');
+  box.innerHTML = cards.join('');
+  const paint = () => L.paint(box);
+  paint();
+  document.addEventListener('ophir:currency', paint);
+  box.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-buy]');
+    if (!b) return;
+    b.disabled = true;
+    const k = b.dataset.buy;
+    const { data, error } = await ophirDb.from('orders').insert({ product: k, days: 30, amount: OPHIR_PLANS[k].price }).select('id').single();
+    if (error) { b.disabled = false; return ophirForm(document.createElement('form'), document.getElementById('pf-msg'), 'Une erreur est survenue. Réessayez dans un instant.', true); }
+    location.href = '/paiement?commande=' + data.id;
+  });
+});
+</script>
+</body>
+</html>

@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=63">
+<link rel="stylesheet" href="/assets/style.css?v=64">
 </head>
 <body data-page="pro">
 <div id="site-header" data-nav="full"></div>
@@ -26,6 +26,8 @@
   </div>
 
   <p class="pro-flash" id="pro-flash" role="status" hidden></p>
+
+  <div class="pro-plan" id="pro-plan" hidden></div>
 
   <div class="pro-stats">
     <div><span class="n" id="st-live">–</span><span>Annonces en ligne</span></div>
@@ -69,11 +71,11 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=63"></script>
-<script src="/assets/config.js?v=63"></script>
-<script src="/assets/listings.js?v=63"></script>
-<script src="/assets/pro.js?v=63"></script>
-<script src="/assets/app.js?v=63"></script>
+<script src="/assets/i18n.js?v=64"></script>
+<script src="/assets/config.js?v=64"></script>
+<script src="/assets/listings.js?v=64"></script>
+<script src="/assets/pro.js?v=64"></script>
+<script src="/assets/app.js?v=64"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const L = window.ophirListings, esc = L.esc;
@@ -83,7 +85,7 @@ document.addEventListener('ophir:ready', async () => {
 
   /* Message après dépôt / suppression */
   const flash = new URLSearchParams(location.search).get('ok');
-  const FLASH = { publiee: 'Votre annonce est en ligne.', brouillon: 'Votre brouillon est enregistré.', modifiee: 'Vos modifications sont enregistrées.' };
+  const FLASH = { publiee: 'Votre annonce est en ligne.', brouillon: 'Votre brouillon est enregistré.', modifiee: 'Vos modifications sont enregistrées.', miseenavant: 'Votre mise en avant est active pour 7 jours.' };
   if (FLASH[flash]) { const f = document.getElementById('pro-flash'); f.textContent = FLASH[flash]; f.hidden = false; history.replaceState(null, '', location.pathname + location.hash); }
 
   /* Onglets */
@@ -99,13 +101,15 @@ document.addEventListener('ophir:ready', async () => {
   document.getElementById('pro-logout').addEventListener('click', async () => { await ophirDb.auth.signOut(); location.href = '/'; });
 
   /* Données */
-  let listings = [], messages = [], orders = [];
+  let listings = [], messages = [], orders = [], plan = null;
   async function load() {
-    const [a, b, c] = await Promise.all([
+    const [a, b, c, p] = await Promise.all([
       ophirDb.from('listings').select('*').eq('owner_id', user.id).order('created_at', { ascending: false }),
       ophirDb.from('listing_messages').select('*').order('created_at', { ascending: false }),
-      ophirDb.from('orders').select('*').order('created_at', { ascending: false })
+      ophirDb.from('orders').select('*').order('created_at', { ascending: false }),
+      ophirMyPlan()
     ]);
+    plan = p;
     listings = (a.data || []).map(L.fromRow);
     messages = b.data || [];
     orders = c.data || [];
@@ -123,7 +127,28 @@ document.addEventListener('ophir:ready', async () => {
     return out.map((t) => `<span class="pill pill-boost">${t}</span>`).join('');
   }
 
+  function paintPlan() {
+    const box = document.getElementById('pro-plan');
+    if (plan.plan) {
+      const P = OPHIR_PLANS[plan.plan];
+      const credits = [P.top ? `${plan.top_left} / ${P.top} en tête` : '', P.une ? `${plan.une_left} / ${P.une} à la une` : ''].filter(Boolean);
+      box.innerHTML = `<div class="pro-plan-main"><span class="muted">Votre formule</span><strong class="serif">${P.name}</strong><span class="muted">Jusqu’au ${ophirDate(plan.until)}</span></div>
+        <div class="pro-plan-facts">
+          <div><span class="muted">Annonces en ligne</span><span>${plan.limit ? `${plan.live} / ${plan.limit}` : `${plan.live} · illimitées`}</span></div>
+          <div><span class="muted">Mises en avant incluses ce mois-ci</span><span>${credits.length ? credits.join(' · ') : 'Aucune dans cette formule'}</span></div>
+        </div>
+        <a href="/pro/formule" class="btn-ghost sm">Changer de formule</a>`;
+    } else {
+      box.innerHTML = `<div class="pro-plan-main"><span class="muted">Votre formule</span><strong class="serif">Particulier</strong><span class="muted">Paiement à l’annonce : <span data-amount="${OPHIR_LISTING_PRICE}" data-cur="XOF"></span> pour 3 mois</span></div>
+        <div class="pro-plan-facts"><div><span class="muted">Agence ou concessionnaire ?</span><span>Les formules incluent plusieurs annonces et des mises en avant chaque mois.</span></div></div>
+        <a href="/pro/formule" class="btn sm-btn">Choisir une formule</a>`;
+    }
+    L.paint(box);
+    box.hidden = false;
+  }
+
   function paint() {
+    paintPlan();
     const live = listings.filter((l) => l.status === 'published');
     document.getElementById('st-live').textContent = live.length;
     document.getElementById('st-views').textContent = listings.reduce((s, l) => s + l.views, 0).toLocaleString(window.OPHIR_LOCALE || 'fr-FR');
@@ -140,6 +165,7 @@ document.addEventListener('ophir:ready', async () => {
             <span class="pill pill-${l.status}">${OPHIR_STATUS[l.status]}</span>
             <span class="muted pro-kind">${OPHIR_KIND_LABEL[l.kind]}</span>
             ${boostPills(l)}
+            ${!plan.plan && l.paidUntil && L.active(l.paidUntil) ? `<span class="muted pro-kind">Publiée jusqu’au ${ophirDate(l.paidUntil)}</span>` : ''}
           </div>
           <a class="pro-row-title" href="/annonce?id=${encodeURIComponent(l.id)}">${esc(l.title)} · ${esc(l.place)}</a>
           <span class="pro-row-meta"><span data-amount="${l.amount}" data-cur="${l.cur}"></span>${L.PER[l.kind] ? ` <span>${L.PER[l.kind]}</span>` : ''} · <span>${l.views} vue${l.views > 1 ? 's' : ''}</span> · <span>${messages.filter((m) => m.listing_id === l.id).length} demande(s)</span></span>
@@ -147,7 +173,8 @@ document.addEventListener('ophir:ready', async () => {
         <div class="pro-row-actions">
           <a class="btn-ghost sm" href="/pro/annonce?id=${encodeURIComponent(l.id)}">Modifier</a>
           ${l.status === 'published' ? `<a class="btn-ghost sm" href="/pro/mise-en-avant?id=${encodeURIComponent(l.id)}">Mettre en avant</a>` : ''}
-          <button type="button" class="btn-ghost sm" data-act="${l.status === 'published' ? 'pause' : 'publish'}">${l.status === 'published' ? 'Mettre en pause' : 'Publier'}</button>
+          ${l.status === 'pending' ? '<button type="button" class="btn sm-btn" data-act="pay">Payer la publication</button>'
+            : `<button type="button" class="btn-ghost sm" data-act="${l.status === 'published' ? 'pause' : 'publish'}">${l.status === 'published' ? 'Mettre en pause' : 'Publier'}</button>`}
           <button type="button" class="btn-ghost sm danger" data-act="delete">Supprimer</button>
         </div>
       </article>`).join('')
@@ -169,10 +196,10 @@ document.addEventListener('ophir:ready', async () => {
       <thead><tr><th>Date</th><th>Annonce</th><th>Offre</th><th>Durée</th><th>Montant</th><th>Statut</th><th></th></tr></thead>
       <tbody>${orders.map((o) => `<tr>
         <td>${ophirDate(o.created_at)}</td>
-        <td><a class="link-u" href="/annonce?id=${encodeURIComponent(o.listing_id)}">${esc(titleOf(o.listing_id))}</a></td>
-        <td>${OPHIR_BOOSTS[o.product].name}</td>
+        <td>${o.listing_id ? `<a class="link-u" href="/annonce?id=${encodeURIComponent(o.listing_id)}">${esc(titleOf(o.listing_id))}</a>` : '—'}</td>
+        <td>${ophirProductName(o.product)}</td>
         <td>${o.days} jours</td>
-        <td><span data-amount="${o.amount}" data-cur="${o.cur}"></span></td>
+        <td>${o.included ? 'Incluse dans la formule' : `<span data-amount="${o.amount}" data-cur="${o.cur}"></span>`}</td>
         <td><span class="pill pill-${o.status === 'payée' ? 'published' : o.status === 'annulée' ? 'paused' : 'draft'}">${ST[o.status]}</span></td>
         <td>${o.status === 'en attente' ? `<a class="btn-ghost sm" href="/paiement?commande=${o.id}">Payer</a>` : ''}</td>
       </tr>`).join('')}</tbody></table></div>`
@@ -192,9 +219,18 @@ document.addEventListener('ophir:ready', async () => {
       return;
     }
     b.disabled = true;
+    const toPayment = async () => { const oid = await ophirPayListing(id); if (oid) location.href = '/paiement?commande=' + oid; else b.disabled = false; };
+    if (b.dataset.act === 'pay') return toPayment();
     const q = ophirDb.from('listings');
     const { error } = b.dataset.act === 'delete' ? await q.delete().eq('id', id)
       : await q.update({ status: b.dataset.act === 'pause' ? 'paused' : 'published', updated_at: new Date().toISOString() }).eq('id', id);
+    if (error && /PAIEMENT_REQUIS/.test(error.message || '')) return toPayment();
+    if (error && /LIMITE_FORMULE/.test(error.message || '')) {
+      const f = document.getElementById('pro-flash');
+      f.textContent = `Votre formule permet ${plan.limit} annonces en ligne. Mettez une annonce en pause ou changez de formule.`;
+      f.hidden = false; b.disabled = false; f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
     if (error) { b.disabled = false; return; }
     load();
   });

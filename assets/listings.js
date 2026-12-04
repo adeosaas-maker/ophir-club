@@ -20,7 +20,7 @@
       beds: r.beds, baths: r.baths, guests: r.guests, area: r.area, year: r.year, km: r.km, driver: r.driver,
       amen: r.amen || [], images: r.images || [], img: (r.images || [])[0] || '', badges,
       added: new Date(r.created_at).getTime(), views: r.views || 0,
-      featuredUntil: r.featured_until, topUntil: r.top_until, premiumUntil: r.premium_until,
+      paidUntil: r.paid_until, featuredUntil: r.featured_until, topUntil: r.top_until, premiumUntil: r.premium_until,
       featured: active(r.featured_until) || premium, top: active(r.top_until) || premium, premium
     };
   }

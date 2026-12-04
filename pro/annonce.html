@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=63">
+<link rel="stylesheet" href="/assets/style.css?v=64">
 </head>
 <body data-page="pro-annonce">
 <div id="site-header" data-nav="full"></div>
@@ -17,6 +17,7 @@
   <a href="/pro" class="pro-back">← Espace pro</a>
   <h1 class="h1-sm serif" id="ed-title" style="margin-top:12px">Déposer une annonce</h1>
 
+  <p class="pro-flash" id="ed-plan" hidden></p>
   <form class="ed" id="ed-form" novalidate>
     <!-- 1. Catégorie -->
     <section class="ed-sec">
@@ -102,11 +103,11 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=63"></script>
-<script src="/assets/config.js?v=63"></script>
-<script src="/assets/listings.js?v=63"></script>
-<script src="/assets/pro.js?v=63"></script>
-<script src="/assets/app.js?v=63"></script>
+<script src="/assets/i18n.js?v=64"></script>
+<script src="/assets/config.js?v=64"></script>
+<script src="/assets/listings.js?v=64"></script>
+<script src="/assets/pro.js?v=64"></script>
+<script src="/assets/app.js?v=64"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const L = window.ophirListings, esc = L.esc;
@@ -114,7 +115,16 @@ document.addEventListener('ophir:ready', async () => {
   if (!user) return;
   const form = document.getElementById('ed-form');
   const msg = document.getElementById('ed-msg');
+  /* Rappel de la formule */
+  ophirMyPlan().then((p) => {
+    const box = document.getElementById('ed-plan');
+    if (p.plan) box.innerHTML = `<span>Formule ${OPHIR_PLANS[p.plan].name}</span> · <span>${p.limit ? `${p.live} / ${p.limit} annonces en ligne` : 'Annonces illimitées'}</span>`;
+    else box.innerHTML = `<span>Sans formule, chaque annonce est publiée pour 3 mois au prix de</span> <span data-amount="${OPHIR_LISTING_PRICE}" data-cur="XOF"></span>. <a href="/pro/formule" class="link-u">Voir les formules</a>`;
+    window.ophirListings.paint(box);
+    box.hidden = false;
+  });
   const editId = new URLSearchParams(location.search).get('id');
+  let editStatus = null;
 
   const TYPES = {
     immobilier: ['Villas', 'Appartements', 'Riads', 'Penthouses', 'Résidences de prestige'],
@@ -230,6 +240,7 @@ document.addEventListener('ophir:ready', async () => {
     document.title = 'Modifier l’annonce — Ophir Club';
     const { data } = await ophirDb.from('listings').select('*').eq('id', editId).eq('owner_id', user.id).maybeSingle();
     if (!data) { form.innerHTML = '<p class="lead">Cette annonce est introuvable. <a href="/pro" class="link-u">Retour à l’espace pro</a></p>'; return; }
+    editStatus = data.status;
     setKind(data.kind, data.type);
     ['title', 'brand', 'place', 'country', 'beds', 'baths', 'area', 'guests', 'year', 'km', 'description'].forEach((k) => { if (data[k] != null) form[k].value = data[k]; });
     form.amount.value = Number(data.amount).toLocaleString(window.OPHIR_LOCALE || 'fr-FR');
@@ -273,13 +284,22 @@ document.addEventListener('ophir:ready', async () => {
     if (type === 'Type') row.type = TYPES[kind][0];
     if (!row.amount) row.amount = 1;
     document.querySelectorAll('.ed-foot button').forEach((b) => { b.disabled = true; });
+    /* Sans formule (particulier) : l'annonce attend le paiement de sa publication. Annonce déjà en ligne : elle le reste. */
+    const plan = await ophirMyPlan();
+    const wasLive = editStatus === 'published';
+    if (status === 'published' && !plan.plan && !wasLive) row.status = 'pending';
     const q = ophirDb.from('listings');
     const { data, error } = editId
       ? await q.update({ ...row, updated_at: new Date().toISOString() }).eq('id', editId).select('id').single()
       : await q.insert({ ...row, owner_id: user.id }).select('id').single();
     document.querySelectorAll('.ed-foot button').forEach((b) => { b.disabled = false; });
+    if (error && /LIMITE_FORMULE/.test(error.message || '')) return fail(`Votre formule permet ${plan.limit} annonces en ligne. Mettez une annonce en pause ou changez de formule.`);
+    if (error && /PAIEMENT_REQUIS/.test(error.message || '')) return fail('La publication de cette annonce doit d’abord être payée.');
     if (error) return fail('Une erreur est survenue. Réessayez dans un instant.');
-    if (status === 'draft') location.href = '/pro?ok=brouillon';
+    if (row.status === 'pending') {
+      const oid = await ophirPayListing(data.id);
+      location.href = oid ? '/paiement?commande=' + oid : '/pro';
+    } else if (status === 'draft') location.href = '/pro?ok=brouillon';
     else if (editId) location.href = '/pro?ok=modifiee';
     else location.href = '/pro/mise-en-avant?id=' + encodeURIComponent(data.id) + '&nouvelle=1';
   }
