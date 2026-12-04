@@ -256,7 +256,7 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     <h2 id="prefs-title" class="serif">Préférences</h2>
     <button type="button" class="icon-btn" data-prefs-close aria-label="Fermer">${ICON.close}</button>
   </div>
-  <div class="field">Langue<div class="dd" data-dd data-pref="lang" data-label="Langue" data-value="${(window.OPHIR_LANGS || {})[window.OPHIR_LANG] || 'Français'}" data-options='["Français","English","Español","Português"]'></div></div>
+  <div class="field">Langue<div class="dd" data-dd data-pref="lang" data-label="Langue" data-value="${(window.OPHIR_LANGS || {})[window.OPHIR_LANG] || 'Français'}" data-options='["Français","English","Español","Português","Deutsch","Italiano"]'></div></div>
   <div class="field">Devise<div class="dd" data-dd data-pref="currency" data-label="Devise" data-value="${CUR_LABEL[getCurrency()]}" data-options='["Franc CFA (FCFA)","Dirham (MAD)","Euro (€)","Dollar ($)"]'></div></div>
   <div class="field">Unité de surface<div class="dd" data-dd data-pref="unit" data-label="Unité de surface" data-value="${UNIT_LABEL[getUnit()]}" data-options='["Mètres carrés (m²)","Hectares (ha)","Pieds carrés (ft²)","Acres (ac)"]'></div></div>
   <button type="button" class="btn" data-prefs-close>Terminé</button>
@@ -272,7 +272,7 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     <div class="col"><h3>CATALOGUE</h3><a href="/immobilier">Toutes les destinations</a><a href="/automobiles">Toutes les marques</a><a href="/agences">Toutes les agences</a></div>
     <div class="col"><h3>ENTREPRISES</h3><a href="/vendre">Vendre avec nous</a><a href="/vendre#tarifs">Tarifs</a><a href="/contact?type=pro">Devenir partenaire</a><a href="/agences">Annuaire des agences</a></div>
     <div class="col" id="reglages"><h3>RÉGLAGES</h3>
-      <div class="field" style="font-size:12px;color:#9A9A96">Langue<div class="dd" data-dd data-pref="lang" data-name="lang" data-label="Langue" data-value="${(window.OPHIR_LANGS || {})[window.OPHIR_LANG] || 'Français'}" data-options='["Français","English","Español","Português"]'></div></div>
+      <div class="field" style="font-size:12px;color:#9A9A96">Langue<div class="dd" data-dd data-pref="lang" data-name="lang" data-label="Langue" data-value="${(window.OPHIR_LANGS || {})[window.OPHIR_LANG] || 'Français'}" data-options='["Français","English","Español","Português","Deutsch","Italiano"]'></div></div>
       <div class="field" style="font-size:12px;color:#9A9A96">Devise<div class="dd" data-dd id="dd-currency" data-pref="currency" data-name="currency" data-label="Devise" data-value="${CUR_LABEL[getCurrency()]}" data-options='["Franc CFA (FCFA)","Dirham (MAD)","Euro (€)","Dollar ($)"]'></div></div>
       <div class="field" style="font-size:12px;color:#9A9A96">Unité de surface<div class="dd" data-dd id="dd-unit" data-pref="unit" data-name="unit" data-label="Unité de surface" data-value="${UNIT_LABEL[getUnit()]}" data-options='["Mètres carrés (m²)","Hectares (ha)","Pieds carrés (ft²)","Acres (ac)"]'></div></div>
     </div>
