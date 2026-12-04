@@ -10,7 +10,7 @@
   /* Filtres disponibles : [nom du paramètre, id du menu, libellé « tous », fonction qui lit la valeur d'une annonce] */
   const TYPE_SLUGS = { residences: 'Résidences de prestige', suv: 'SUV de luxe', collection: 'Voitures de collection' };
   const FILTERS = (HOME
-    ? [['type', 'dd-type', 'Tous les types', (l) => l.type], ['voyageurs', 'dd-guests', 'Tous les voyageurs', null]]
+    ? [['type', 'dd-type', 'Tous les types', (l) => l.type], ['chambres', 'dd-beds', 'Toutes les chambres', null], ['voyageurs', 'dd-guests', 'Tous les voyageurs', null]]
     : [['marque', 'dd-marque', 'Toutes les marques', (l) => l.brand],
        ['type', 'dd-type', 'Toutes les catégories', (l) => l.type]])
     .filter(([, id]) => document.getElementById(id));
@@ -35,6 +35,7 @@
   let q = (qs.get('q') || '').trim();
   let pmin = Number(qs.get('min')) || null;   // en FCFA
   let pmax = Number(qs.get('max')) || null;
+  let amen = (qs.get('commodites') || '').split(',').filter(Boolean); // commodités choisies (en slug)
 
   const toXof = (l) => l.amount * ((((window.OPHIR_CONFIG || {}).rates || {})[l.cur]) || 1);
   const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -45,7 +46,7 @@
 
   function card(l) {
     const detail = KIND === 'location-vacances'
-      ? `<span class="title">${l.beds} chambres · ${l.guests} voyageurs</span>`
+      ? `<span class="title">${l.beds} chambres · ${l.guests} voyageurs</span>${(l.amen || []).length ? `<span class="title amen-line">${l.amen.slice(0, 3).map((a) => `<span>${a}</span>`).join(' · ')}${l.amen.length > 3 ? ` · <span>+${l.amen.length - 3}</span>` : ''}</span>` : ''}`
       : KIND === 'immobilier'
       ? `<span class="title" data-area="${l.area}" data-beds="${l.beds}"></span>`
       : KIND === 'location-vehicules'
@@ -88,6 +89,7 @@
     if (q) { const nq = norm(q); list = list.filter((l) => norm(`${l.title} ${l.place} ${l.country} ${l.brand || ''} ${l.type}`).includes(nq)); }
     if (pmin) list = list.filter((l) => toXof(l) >= pmin);
     if (pmax) list = list.filter((l) => toXof(l) <= pmax);
+    if (amen.length) list = list.filter((l) => amen.every((a) => (l.amen || []).some((x) => slug(x) === a)));
     const sort = (sortDd && sortDd.dataset.value) || SORTS[0];
     list.sort(sort === 'Prix croissant' ? (a, b) => toXof(a) - toXof(b)
       : sort === 'Prix décroissant' ? (a, b) => toXof(b) - toXof(a)
@@ -114,6 +116,15 @@
       const f = (v) => ophirPrice(v, 'XOF').text;
       chips.push(['prix', pmin && pmax ? `${f(pmin)} – ${f(pmax)}` : pmin ? `Dès ${f(pmin)}` : `Jusqu’à ${f(pmax)}`]);
     }
+    const AMEN_LABEL = {};
+    document.querySelectorAll('[data-amen]').forEach((b) => { AMEN_LABEL[slug(b.dataset.amen)] = b.dataset.amen; b.setAttribute('aria-pressed', amen.includes(slug(b.dataset.amen))); });
+    amen.forEach((a) => chips.push(['amen:' + a, AMEN_LABEL[a] || a]));
+    const fbtn = document.querySelector('[data-filters-open] .filters-count');
+    if (fbtn) {
+      const gv = ddOf('dd-guests') && ddOf('dd-guests').dataset.value;
+      const n = amen.length + (gv && gv !== 'Tous les voyageurs' ? 1 : 0);
+      fbtn.textContent = n; fbtn.hidden = !n;
+    }
     const chipBox = document.getElementById('cat-chips');
     chipBox.innerHTML = chips.map(([k, label]) => `<button type="button" class="chip" data-chip="${k}">${label}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr-only">Retirer ce filtre</span></button>`).join('');
     chipBox.hidden = !chips.length;
@@ -125,6 +136,7 @@
     if (q) p.set('q', q);
     if (pmin) p.set('min', pmin);
     if (pmax) p.set('max', pmax);
+    if (amen.length) p.set('commodites', amen.join(','));
     if (sort !== SORTS[0]) p.set('tri', slug(sort));
     history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
   }
@@ -152,15 +164,37 @@
       if (c.dataset.chip === 'destination') dest = '';
       if (c.dataset.chip === 'q') q = '';
       if (c.dataset.chip === 'prix') { pmin = null; pmax = null; }
+      if (c.dataset.chip.startsWith('amen:')) amen = amen.filter((a) => a !== c.dataset.chip.slice(5));
       syncBar();
       render();
     });
     document.getElementById('cat-reset').addEventListener('click', () => {
       FILTERS.forEach(([, id, all]) => ddOf(id).ophirSetOptions(optionsOf(id), all));
-      dest = ''; q = ''; pmin = null; pmax = null;
+      dest = ''; q = ''; pmin = null; pmax = null; amen = [];
       syncBar();
       render();
     });
+    /* Fenêtre « Filtres » (voyageurs, commodités) */
+    const fm = document.getElementById('filters-modal');
+    if (fm) {
+      const veil = document.querySelector('[data-filters-close].prefs-veil');
+      const setF = (on) => { fm.hidden = !on; veil.hidden = !on; document.documentElement.classList.toggle('no-scroll', on); if (on) fm.querySelector('.dd-trigger').focus(); };
+      document.querySelector('[data-filters-open]').addEventListener('click', () => setF(true));
+      document.querySelectorAll('[data-filters-close]').forEach((b) => b.addEventListener('click', () => setF(false)));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !fm.hidden && !fm.querySelector('.dd.open')) setF(false); });
+      document.getElementById('amen-grid').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-amen]');
+        if (!b) return;
+        const a = slug(b.dataset.amen);
+        amen = amen.includes(a) ? amen.filter((x) => x !== a) : [...amen, a];
+        render();
+      });
+      document.getElementById('filters-clear').addEventListener('click', () => {
+        amen = [];
+        const g = ddOf('dd-guests'); g.ophirSetOptions(optionsOf('dd-guests'), 'Tous les voyageurs');
+        render();
+      });
+    }
     document.getElementById('cat-list').addEventListener('click', (e) => {
       const b = e.target.closest('.fav');
       if (!b) return;

@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=55">
+<link rel="stylesheet" href="/assets/style.css?v=56">
 </head>
 <body data-page="location-vacances" data-catalog="location-vacances">
 <div id="site-header" data-nav="full"></div>
@@ -20,7 +20,7 @@
   <form class="searchbar" role="search" action="/location-vacances" id="search-form">
     <label class="sb-loc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="sr-only">Lieu</span><input type="text" name="q" placeholder="Ville, quartier, pays"></label>
     <div class="sb-field"><div class="dd" data-dd id="dd-type" data-name="type" data-label="Type de bien" data-options='["Tous les types", "Villas", "Appartements", "Riads", "Penthouses", "Résidences de prestige"]'></div></div>
-    <div class="sb-field"><div class="dd" data-dd id="dd-guests" data-name="guests" data-label="Voyageurs" data-options='["Tous les voyageurs","2 voyageurs et +","4 voyageurs et +","6 voyageurs et +","8 voyageurs et +","10 voyageurs et +"]'></div></div>
+    <div class="sb-field"><div class="dd" data-dd id="dd-beds" data-name="beds" data-label="Chambres" data-options='["Toutes les chambres","1 chambre et +","2 chambres et +","3 chambres et +","4 chambres et +","5 chambres et +","6 chambres et +"]'></div></div>
     <div class="sb-field sb-price" id="sb-price">
       <button type="button" class="sb-btn" id="price-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="price-panel"><span id="price-label">Tout prix</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <button type="button" class="sb-clear" id="price-clear" aria-label="Effacer le prix" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -43,6 +43,7 @@
 
 <section class="wrap" style="padding-bottom:64px">
   <div class="cat-bar">
+    <button type="button" class="btn-ghost filters-btn" data-filters-open aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Filtres</span><span class="filters-count" hidden></span></button>
     <span id="cat-count" aria-live="polite"></span>
     <div id="cat-chips" class="chips" hidden></div>
   </div>
@@ -56,14 +57,31 @@
 </section>
 </main>
 
+<div class="prefs-veil" data-filters-close hidden></div>
+<div class="prefs filters-modal" id="filters-modal" role="dialog" aria-modal="true" aria-labelledby="filters-title" hidden>
+  <div class="prefs-head">
+    <h2 id="filters-title" class="serif">Filtres</h2>
+    <button type="button" class="icon-btn" data-filters-close aria-label="Fermer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="field">Voyageurs<div class="dd" data-dd id="dd-guests" data-name="guests" data-label="Voyageurs" data-options='["Tous les voyageurs","2 voyageurs et +","4 voyageurs et +","6 voyageurs et +","8 voyageurs et +","10 voyageurs et +"]'></div></div>
+  <div class="field"><span>Commodités</span>
+    <div class="amen-grid" id="amen-grid"><button type="button" class="amen" aria-pressed="false" data-amen="Piscine">Piscine</button><button type="button" class="amen" aria-pressed="false" data-amen="Vue mer">Vue mer</button><button type="button" class="amen" aria-pressed="false" data-amen="Accès plage">Accès plage</button><button type="button" class="amen" aria-pressed="false" data-amen="Climatisation">Climatisation</button><button type="button" class="amen" aria-pressed="false" data-amen="Wi-Fi">Wi-Fi</button><button type="button" class="amen" aria-pressed="false" data-amen="Personnel de maison">Personnel de maison</button><button type="button" class="amen" aria-pressed="false" data-amen="Chef privé">Chef privé</button><button type="button" class="amen" aria-pressed="false" data-amen="Jardin">Jardin</button><button type="button" class="amen" aria-pressed="false" data-amen="Parking">Parking</button><button type="button" class="amen" aria-pressed="false" data-amen="Salle de sport">Salle de sport</button><button type="button" class="amen" aria-pressed="false" data-amen="Sécurité 24h/24">Sécurité 24h/24</button><button type="button" class="amen" aria-pressed="false" data-amen="Jacuzzi">Jacuzzi</button></div>
+  </div>
+  <div class="filters-actions">
+    <button type="button" class="link-u filters-clear" id="filters-clear">Effacer les filtres</button>
+    <button type="button" class="btn" data-filters-close>Terminé</button>
+  </div>
+</div>
+
+
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=55"></script>
-<script src="/assets/config.js?v=55"></script>
-<script src="/assets/catalog.js?v=55"></script>
-<script src="/assets/searchbar.js?v=55"></script>
-<script src="/assets/catalog-page.js?v=55"></script>
-<script src="/assets/app.js?v=55"></script>
+<script src="/assets/i18n.js?v=56"></script>
+<script src="/assets/config.js?v=56"></script>
+<script src="/assets/catalog.js?v=56"></script>
+<script src="/assets/searchbar.js?v=56"></script>
+<script src="/assets/catalog-page.js?v=56"></script>
+<script src="/assets/app.js?v=56"></script>
 </body>
 </html>

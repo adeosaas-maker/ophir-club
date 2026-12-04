@@ -18,6 +18,21 @@
   setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500);
 
   const EN = {
+    "Filtres": "Filters",
+    "Commodités": "Amenities",
+    "Chambres": "Bedrooms",
+    "Toutes les chambres": "Any bedrooms",
+    "Piscine": "Pool",
+    "Vue mer": "Sea view",
+    "Accès plage": "Beach access",
+    "Climatisation": "Air conditioning",
+    "Personnel de maison": "Housekeeping staff",
+    "Chef privé": "Private chef",
+    "Jardin": "Garden",
+    "Parking": "Parking",
+    "Salle de sport": "Gym",
+    "Sécurité 24h/24": "24/7 security",
+    "Jacuzzi": "Hot tub",
     "Maison de luxe à louer": "Luxury homes for rent",
     "Maison de luxe à louer — Ophir Club": "Luxury homes for rent — Ophir Club",
     "Voyageurs": "Guests",
@@ -224,6 +239,21 @@
   };
 
   const ES = {
+    "Filtres": "Filtros",
+    "Commodités": "Comodidades",
+    "Chambres": "Dormitorios",
+    "Toutes les chambres": "Cualquier número de dormitorios",
+    "Piscine": "Piscina",
+    "Vue mer": "Vistas al mar",
+    "Accès plage": "Acceso a la playa",
+    "Climatisation": "Aire acondicionado",
+    "Personnel de maison": "Personal de servicio",
+    "Chef privé": "Chef privado",
+    "Jardin": "Jardín",
+    "Parking": "Aparcamiento",
+    "Salle de sport": "Gimnasio",
+    "Sécurité 24h/24": "Seguridad 24 h",
+    "Jacuzzi": "Jacuzzi",
     "Maison de luxe à louer": "Casas de lujo en alquiler",
     "Maison de luxe à louer — Ophir Club": "Casas de lujo en alquiler — Ophir Club",
     "Voyageurs": "Huéspedes",
@@ -614,6 +644,21 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Cuenta creada. Abra el correo de confirmación que le acabamos de enviar para activarla."
   };
   const PT = {
+    "Filtres": "Filtros",
+    "Commodités": "Comodidades",
+    "Chambres": "Quartos",
+    "Toutes les chambres": "Qualquer número de quartos",
+    "Piscine": "Piscina",
+    "Vue mer": "Vista mar",
+    "Accès plage": "Acesso à praia",
+    "Climatisation": "Ar condicionado",
+    "Personnel de maison": "Pessoal doméstico",
+    "Chef privé": "Chef privado",
+    "Jardin": "Jardim",
+    "Parking": "Estacionamento",
+    "Salle de sport": "Ginásio",
+    "Sécurité 24h/24": "Segurança 24 h",
+    "Jacuzzi": "Jacuzzi",
     "Maison de luxe à louer": "Casas de luxo para alugar",
     "Maison de luxe à louer — Ophir Club": "Casas de luxo para alugar — Ophir Club",
     "Voyageurs": "Hóspedes",
@@ -1004,6 +1049,21 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Conta criada. Abra o e-mail de confirmação que acabámos de lhe enviar para a ativar."
   };
   const DE = {
+    "Filtres": "Filter",
+    "Commodités": "Ausstattung",
+    "Chambres": "Schlafzimmer",
+    "Toutes les chambres": "Beliebig viele Schlafzimmer",
+    "Piscine": "Pool",
+    "Vue mer": "Meerblick",
+    "Accès plage": "Strandzugang",
+    "Climatisation": "Klimaanlage",
+    "Personnel de maison": "Hauspersonal",
+    "Chef privé": "Privatkoch",
+    "Jardin": "Garten",
+    "Parking": "Parkplatz",
+    "Salle de sport": "Fitnessraum",
+    "Sécurité 24h/24": "24-Stunden-Sicherheitsdienst",
+    "Jacuzzi": "Whirlpool",
     "Maison de luxe à louer": "Luxushäuser zur Miete",
     "Maison de luxe à louer — Ophir Club": "Luxushäuser zur Miete — Ophir Club",
     "Voyageurs": "Gäste",
@@ -1394,6 +1454,21 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Konto erstellt. Öffnen Sie die Bestätigungs-E-Mail, die wir Ihnen gerade gesendet haben, um es zu aktivieren."
   };
   const IT = {
+    "Filtres": "Filtri",
+    "Commodités": "Servizi",
+    "Chambres": "Camere",
+    "Toutes les chambres": "Qualsiasi numero di camere",
+    "Piscine": "Piscina",
+    "Vue mer": "Vista mare",
+    "Accès plage": "Accesso alla spiaggia",
+    "Climatisation": "Aria condizionata",
+    "Personnel de maison": "Personale di servizio",
+    "Chef privé": "Chef privato",
+    "Jardin": "Giardino",
+    "Parking": "Parcheggio",
+    "Salle de sport": "Palestra",
+    "Sécurité 24h/24": "Sicurezza 24/24",
+    "Jacuzzi": "Idromassaggio",
     "Maison de luxe à louer": "Case di lusso in affitto",
     "Maison de luxe à louer — Ophir Club": "Case di lusso in affitto — Ophir Club",
     "Voyageurs": "Ospiti",
@@ -1800,11 +1875,11 @@
     pt: { 'Camps Bay, Le Cap': 'Camps Bay, Cidade do Cabo', 'Le Cap': 'Cidade do Cabo', 'Le Caire': 'Cairo', 'Île Maurice': 'Ilha Maurícia', 'Grand Baie, Île Maurice': 'Grand Baie, Ilha Maurícia', 'Zamalek, Le Caire': 'Zamalek, Cairo', 'Clifton, Le Cap': 'Clifton, Cidade do Cabo', 'Marrakech': 'Marraquexe', 'Tanger': 'Tânger' }
   }[lang];
   const P = {
-    en: { gplus: (n) => `${n}+ guests`, rprop: ['property to rent', 'properties to rent'], rcar: ['car to rent', 'cars to rent'], guests: 'guests', prop: ['property available', 'properties available'], car: ['car available', 'cars available'], res: ['result', 'results'], beds: 'bedrooms', indic: 'Indicative price. Seller’s price:', listings: 'listings', from: 'From', upto: 'Up to', only: 'This page is currently available in French only.' },
-    es: { gplus: (n) => `${n}+ huéspedes`, rprop: ['propiedad en alquiler', 'propiedades en alquiler'], rcar: ['coche en alquiler', 'coches en alquiler'], guests: 'huéspedes', prop: ['propiedad disponible', 'propiedades disponibles'], car: ['coche disponible', 'coches disponibles'], res: ['resultado', 'resultados'], beds: 'dormitorios', indic: 'Precio orientativo. Precio fijado por el vendedor:', listings: 'anuncios', from: 'Desde', upto: 'Hasta', only: 'Por ahora, esta página solo está disponible en francés.' },
-    de: { gplus: (n) => `ab ${n} Gästen`, rprop: ['Mietobjekt', 'Mietobjekte'], rcar: ['Mietwagen', 'Mietwagen'], guests: 'Gäste', prop: ['Immobilie verfügbar', 'Immobilien verfügbar'], car: ['Auto verfügbar', 'Autos verfügbar'], res: ['Ergebnis', 'Ergebnisse'], beds: 'Schlafzimmer', indic: 'Richtpreis. Vom Verkäufer festgelegter Preis:', listings: 'Anzeigen', from: 'Ab', upto: 'Bis', only: 'Diese Seite ist derzeit nur auf Französisch verfügbar.' },
-    it: { gplus: (n) => `${n}+ ospiti`, rprop: ['immobile in affitto', 'immobili in affitto'], rcar: ['auto a noleggio', 'auto a noleggio'], guests: 'ospiti', prop: ['immobile disponibile', 'immobili disponibili'], car: ['auto disponibile', 'auto disponibili'], res: ['risultato', 'risultati'], beds: 'camere', indic: 'Prezzo indicativo. Prezzo fissato dal venditore:', listings: 'annunci', from: 'Da', upto: 'Fino a', only: 'Per ora questa pagina è disponibile solo in francese.' },
-    pt: { gplus: (n) => `${n}+ hóspedes`, rprop: ['imóvel para alugar', 'imóveis para alugar'], rcar: ['carro para alugar', 'carros para alugar'], guests: 'hóspedes', prop: ['imóvel disponível', 'imóveis disponíveis'], car: ['carro disponível', 'carros disponíveis'], res: ['resultado', 'resultados'], beds: 'quartos', indic: 'Preço indicativo. Preço fixado pelo vendedor:', listings: 'anúncios', from: 'A partir de', upto: 'Até', only: 'Por agora, esta página só está disponível em francês.' }
+    en: { bplus: (n) => `${n}+ bedroom${n === '1' ? '' : 's'}`, gplus: (n) => `${n}+ guests`, rprop: ['property to rent', 'properties to rent'], rcar: ['car to rent', 'cars to rent'], guests: 'guests', prop: ['property available', 'properties available'], car: ['car available', 'cars available'], res: ['result', 'results'], beds: 'bedrooms', indic: 'Indicative price. Seller’s price:', listings: 'listings', from: 'From', upto: 'Up to', only: 'This page is currently available in French only.' },
+    es: { bplus: (n) => `${n}+ dormitorio${n === '1' ? '' : 's'}`, gplus: (n) => `${n}+ huéspedes`, rprop: ['propiedad en alquiler', 'propiedades en alquiler'], rcar: ['coche en alquiler', 'coches en alquiler'], guests: 'huéspedes', prop: ['propiedad disponible', 'propiedades disponibles'], car: ['coche disponible', 'coches disponibles'], res: ['resultado', 'resultados'], beds: 'dormitorios', indic: 'Precio orientativo. Precio fijado por el vendedor:', listings: 'anuncios', from: 'Desde', upto: 'Hasta', only: 'Por ahora, esta página solo está disponible en francés.' },
+    de: { bplus: (n) => `ab ${n} Schlafzimmer${n === '1' ? '' : 'n'}`, gplus: (n) => `ab ${n} Gästen`, rprop: ['Mietobjekt', 'Mietobjekte'], rcar: ['Mietwagen', 'Mietwagen'], guests: 'Gäste', prop: ['Immobilie verfügbar', 'Immobilien verfügbar'], car: ['Auto verfügbar', 'Autos verfügbar'], res: ['Ergebnis', 'Ergebnisse'], beds: 'Schlafzimmer', indic: 'Richtpreis. Vom Verkäufer festgelegter Preis:', listings: 'Anzeigen', from: 'Ab', upto: 'Bis', only: 'Diese Seite ist derzeit nur auf Französisch verfügbar.' },
+    it: { bplus: (n) => `${n}+ camer${n === '1' ? 'a' : 'e'}`, gplus: (n) => `${n}+ ospiti`, rprop: ['immobile in affitto', 'immobili in affitto'], rcar: ['auto a noleggio', 'auto a noleggio'], guests: 'ospiti', prop: ['immobile disponibile', 'immobili disponibili'], car: ['auto disponibile', 'auto disponibili'], res: ['risultato', 'risultati'], beds: 'camere', indic: 'Prezzo indicativo. Prezzo fissato dal venditore:', listings: 'annunci', from: 'Da', upto: 'Fino a', only: 'Per ora questa pagina è disponibile solo in francese.' },
+    pt: { bplus: (n) => `${n}+ quarto${n === '1' ? '' : 's'}`, gplus: (n) => `${n}+ hóspedes`, rprop: ['imóvel para alugar', 'imóveis para alugar'], rcar: ['carro para alugar', 'carros para alugar'], guests: 'hóspedes', prop: ['imóvel disponível', 'imóveis disponíveis'], car: ['carro disponível', 'carros disponíveis'], res: ['resultado', 'resultados'], beds: 'quartos', indic: 'Preço indicativo. Preço fixado pelo vendedor:', listings: 'anúncios', from: 'A partir de', upto: 'Até', only: 'Por agora, esta página só está disponível em francês.' }
   }[lang];
   const tr1 = (t) => D[t] || PLACE[t] || COUNTRY[t];
   const BN = { en: 'bn', es: ' mil M', pt: ' mil M', de: ' Mrd.', it: ' mld' }[lang];
@@ -1816,6 +1891,7 @@
     [/^(\d+) biens? à louer$/, (m, n) => plural(n, P.rprop)],
     [/^(\d+) voitures? à louer$/, (m, n) => plural(n, P.rcar)],
     [/^(\d+) voyageurs et \+$/, (m, n) => P.gplus(n)],
+    [/^(\d+) chambres? et \+$/, (m, n) => P.bplus(n)],
     [/^(\d+) chambres · (\d+) voyageurs$/, (m, n, g) => `${n} ${P.beds} · ${g} ${P.guests}`],
     [/^(\d+) voitures? disponibles?$/, (m, n) => plural(n, P.car)],
     [/^(\d+) résultats?$/, (m, n) => plural(n, P.res)],
