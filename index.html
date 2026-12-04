@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-theme')||'dark'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=7">
+<link rel="stylesheet" href="/assets/style.css?v=8">
 </head>
 <body data-page="accueil">
 <div id="site-header" data-nav="full"></div>
@@ -42,13 +42,20 @@
     <div class="sb-field"><div class="dd" data-dd data-name="category" data-label="Catégorie" data-options='["Immobilier","Automobiles"]'></div></div>
     <div class="sb-field sb-price" id="sb-price">
       <button type="button" class="sb-btn" id="price-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="price-panel"><span id="price-label">Tout prix</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button type="button" class="sb-clear" id="price-clear" aria-label="Effacer le prix" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="dd-panel price-panel" id="price-panel" role="dialog" aria-label="Fourchette de prix" hidden>
         <div class="price-head"><span class="muted" style="font-size:13px">Budget</span><output class="price-out" id="price-out" aria-live="polite"></output></div>
         <div class="range" id="price-range"><div class="track"></div><div class="fill"></div>
-          <input type="range" name="price_min" aria-label="Prix minimum">
-          <input type="range" name="price_max" aria-label="Prix maximum">
+          <input type="range" aria-label="Prix minimum">
+          <input type="range" aria-label="Prix maximum">
         </div>
-        <div class="price-actions"><button type="button" id="price-reset" class="link-u">Réinitialiser</button><button type="button" id="price-done" class="sb-mini">Valider</button></div>
+        <div class="price-inputs">
+          <div class="pi"><label for="price-min-in">Minimum</label><span class="pi-box"><input type="text" inputmode="decimal" id="price-min-in" name="price_min" placeholder="Sans minimum" autocomplete="off"><span class="pi-unit" data-unit></span><button type="button" class="pi-x" data-clear="min" aria-label="Supprimer le minimum" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
+          <span class="pi-dash" aria-hidden="true">–</span>
+          <div class="pi"><label for="price-max-in">Maximum</label><span class="pi-box"><input type="text" inputmode="decimal" id="price-max-in" name="price_max" placeholder="Sans maximum" autocomplete="off"><span class="pi-unit" data-unit></span><button type="button" class="pi-x" data-clear="max" aria-label="Supprimer le maximum" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
+        </div>
+        <p class="pi-hint muted" id="price-hint">Écrivez par exemple 250 M, 1,5 Md ou 300 000 000.</p>
+        <div class="price-actions"><button type="button" id="price-reset" class="link-u">Tout effacer</button><button type="button" id="price-done" class="sb-mini">Valider</button></div>
       </div>
     </div>
     <button type="submit" class="sb-submit">Rechercher</button>
@@ -93,8 +100,8 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/assets/config.js?v=7"></script>
-<script src="/assets/app.js?v=7"></script>
+<script src="/assets/config.js?v=8"></script>
+<script src="/assets/app.js?v=8"></script>
 <script>
 document.addEventListener('ophir:ready', () => {
   /* Carrousel */
@@ -121,7 +128,7 @@ document.addEventListener('ophir:ready', () => {
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
   start();
 
-  /* Fourchette de prix */
+  /* Fourchette de prix : curseur + saisie à la main (montants stockés en FCFA) */
   const RANGES = {
     'Immobilier': { min: 150e6, max: 5e9, step: 25e6 },
     'Automobiles': { min: 50e6, max: 1e9, step: 5e6 }
@@ -130,42 +137,97 @@ document.addEventListener('ophir:ready', () => {
   const [lo, hi] = priceBox.querySelectorAll('input');
   const fill = priceBox.querySelector('.fill');
   const out = document.getElementById('price-out');
+  const minIn = document.getElementById('price-min-in');
+  const maxIn = document.getElementById('price-max-in');
+  const hint = document.getElementById('price-hint');
+  const HINT = hint.textContent;
   let R = RANGES.Immobilier;
+  let minV = null, maxV = null; // null = sans limite
   const UNIT = { XOF: 'FCFA', MAD: 'MAD', EUR: '€', USD: '$' };
-  const conv = (v) => v / (((window.OPHIR_CONFIG || {}).rates || {})[ophirCurrency()] || 1);
+  const rate = () => (((window.OPHIR_CONFIG || {}).rates || {})[ophirCurrency()] || 1);
+  const unit = () => UNIT[ophirCurrency()] || 'FCFA';
+  const clamp = (v) => Math.min(R.max, Math.max(R.min, v));
   const fmt = (vXof) => {
-    const v = conv(vXof);
-    const [n, suf] = v >= 1e9 ? [v / 1e9, ' Md'] : v >= 1e6 ? [v / 1e6, ' M'] : [v / 1e3, ' k'];
+    const v = vXof / rate();
+    const [n, suf] = v >= 1e9 ? [v / 1e9, ' Md'] : v >= 1e6 ? [v / 1e6, ' M'] : v >= 1e3 ? [v / 1e3, ' k'] : [v, ''];
     return n.toLocaleString('fr-FR', { maximumFractionDigits: n >= 100 ? 0 : n >= 10 ? 1 : 2 }) + suf;
   };
-  const unit = () => UNIT[ophirCurrency()] || 'FCFA';
-  function paintRange(e) {
-    let a = +lo.value, b = +hi.value;
-    if (a > b - R.step) {
-      if (e && e.target === lo) lo.value = a = b - R.step; else hi.value = b = a + R.step;
-    }
-    const pa = (a - R.min) / (R.max - R.min) * 100, pb = (b - R.min) / (R.max - R.min) * 100;
-    fill.style.left = pa + '%';
-    fill.style.width = (pb - pa) + '%';
-    lo.style.zIndex = pa > 90 ? 3 : 1;
-    out.textContent = fmt(a) + ' – ' + fmt(b) + (b >= R.max ? '+' : '') + ' ' + unit();
-    const full = a <= R.min && b >= R.max;
-    document.getElementById('price-label').textContent = full ? 'Tout prix' : fmt(a) + ' – ' + fmt(b) + (b >= R.max ? '+' : '') + ' ' + unit();
-    lo.setAttribute('aria-valuetext', fmt(a) + ' ' + unit());
-    hi.setAttribute('aria-valuetext', fmt(b) + (b >= R.max ? ' ou plus' : '') + ' ' + unit());
+  function parseAmount(str) {
+    let t = str.toLowerCase().replace(/[\s\u202f\u00a0]/g, '').replace(/fcfa|cfa|xof|mad|dh|eur|€|usd|\$/g, '');
+    if (!t) return null;
+    let mult = 1;
+    if (/(md|mds|milliards?|bn|b)$/.test(t)) { mult = 1e9; t = t.replace(/(md|mds|milliards?|bn|b)$/, ''); }
+    else if (/(m|millions?)$/.test(t)) { mult = 1e6; t = t.replace(/(m|millions?)$/, ''); }
+    else if (/k$/.test(t)) { mult = 1e3; t = t.slice(0, -1); }
+    t = t.replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.');
+    const n = Number(t);
+    if (!t || !isFinite(n) || n < 0) return NaN;
+    return Math.round(n * mult * rate());
   }
+  function summary(none) {
+    const u = ' ' + unit();
+    if (minV == null && maxV == null) return none;
+    if (maxV == null) return 'Dès ' + fmt(minV) + u;
+    if (minV == null) return 'Jusqu’à ' + fmt(maxV) + u;
+    return fmt(minV) + ' – ' + fmt(maxV) + u;
+  }
+  function render() {
+    lo.value = clamp(minV ?? R.min);
+    hi.value = clamp(maxV ?? R.max);
+    const pa = (lo.value - R.min) / (R.max - R.min) * 100, pb = (hi.value - R.min) / (R.max - R.min) * 100;
+    fill.style.left = pa + '%';
+    fill.style.width = Math.max(0, pb - pa) + '%';
+    lo.style.zIndex = pa > 90 ? 3 : 1;
+    out.textContent = summary('Tous les prix');
+    document.getElementById('price-label').textContent = summary('Tout prix');
+    if (document.activeElement !== minIn) minIn.value = minV == null ? '' : fmt(minV);
+    if (document.activeElement !== maxIn) maxIn.value = maxV == null ? '' : fmt(maxV);
+    document.querySelectorAll('[data-unit]').forEach((el) => { el.textContent = unit(); });
+    document.querySelector('[data-clear=min]').hidden = minV == null;
+    document.querySelector('[data-clear=max]').hidden = maxV == null;
+    const any = minV != null || maxV != null;
+    document.getElementById('price-clear').hidden = !any;
+    document.getElementById('sb-price').classList.toggle('has-value', any);
+    lo.setAttribute('aria-valuetext', minV == null ? 'Sans minimum' : fmt(minV) + ' ' + unit());
+    hi.setAttribute('aria-valuetext', maxV == null ? 'Sans maximum' : fmt(maxV) + ' ' + unit());
+  }
+  lo.addEventListener('input', () => {
+    if (+lo.value > +hi.value - R.step) lo.value = +hi.value - R.step;
+    minV = +lo.value <= R.min ? null : +lo.value;
+    render();
+  });
+  hi.addEventListener('input', () => {
+    if (+hi.value < +lo.value + R.step) hi.value = +lo.value + R.step;
+    maxV = +hi.value >= R.max ? null : +hi.value;
+    render();
+  });
+  function commit(which) {
+    const inp = which === 'min' ? minIn : maxIn;
+    const v = parseAmount(inp.value);
+    if (Number.isNaN(v)) { hint.textContent = 'Montant non reconnu. Exemples : 250 M, 1,5 Md, 300 000 000.'; hint.classList.add('error'); return; }
+    hint.textContent = HINT; hint.classList.remove('error');
+    if (which === 'min') minV = v; else maxV = v;
+    if (minV != null && maxV != null && minV > maxV) [minV, maxV] = [maxV, minV];
+    render();
+  }
+  [['min', minIn], ['max', maxIn]].forEach(([w, inp]) => {
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } });
+    inp.addEventListener('blur', () => commit(w));
+  });
+  document.querySelectorAll('[data-clear]').forEach((x) => x.addEventListener('click', () => {
+    if (x.dataset.clear === 'min') { minV = null; minIn.value = ''; minIn.focus(); } else { maxV = null; maxIn.value = ''; maxIn.focus(); }
+    render();
+  }));
   function setupRange(cat) {
     R = RANGES[cat] || RANGES.Immobilier;
     [lo, hi].forEach((inp) => { inp.min = R.min; inp.max = R.max; inp.step = R.step; });
-    lo.value = R.min; hi.value = R.max;
-    paintRange();
+    minV = null; maxV = null;
+    render();
   }
-  lo.addEventListener('input', paintRange);
-  hi.addEventListener('input', paintRange);
   const catDd = document.querySelector('.searchbar .dd');
   catDd.addEventListener('dd:change', (e) => setupRange(e.detail.value));
   setupRange(catDd.dataset.value);
-  document.addEventListener('ophir:currency', () => paintRange());
+  document.addEventListener('ophir:currency', () => render());
 
   /* Fenêtre du prix : s'ouvre vers le bas, se ferme en touchant à côté */
   const pWrap = document.getElementById('sb-price');
@@ -175,11 +237,12 @@ document.addEventListener('ophir:ready', () => {
     pPanel.hidden = !on;
     pBtn.setAttribute('aria-expanded', on);
     pWrap.classList.toggle('open', on);
-    if (on) hi.focus();
+    if (on) minIn.focus();
   }
   pBtn.addEventListener('click', () => openPrice(pPanel.hidden));
   document.getElementById('price-done').addEventListener('click', () => { openPrice(false); pBtn.focus(); });
-  document.getElementById('price-reset').addEventListener('click', () => setupRange(catDd.dataset.value));
+  document.getElementById('price-reset').addEventListener('click', () => { minV = null; maxV = null; render(); });
+  document.getElementById('price-clear').addEventListener('click', () => { minV = null; maxV = null; render(); pBtn.focus(); });
   document.addEventListener('pointerdown', (e) => { if (!pPanel.hidden && !pWrap.contains(e.target)) openPrice(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pPanel.hidden) { openPrice(false); pBtn.focus(); } });
 
