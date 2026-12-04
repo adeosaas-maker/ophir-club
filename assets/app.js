@@ -183,10 +183,10 @@
       if (e.key === 'ArrowDown') { e.preventDefault(); (opts[i + 1] || opts[0])?.focus(); }
       if (e.key === 'ArrowUp') { e.preventDefault(); (opts[i - 1] || search || opts[opts.length - 1])?.focus(); }
     });
-    dd.ophirSetOptions = (labels) => {
+    dd.ophirSetOptions = (labels, selected) => {
       items.length = 0;
       labels.forEach((l) => items.push({ label: l }));
-      value = items[0].label;
+      value = labels.includes(selected) ? selected : items[0].label;
       paint();
     };
     paint();
@@ -238,8 +238,9 @@
       nav.innerHTML = [
         ['a-propos', '/a-propos', 'Ophir Club en un coup d’œil'],
         ['vendre', '/vendre', 'Vendre avec nous'],
-        ['tarifs', '/vendre#tarifs', 'Tarifs'],
+        ['solutions-publicitaires', '/solutions-publicitaires', 'Solutions publicitaires'],
         ['conditions', '/conditions', 'Conditions d’utilisation'],
+        ['conditions-achat', '/conditions-achat', 'Conditions d’achat'],
         ['confidentialite', '/confidentialite', 'Politique de confidentialité'],
         ['faq', '/faq', 'FAQ'],
         ['contact', '/contact', 'Contactez-nous']

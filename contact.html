@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-theme')||'dark'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=14">
+<link rel="stylesheet" href="/assets/style.css?v=15">
 </head>
 <body data-page="contact">
 <div id="site-header" data-nav="full"></div>
@@ -72,8 +72,8 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/assets/config.js?v=14"></script>
-<script src="/assets/app.js?v=14"></script>
+<script src="/assets/config.js?v=15"></script>
+<script src="/assets/app.js?v=15"></script>
 <script>
 document.addEventListener('ophir:ready', () => {
   /* Coordonnées depuis config.js */
@@ -95,7 +95,7 @@ document.addEventListener('ophir:ready', () => {
   /* Acheteur / professionnel */
   const subjects = {
     buyer: ['Je cherche un bien immobilier', 'Je cherche une voiture', 'Question sur une annonce', 'Signaler un problème', 'Autre demande'],
-    pro: ['Publier mes annonces', 'Tarifs et abonnements', 'Devenir membre fondateur', 'Partenariat ou presse', 'Autre demande']
+    pro: ['Publier mes annonces', 'Tarifs et abonnements', 'Solutions publicitaires', 'Devenir membre fondateur', 'Partenariat ou presse', 'Autre demande']
   };
   const hints = {
     buyer: 'Décrivez ce que vous recherchez : ville, budget, type de bien ou de véhicule…',
@@ -113,7 +113,9 @@ document.addEventListener('ophir:ready', () => {
     form.message.placeholder = hints[w];
   }
   document.querySelectorAll('[data-who]').forEach((b) => b.addEventListener('click', () => setWho(b.dataset.who)));
-  if (new URLSearchParams(location.search).get('type') === 'pro') setWho('pro');
+  const qs = new URLSearchParams(location.search);
+  if (qs.get('type') === 'pro') setWho('pro');
+  if (qs.get('sujet') === 'publicite') subjectDd.ophirSetOptions(subjects.pro, 'Solutions publicitaires');
 
   /* Envoi */
   form.addEventListener('submit', async (e) => {
