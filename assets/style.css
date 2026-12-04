@@ -993,3 +993,6 @@ a.pro-row-title:hover { text-decoration: underline; text-underline-offset: 3px; 
   .vx-logos { grid-template-columns: 1fr 1fr; }
   .vx-bars li { grid-template-columns: 110px 1fr 40px; }
 }
+/* Options et seuils : le prix juste à côté de son libellé */
+.vx-extra { grid-template-columns: repeat(auto-fit, minmax(340px, max-content)); column-gap: 96px; }
+.vx-extra .kv { grid-template-columns: max-content max-content; column-gap: 40px; }

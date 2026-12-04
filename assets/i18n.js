@@ -18,6 +18,8 @@
   setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500);
 
   const EN = {
+    "Votre annonce dans la newsletter hebdomadaire": "Your listing in the weekly newsletter",
+    "30 000 FCFA / envoi": "30,000 FCFA / send",
     "À la une sur l’accueil": "“Featured” on the home page",
     "1 (3 mois)": "1 (3 months)",
     "1 par mois": "1 per month",
@@ -549,6 +551,8 @@
   };
 
   const ES = {
+    "Votre annonce dans la newsletter hebdomadaire": "Su anuncio en el boletín semanal",
+    "30 000 FCFA / envoi": "30.000 FCFA / envío",
     "À la une sur l’accueil": "«Destacado» en la página de inicio",
     "1 (3 mois)": "1 (3 meses)",
     "1 par mois": "1 al mes",
@@ -1264,6 +1268,8 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Cuenta creada. Abra el correo de confirmación que le acabamos de enviar para activarla."
   };
   const PT = {
+    "Votre annonce dans la newsletter hebdomadaire": "O seu anúncio na newsletter semanal",
+    "30 000 FCFA / envoi": "30 000 FCFA / envio",
     "À la une sur l’accueil": "«Em destaque» na página inicial",
     "1 (3 mois)": "1 (3 meses)",
     "1 par mois": "1 por mês",
@@ -1979,6 +1985,8 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Conta criada. Abra o e-mail de confirmação que acabámos de lhe enviar para a ativar."
   };
   const DE = {
+    "Votre annonce dans la newsletter hebdomadaire": "Ihre Anzeige im wöchentlichen Newsletter",
+    "30 000 FCFA / envoi": "30.000 FCFA / Versand",
     "À la une sur l’accueil": "„Empfohlen“ auf der Startseite",
     "1 (3 mois)": "1 (3 Monate)",
     "1 par mois": "1 pro Monat",
@@ -2694,6 +2702,8 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Konto erstellt. Öffnen Sie die Bestätigungs-E-Mail, die wir Ihnen gerade gesendet haben, um es zu aktivieren."
   };
   const IT = {
+    "Votre annonce dans la newsletter hebdomadaire": "Il tuo annuncio nella newsletter settimanale",
+    "30 000 FCFA / envoi": "30.000 FCFA / invio",
     "À la une sur l’accueil": "«In evidenza» in homepage",
     "1 (3 mois)": "1 (3 mesi)",
     "1 par mois": "1 al mese",
