@@ -4,7 +4,8 @@
 window.ophirPriceRange = function (kind) {
   const RANGES = {
     'Immobilier': { min: 150e6, max: 5e9, step: 25e6 },
-    'Automobiles': { min: 50e6, max: 1e9, step: 5e6 }
+    'Automobiles': { min: 50e6, max: 1e9, step: 5e6 },
+    'Location': { min: 1.3e6, max: 30e6, step: 250e3 }
   };
   const priceBox = document.getElementById('price-range');
   const [lo, hi] = priceBox.querySelectorAll('input');

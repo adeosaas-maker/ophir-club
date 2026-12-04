@@ -240,7 +240,7 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
   </nav>
   <nav class="drawer-group" aria-labelledby="dg-rent">
     <p class="drawer-title" id="dg-rent">Location</p>
-    <a href="/location-vacances">${DI.palm}<span>Location vacances</span></a>
+    <a href="/location-vacances">${DI.palm}<span>Maison de luxe à louer</span></a>
     <a href="/location-vehicules">${DI.key}<span>Location véhicule</span></a>
   </nav>
   <nav class="drawer-group" aria-labelledby="dg-disc">

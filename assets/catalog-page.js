@@ -10,7 +10,7 @@
   /* Filtres disponibles : [nom du paramètre, id du menu, libellé « tous », fonction qui lit la valeur d'une annonce] */
   const TYPE_SLUGS = { residences: 'Résidences de prestige', suv: 'SUV de luxe', collection: 'Voitures de collection' };
   const FILTERS = (HOME
-    ? [['type', 'dd-type', 'Tous les types', (l) => l.type]]
+    ? [['type', 'dd-type', 'Tous les types', (l) => l.type], ['voyageurs', 'dd-guests', 'Tous les voyageurs', null]]
     : [['marque', 'dd-marque', 'Toutes les marques', (l) => l.brand],
        ['type', 'dd-type', 'Toutes les catégories', (l) => l.type]])
     .filter(([, id]) => document.getElementById(id));
@@ -81,6 +81,7 @@
     let list = ALL.filter((l) => vals.every(({ val, all, get, param }) => {
       if (!val || val === all) return true;
       if (param === 'chambres') return l.beds >= parseInt(val, 10);
+      if (param === 'voyageurs') return (l.guests || 0) >= parseInt(val, 10);
       return get(l) === val;
     }));
     if (dest) list = list.filter((l) => l.dest === dest);
@@ -119,7 +120,7 @@
 
     /* Adresse partageable */
     const p = new URLSearchParams();
-    vals.forEach(({ param, val, all }) => { if (val && val !== all) p.set(param, param === 'chambres' ? parseInt(val, 10) : slug(val)); });
+    vals.forEach(({ param, val, all }) => { if (val && val !== all) p.set(param, param === 'chambres' || param === 'voyageurs' ? parseInt(val, 10) : slug(val)); });
     if (dest) p.set('destination', dest);
     if (q) p.set('q', q);
     if (pmin) p.set('min', pmin);
@@ -131,7 +132,7 @@
   document.addEventListener('ophir:ready', () => {
     /* Barre de recherche (page Immobilier) : lieu + type + budget */
     const form = document.getElementById('search-form');
-    const price = form && window.ophirPriceRange ? ophirPriceRange(KIND === 'automobiles' ? 'Automobiles' : 'Immobilier') : null;
+    const price = form && window.ophirPriceRange ? ophirPriceRange(KIND === 'automobiles' ? 'Automobiles' : KIND === 'location-vacances' ? 'Location' : 'Immobilier') : null;
     const syncBar = () => { if (!form) return; form.q.value = q; if (price) price.set(pmin, pmax); };
     if (form) {
       syncBar();
