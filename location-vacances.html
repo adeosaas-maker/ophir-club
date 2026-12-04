@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=58">
+<link rel="stylesheet" href="/assets/style.css?v=59">
 </head>
 <body data-page="location-vacances" data-catalog="location-vacances">
 <div id="site-header" data-nav="full"></div>
@@ -57,31 +57,68 @@
 </section>
 </main>
 
-<div class="prefs-veil" data-filters-close hidden></div>
-<div class="prefs filters-modal" id="filters-modal" role="dialog" aria-modal="true" aria-labelledby="filters-title" hidden>
-  <div class="prefs-head">
-    <h2 id="filters-title" class="serif">Filtres</h2>
+<div class="prefs-veil fp-veil" data-filters-close hidden></div>
+<aside class="fpanel" id="filters-modal" role="dialog" aria-modal="true" aria-labelledby="filters-title" hidden>
+  <div class="fp-head">
+    <h2 id="filters-title">Filtres</h2>
     <button type="button" class="icon-btn" data-filters-close aria-label="Fermer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <div class="field">Voyageurs<div class="dd" data-dd id="dd-guests" data-name="guests" data-label="Voyageurs" data-options='["Voyageurs","2 voyageurs et +","4 voyageurs et +","6 voyageurs et +","8 voyageurs et +","10 voyageurs et +"]'></div></div>
-  <div class="field"><span>Commodités</span>
-    <div class="amen-grid" id="amen-grid"><button type="button" class="amen" aria-pressed="false" data-amen="Piscine">Piscine</button><button type="button" class="amen" aria-pressed="false" data-amen="Vue mer">Vue mer</button><button type="button" class="amen" aria-pressed="false" data-amen="Accès plage">Accès plage</button><button type="button" class="amen" aria-pressed="false" data-amen="Climatisation">Climatisation</button><button type="button" class="amen" aria-pressed="false" data-amen="Wi-Fi">Wi-Fi</button><button type="button" class="amen" aria-pressed="false" data-amen="Personnel de maison">Personnel de maison</button><button type="button" class="amen" aria-pressed="false" data-amen="Chef privé">Chef privé</button><button type="button" class="amen" aria-pressed="false" data-amen="Jardin">Jardin</button><button type="button" class="amen" aria-pressed="false" data-amen="Parking">Parking</button><button type="button" class="amen" aria-pressed="false" data-amen="Salle de sport">Salle de sport</button><button type="button" class="amen" aria-pressed="false" data-amen="Sécurité 24h/24">Sécurité 24h/24</button><button type="button" class="amen" aria-pressed="false" data-amen="Jacuzzi">Jacuzzi</button></div>
+  <div class="fp-body">
+    <section class="fp-sec" id="fp-selected-sec" hidden>
+      <h3>Sélectionné <span class="fp-n" id="fp-n"></span></h3>
+      <div class="fp-chips" id="fp-selected"></div>
+    </section>
+    <section class="fp-sec">
+      <h3>Type de propriété</h3>
+      <div class="fp-checks" id="fp-types" data-more="3"></div>
+    </section>
+    <section class="fp-sec">
+      <h3>Échelle des prix</h3>
+      <div class="range fp-range" id="fp-range"><div class="track"></div><div class="fill"></div>
+        <input type="range" aria-label="Prix minimum"><input type="range" aria-label="Prix maximum">
+      </div>
+      <div class="fp-pair">
+        <span class="fp-money"><span class="fp-cur" data-fp-cur></span><input type="text" inputmode="decimal" id="fp-min" placeholder="Minimum" aria-label="Prix minimum" autocomplete="off"><button type="button" class="pi-x" data-fp-clear="min" aria-label="Supprimer le minimum" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+        <span class="fp-money"><span class="fp-cur" data-fp-cur></span><input type="text" inputmode="decimal" id="fp-max" placeholder="Maximum" aria-label="Prix maximum" autocomplete="off"><button type="button" class="pi-x" data-fp-clear="max" aria-label="Supprimer le maximum" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+      </div>
+    </section>
+    <section class="fp-sec">
+      <h3>Surface habitable</h3>
+      <div class="fp-pair">
+        <div class="dd" data-dd id="dd-amin" data-label="Surface minimum" data-options='["Minimum"]'></div>
+        <div class="dd" data-dd id="dd-amax" data-label="Surface maximum" data-options='["Maximum"]'></div>
+      </div>
+    </section>
+    <section class="fp-sec">
+      <h3>Chambres</h3>
+      <div class="fp-seg" role="radiogroup" aria-label="Chambres" data-seg="beds"><button type="button" role="radio" aria-checked="true" data-v="0">Tout</button><button type="button" role="radio" aria-checked="false" data-v="1">1+</button><button type="button" role="radio" aria-checked="false" data-v="2">2+</button><button type="button" role="radio" aria-checked="false" data-v="3">3+</button><button type="button" role="radio" aria-checked="false" data-v="4">4+</button><button type="button" role="radio" aria-checked="false" data-v="5">5+</button></div>
+      <label class="fp-check"><input type="checkbox" id="fp-exact"><span>Utiliser la correspondance exacte</span></label>
+    </section>
+    <section class="fp-sec">
+      <h3>Salles de bains</h3>
+      <div class="fp-seg" role="radiogroup" aria-label="Salles de bains" data-seg="baths"><button type="button" role="radio" aria-checked="true" data-v="0">Tout</button><button type="button" role="radio" aria-checked="false" data-v="1">1+</button><button type="button" role="radio" aria-checked="false" data-v="2">2+</button><button type="button" role="radio" aria-checked="false" data-v="3">3+</button><button type="button" role="radio" aria-checked="false" data-v="4">4+</button><button type="button" role="radio" aria-checked="false" data-v="5">5+</button></div>
+    </section>
+    <section class="fp-sec">
+      <h3>Voyageurs</h3>
+      <div class="fp-seg" role="radiogroup" aria-label="Voyageurs" data-seg="guests"><button type="button" role="radio" aria-checked="true" data-v="0">Tout</button><button type="button" role="radio" aria-checked="false" data-v="2">2+</button><button type="button" role="radio" aria-checked="false" data-v="4">4+</button><button type="button" role="radio" aria-checked="false" data-v="6">6+</button><button type="button" role="radio" aria-checked="false" data-v="8">8+</button><button type="button" role="radio" aria-checked="false" data-v="10">10+</button></div>
+    </section>
+    <div id="fp-amen"></div>
   </div>
-  <div class="filters-actions">
-    <button type="button" class="link-u filters-clear" id="filters-clear">Effacer les filtres</button>
-    <button type="button" class="btn" data-filters-close>Terminé</button>
+  <div class="fp-foot">
+    <button type="button" class="fp-clear" id="filters-clear">Effacer tout</button>
+    <button type="button" class="btn fp-show" id="fp-show" data-filters-close></button>
   </div>
-</div>
+</aside>
 
 
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=58"></script>
-<script src="/assets/config.js?v=58"></script>
-<script src="/assets/catalog.js?v=58"></script>
-<script src="/assets/searchbar.js?v=58"></script>
-<script src="/assets/catalog-page.js?v=58"></script>
-<script src="/assets/app.js?v=58"></script>
+<script src="/assets/i18n.js?v=59"></script>
+<script src="/assets/config.js?v=59"></script>
+<script src="/assets/catalog.js?v=59"></script>
+<script src="/assets/searchbar.js?v=59"></script>
+<script src="/assets/catalog-page.js?v=59"></script>
+<script src="/assets/app.js?v=59"></script>
 </body>
 </html>
