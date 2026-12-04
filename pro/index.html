@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace pro — Ophir Club</title>
+<meta name="robots" content="noindex">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=61">
+</head>
+<body data-page="pro">
+<div id="site-header" data-nav="full"></div>
+
+<main class="wrap pro" style="padding-top:40px;padding-bottom:72px">
+  <div class="pro-head">
+    <div class="stack" style="gap:8px">
+      <h1 class="h1-sm serif">Espace pro</h1>
+      <p class="muted" style="margin:0" id="pro-who"></p>
+    </div>
+    <div class="pro-head-actions">
+      <a href="/pro/annonce" class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Déposer une annonce</span></a>
+      <button type="button" class="btn-ghost" id="pro-logout">Se déconnecter</button>
+    </div>
+  </div>
+
+  <p class="pro-flash" id="pro-flash" role="status" hidden></p>
+
+  <div class="pro-stats">
+    <div><span class="n" id="st-live">–</span><span>Annonces en ligne</span></div>
+    <div><span class="n" id="st-views">–</span><span>Vues</span></div>
+    <div><span class="n" id="st-msgs">–</span><span>Demandes reçues</span></div>
+    <div><span class="n" id="st-boosts">–</span><span>Mises en avant actives</span></div>
+  </div>
+
+  <div class="pro-tabs" role="tablist" aria-label="Espace pro">
+    <button type="button" role="tab" aria-selected="true" aria-controls="tab-annonces" id="t-annonces">Annonces</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="tab-demandes" id="t-demandes">Demandes</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="tab-commandes" id="t-commandes">Commandes</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="tab-profil" id="t-profil">Profil</button>
+  </div>
+
+  <section role="tabpanel" id="tab-annonces" aria-labelledby="t-annonces">
+    <div class="pro-list" id="my-listings"><p class="muted">Chargement…</p></div>
+  </section>
+
+  <section role="tabpanel" id="tab-demandes" aria-labelledby="t-demandes" hidden>
+    <div class="pro-list" id="my-messages"></div>
+  </section>
+
+  <section role="tabpanel" id="tab-commandes" aria-labelledby="t-commandes" hidden>
+    <div class="pro-list" id="my-orders"></div>
+  </section>
+
+  <section role="tabpanel" id="tab-profil" aria-labelledby="t-profil" hidden>
+    <form class="pro-form stack" id="profile-form" style="gap:18px;max-width:560px" novalidate>
+      <label class="field">E-mail<input class="input" id="pf-email" disabled></label>
+      <label class="field">Nom complet<input class="input" name="full_name" autocomplete="name" maxlength="200"></label>
+      <label class="field">Société ou agence<input class="input" name="company" autocomplete="organization" maxlength="200"></label>
+      <div class="field">Type de compte<div class="dd" data-dd id="pf-role" data-label="Type de compte" data-options='["Acheteur","Agence immobilière","Concessionnaire automobile","Vendeur particulier"]'></div></div>
+      <label class="field">Téléphone<input class="input" name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+      <button type="submit" class="btn" style="align-self:flex-start">Enregistrer</button>
+      <p class="form-msg" id="profile-msg" role="status" hidden></p>
+    </form>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/i18n.js?v=61"></script>
+<script src="/assets/config.js?v=61"></script>
+<script src="/assets/listings.js?v=61"></script>
+<script src="/assets/pro.js?v=61"></script>
+<script src="/assets/app.js?v=61"></script>
+<script>
+document.addEventListener('ophir:ready', async () => {
+  const L = window.ophirListings, esc = L.esc;
+  const user = await ophirRequireUser();
+  if (!user) return;
+  document.getElementById('pro-who').textContent = user.email;
+
+  /* Message après dépôt / suppression */
+  const flash = new URLSearchParams(location.search).get('ok');
+  const FLASH = { publiee: 'Votre annonce est en ligne.', brouillon: 'Votre brouillon est enregistré.', modifiee: 'Vos modifications sont enregistrées.' };
+  if (FLASH[flash]) { const f = document.getElementById('pro-flash'); f.textContent = FLASH[flash]; f.hidden = false; history.replaceState(null, '', location.pathname + location.hash); }
+
+  /* Onglets */
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const select = (t) => {
+    tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', on); document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    history.replaceState(null, '', '#' + t.id.slice(2));
+  };
+  tabs.forEach((t) => t.addEventListener('click', () => select(t)));
+  const fromHash = tabs.find((t) => '#' + t.id.slice(2) === location.hash);
+  if (fromHash) select(fromHash);
+
+  document.getElementById('pro-logout').addEventListener('click', async () => { await ophirDb.auth.signOut(); location.href = '/'; });
+
+  /* Données */
+  let listings = [], messages = [], orders = [];
+  async function load() {
+    const [a, b, c] = await Promise.all([
+      ophirDb.from('listings').select('*').eq('owner_id', user.id).order('created_at', { ascending: false }),
+      ophirDb.from('listing_messages').select('*').order('created_at', { ascending: false }),
+      ophirDb.from('orders').select('*').order('created_at', { ascending: false })
+    ]);
+    listings = (a.data || []).map(L.fromRow);
+    messages = b.data || [];
+    orders = c.data || [];
+    paint();
+  }
+  const titleOf = (id) => { const l = listings.find((x) => x.id === id); return l ? l.title : id; };
+
+  function boostPills(l) {
+    const out = [];
+    if (l.premium) out.push(`Premium jusqu’au ${ophirDate(l.premiumUntil)}`);
+    else {
+      if (L.active(l.featuredUntil)) out.push(`À la une jusqu’au ${ophirDate(l.featuredUntil)}`);
+      if (L.active(l.topUntil)) out.push(`En tête jusqu’au ${ophirDate(l.topUntil)}`);
+    }
+    return out.map((t) => `<span class="pill pill-boost">${t}</span>`).join('');
+  }
+
+  function paint() {
+    const live = listings.filter((l) => l.status === 'published');
+    document.getElementById('st-live').textContent = live.length;
+    document.getElementById('st-views').textContent = listings.reduce((s, l) => s + l.views, 0).toLocaleString(window.OPHIR_LOCALE || 'fr-FR');
+    document.getElementById('st-msgs').textContent = messages.length;
+    document.getElementById('st-boosts').textContent = listings.filter((l) => l.featured || l.top).length;
+
+    /* Annonces */
+    const box = document.getElementById('my-listings');
+    box.innerHTML = listings.length ? listings.map((l) => `
+      <article class="pro-row" data-id="${esc(l.id)}">
+        <a class="pro-thumb" href="/annonce?id=${encodeURIComponent(l.id)}">${l.img ? `<img src="${esc(L.img(l.img, 400))}" alt="" loading="lazy">` : '<span class="pro-noimg" aria-hidden="true"></span>'}</a>
+        <div class="pro-row-main">
+          <div class="pro-row-top">
+            <span class="pill pill-${l.status}">${OPHIR_STATUS[l.status]}</span>
+            <span class="muted pro-kind">${OPHIR_KIND_LABEL[l.kind]}</span>
+            ${boostPills(l)}
+          </div>
+          <a class="pro-row-title" href="/annonce?id=${encodeURIComponent(l.id)}">${esc(l.title)} · ${esc(l.place)}</a>
+          <span class="pro-row-meta"><span data-amount="${l.amount}" data-cur="${l.cur}"></span>${L.PER[l.kind] ? ` <span>${L.PER[l.kind]}</span>` : ''} · <span>${l.views} vue${l.views > 1 ? 's' : ''}</span> · <span>${messages.filter((m) => m.listing_id === l.id).length} demande(s)</span></span>
+        </div>
+        <div class="pro-row-actions">
+          <a class="btn-ghost sm" href="/pro/annonce?id=${encodeURIComponent(l.id)}">Modifier</a>
+          ${l.status === 'published' ? `<a class="btn-ghost sm" href="/pro/mise-en-avant?id=${encodeURIComponent(l.id)}">Mettre en avant</a>` : ''}
+          <button type="button" class="btn-ghost sm" data-act="${l.status === 'published' ? 'pause' : 'publish'}">${l.status === 'published' ? 'Mettre en pause' : 'Publier'}</button>
+          <button type="button" class="btn-ghost sm danger" data-act="delete">Supprimer</button>
+        </div>
+      </article>`).join('')
+      : `<div class="pro-empty"><p class="serif">Vous n’avez pas encore d’annonce.</p><p class="muted">Publiez votre premier bien ou véhicule en quelques minutes.</p><a href="/pro/annonce" class="btn">Déposer une annonce</a></div>`;
+    L.paint(box);
+
+    /* Demandes */
+    document.getElementById('my-messages').innerHTML = messages.length ? messages.map((m) => `
+      <article class="pro-msg">
+        <div class="pro-row-top"><span class="muted">${ophirDate(m.created_at)}</span><a class="link-u" href="/annonce?id=${encodeURIComponent(m.listing_id)}">${esc(titleOf(m.listing_id))}</a></div>
+        <p class="pro-msg-from"><strong>${esc(m.full_name)}</strong> · <a class="link-u" href="mailto:${esc(m.email)}">${esc(m.email)}</a>${m.phone ? ` · <a class="link-u" href="tel:${esc(m.phone)}">${esc(m.phone)}</a>` : ''}</p>
+        <p class="pro-msg-text">${esc(m.message)}</p>
+      </article>`).join('')
+      : '<div class="pro-empty"><p class="serif">Aucune demande pour l’instant.</p><p class="muted">Les messages des acheteurs intéressés par vos annonces apparaîtront ici.</p></div>';
+
+    /* Commandes */
+    const ST = { 'en attente': 'En attente de paiement', 'payée': 'Payée', 'annulée': 'Annulée' };
+    document.getElementById('my-orders').innerHTML = orders.length ? `<div class="pro-table-wrap"><table class="pro-table">
+      <thead><tr><th>Date</th><th>Annonce</th><th>Offre</th><th>Durée</th><th>Montant</th><th>Statut</th><th></th></tr></thead>
+      <tbody>${orders.map((o) => `<tr>
+        <td>${ophirDate(o.created_at)}</td>
+        <td><a class="link-u" href="/annonce?id=${encodeURIComponent(o.listing_id)}">${esc(titleOf(o.listing_id))}</a></td>
+        <td>${OPHIR_BOOSTS[o.product].name}</td>
+        <td>${o.days} jours</td>
+        <td><span data-amount="${o.amount}" data-cur="${o.cur}"></span></td>
+        <td><span class="pill pill-${o.status === 'payée' ? 'published' : o.status === 'annulée' ? 'paused' : 'draft'}">${ST[o.status]}</span></td>
+        <td>${o.status === 'en attente' ? `<a class="btn-ghost sm" href="/paiement?commande=${o.id}">Payer</a>` : ''}</td>
+      </tr>`).join('')}</tbody></table></div>`
+      : '<div class="pro-empty"><p class="serif">Aucune commande.</p><p class="muted">Mettez une annonce en avant pour qu’elle soit vue en premier.</p></div>';
+    L.paint(document.getElementById('my-orders'));
+  }
+  document.addEventListener('ophir:currency', () => { L.paint(document.getElementById('my-listings')); L.paint(document.getElementById('my-orders')); });
+
+  /* Actions sur une annonce (supprimer : deuxième clic pour confirmer) */
+  document.getElementById('my-listings').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const id = b.closest('[data-id]').dataset.id;
+    if (b.dataset.act === 'delete' && !b.classList.contains('confirm')) {
+      b.classList.add('confirm'); b.textContent = 'Confirmer la suppression';
+      setTimeout(() => { if (b.isConnected) { b.classList.remove('confirm'); b.textContent = 'Supprimer'; } }, 4000);
+      return;
+    }
+    b.disabled = true;
+    const q = ophirDb.from('listings');
+    const { error } = b.dataset.act === 'delete' ? await q.delete().eq('id', id)
+      : await q.update({ status: b.dataset.act === 'pause' ? 'paused' : 'published', updated_at: new Date().toISOString() }).eq('id', id);
+    if (error) { b.disabled = false; return; }
+    load();
+  });
+
+  /* Profil */
+  const pf = document.getElementById('profile-form');
+  const pmsg = document.getElementById('profile-msg');
+  document.getElementById('pf-email').value = user.email;
+  const { data: prof } = await ophirDb.from('profiles').select('*').eq('id', user.id).maybeSingle();
+  if (prof) {
+    pf.full_name.value = prof.full_name || ''; pf.company.value = prof.company || ''; pf.phone.value = prof.phone || '';
+    const r = document.getElementById('pf-role'); r.ophirSetOptions(JSON.parse(r.dataset.options), prof.role);
+  }
+  pf.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    pf.querySelector('[type=submit]').disabled = true;
+    const { error } = await ophirDb.from('profiles').update({
+      full_name: pf.full_name.value.trim() || null, company: pf.company.value.trim() || null,
+      phone: pf.phone.value.trim() || null, role: document.getElementById('pf-role').dataset.value, updated_at: new Date().toISOString()
+    }).eq('id', user.id);
+    ophirForm(pf, pmsg, error ? 'Une erreur est survenue. Réessayez dans un instant.' : 'Votre profil est enregistré.', !!error);
+  });
+
+  load();
+});
+</script>
+</body>
+</html>

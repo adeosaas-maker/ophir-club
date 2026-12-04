@@ -4,7 +4,7 @@
   const KIND = document.body.dataset.catalog; // 'immobilier', 'automobiles', 'location-vacances' ou 'location-vehicules'
   const HOME = KIND === 'immobilier' || KIND === 'location-vacances';
   const RENT = KIND.startsWith('location');
-  const ALL = (window.OPHIR_CATALOG || {})[KIND] || [];
+  let ALL = []; // rempli depuis la base au démarrage (repli : catalogue d'exemple)
   const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
   /* Filtres disponibles : [nom du paramètre, id du menu, libellé « tous », fonction qui lit la valeur d'une annonce] */
@@ -52,41 +52,9 @@
   const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const DEST_LABEL = { dakar: 'Dakar', abidjan: 'Abidjan', lagos: 'Lagos', accra: 'Accra', marrakech: 'Marrakech', casablanca: 'Casablanca', 'le-caire': 'Le Caire', hammamet: 'Hammamet', 'le-cap': 'Le Cap', nairobi: 'Nairobi', zanzibar: 'Zanzibar', kigali: 'Kigali', maurice: 'Île Maurice' };
 
-  let favs = [];
-  try { favs = JSON.parse(localStorage.getItem('ophir-favs') || '[]'); } catch (e) {}
-
-  function card(l) {
-    const detail = KIND === 'location-vacances'
-      ? `<span class="title">${l.beds} chambres · ${l.guests} voyageurs</span>${(l.amen || []).length ? `<span class="title amen-line">${l.amen.slice(0, 3).map((a) => `<span>${a}</span>`).join(' · ')}${l.amen.length > 3 ? ` · <span>+${l.amen.length - 3}</span>` : ''}</span>` : ''}`
-      : KIND === 'immobilier'
-      ? `<span class="title" data-area="${l.area}" data-beds="${l.beds}"></span>`
-      : KIND === 'location-vehicules'
-      ? `<span class="title">${l.driver ? 'Avec chauffeur' : 'Sans chauffeur'}</span>`
-      : `<span class="title">${l.year} · ${l.km.toLocaleString(window.OPHIR_LOCALE || 'fr-FR')} km</span>`;
-    return `<article class="listing">
-      <div class="pic">
-        <img src="${l.img}" alt="${l.title}, ${l.place}" loading="lazy">
-        ${l.badges.length ? `<div class="badges">${l.badges.map((b) => `<span>${b}</span>`).join('')}</div>` : ''}
-        <button type="button" class="fav" data-id="${l.id}" aria-label="Sauvegarder" aria-pressed="${favs.includes(l.id)}">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
-        </button>
-      </div>
-      <span class="price"><span data-amount="${l.amount}" data-cur="${l.cur}"></span>${RENT ? `<span class="per"> ${KIND === 'location-vacances' ? '/ mois' : '/ jour'}</span>` : ''}</span>
-      <span class="title">${l.title} · ${l.place}</span>
-      ${detail}
-    </article>`;
-  }
-
-  function paintDynamic(box) {
-    box.querySelectorAll('[data-amount]').forEach((el) => {
-      const p = ophirPrice(+el.dataset.amount, el.dataset.cur);
-      el.textContent = p.text;
-      el.title = p.converted ? 'Prix indicatif. Prix fixé par le vendeur : ' + p.original : '';
-    });
-    box.querySelectorAll('[data-area]').forEach((el) => {
-      el.textContent = el.dataset.beds + ' chambres · ' + ophirArea(+el.dataset.area);
-    });
-  }
+  const L = window.ophirListings;
+  const card = (l) => L.card(l);
+  const paintDynamic = (box) => L.paint(box);
 
   function render() {
     const vals = FILTERS.map(([param, id, all, get]) => ({ param, val: ddOf(id).dataset.value, all, get }));
@@ -105,7 +73,7 @@
     const sort = (sortDd && sortDd.dataset.value) || SORTS[0];
     list.sort(sort === 'Prix croissant' ? (a, b) => toXof(a) - toXof(b)
       : sort === 'Prix décroissant' ? (a, b) => toXof(b) - toXof(a)
-      : (a, b) => b.added - a.added);
+      : (a, b) => (b.top - a.top) || (b.added - a.added)); // « En tête des résultats » d'abord
 
     const box = document.getElementById('cat-list');
     const WORDS = {
@@ -171,37 +139,7 @@
   }
 
   /* ---------- Panneau « Filtres » (modèle JamesEdition) ---------- */
-  const ICON = {
-    sea: '<path d="M3 16c2 0 2-1.5 4.5-1.5S10 16 12 16s2-1.5 4.5-1.5S19 16 21 16M3 20c2 0 2-1.5 4.5-1.5S10 20 12 20s2-1.5 4.5-1.5S19 20 21 20M8 11a4 4 0 0 1 8 0M12 4v2M5.6 6.6l1.4 1.4M18.4 6.6L17 8"/>',
-    lagoon: '<path d="M3 17c2 0 2-1.5 4.5-1.5S10 17 12 17s2-1.5 4.5-1.5S19 17 21 17M7 13V8M7 8c-2 0-3 1-3 2M7 8c2 0 3 1 3 2M7 8c0-2-1-3-2-3M7 8c0-2 1-3 2-3"/>',
-    pano: '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 12h18M9 5v14M15 5v14"/>',
-    mountain: '<path d="M3 19l6.5-10 4 6 2.5-3.5L21 19z"/><path d="M8 11.5l1.5 1 1.5-1"/>',
-    city: '<path d="M3 20h18M5 20V10h5v10M10 20V4h8v16M13 8h2M13 12h2M13 16h2M7 13h1M7 16h1"/>',
-    pool: '<path d="M8 16V5a2 2 0 0 1 4 0M16 16V5a2 2 0 0 0-2-2M8 8h8M8 12h8M3 19c2 0 2-1.5 4.5-1.5S10 19 12 19s2-1.5 4.5-1.5S19 19 21 19"/>',
-    beach: '<path d="M12 4a8 8 0 0 1 8 8H4a8 8 0 0 1 8-8zM12 12v8M7 20h10"/>',
-    garden: '<circle cx="12" cy="9" r="5"/><path d="M12 14v7M12 17l-2.5-2M12 16l2.5-2"/>',
-    terrace: '<path d="M12 3l8 5H4zM12 8v5M5 21l2-8h10l2 8M7 17h10"/>',
-    jacuzzi: '<path d="M3 13h18v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM8 9.5a1.5 1.5 0 1 0 0-.01M13 7a1.5 1.5 0 1 0 0-.01M16.5 10a1 1 0 1 0 0-.01"/>',
-    parking: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/>',
-    grill: '<path d="M4 10h16a8 8 0 0 1-16 0zM9 17l-2 4M15 17l2 4M9 6c0-1 1-1.5 1-3M14 6c0-1 1-1.5 1-3"/>',
-    clim: '<rect x="3" y="4" width="18" height="8" rx="1.5"/><path d="M6 9h12M8 15v1.5M12 15v4M16 15v1.5"/>',
-    wifi: '<path d="M4.5 10a11 11 0 0 1 15 0M7.5 13.5a6.5 6.5 0 0 1 9 0M10.5 17a2 2 0 0 1 3 0"/><circle cx="12" cy="19.5" r=".6"/>',
-    gym: '<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',
-    cinema: '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
-    lift: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 10l3-3 3 3M9 14l3 3 3-3"/>',
-    kitchen: '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 9h16M8 6h.01M11 6h.01M8 13v4"/>',
-    staff: '<circle cx="12" cy="7.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0M10.5 13.5L12 16l1.5-2.5"/>',
-    chef: '<path d="M7 14a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17.6 6.05 4 4 0 0 1 17 14zM7 14v6h10v-6M10 17h4"/>',
-    shield: '<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
-    bell: '<path d="M4 18h16M5.5 18a6.5 6.5 0 0 1 13 0M12 11.5V9M10 9h4"/>',
-    car: '<path d="M5 15l1.6-5.2A2 2 0 0 1 8.5 8.5h7a2 2 0 0 1 1.9 1.3L19 15M4 15h16v4H4zM7 19v1.5M17 19v1.5M7.5 17h.01M16.5 17h.01"/>'
-  };
-  const AMEN_GROUPS = [
-    ['Vue', [['Vue mer', 'sea'], ['Vue sur le lagon', 'lagoon'], ['Vue panoramique', 'pano'], ['Vue sur la montagne', 'mountain'], ['Vue sur la ville', 'city']]],
-    ['Extérieur', [['Piscine', 'pool'], ['Accès plage', 'beach'], ['Jardin', 'garden'], ['Terrasse', 'terrace'], ['Jacuzzi', 'jacuzzi'], ['Parking', 'parking'], ['Cuisine extérieure', 'grill']]],
-    ['Intérieur', [['Climatisation', 'clim'], ['Wi-Fi', 'wifi'], ['Salle de sport', 'gym'], ['Cinéma privé', 'cinema'], ['Ascenseur', 'lift'], ['Cuisine ouverte', 'kitchen']]],
-    ['Services', [['Personnel de maison', 'staff'], ['Chef privé', 'chef'], ['Sécurité 24h/24', 'shield'], ['Conciergerie', 'bell'], ['Chauffeur', 'car']]]
-  ];
+  const { ICON, AMEN_GROUPS } = window.ophirListings;
   const svg = (k) => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
   const MORE = '<button type="button" class="fp-more" aria-expanded="false"><span>Voir plus</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>';
   const PR = { min: 1.3e6, max: 30e6, step: 250e3 }; // fourchette du curseur, en FCFA (≈ 2 000 € à 45 000 € par mois)
@@ -393,16 +331,10 @@
     };
     document.getElementById('cat-reset').addEventListener('click', () => clearAll(false));
     if (PANEL) initPanel(removeChip, clearAll, () => { syncBar(); render(); });
-    document.getElementById('cat-list').addEventListener('click', (e) => {
-      const b = e.target.closest('.fav');
-      if (!b) return;
-      const on = b.getAttribute('aria-pressed') !== 'true';
-      b.setAttribute('aria-pressed', on);
-      favs = on ? [...favs, b.dataset.id] : favs.filter((x) => x !== b.dataset.id);
-      try { localStorage.setItem('ophir-favs', JSON.stringify(favs)); } catch (e2) {}
-    });
+    L.bindFavs(document.getElementById('cat-list'));
     document.addEventListener('ophir:currency', render);
     document.addEventListener('ophir:unit', render);
-    render();
+    document.getElementById('cat-count').textContent = '…';
+    L.list(KIND).then((list) => { ALL = list; render(); });
   });
 })();

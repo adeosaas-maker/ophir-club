@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Déposer une annonce — Ophir Club</title>
+<meta name="robots" content="noindex">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=61">
+</head>
+<body data-page="pro-annonce">
+<div id="site-header" data-nav="full"></div>
+
+<main class="wrap pro" style="padding-top:40px;padding-bottom:72px">
+  <a href="/pro" class="pro-back">← Espace pro</a>
+  <h1 class="h1-sm serif" id="ed-title" style="margin-top:12px">Déposer une annonce</h1>
+
+  <form class="ed" id="ed-form" novalidate>
+    <!-- 1. Catégorie -->
+    <section class="ed-sec">
+      <h2><span class="ed-n">1</span>Catégorie</h2>
+      <div class="ed-kinds" role="radiogroup" aria-label="Catégorie">
+        <button type="button" role="radio" aria-checked="true" data-kind="immobilier"><strong>Vente immobilière</strong><span>Villa, appartement, riad…</span></button>
+        <button type="button" role="radio" aria-checked="false" data-kind="automobiles"><strong>Vente automobile</strong><span>Voiture de luxe ou de collection</span></button>
+        <button type="button" role="radio" aria-checked="false" data-kind="location-vacances"><strong>Maison de luxe à louer</strong><span>Loyer au mois</span></button>
+        <button type="button" role="radio" aria-checked="false" data-kind="location-vehicules"><strong>Location véhicule</strong><span>Prix à la journée</span></button>
+      </div>
+    </section>
+
+    <!-- 2. Informations -->
+    <section class="ed-sec">
+      <h2><span class="ed-n">2</span>Informations</h2>
+      <div class="ed-grid">
+        <label class="field ed-wide">Titre de l’annonce<input class="input" name="title" maxlength="120" placeholder="Ex. Villa face à l’océan" required></label>
+        <div class="field">Type<div class="dd" data-dd id="ed-type" data-label="Type" data-options='["Type"]'></div></div>
+        <label class="field" data-only="car">Marque<input class="input" name="brand" list="brands" maxlength="80" placeholder="Ex. Porsche"></label>
+        <label class="field">Ville ou quartier<input class="input" name="place" maxlength="120" placeholder="Ex. Almadies, Dakar" required></label>
+        <label class="field">Pays<input class="input" name="country" list="countries" maxlength="80" placeholder="Ex. Sénégal" required></label>
+      </div>
+      <datalist id="brands"><option value="Aston Martin"><option value="Audi"><option value="Bentley"><option value="BMW"><option value="Bugatti"><option value="Ferrari"><option value="Lamborghini"><option value="Land Rover"><option value="Maserati"><option value="Maybach"><option value="McLaren"><option value="Mercedes-Benz"><option value="Porsche"><option value="Range Rover"><option value="Rolls-Royce"><option value="Toyota"><option value="Lexus"></datalist>
+      <datalist id="countries"><option value="Afrique du Sud"><option value="Algérie"><option value="Angola"><option value="Bénin"><option value="Botswana"><option value="Burkina Faso"><option value="Cameroun"><option value="Cap-Vert"><option value="Congo"><option value="Côte d’Ivoire"><option value="Égypte"><option value="Éthiopie"><option value="Gabon"><option value="Ghana"><option value="Guinée"><option value="Kenya"><option value="Madagascar"><option value="Mali"><option value="Maroc"><option value="Maurice"><option value="Mozambique"><option value="Namibie"><option value="Niger"><option value="Nigeria"><option value="Ouganda"><option value="RD Congo"><option value="Rwanda"><option value="Sénégal"><option value="Seychelles"><option value="Tanzanie"><option value="Togo"><option value="Tunisie"><option value="Zambie"><option value="Zimbabwe"></datalist>
+    </section>
+
+    <!-- 3. Prix -->
+    <section class="ed-sec">
+      <h2><span class="ed-n">3</span>Prix</h2>
+      <div class="ed-grid">
+        <label class="field"><span id="ed-price-label">Prix de vente</span><input class="input" name="amount" inputmode="numeric" placeholder="Ex. 850 000 000" required></label>
+        <div class="field">Devise<div class="dd" data-dd id="ed-cur" data-label="Devise" data-options='["Franc CFA (FCFA)","Euro (€)","Dollar ($)","Dirham (MAD)"]'></div></div>
+      </div>
+      <p class="muted ed-hint" id="ed-min"></p>
+    </section>
+
+    <!-- 4. Caractéristiques -->
+    <section class="ed-sec">
+      <h2><span class="ed-n">4</span>Caractéristiques</h2>
+      <div class="ed-grid ed-grid-4">
+        <label class="field" data-only="home">Chambres<input class="input" name="beds" type="number" min="0" max="100" inputmode="numeric"></label>
+        <label class="field" data-only="home">Salles de bains<input class="input" name="baths" type="number" min="0" max="100" inputmode="numeric"></label>
+        <label class="field" data-only="home">Surface habitable (m²)<input class="input" name="area" type="number" min="0" inputmode="numeric"></label>
+        <label class="field" data-only="rent-home">Voyageurs<input class="input" name="guests" type="number" min="0" max="200" inputmode="numeric"></label>
+        <label class="field" data-only="car">Année<input class="input" name="year" type="number" min="1900" max="2100" inputmode="numeric"></label>
+        <label class="field" data-only="sale-car">Kilométrage (km)<input class="input" name="km" type="number" min="0" inputmode="numeric"></label>
+        <div class="field" data-only="rent-car">Chauffeur<div class="dd" data-dd id="ed-driver" data-label="Chauffeur" data-options='["Avec chauffeur","Sans chauffeur"]'></div></div>
+      </div>
+    </section>
+
+    <!-- 5. Commodités -->
+    <section class="ed-sec" data-only="home">
+      <h2><span class="ed-n">5</span>Commodités</h2>
+      <div id="ed-amen"></div>
+    </section>
+
+    <!-- 6. Photos -->
+    <section class="ed-sec">
+      <h2><span class="ed-n" data-n-photos>6</span>Photos</h2>
+      <p class="muted ed-hint" style="margin-top:0">Jusqu’à 20 photos (JPEG, PNG ou WebP). La première est la photo principale.</p>
+      <div class="ed-photos" id="ed-photos">
+        <label class="ed-add"><input type="file" id="ed-files" accept="image/jpeg,image/png,image/webp" multiple class="sr-only"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Ajouter des photos</span></label>
+      </div>
+      <p class="form-msg" id="ed-photo-msg" role="status" hidden></p>
+    </section>
+
+    <!-- 7. Description -->
+    <section class="ed-sec">
+      <h2><span class="ed-n" data-n-desc>7</span>Description</h2>
+      <label class="field"><span class="sr-only">Description</span><textarea class="input" name="description" rows="8" maxlength="8000" placeholder="Décrivez votre bien ou votre véhicule : points forts, environnement, prestations…"></textarea></label>
+    </section>
+
+    <div class="ed-foot">
+      <p class="form-msg" id="ed-msg" role="status" hidden></p>
+      <div class="ed-foot-btns">
+        <button type="button" class="btn-ghost" id="ed-draft">Enregistrer le brouillon</button>
+        <button type="submit" class="btn" id="ed-publish">Publier l’annonce</button>
+      </div>
+    </div>
+  </form>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/i18n.js?v=61"></script>
+<script src="/assets/config.js?v=61"></script>
+<script src="/assets/listings.js?v=61"></script>
+<script src="/assets/pro.js?v=61"></script>
+<script src="/assets/app.js?v=61"></script>
+<script>
+document.addEventListener('ophir:ready', async () => {
+  const L = window.ophirListings, esc = L.esc;
+  const user = await ophirRequireUser();
+  if (!user) return;
+  const form = document.getElementById('ed-form');
+  const msg = document.getElementById('ed-msg');
+  const editId = new URLSearchParams(location.search).get('id');
+
+  const TYPES = {
+    immobilier: ['Villas', 'Appartements', 'Riads', 'Penthouses', 'Résidences de prestige'],
+    automobiles: ['SUV de luxe', 'Berlines', 'Sportives', 'Voitures de collection'],
+    'location-vacances': ['Villas', 'Appartements', 'Riads', 'Penthouses', 'Résidences de prestige'],
+    'location-vehicules': ['SUV de luxe', 'Berlines', 'Sportives']
+  };
+  const PRICE_LABEL = { immobilier: 'Prix de vente', automobiles: 'Prix de vente', 'location-vacances': 'Loyer par mois', 'location-vehicules': 'Prix par jour' };
+  /* Seuils d'admission (en FCFA), repris de la page « Vendre avec nous » et des pages de location */
+  const MIN = { immobilier: [150e6, 'Ophir Club publie les biens à partir de 150 M FCFA (≈ 230 000 €).'],
+    automobiles: [50e6, 'Ophir Club publie les véhicules à partir de 50 M FCFA (≈ 76 000 €).'],
+    'location-vacances': [2000 * 655.957, 'Ophir Club publie les locations à partir de 2 000 € par mois.'],
+    'location-vehicules': [300 * 655.957, 'Ophir Club publie les locations de véhicules à partir de 300 € par jour.'] };
+  const CUR = { 'Franc CFA (FCFA)': 'XOF', 'Euro (€)': 'EUR', 'Dollar ($)': 'USD', 'Dirham (MAD)': 'MAD' };
+  const CUR_LABEL = Object.fromEntries(Object.entries(CUR).map(([k, v]) => [v, k]));
+  const rates = (window.OPHIR_CONFIG || {}).rates || {};
+
+  let kind = 'immobilier';
+  let amen = [];
+  let photos = []; // URL publiques, dans l'ordre
+  let uploading = 0;
+  const dd = (id) => document.getElementById(id);
+
+  /* Commodités (maisons) */
+  document.getElementById('ed-amen').innerHTML = L.AMEN_GROUPS.map(([g, items]) => `<div class="ed-amen-group"><h3>${g}</h3><div class="fp-amen">${items.map(([n]) => `<button type="button" class="fp-pill" aria-pressed="false" data-amen="${n}">${L.amenIcon(n, 18)}<span>${n}</span></button>`).join('')}</div></div>`).join('');
+  document.getElementById('ed-amen').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-amen]'); if (!b) return;
+    const n = b.dataset.amen;
+    amen = amen.includes(n) ? amen.filter((x) => x !== n) : [...amen, n];
+    b.setAttribute('aria-pressed', amen.includes(n));
+  });
+
+  /* Catégorie : adapte les champs */
+  function setKind(k, type) {
+    kind = k;
+    document.querySelectorAll('[data-kind]').forEach((b) => b.setAttribute('aria-checked', b.dataset.kind === k));
+    const home = k === 'immobilier' || k === 'location-vacances', car = !home;
+    const show = { home, car, 'rent-home': k === 'location-vacances', 'sale-car': k === 'automobiles', 'rent-car': k === 'location-vehicules' };
+    document.querySelectorAll('[data-only]').forEach((el) => { el.hidden = !show[el.dataset.only]; });
+    document.querySelector('[data-n-photos]').textContent = home ? 6 : 5;
+    document.querySelector('[data-n-desc]').textContent = home ? 7 : 6;
+    dd('ed-type').ophirSetOptions(['Type', ...TYPES[k]], type || 'Type');
+    document.getElementById('ed-price-label').textContent = PRICE_LABEL[k];
+    document.getElementById('ed-min').textContent = MIN[k][1];
+  }
+  document.querySelector('.ed-kinds').addEventListener('click', (e) => { const b = e.target.closest('[data-kind]'); if (b) setKind(b.dataset.kind); });
+  setKind('immobilier');
+
+  /* Montant : espaces automatiques */
+  const amountOf = () => Number(form.amount.value.replace(/[^\d]/g, '')) || 0;
+  form.amount.addEventListener('input', () => {
+    const n = amountOf();
+    form.amount.value = n ? n.toLocaleString(window.OPHIR_LOCALE || 'fr-FR') : '';
+  });
+
+  /* Photos : réduites dans le navigateur puis envoyées dans le dossier du vendeur */
+  const pbox = document.getElementById('ed-photos');
+  const pmsg = document.getElementById('ed-photo-msg');
+  function paintPhotos() {
+    pbox.querySelectorAll('.ed-photo').forEach((n) => n.remove());
+    const add = pbox.querySelector('.ed-add');
+    photos.forEach((u, i) => add.insertAdjacentHTML('beforebegin', `<figure class="ed-photo" data-i="${i}">
+      <img src="${esc(L.img(u, 400))}" alt="Photo ${i + 1}">
+      ${i === 0 ? '<span class="ed-main">Photo principale</span>' : '<button type="button" class="ed-ph-btn" data-ph="first">Mettre en premier</button>'}
+      <button type="button" class="ed-ph-x" data-ph="remove" aria-label="Retirer la photo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </figure>`));
+    add.hidden = photos.length >= 20;
+  }
+  pbox.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ph]'); if (!b) return;
+    const i = +b.closest('[data-i]').dataset.i;
+    if (b.dataset.ph === 'remove') photos.splice(i, 1);
+    else photos.unshift(photos.splice(i, 1)[0]);
+    paintPhotos();
+  });
+  function shrink(file) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 2000, k = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob((b) => resolve(b || file), 'image/jpeg', 0.85);
+        URL.revokeObjectURL(img.src);
+      };
+      img.onerror = () => resolve(file);
+      img.src = URL.createObjectURL(file);
+    });
+  }
+  document.getElementById('ed-files').addEventListener('change', async (e) => {
+    const files = [...e.target.files].slice(0, 20 - photos.length);
+    e.target.value = '';
+    pmsg.hidden = true;
+    for (const f of files) {
+      if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { ophirForm(form, pmsg, 'Format non pris en charge : utilisez JPEG, PNG ou WebP.', true); continue; }
+      uploading++;
+      const ph = document.createElement('figure'); ph.className = 'ed-photo loading'; ph.innerHTML = '<span class="ed-spin" aria-label="Envoi en cours"></span>';
+      pbox.insertBefore(ph, pbox.querySelector('.ed-add'));
+      const blob = await shrink(f);
+      const path = `${user.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+      const { error } = await ophirDb.storage.from('listing-photos').upload(path, blob, { contentType: 'image/jpeg', upsert: false });
+      ph.remove(); uploading--;
+      if (error) { ophirForm(form, pmsg, 'Une photo n’a pas pu être envoyée. Réessayez.', true); continue; }
+      photos.push(ophirDb.storage.from('listing-photos').getPublicUrl(path).data.publicUrl);
+      msg.hidden = true;
+      paintPhotos();
+    }
+  });
+
+  /* Modification d'une annonce existante */
+  if (editId) {
+    document.getElementById('ed-title').textContent = 'Modifier l’annonce';
+    document.title = 'Modifier l’annonce — Ophir Club';
+    const { data } = await ophirDb.from('listings').select('*').eq('id', editId).eq('owner_id', user.id).maybeSingle();
+    if (!data) { form.innerHTML = '<p class="lead">Cette annonce est introuvable. <a href="/pro" class="link-u">Retour à l’espace pro</a></p>'; return; }
+    setKind(data.kind, data.type);
+    ['title', 'brand', 'place', 'country', 'beds', 'baths', 'area', 'guests', 'year', 'km', 'description'].forEach((k) => { if (data[k] != null) form[k].value = data[k]; });
+    form.amount.value = Number(data.amount).toLocaleString(window.OPHIR_LOCALE || 'fr-FR');
+    dd('ed-cur').ophirSetOptions(Object.keys(CUR), CUR_LABEL[data.cur]);
+    dd('ed-driver').ophirSetOptions(['Avec chauffeur', 'Sans chauffeur'], data.driver ? 'Avec chauffeur' : 'Sans chauffeur');
+    amen = data.amen || [];
+    document.querySelectorAll('[data-amen]').forEach((b) => b.setAttribute('aria-pressed', amen.includes(b.dataset.amen)));
+    photos = data.images || [];
+    paintPhotos();
+    document.getElementById('ed-publish').textContent = data.status === 'published' ? 'Enregistrer les modifications' : 'Publier l’annonce';
+    document.getElementById('ed-draft').hidden = data.status === 'published';
+  }
+
+  /* Enregistrement */
+  const int = (v) => (v === '' || v == null ? null : Math.max(0, Math.round(Number(v)) || 0));
+  async function save(status) {
+    const home = kind === 'immobilier' || kind === 'location-vacances';
+    const cur = CUR[dd('ed-cur').dataset.value] || 'XOF';
+    const type = dd('ed-type').dataset.value;
+    const row = {
+      kind, status, title: form.title.value.trim(), type, place: form.place.value.trim(), country: form.country.value.trim(),
+      brand: home ? null : form.brand.value.trim() || null, amount: amountOf(), cur,
+      beds: home ? int(form.beds.value) : null, baths: home ? int(form.baths.value) : null, area: home ? int(form.area.value) : null,
+      guests: kind === 'location-vacances' ? int(form.guests.value) : null,
+      year: home ? null : int(form.year.value), km: kind === 'automobiles' ? int(form.km.value) : null,
+      driver: kind === 'location-vehicules' ? dd('ed-driver').dataset.value === 'Avec chauffeur' : null,
+      amen: home ? amen : [], images: photos, description: form.description.value.trim()
+    };
+    /* Vérifications (le brouillon n'exige que le titre) */
+    if (row.title.length < 3) return fail('Indiquez un titre (3 caractères minimum).', form.title);
+    if (status === 'published') {
+      if (type === 'Type') return fail('Choisissez le type.', dd('ed-type').querySelector('.dd-trigger'));
+      if (row.place.length < 2) return fail('Indiquez la ville ou le quartier.', form.place);
+      if (row.country.length < 2) return fail('Indiquez le pays.', form.country);
+      if (!row.amount) return fail('Indiquez le prix.', form.amount);
+      if (row.amount * (rates[cur] || 1) < MIN[kind][0]) return fail(MIN[kind][1], form.amount);
+      if (!photos.length) return fail('Ajoutez au moins une photo.', document.getElementById('ed-files'));
+    }
+    if (uploading) return fail('Patientez : des photos sont en cours d’envoi.');
+    if (!row.place) row.place = '—'; if (!row.country) row.country = '—';
+    if (type === 'Type') row.type = TYPES[kind][0];
+    if (!row.amount) row.amount = 1;
+    document.querySelectorAll('.ed-foot button').forEach((b) => { b.disabled = true; });
+    const q = ophirDb.from('listings');
+    const { data, error } = editId
+      ? await q.update({ ...row, updated_at: new Date().toISOString() }).eq('id', editId).select('id').single()
+      : await q.insert({ ...row, owner_id: user.id }).select('id').single();
+    document.querySelectorAll('.ed-foot button').forEach((b) => { b.disabled = false; });
+    if (error) return fail('Une erreur est survenue. Réessayez dans un instant.');
+    if (status === 'draft') location.href = '/pro?ok=brouillon';
+    else if (editId) location.href = '/pro?ok=modifiee';
+    else location.href = '/pro/mise-en-avant?id=' + encodeURIComponent(data.id) + '&nouvelle=1';
+  }
+  function fail(text, el) {
+    ophirForm(form, msg, text, true);
+    if (el) { el.focus(); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  }
+  form.addEventListener('submit', (e) => { e.preventDefault(); save('published'); });
+  document.getElementById('ed-draft').addEventListener('click', () => save('draft'));
+});
+</script>
+</body>
+</html>

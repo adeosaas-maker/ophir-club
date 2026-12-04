@@ -394,15 +394,12 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
   async function paintAccount() {
     if (!sb) return;
     const { data } = await sb.auth.getSession();
-    const link = document.querySelector('[data-account-link]');
-    if (!link || !data.session) return;
-    link.querySelector('span').textContent = 'Se déconnecter';
-    const dl = document.querySelector('[data-drawer-account] span'); if (dl) dl.textContent = 'Se déconnecter';
-    link.addEventListener('click', async (e) => {
-      e.preventDefault();
-      await sb.auth.signOut();
-      location.reload();
-    }, { once: true });
+    if (!data.session) return;
+    /* Connecté : le bouton du compte mène à l'espace pro (la déconnexion s'y trouve) */
+    document.querySelectorAll('[data-account-link], [data-drawer-account]').forEach((a) => {
+      a.href = '/pro';
+      a.querySelector('span').textContent = 'Mon espace';
+    });
   }
 
   /* ---------- Aide formulaires ---------- */

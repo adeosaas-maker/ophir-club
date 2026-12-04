@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mettre en avant — Ophir Club</title>
+<meta name="robots" content="noindex">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=61">
+</head>
+<body data-page="pro-boost">
+<div id="site-header" data-nav="full"></div>
+
+<main class="wrap pro" style="padding-top:40px;padding-bottom:72px">
+  <a href="/pro" class="pro-back">← Espace pro</a>
+  <p class="pro-flash" id="boost-new" role="status" hidden>Votre annonce est en ligne. Donnez-lui plus de visibilité :</p>
+  <h1 class="h1-sm serif" style="margin-top:12px">Mettre en avant</h1>
+  <p class="lead" style="margin-top:12px;max-width:640px">Faites voir votre annonce en premier par les acheteurs d’Afrique, d’Europe, d’Amérique et du Golfe.</p>
+
+  <div id="boost-pick" class="boost-pick" hidden>
+    <h2>Choisissez l’annonce</h2>
+    <div class="pro-list" id="boost-pick-list"></div>
+  </div>
+
+  <div id="boost-main" hidden>
+    <div class="boost-listing" id="boost-listing"></div>
+    <div class="boost-offers" id="boost-offers"></div>
+    <p class="muted" style="font-size:13px;margin-top:20px">Prix en FCFA, toutes taxes comprises. La mise en avant démarre dès la confirmation du paiement.</p>
+    <p class="form-msg" id="boost-msg" role="status" hidden></p>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/i18n.js?v=61"></script>
+<script src="/assets/config.js?v=61"></script>
+<script src="/assets/listings.js?v=61"></script>
+<script src="/assets/pro.js?v=61"></script>
+<script src="/assets/app.js?v=61"></script>
+<script>
+document.addEventListener('ophir:ready', async () => {
+  const L = window.ophirListings, esc = L.esc;
+  const user = await ophirRequireUser();
+  if (!user) return;
+  const qs = new URLSearchParams(location.search);
+  const id = qs.get('id');
+  if (qs.get('nouvelle')) document.getElementById('boost-new').hidden = false;
+
+  /* Sans annonce choisie : liste des annonces en ligne du vendeur */
+  if (!id) {
+    const { data } = await ophirDb.from('listings').select('*').eq('owner_id', user.id).eq('status', 'published').order('created_at', { ascending: false });
+    const list = (data || []).map(L.fromRow);
+    const box = document.getElementById('boost-pick-list');
+    box.innerHTML = list.length ? list.map((l) => `<a class="pro-row pro-row-link" href="?id=${encodeURIComponent(l.id)}">
+        <span class="pro-thumb">${l.img ? `<img src="${esc(L.img(l.img, 400))}" alt="" loading="lazy">` : '<span class="pro-noimg"></span>'}</span>
+        <span class="pro-row-main"><span class="pro-row-title">${esc(l.title)} · ${esc(l.place)}</span><span class="pro-row-meta"><span data-amount="${l.amount}" data-cur="${l.cur}"></span></span></span>
+        <span class="btn-ghost sm">Choisir</span></a>`).join('')
+      : '<div class="pro-empty"><p class="serif">Aucune annonce en ligne.</p><p class="muted">Publiez d’abord une annonce pour pouvoir la mettre en avant.</p><a href="/pro/annonce" class="btn">Déposer une annonce</a></div>';
+    L.paint(box);
+    document.getElementById('boost-pick').hidden = false;
+    return;
+  }
+
+  const { data: row } = await ophirDb.from('listings').select('*').eq('id', id).eq('owner_id', user.id).maybeSingle();
+  if (!row) { document.querySelector('main').insertAdjacentHTML('beforeend', '<p class="lead" style="margin-top:32px">Cette annonce est introuvable. <a href="/pro" class="link-u">Retour à l’espace pro</a></p>'); return; }
+  const l = L.fromRow(row);
+  const now = [];
+  if (l.premium) now.push(`Premium jusqu’au ${ophirDate(l.premiumUntil)}`);
+  if (!l.premium && L.active(l.featuredUntil)) now.push(`À la une jusqu’au ${ophirDate(l.featuredUntil)}`);
+  if (!l.premium && L.active(l.topUntil)) now.push(`En tête jusqu’au ${ophirDate(l.topUntil)}`);
+  document.getElementById('boost-listing').innerHTML = `
+    <span class="pro-thumb">${l.img ? `<img src="${esc(L.img(l.img, 400))}" alt="">` : '<span class="pro-noimg"></span>'}</span>
+    <div class="pro-row-main">
+      <span class="pro-row-title">${esc(l.title)} · ${esc(l.place)}</span>
+      <span class="pro-row-meta"><span data-amount="${l.amount}" data-cur="${l.cur}"></span>${L.PER[l.kind] ? ` ${L.PER[l.kind]}` : ''}</span>
+      ${now.length ? `<div class="pro-row-top" style="margin-top:6px">${now.map((t) => `<span class="pill pill-boost">${t}</span>`).join('')}</div>` : ''}
+    </div>
+    ${l.status !== 'published' ? '<p class="form-msg error" style="flex-basis:100%">Cette annonce n’est pas en ligne : publiez-la pour pouvoir la mettre en avant.</p>' : ''}`;
+
+  /* Offres */
+  const B = window.OPHIR_BOOSTS;
+  const pick = { top: 7, une: 7, premium: 30 };
+  const offers = document.getElementById('boost-offers');
+  offers.innerHTML = Object.entries(B).map(([k, o]) => `
+    <article class="boost${k === 'premium' ? ' featured' : ''}" data-product="${k}">
+      ${k === 'premium' ? '<span class="boost-tag">Le plus complet</span>' : ''}
+      <h2>${o.name}</h2>
+      <p class="muted">${o.text}</p>
+      <ul>${o.points.map((p) => `<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>${p}</span></li>`).join('')}</ul>
+      <div class="fp-seg boost-days" role="radiogroup" aria-label="Durée" style="grid-template-columns:repeat(${Object.keys(o.prices).length},1fr)">
+        ${Object.keys(o.prices).map((d) => `<button type="button" role="radio" aria-checked="${+d === pick[k]}" data-days="${d}">${d} jours</button>`).join('')}
+      </div>
+      <p class="boost-price" data-amount="${o.prices[pick[k]]}" data-cur="XOF"></p>
+      <button type="button" class="btn" data-buy="${k}"${l.status !== 'published' ? ' disabled' : ''}>Choisir cette offre</button>
+    </article>`).join('');
+  const paint = () => L.paint(document.querySelector('main'));
+  paint();
+  document.addEventListener('ophir:currency', paint);
+  offers.addEventListener('click', async (e) => {
+    const d = e.target.closest('[data-days]');
+    if (d) {
+      const card = d.closest('[data-product]'), k = card.dataset.product;
+      pick[k] = +d.dataset.days;
+      card.querySelectorAll('[data-days]').forEach((b) => b.setAttribute('aria-checked', b === d));
+      card.querySelector('.boost-price').dataset.amount = B[k].prices[pick[k]];
+      paint();
+      return;
+    }
+    const b = e.target.closest('[data-buy]');
+    if (!b) return;
+    b.disabled = true;
+    const k = b.dataset.buy;
+    const { data, error } = await ophirDb.from('orders').insert({ listing_id: l.id, product: k, days: pick[k], amount: B[k].prices[pick[k]] }).select('id').single();
+    if (error) { b.disabled = false; return ophirForm(document.createElement('form'), document.getElementById('boost-msg'), 'Une erreur est survenue. Réessayez dans un instant.', true); }
+    location.href = '/paiement?commande=' + data.id;
+  });
+  document.getElementById('boost-main').hidden = false;
+});
+</script>
+</body>
+</html>

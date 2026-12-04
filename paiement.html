@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paiement — Ophir Club</title>
+<meta name="robots" content="noindex">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=61">
+</head>
+<body data-page="paiement">
+<div id="site-header" data-nav="full"></div>
+
+<main class="wrap pro" style="padding-top:40px;padding-bottom:72px">
+  <a href="/pro#commandes" class="pro-back">← Mes commandes</a>
+  <h1 class="h1-sm serif" style="margin-top:12px">Paiement</h1>
+
+  <!-- Paiement réussi / échoué (adresse de retour du prestataire : ?commande=…&statut=reussi|echec) -->
+  <div class="pay-result" id="pay-ok" hidden>
+    <span class="pay-icon ok" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+    <h2 class="serif">Paiement confirmé</h2>
+    <p class="lead">Merci. Votre mise en avant est active : votre annonce est désormais présentée en priorité.</p>
+    <div class="pay-result-btns"><a href="/pro" class="btn">Retour à l’espace pro</a><a href="#" class="btn-ghost" id="pay-see">Voir l’annonce</a></div>
+  </div>
+  <div class="pay-result" id="pay-ko" hidden>
+    <span class="pay-icon ko" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+    <h2 class="serif">Le paiement n’a pas abouti</h2>
+    <p class="lead">Aucun montant n’a été débité. Vous pouvez réessayer ou choisir un autre moyen de paiement.</p>
+    <div class="pay-result-btns"><a href="#" class="btn" id="pay-retry">Réessayer</a><a href="/contact" class="btn-ghost">Nous contacter</a></div>
+  </div>
+
+  <div class="pay" id="pay" hidden>
+    <div class="pay-main">
+      <h2>Moyen de paiement</h2>
+      <div class="pay-methods" role="radiogroup" aria-label="Moyen de paiement">
+        <button type="button" role="radio" aria-checked="true" data-method="mobile-money">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10.5 18.5h3"/></svg>
+          <span><strong>Mobile money</strong><small>Wave, Orange Money, MTN MoMo, Moov Money</small></span>
+        </button>
+        <button type="button" role="radio" aria-checked="false" data-method="carte">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></svg>
+          <span><strong>Carte bancaire</strong><small>Visa, Mastercard</small></span>
+        </button>
+        <button type="button" role="radio" aria-checked="false" data-method="virement">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>
+          <span><strong>Virement bancaire</strong><small>Activation à réception du virement</small></span>
+        </button>
+      </div>
+
+      <div class="pay-panel" data-panel="mobile-money">
+        <div class="field">Opérateur<div class="dd" data-dd id="pay-op" data-label="Opérateur" data-options='["Wave","Orange Money","MTN MoMo","Moov Money"]'></div></div>
+        <label class="field">Numéro de téléphone<input class="input" id="pay-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex. +221 77 000 00 00"></label>
+        <p class="muted pay-note">Vous recevrez une demande de confirmation sur votre téléphone.</p>
+      </div>
+      <div class="pay-panel" data-panel="carte" hidden>
+        <p class="muted pay-note">Vous serez redirigé vers la page sécurisée de notre partenaire de paiement pour saisir votre carte. Ophir Club ne voit ni ne conserve vos données bancaires.</p>
+      </div>
+      <div class="pay-panel" data-panel="virement" hidden>
+        <dl class="kv pay-bank">
+          <dt>Bénéficiaire</dt><dd>[Raison sociale d’Ophir Club]</dd>
+          <dt>IBAN</dt><dd>[IBAN]</dd>
+          <dt>BIC</dt><dd>[BIC]</dd>
+          <dt>Référence à indiquer</dt><dd id="pay-ref"></dd>
+        </dl>
+        <p class="muted pay-note">La mise en avant démarre dès réception du virement (1 à 3 jours ouvrés).</p>
+      </div>
+
+      <button type="button" class="btn pay-btn" id="pay-btn"></button>
+      <p class="form-msg" id="pay-msg" role="status" hidden></p>
+      <p class="muted pay-secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Paiement sécurisé. En payant, vous acceptez nos <a href="/conditions-achat" class="link-u">conditions d’achat</a>.</span></p>
+    </div>
+
+    <aside class="pay-side">
+      <h2>Récapitulatif</h2>
+      <div class="pay-item" id="pay-item"></div>
+      <dl class="pay-lines">
+        <div><dt>Offre</dt><dd id="pay-product"></dd></div>
+        <div><dt>Durée</dt><dd id="pay-days"></dd></div>
+        <div><dt>Commande</dt><dd id="pay-id"></dd></div>
+        <div class="pay-total"><dt>Total</dt><dd><span id="pay-total"></span></dd></div>
+      </dl>
+      <p class="muted pay-note" id="pay-conv" hidden></p>
+    </aside>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/i18n.js?v=61"></script>
+<script src="/assets/config.js?v=61"></script>
+<script src="/assets/listings.js?v=61"></script>
+<script src="/assets/pro.js?v=61"></script>
+<script src="/assets/app.js?v=61"></script>
+<script>
+document.addEventListener('ophir:ready', async () => {
+  const L = window.ophirListings, esc = L.esc;
+  const user = await ophirRequireUser();
+  if (!user) return;
+  const qs = new URLSearchParams(location.search);
+  const oid = qs.get('commande');
+  const main = document.querySelector('main');
+  const { data: o } = oid ? await ophirDb.from('orders').select('*').eq('id', oid).maybeSingle() : { data: null };
+  if (!o) { main.insertAdjacentHTML('beforeend', '<p class="lead" style="margin-top:24px">Cette commande est introuvable. <a href="/pro#commandes" class="link-u">Voir mes commandes</a></p>'); return; }
+  const { data: row } = await ophirDb.from('listings').select('*').eq('id', o.listing_id).maybeSingle();
+  const l = row ? L.fromRow(row) : null;
+  const ref = 'OC-' + o.id.slice(0, 8).toUpperCase();
+
+  /* Retour du prestataire de paiement */
+  const statut = qs.get('statut');
+  if (o.status === 'payée' || statut === 'reussi') {
+    document.getElementById('pay-ok').hidden = false;
+    document.getElementById('pay-see').href = '/annonce?id=' + encodeURIComponent(o.listing_id);
+    return;
+  }
+  if (o.status === 'annulée') { main.insertAdjacentHTML('beforeend', '<p class="lead" style="margin-top:24px">Cette commande a été annulée. <a href="/pro/mise-en-avant" class="link-u">Choisir une nouvelle offre</a></p>'); return; }
+  if (statut === 'echec') {
+    document.getElementById('pay-ko').hidden = false;
+    document.getElementById('pay-retry').href = '/paiement?commande=' + o.id;
+    return;
+  }
+
+  /* Récapitulatif */
+  const B = window.OPHIR_BOOSTS;
+  document.getElementById('pay-item').innerHTML = l ? `<span class="pro-thumb">${l.img ? `<img src="${esc(L.img(l.img, 400))}" alt="">` : '<span class="pro-noimg"></span>'}</span><span class="pro-row-title">${esc(l.title)} · ${esc(l.place)}</span>` : '';
+  document.getElementById('pay-product').textContent = B[o.product].name;
+  document.getElementById('pay-days').textContent = o.days + ' jours';
+  document.getElementById('pay-id').textContent = ref;
+  document.getElementById('pay-ref').textContent = ref;
+  const total = document.getElementById('pay-total');
+  const paint = () => {
+    total.textContent = Number(o.amount).toLocaleString(window.OPHIR_LOCALE || 'fr-FR') + ' FCFA';
+    const p = ophirPrice(+o.amount, o.cur);
+    const conv = document.getElementById('pay-conv');
+    conv.hidden = !p.converted;
+    conv.textContent = p.converted ? `Soit environ ${p.text}. Le paiement est effectué en FCFA.` : '';
+    document.getElementById('pay-btn').textContent = 'Payer ' + total.textContent;
+  };
+  paint();
+  document.addEventListener('ophir:currency', paint);
+
+  /* Moyen de paiement */
+  let method = o.method || 'mobile-money';
+  const setMethod = (m) => {
+    method = m;
+    document.querySelectorAll('[data-method]').forEach((b) => b.setAttribute('aria-checked', b.dataset.method === m));
+    document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== m; });
+    document.getElementById('pay-btn').textContent = m === 'virement' ? 'J’ai compris, je fais le virement' : 'Payer ' + total.textContent;
+  };
+  document.querySelector('.pay-methods').addEventListener('click', (e) => { const b = e.target.closest('[data-method]'); if (b) setMethod(b.dataset.method); });
+  setMethod(method);
+
+  /* Paiement : le prestataire sera branché ici. En attendant, la commande est enregistrée avec le moyen choisi. */
+  const msg = document.getElementById('pay-msg');
+  document.getElementById('pay-btn').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    if (method === 'mobile-money' && !/^\+?[\d\s.-]{8,20}$/.test(document.getElementById('pay-phone').value.trim())) {
+      document.getElementById('pay-phone').focus();
+      return ophirForm(document.createElement('form'), msg, 'Entrez votre numéro de mobile money.', true);
+    }
+    btn.disabled = true;
+    await ophirDb.from('orders').update({ method }).eq('id', o.id);
+    btn.disabled = false;
+    ophirForm(document.createElement('form'), msg, method === 'virement'
+      ? `Commande ${ref} enregistrée. Indiquez cette référence sur votre virement.`
+      : `Le paiement en ligne arrive très bientôt. Votre commande ${ref} est enregistrée : notre équipe vous contactera pour la finaliser.`);
+  });
+
+  document.getElementById('pay').hidden = false;
+});
+</script>
+</body>
+</html>
