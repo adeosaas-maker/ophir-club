@@ -76,8 +76,7 @@
   /* ---------- Menus déroulants de la barre de catégories ---------- */
   const MEGA = {
     immobilier: { href: '/#immobilier', label: 'Immobilier', all: ['/#immobilier', 'Voir tout l’immobilier'], groups: [
-      ['Types de biens', [['Villas', '/?categorie=immobilier&type=villas#immobilier'], ['Appartements', '/?categorie=immobilier&type=appartements#immobilier'], ['Riads', '/?categorie=immobilier&type=riads#immobilier'], ['Penthouses', '/?categorie=immobilier&type=penthouses#immobilier'], ['Résidences de prestige', '/?categorie=immobilier&type=residences#immobilier']]],
-      ['Pays', [['Sénégal', '/?categorie=immobilier&pays=senegal#immobilier'], ['Côte d’Ivoire', '/?categorie=immobilier&pays=cote-divoire#immobilier'], ['Maroc', '/?categorie=immobilier&pays=maroc#immobilier']]]
+      ['Types de biens', [['Villas', '/?categorie=immobilier&type=villas#immobilier'], ['Appartements', '/?categorie=immobilier&type=appartements#immobilier'], ['Riads', '/?categorie=immobilier&type=riads#immobilier'], ['Penthouses', '/?categorie=immobilier&type=penthouses#immobilier'], ['Résidences de prestige', '/?categorie=immobilier&type=residences#immobilier']]]
     ] },
     automobiles: { href: '/#automobiles', label: 'Automobiles', all: ['/#automobiles', 'Voir toutes les voitures'], groups: [
       ['Marques', [['Mercedes-Benz', '/?categorie=automobiles&marque=mercedes-benz#automobiles'], ['Range Rover', '/?categorie=automobiles&marque=range-rover#automobiles'], ['Porsche', '/?categorie=automobiles&marque=porsche#automobiles'], ['BMW', '/?categorie=automobiles&marque=bmw#automobiles'], ['Bentley', '/?categorie=automobiles&marque=bentley#automobiles'], ['Lamborghini', '/?categorie=automobiles&marque=lamborghini#automobiles']]],
@@ -95,7 +94,6 @@
       <a href="${m.href}" class="mega-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="mega-${key}">${m.label}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
       <div class="mega-panel" id="mega-${key}" hidden>
         <div class="mega-cols">${m.groups.map(([t, links]) => `<div class="mega-col"><p class="mega-title">${t}</p>${links.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</div>`).join('')}</div>
-        <a class="mega-all" href="${m.all[0]}">${m.all[1]} →</a>
       </div>
     </div>`;
   }
