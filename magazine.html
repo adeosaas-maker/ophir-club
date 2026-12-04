@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Magazine — Ophir Club</title>
+<meta name="description" content="Art de vivre, architecture, automobile et conseils d’achat : le magazine du luxe africain.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=34">
+</head>
+<body data-page="magazine">
+<div id="site-header" data-nav="full"></div>
+
+<main class="wrap stack" style="gap:36px;padding-top:48px;padding-bottom:96px">
+  <h1 class="h1-sm serif">Le Magazine</h1>
+  <div class="mag-grid" id="mag-grid"></div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/config.js?v=34"></script>
+<script src="/assets/magazine.js?v=34"></script>
+<script src="/assets/app.js?v=34"></script>
+<script>
+document.addEventListener('ophir:ready', () => ophirMagGrid(document.getElementById('mag-grid'), OPHIR_MAG));
+</script>
+</body>
+</html>

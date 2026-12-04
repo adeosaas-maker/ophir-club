@@ -141,7 +141,7 @@
     ${megaItem('automobiles')}
     <a href="/agences"${page === 'agences' ? ' aria-current="page"' : ''}>Agences</a>
     <a href="/contact"${page === 'contact' ? ' aria-current="page"' : ''}>Contact</a>
-    <span class="muted">Magazine · bientôt</span>
+    <a href="/magazine"${page === 'magazine' || page === 'article' ? ' aria-current="page"' : ''}>Magazine</a>
   </nav>` : ''}
 </header>`;
   }

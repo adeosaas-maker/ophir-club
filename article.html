@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Magazine — Ophir Club</title>
+<meta name="description" content="Le magazine du luxe africain.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=34">
+</head>
+<body data-page="article">
+<div id="site-header" data-nav="full"></div>
+
+<main class="wrap article" id="article" style="padding-top:40px;padding-bottom:96px"></main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/config.js?v=34"></script>
+<script src="/assets/magazine.js?v=34"></script>
+<script src="/assets/app.js?v=34"></script>
+<script>
+document.addEventListener('ophir:ready', () => {
+  const box = document.getElementById('article');
+  const slug = new URLSearchParams(location.search).get('a');
+  const a = OPHIR_MAG.find((x) => x.slug === slug);
+  if (!a) {
+    box.innerHTML = '<p class="lead">Cet article est introuvable.</p><p><a href="/magazine" class="link-u">← Retour au Magazine</a></p>';
+    return;
+  }
+  document.title = a.title + ' — Ophir Club';
+  const meta = document.querySelector('meta[name=description]'); if (meta) meta.content = a.summary;
+  const body = a.body.map((p) => typeof p === 'string'
+    ? `<p>${p.replace('Acheter en toute sécurité', '<a href="/acheter-en-toute-securite" class="link-u">Acheter en toute sécurité</a>')}</p>`
+    : `<h2>${p.h}</h2>`).join('');
+  const others = OPHIR_MAG.filter((x) => x.slug !== a.slug).slice(0, 2);
+  box.innerHTML = `
+    <a href="/magazine" class="art-back">← Le Magazine</a>
+    <header class="art-head">
+      <p class="mag-date">${ophirMagDate(a.date)} · ${a.cat}</p>
+      <h1 class="serif">${a.title}</h1>
+      <p class="lead">${a.summary}</p>
+      <p class="muted" style="font-size:14px;margin:0">Par la rédaction Ophir Club</p>
+    </header>
+    <figure class="art-hero"><img src="${ophirMagImg(a.img, 2000)}" alt="${a.alt}"></figure>
+    <div class="prose art-body">${body}</div>
+    <section class="art-more" aria-labelledby="more-title">
+      <h2 class="h2 serif" id="more-title" style="font-size:32px">À lire aussi</h2>
+      <div class="mag-side">${others.map((o) => `
+        <a class="mag-item" href="/article?a=${o.slug}">
+          <span class="pic"><img src="${ophirMagImg(o.img, 800)}" alt="${o.alt}" loading="lazy"></span>
+          <span class="mag-date">${ophirMagDate(o.date)} · ${o.cat}</span>
+          <span class="mag-title">${o.title}</span>
+        </a>`).join('')}</div>
+    </section>`;
+});
+</script>
+</body>
+</html>

@@ -401,17 +401,37 @@ textarea.input { min-height: 160px; padding: 14px 16px; resize: vertical; line-h
 /* Catégories : angles droits */
 .cat-small .cat-card { border-radius: 0; }
 
-/* ---------- Accueil : aperçu du Magazine ---------- */
-.mag { display: grid; grid-template-columns: 1.4fr 1fr 1fr; grid-template-rows: auto auto; gap: 32px 28px; }
-.mag-lead { grid-row: span 2; }
-.mag-card { display: flex; flex-direction: column; gap: 10px; }
-.mag-card .pic { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--img); border-radius: 10px; }
-.mag-lead .pic { aspect-ratio: 4 / 5; }
-.mag-card .pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms ease; }
-@media (hover: hover) { .mag-card:hover .pic > img { transform: scale(1.04); } }
-.mag-cat { margin: 6px 0 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
-.mag-card h3 { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 500; }
-.mag-lead h3 { font-size: clamp(28px, 2.6vw, 36px); }
-.mag-sum { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 560px; }
-@media (max-width: 960px) { .mag { grid-template-columns: 1fr 1fr; } .mag-lead { grid-column: 1 / -1; grid-row: auto; } .mag-lead .pic { aspect-ratio: 16 / 9; } }
-@media (max-width: 560px) { .mag { grid-template-columns: 1fr; } }
+/* ---------- Magazine : grand article à gauche, articles côte à côte à droite ---------- */
+.mag-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; align-items: stretch; }
+.mag-lead { position: relative; overflow: hidden; min-height: 520px; border-radius: 10px; background: var(--img); color: #F5F5F3; display: flex; align-items: flex-end; }
+.mag-lead > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms ease; }
+.mag-lead::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.78), rgba(0,0,0,0.15) 60%, rgba(0,0,0,0)); }
+.mag-lead-text { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px; padding: clamp(24px, 3vw, 44px); }
+.mag-lead .mag-date { color: rgba(245,245,243,0.85); }
+.mag-lead-title { font-size: clamp(30px, 3vw, 44px); line-height: 1.08; }
+.mag-lead-sum { font-size: 16px; line-height: 1.55; color: rgba(245,245,243,0.88); max-width: 560px; }
+.mag-side { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 24px; align-content: start; }
+.mag-item { display: flex; flex-direction: column; gap: 8px; }
+.mag-item .pic { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 10px; background: var(--img); margin-bottom: 4px; }
+.mag-item .pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms ease; }
+.mag-date { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.mag-title { font-size: 17px; font-weight: 500; line-height: 1.35; color: var(--text); }
+@media (hover: hover) {
+  .mag-lead:hover > img, .mag-item:hover .pic > img { transform: scale(1.04); }
+  a.mag-lead:hover, a.mag-item:hover { opacity: 1; }
+  .mag-item:hover .mag-title { text-decoration: underline; text-underline-offset: 4px; }
+}
+@media (max-width: 960px) { .mag-grid { grid-template-columns: 1fr; } .mag-lead { min-height: 420px; } }
+@media (max-width: 480px) { .mag-side { grid-template-columns: 1fr; } }
+
+/* ---------- Page article ---------- */
+.article { max-width: calc(860px + 2 * var(--gutter)); }
+.art-back { display: inline-block; font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+.art-head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
+.art-head h1 { margin: 0; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.05; font-weight: 500; }
+.art-head .lead { margin: 0; font-size: 19px; }
+.art-hero { margin: 0 0 36px; overflow: hidden; border-radius: 10px; aspect-ratio: 16 / 9; background: var(--img); }
+.art-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.art-body { font-size: 17px; line-height: 1.75; }
+.art-body h2 { margin-top: 32px; }
+.art-more { margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 28px; }
