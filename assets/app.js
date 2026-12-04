@@ -89,6 +89,8 @@
     book: svg('<path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1z"/><path d="M21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z"/>'),
     building: svg('<rect x="4" y="3" width="10" height="18"/><path d="M14 9h6v12h-6"/><path d="M7 7h1M10 7h1M7 11h1M10 11h1M7 15h1M10 15h1"/>'),
     shield: svg('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
+    palm: svg('<path d="M12 21v-9"/><path d="M12 12c-1-3-4-4.5-7.5-4 1.5-2 5-2.5 7.5 0 2.5-2.5 6-2 7.5 0-3.5-.5-6.5 1-7.5 4z"/><path d="M12 12c-2.5-.5-5 .5-6.5 3M12 12c2.5-.5 5 .5 6.5 3"/><path d="M8 21h8"/>'),
+    key: svg('<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/>'),
     globe: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>')
   };
 
@@ -235,6 +237,11 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     <a href="/vendre">${DI.tag}<span>Vendre avec nous</span></a>
     <a href="/vendre#tarifs">${DI.receipt}<span>Tarifs</span></a>
     <a href="/solutions-publicitaires">${DI.mega}<span>Solutions publicitaires</span></a>
+  </nav>
+  <nav class="drawer-group" aria-labelledby="dg-rent">
+    <p class="drawer-title" id="dg-rent">Location</p>
+    <a href="/location-vacances">${DI.palm}<span>Location vacances</span></a>
+    <a href="/location-vehicules">${DI.key}<span>Location véhicule</span></a>
   </nav>
   <nav class="drawer-group" aria-labelledby="dg-disc">
     <p class="drawer-title" id="dg-disc">Découvrir</p>

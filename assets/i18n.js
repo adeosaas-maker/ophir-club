@@ -18,6 +18,17 @@
   setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500);
 
   const EN = {
+    "Location": "Rentals",
+    "Location vacances": "Holiday rentals",
+    "Location véhicule": "Car rental",
+    "Bientôt": "Coming soon",
+    "Villas et résidences d’exception à louer pour vos séjours en Afrique. Bientôt sur Ophir Club.": "Exceptional villas and residences to rent for your stays in Africa. Coming soon to Ophir Club.",
+    "Voitures de prestige à louer, avec ou sans chauffeur, partout en Afrique. Bientôt sur Ophir Club.": "Prestige cars to rent, with or without a driver, across Africa. Coming soon to Ophir Club.",
+    "Vous êtes propriétaire ou agence et souhaitez proposer un bien en location ? Écrivez-nous.": "Are you an owner or agency wishing to offer a property for rent? Write to us.",
+    "Vous êtes loueur ou concessionnaire et souhaitez proposer vos véhicules ? Écrivez-nous.": "Are you a rental company or dealer wishing to offer your vehicles? Write to us.",
+    "Transats en bois au bord d’une piscine": "Wooden sun loungers by a pool",
+    "Voiture noire sur une route bordée d’arbres": "Black car on a tree-lined road",
+    "Villas et résidences d’exception à louer pour vos séjours en Afrique.": "Exceptional villas and residences to rent for your stays in Africa.",
     /* En-tête, menus */
     'Vendre avec nous': 'Sell with us', 'Pour les professionnels': 'For professionals', 'Agences et concessionnaires': 'Agencies and dealers',
     'Tarifs': 'Pricing', 'Solutions publicitaires': 'Advertising solutions', 'Devenir partenaire': 'Become a partner', 'Annuaire des agences': 'Agency directory',
@@ -187,6 +198,17 @@
   };
 
   const ES = {
+    "Location": "Alquiler",
+    "Location vacances": "Alquiler vacacional",
+    "Location véhicule": "Alquiler de vehículos",
+    "Bientôt": "Próximamente",
+    "Villas et résidences d’exception à louer pour vos séjours en Afrique. Bientôt sur Ophir Club.": "Villas y residencias excepcionales en alquiler para sus estancias en África. Próximamente en Ophir Club.",
+    "Voitures de prestige à louer, avec ou sans chauffeur, partout en Afrique. Bientôt sur Ophir Club.": "Coches de prestigio en alquiler, con o sin conductor, en toda África. Próximamente en Ophir Club.",
+    "Vous êtes propriétaire ou agence et souhaitez proposer un bien en location ? Écrivez-nous.": "¿Es propietario o agencia y desea ofrecer una propiedad en alquiler? Escríbanos.",
+    "Vous êtes loueur ou concessionnaire et souhaitez proposer vos véhicules ? Écrivez-nous.": "¿Es empresa de alquiler o concesionario y desea ofrecer sus vehículos? Escríbanos.",
+    "Transats en bois au bord d’une piscine": "Tumbonas de madera junto a una piscina",
+    "Voiture noire sur une route bordée d’arbres": "Coche negro en una carretera arbolada",
+    "Villas et résidences d’exception à louer pour vos séjours en Afrique.": "Villas y residencias excepcionales en alquiler para sus estancias en África.",
     "Vendre avec nous": "Vender con nosotros",
     "Pour les professionnels": "Para profesionales",
     "Agences et concessionnaires": "Agencias y concesionarios",
@@ -540,6 +562,17 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Cuenta creada. Abra el correo de confirmación que le acabamos de enviar para activarla."
   };
   const PT = {
+    "Location": "Aluguer",
+    "Location vacances": "Aluguer de férias",
+    "Location véhicule": "Aluguer de veículos",
+    "Bientôt": "Em breve",
+    "Villas et résidences d’exception à louer pour vos séjours en Afrique. Bientôt sur Ophir Club.": "Moradias e residências excecionais para alugar nas suas estadias em África. Em breve na Ophir Club.",
+    "Voitures de prestige à louer, avec ou sans chauffeur, partout en Afrique. Bientôt sur Ophir Club.": "Carros de prestígio para alugar, com ou sem motorista, em toda a África. Em breve na Ophir Club.",
+    "Vous êtes propriétaire ou agence et souhaitez proposer un bien en location ? Écrivez-nous.": "É proprietário ou agência e quer propor um imóvel para alugar? Escreva-nos.",
+    "Vous êtes loueur ou concessionnaire et souhaitez proposer vos véhicules ? Écrivez-nous.": "É empresa de aluguer ou concessionário e quer propor os seus veículos? Escreva-nos.",
+    "Transats en bois au bord d’une piscine": "Espreguiçadeiras de madeira junto a uma piscina",
+    "Voiture noire sur une route bordée d’arbres": "Carro preto numa estrada ladeada de árvores",
+    "Villas et résidences d’exception à louer pour vos séjours en Afrique.": "Moradias e residências excecionais para alugar nas suas estadias em África.",
     "Vendre avec nous": "Venda connosco",
     "Pour les professionnels": "Para profissionais",
     "Agences et concessionnaires": "Agências e concessionários",
@@ -893,6 +926,17 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Conta criada. Abra o e-mail de confirmação que acabámos de lhe enviar para a ativar."
   };
   const DE = {
+    "Location": "Mieten",
+    "Location vacances": "Ferienvermietung",
+    "Location véhicule": "Fahrzeugvermietung",
+    "Bientôt": "Demnächst",
+    "Villas et résidences d’exception à louer pour vos séjours en Afrique. Bientôt sur Ophir Club.": "Außergewöhnliche Villen und Residenzen zur Miete für Ihren Aufenthalt in Afrika. Demnächst bei Ophir Club.",
+    "Voitures de prestige à louer, avec ou sans chauffeur, partout en Afrique. Bientôt sur Ophir Club.": "Prestige-Autos zur Miete, mit oder ohne Fahrer, in ganz Afrika. Demnächst bei Ophir Club.",
+    "Vous êtes propriétaire ou agence et souhaitez proposer un bien en location ? Écrivez-nous.": "Sie sind Eigentümer oder Agentur und möchten eine Immobilie vermieten? Schreiben Sie uns.",
+    "Vous êtes loueur ou concessionnaire et souhaitez proposer vos véhicules ? Écrivez-nous.": "Sie sind Vermieter oder Händler und möchten Ihre Fahrzeuge anbieten? Schreiben Sie uns.",
+    "Transats en bois au bord d’une piscine": "Holzliegen an einem Pool",
+    "Voiture noire sur une route bordée d’arbres": "Schwarzes Auto auf einer baumgesäumten Straße",
+    "Villas et résidences d’exception à louer pour vos séjours en Afrique.": "Außergewöhnliche Villen und Residenzen zur Miete für Ihren Aufenthalt in Afrika.",
     "Vendre avec nous": "Mit uns verkaufen",
     "Pour les professionnels": "Für Profis",
     "Agences et concessionnaires": "Agenturen und Händler",
@@ -1246,6 +1290,17 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Konto erstellt. Öffnen Sie die Bestätigungs-E-Mail, die wir Ihnen gerade gesendet haben, um es zu aktivieren."
   };
   const IT = {
+    "Location": "Noleggio",
+    "Location vacances": "Affitti per le vacanze",
+    "Location véhicule": "Noleggio auto",
+    "Bientôt": "Prossimamente",
+    "Villas et résidences d’exception à louer pour vos séjours en Afrique. Bientôt sur Ophir Club.": "Ville e residenze d’eccezione in affitto per i tuoi soggiorni in Africa. Prossimamente su Ophir Club.",
+    "Voitures de prestige à louer, avec ou sans chauffeur, partout en Afrique. Bientôt sur Ophir Club.": "Auto di prestigio a noleggio, con o senza autista, in tutta l’Africa. Prossimamente su Ophir Club.",
+    "Vous êtes propriétaire ou agence et souhaitez proposer un bien en location ? Écrivez-nous.": "Sei proprietario o agenzia e vuoi proporre un immobile in affitto? Scrivici.",
+    "Vous êtes loueur ou concessionnaire et souhaitez proposer vos véhicules ? Écrivez-nous.": "Sei un noleggiatore o concessionario e vuoi proporre i tuoi veicoli? Scrivici.",
+    "Transats en bois au bord d’une piscine": "Lettini in legno a bordo piscina",
+    "Voiture noire sur une route bordée d’arbres": "Auto nera su una strada alberata",
+    "Villas et résidences d’exception à louer pour vos séjours en Afrique.": "Ville e residenze d’eccezione in affitto per i tuoi soggiorni in Africa.",
     "Vendre avec nous": "Vendi con noi",
     "Pour les professionnels": "Per i professionisti",
     "Agences et concessionnaires": "Agenzie e concessionari",
