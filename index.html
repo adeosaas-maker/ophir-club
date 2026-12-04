@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=32">
+<link rel="stylesheet" href="/assets/style.css?v=33">
 </head>
 <body data-page="accueil">
 <div id="site-header" data-nav="full"></div>
@@ -52,12 +52,40 @@
   <div class="listings" id="listings"></div>
 </section>
 
-<section class="alt" id="explorer">
-  <div class="wrap section explore">
-    <div class="col"><h3>Destinations</h3><a href="/immobilier?destination=dakar">Dakar</a><a href="/immobilier?destination=lagos">Lagos</a><a href="/immobilier?destination=le-cap">Le Cap</a><a href="/immobilier?destination=nairobi">Nairobi</a><a href="/immobilier?destination=marrakech">Marrakech</a><a href="/immobilier?destination=maurice">Île Maurice</a></div>
-    <div class="col"><h3>Quartiers prisés</h3><a href="/immobilier?q=Almadies">Almadies, Dakar</a><a href="/immobilier?q=Ikoyi">Ikoyi, Lagos</a><a href="/immobilier?q=Clifton">Clifton, Le Cap</a><a href="/immobilier?q=Karen">Karen, Nairobi</a><a href="/immobilier?q=Cocody">Cocody, Abidjan</a><a href="/immobilier?q=Palmeraie">Palmeraie, Marrakech</a></div>
-    <div class="col"><h3>Marques</h3><a href="/automobiles?marque=mercedes-benz">Mercedes-Benz</a><a href="/automobiles?marque=range-rover">Range Rover</a><a href="/automobiles?marque=porsche">Porsche</a><a href="/automobiles?marque=bmw">BMW</a><a href="/automobiles?marque=bentley">Bentley</a><a href="/automobiles?marque=lamborghini">Lamborghini</a></div>
-    <div class="col" style="justify-content:flex-end;align-items:flex-start;gap:20px"><a href="/immobilier" class="btn">Voir tous les biens →</a><a href="/automobiles" class="btn-ghost">Voir toutes les voitures →</a></div>
+<section class="alt" id="magazine" aria-labelledby="mag-title">
+  <div class="wrap section stack" style="gap:40px">
+    <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end">
+      <h2 class="h2 serif" id="mag-title">Le Magazine</h2>
+      <span class="muted" style="font-size:13px">Aperçu · bientôt</span>
+    </div>
+    <div class="mag">
+      <article class="mag-card mag-lead">
+        <div class="pic"><img src="https://images.unsplash.com/photo-1543489822-c49534f3271f?auto=format&fit=crop&w=1600&q=75" alt="Piscine à débordement face à la mer" loading="lazy"></div>
+        <p class="mag-cat">Art de vivre</p>
+        <h3 class="serif">Les plus belles villas face à l’océan, de l’Atlantique à l’océan Indien</h3>
+        <p class="mag-sum">Toits-terrasses, piscines à débordement et architecture contemporaine : visite des adresses qui redéfinissent le luxe sur le continent.</p>
+      </article>
+      <article class="mag-card">
+        <div class="pic"><img src="https://images.unsplash.com/photo-1757924461488-ef9ad0670978?auto=format&fit=crop&w=1200&q=75" alt="Salon contemporain baigné de lumière" loading="lazy"></div>
+        <p class="mag-cat">Guide</p>
+        <h3 class="serif">Acheter depuis l’étranger : les étapes clés pour la diaspora</h3>
+      </article>
+      <article class="mag-card">
+        <div class="pic"><img src="https://images.unsplash.com/photo-1522255272218-7ac5249be344?auto=format&fit=crop&w=1200&q=75" alt="Berline de luxe noire devant un immeuble" loading="lazy"></div>
+        <p class="mag-cat">Automobile</p>
+        <h3 class="serif">Berlines d’exception : celles qui font tourner les têtes</h3>
+      </article>
+      <article class="mag-card">
+        <div class="pic"><img src="https://images.unsplash.com/photo-1750859464437-b66433efd869?auto=format&fit=crop&w=1200&q=75" alt="Patio de riad avec bassin" loading="lazy"></div>
+        <p class="mag-cat">Architecture</p>
+        <h3 class="serif">Le riad, une tradition réinventée par les architectes d’aujourd’hui</h3>
+      </article>
+      <article class="mag-card">
+        <div class="pic"><img src="https://images.unsplash.com/photo-1741764014072-68953e93cd48?auto=format&fit=crop&w=1200&q=75" alt="Appartement moderne avec cuisine ouverte" loading="lazy"></div>
+        <p class="mag-cat">Marché</p>
+        <h3 class="serif">Investir dans l’immobilier de prestige : ce qu’il faut savoir</h3>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -77,8 +105,8 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/config.js?v=32"></script>
-<script src="/assets/app.js?v=32"></script>
+<script src="/assets/config.js?v=33"></script>
+<script src="/assets/app.js?v=33"></script>
 <script>
 document.addEventListener('ophir:ready', () => {
   /* Carrousel */

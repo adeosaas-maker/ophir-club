@@ -139,7 +139,6 @@
   ${full ? `<nav class="wrap cat-nav" aria-label="Catégories">
     ${megaItem('immobilier')}
     ${megaItem('automobiles')}
-    ${megaItem('destinations')}
     <a href="/agences"${page === 'agences' ? ' aria-current="page"' : ''}>Agences</a>
     <a href="/contact"${page === 'contact' ? ' aria-current="page"' : ''}>Contact</a>
     <span class="muted">Magazine · bientôt</span>
@@ -153,7 +152,7 @@
   <div class="wrap cols">
     <div class="col"><h3>OPHIR CLUB</h3><a href="/a-propos">À propos</a><a href="/faq">FAQ</a><a href="/contact">Contact</a><a href="/conditions">Conditions</a><a href="/confidentialite">Vie privée</a></div>
     <div class="col"><h3>CATÉGORIES</h3><a href="/immobilier">Immobilier</a><a href="/automobiles">Automobiles</a></div>
-    <div class="col"><h3>CATALOGUE</h3><a href="/#explorer">Toutes les destinations</a><a href="/automobiles">Toutes les marques</a><a href="/agences">Toutes les agences</a></div>
+    <div class="col"><h3>CATALOGUE</h3><a href="/immobilier">Toutes les destinations</a><a href="/automobiles">Toutes les marques</a><a href="/agences">Toutes les agences</a></div>
     <div class="col"><h3>ENTREPRISES</h3><a href="/vendre">Vendre avec nous</a><a href="/vendre#tarifs">Tarifs</a><a href="/contact?type=pro">Devenir partenaire</a><a href="/agences">Annuaire des agences</a></div>
     <div class="col"><h3>RÉGLAGES</h3>
       <div class="field" style="font-size:12px;color:#9A9A96">Langue<div class="dd" data-dd data-name="lang" data-label="Langue" data-options='["Français","English"]'></div></div>
