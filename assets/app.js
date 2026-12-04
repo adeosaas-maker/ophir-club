@@ -58,7 +58,7 @@
     el.outerHTML = `
 <header class="site-header">
   <div class="wrap top">
-    <a href="/" class="logo" aria-label="Ophir Club, accueil">OPHIR CLUB</a>
+    <a href="/" class="logo" aria-label="Ophir Club, accueil"><span aria-hidden="true">O<small>PHIR</small> C<small>LUB</small></span></a>
     <div class="header-actions">
       ${full ? '<a href="/vendre" class="plain">Vendre avec nous</a>' : '<a href="/" class="plain">← Retour à l’accueil</a>'}
       <button type="button" class="icon-btn" data-theme-toggle aria-label="Changer de thème">${ICON.theme}</button>
