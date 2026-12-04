@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-theme')||'dark'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=4">
 </head>
 <body data-page="accueil">
 <div id="site-header" data-nav="full"></div>
@@ -38,7 +38,12 @@
   <form class="searchbar" role="search" action="#" id="search-form">
     <div class="cell"><span>Catégorie</span><div class="dd" data-dd data-name="category" data-label="Catégorie" data-options='["Immobilier","Automobiles"]'></div></div>
     <label class="cell wide">Ville, quartier ou marque<input type="text" name="q" placeholder="Almadies, Cocody, Porsche…"></label>
-    <div class="cell"><span>Budget</span><div class="dd" data-dd data-name="budget" data-label="Budget" data-options='["Tous les prix","150 à 300 M FCFA","300 M à 1 Md FCFA","Plus de 1 Md FCFA"]'></div></div>
+    <div class="cell price-cell"><span class="price-head">Budget <output class="price-out" id="price-out" aria-live="polite"></output></span>
+      <div class="range" id="price-range"><div class="track"></div><div class="fill"></div>
+        <input type="range" name="price_min" aria-label="Prix minimum">
+        <input type="range" name="price_max" aria-label="Prix maximum">
+      </div>
+    </div>
     <button type="submit" class="submit">Rechercher</button>
   </form>
 </div>
@@ -81,8 +86,8 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/assets/config.js?v=3"></script>
-<script src="/assets/app.js?v=3"></script>
+<script src="/assets/config.js?v=4"></script>
+<script src="/assets/app.js?v=4"></script>
 <script>
 document.addEventListener('ophir:ready', () => {
   /* Carrousel */
@@ -99,8 +104,51 @@ document.addEventListener('ophir:ready', () => {
     document.getElementById('hero-caption').textContent = slides[i].place + ' · [Prix du bien]';
     dots.forEach((d, k) => d.classList.toggle('on', k === i));
   }
-  document.getElementById('hero-prev').addEventListener('click', () => show(i - 1));
-  document.getElementById('hero-next').addEventListener('click', () => show(i + 1));
+  /* Défilement automatique toutes les 5 secondes, en fondu */
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer = null;
+  function start() { stop(); if (!still) timer = setInterval(() => show(i + 1), 5000); }
+  function stop() { clearInterval(timer); }
+  document.getElementById('hero-prev').addEventListener('click', () => { show(i - 1); start(); });
+  document.getElementById('hero-next').addEventListener('click', () => { show(i + 1); start(); });
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  start();
+
+  /* Fourchette de prix */
+  const RANGES = {
+    'Immobilier': { min: 150e6, max: 5e9, step: 25e6 },
+    'Automobiles': { min: 50e6, max: 1e9, step: 5e6 }
+  };
+  const priceBox = document.getElementById('price-range');
+  const [lo, hi] = priceBox.querySelectorAll('input');
+  const fill = priceBox.querySelector('.fill');
+  const out = document.getElementById('price-out');
+  let R = RANGES.Immobilier;
+  const fmt = (v) => v >= 1e9 ? (v / 1e9).toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' Md' : Math.round(v / 1e6) + ' M';
+  function paintRange(e) {
+    let a = +lo.value, b = +hi.value;
+    if (a > b - R.step) {
+      if (e && e.target === lo) lo.value = a = b - R.step; else hi.value = b = a + R.step;
+    }
+    const pa = (a - R.min) / (R.max - R.min) * 100, pb = (b - R.min) / (R.max - R.min) * 100;
+    fill.style.left = pa + '%';
+    fill.style.width = (pb - pa) + '%';
+    lo.style.zIndex = pa > 90 ? 3 : 1;
+    out.textContent = fmt(a) + ' – ' + fmt(b) + (b >= R.max ? '+' : '') + ' FCFA';
+    lo.setAttribute('aria-valuetext', fmt(a) + ' FCFA');
+    hi.setAttribute('aria-valuetext', fmt(b) + (b >= R.max ? ' ou plus' : '') + ' FCFA');
+  }
+  function setupRange(cat) {
+    R = RANGES[cat] || RANGES.Immobilier;
+    [lo, hi].forEach((inp) => { inp.min = R.min; inp.max = R.max; inp.step = R.step; });
+    lo.value = R.min; hi.value = R.max;
+    paintRange();
+  }
+  lo.addEventListener('input', paintRange);
+  hi.addEventListener('input', paintRange);
+  const catDd = document.querySelector('.searchbar .dd');
+  catDd.addEventListener('dd:change', (e) => setupRange(e.detail.value));
+  setupRange(catDd.dataset.value);
 
   /* Annonces d'exemple + favoris */
   const items = [
