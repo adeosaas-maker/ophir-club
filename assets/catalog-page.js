@@ -10,9 +10,9 @@
   /* Filtres disponibles : [nom du paramètre, id du menu, libellé « tous », fonction qui lit la valeur d'une annonce] */
   const TYPE_SLUGS = { residences: 'Résidences de prestige', suv: 'SUV de luxe', collection: 'Voitures de collection' };
   const FILTERS = (HOME
-    ? [['type', 'dd-type', 'Tous les types', (l) => l.type], ['chambres', 'dd-beds', 'Toutes les chambres', null], ['voyageurs', 'dd-guests', 'Tous les voyageurs', null]]
-    : [['marque', 'dd-marque', 'Toutes les marques', (l) => l.brand],
-       ['type', 'dd-type', 'Toutes les catégories', (l) => l.type]])
+    ? [['type', 'dd-type', 'Type', (l) => l.type], ['chambres', 'dd-beds', 'Chambres', null], ['voyageurs', 'dd-guests', 'Voyageurs', null]]
+    : [['marque', 'dd-marque', 'Marque', (l) => l.brand],
+       ['type', 'dd-type', 'Catégorie', (l) => l.type]])
     .filter(([, id]) => document.getElementById(id));
 
   const qs = new URLSearchParams(location.search);
@@ -122,7 +122,7 @@
     const fbtn = document.querySelector('[data-filters-open] .filters-count');
     if (fbtn) {
       const gv = ddOf('dd-guests') && ddOf('dd-guests').dataset.value;
-      const n = amen.length + (gv && gv !== 'Tous les voyageurs' ? 1 : 0);
+      const n = amen.length + (gv && gv !== 'Voyageurs' ? 1 : 0);
       fbtn.textContent = n; fbtn.hidden = !n;
     }
     const chipBox = document.getElementById('cat-chips');
@@ -191,7 +191,7 @@
       });
       document.getElementById('filters-clear').addEventListener('click', () => {
         amen = [];
-        const g = ddOf('dd-guests'); g.ophirSetOptions(optionsOf('dd-guests'), 'Tous les voyageurs');
+        const g = ddOf('dd-guests'); g.ophirSetOptions(optionsOf('dd-guests'), 'Voyageurs');
         render();
       });
     }

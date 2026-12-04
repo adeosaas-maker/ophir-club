@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=56">
+<link rel="stylesheet" href="/assets/style.css?v=57">
 </head>
 <body data-page="agences">
 <div id="site-header" data-nav="full"></div>
@@ -18,7 +18,7 @@
   <p class="eyebrow">Annuaire</p>
   <h1 class="h1-sm serif">Agences et concessionnaires</h1>
   <form role="search" id="dir-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
-    <div class="field muted" style="font-size:12px">Catégorie<div class="dd" data-dd id="dd-cat" data-name="category" data-label="Catégorie" data-options='["Toutes les catégories","Immobilier","Automobiles"]'></div></div>
+    <div class="field muted" style="font-size:12px">Catégorie<div class="dd" data-dd id="dd-cat" data-name="category" data-label="Catégorie" data-options='["Catégorie","Immobilier","Automobiles"]'></div></div>
     <label class="field muted" style="font-size:12px">Ville<input class="input" type="text" name="city" placeholder="Ville ou pays" style="min-height:56px"></label>
     <label class="field muted" style="font-size:12px">Nom<input class="input" type="text" name="name" placeholder="Nom de l’agence" style="min-height:56px"></label>
     <button type="submit" class="btn" style="align-self:end;min-height:56px">Rechercher</button>
@@ -38,9 +38,9 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=56"></script>
-<script src="/assets/config.js?v=56"></script>
-<script src="/assets/app.js?v=56"></script>
+<script src="/assets/i18n.js?v=57"></script>
+<script src="/assets/config.js?v=57"></script>
+<script src="/assets/app.js?v=57"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const EXAMPLES = [
@@ -66,7 +66,7 @@ document.addEventListener('ophir:ready', async () => {
     const city = form.city.value.trim().toLowerCase();
     const name = form.name.value.trim().toLowerCase();
     let list = rows.filter((r) =>
-      (cat === 'Toutes les catégories' || r.category === cat) &&
+      (cat === 'Catégorie' || r.category === cat) &&
       (!city || `${r.city} ${r.country}`.toLowerCase().includes(city)) &&
       (!name || r.name.toLowerCase().includes(name)));
     const sort = sortDd.dataset.value;

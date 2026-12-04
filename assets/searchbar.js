@@ -50,8 +50,8 @@ window.ophirPriceRange = function (kind) {
     fill.style.left = pa + '%';
     fill.style.width = Math.max(0, pb - pa) + '%';
     lo.style.zIndex = pa > 90 ? 3 : 1;
-    out.textContent = summary('Tous les prix');
-    document.getElementById('price-label').textContent = summary('Tout prix');
+    out.textContent = summary('Prix');
+    document.getElementById('price-label').textContent = summary('Prix');
     if (document.activeElement !== minIn) minIn.value = minV == null ? '' : fmt(minV);
     if (document.activeElement !== maxIn) maxIn.value = maxV == null ? '' : fmt(maxV);
     document.querySelectorAll('[data-unit]').forEach((el) => { el.textContent = unit(); });

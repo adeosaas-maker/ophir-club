@@ -18,6 +18,8 @@
   setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500);
 
   const EN = {
+    "Type": "Type",
+    "Prix": "Price",
     "Filtres": "Filters",
     "Commodités": "Amenities",
     "Chambres": "Bedrooms",
@@ -239,6 +241,8 @@
   };
 
   const ES = {
+    "Type": "Tipo",
+    "Prix": "Precio",
     "Filtres": "Filtros",
     "Commodités": "Comodidades",
     "Chambres": "Dormitorios",
@@ -644,6 +648,8 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Cuenta creada. Abra el correo de confirmación que le acabamos de enviar para activarla."
   };
   const PT = {
+    "Type": "Tipo",
+    "Prix": "Preço",
     "Filtres": "Filtros",
     "Commodités": "Comodidades",
     "Chambres": "Quartos",
@@ -1049,6 +1055,8 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Conta criada. Abra o e-mail de confirmação que acabámos de lhe enviar para a ativar."
   };
   const DE = {
+    "Type": "Typ",
+    "Prix": "Preis",
     "Filtres": "Filter",
     "Commodités": "Ausstattung",
     "Chambres": "Schlafzimmer",
@@ -1454,6 +1462,8 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Konto erstellt. Öffnen Sie die Bestätigungs-E-Mail, die wir Ihnen gerade gesendet haben, um es zu aktivieren."
   };
   const IT = {
+    "Type": "Tipo",
+    "Prix": "Prezzo",
     "Filtres": "Filtri",
     "Commodités": "Servizi",
     "Chambres": "Camere",
