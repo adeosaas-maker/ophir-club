@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=66">
+<link rel="stylesheet" href="/assets/style.css?v=67">
 </head>
 <body data-page="paiement">
 <div id="site-header" data-nav="full"></div>
@@ -35,11 +35,7 @@
     <div class="pay-main">
       <h2>Moyen de paiement</h2>
       <div class="pay-methods" role="radiogroup" aria-label="Moyen de paiement">
-        <button type="button" role="radio" aria-checked="true" data-method="mobile-money">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10.5 18.5h3"/></svg>
-          <span><strong>Mobile money</strong><small>Wave, Orange Money, MTN MoMo, Moov Money</small></span>
-        </button>
-        <button type="button" role="radio" aria-checked="false" data-method="carte">
+        <button type="button" role="radio" aria-checked="true" data-method="carte">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></svg>
           <span><strong>Carte bancaire</strong><small>Visa, Mastercard</small></span>
         </button>
@@ -49,13 +45,26 @@
         </button>
       </div>
 
-      <div class="pay-panel" data-panel="mobile-money">
-        <div class="field">Opérateur<div class="dd" data-dd id="pay-op" data-label="Opérateur" data-options='["Wave","Orange Money","MTN MoMo","Moov Money"]'></div></div>
-        <label class="field">Numéro de téléphone<input class="input" id="pay-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex. +221 77 000 00 00"></label>
-        <p class="muted pay-note">Vous recevrez une demande de confirmation sur votre téléphone.</p>
-      </div>
-      <div class="pay-panel" data-panel="carte" hidden>
-        <p class="muted pay-note">Vous serez redirigé vers la page sécurisée de notre partenaire de paiement pour saisir votre carte. Ophir Club ne voit ni ne conserve vos données bancaires.</p>
+      <div class="pay-panel" data-panel="carte">
+        <form class="card-form" id="card-form" autocomplete="on" novalidate>
+          <label class="field">Nom sur la carte<input class="input" id="cc-name" autocomplete="cc-name" placeholder="Ex. Awa Diop" maxlength="80"></label>
+          <label class="field">Numéro de carte
+            <span class="cc-box"><input class="input" id="cc-number" autocomplete="cc-number" inputmode="numeric" placeholder="1234 5678 9012 3456" maxlength="23"><span class="cc-brand" id="cc-brand" aria-live="polite"></span></span>
+          </label>
+          <div class="card-row">
+            <label class="field">Date d’expiration<input class="input" id="cc-exp" autocomplete="cc-exp" inputmode="numeric" placeholder="MM / AA" maxlength="7"></label>
+            <label class="field">Code de sécurité<input class="input" id="cc-cvc" autocomplete="cc-csc" inputmode="numeric" placeholder="CVC" maxlength="4"></label>
+          </div>
+          <p class="card-sub">Adresse de facturation</p>
+          <label class="field">Adresse<input class="input" id="cc-addr" autocomplete="billing street-address" placeholder="Ex. Rue 10, Almadies" maxlength="200"></label>
+          <div class="card-row">
+            <label class="field">Ville<input class="input" id="cc-city" autocomplete="billing address-level2" placeholder="Ex. Dakar" maxlength="80"></label>
+            <label class="field">Code postal<input class="input" id="cc-zip" autocomplete="billing postal-code" placeholder="Ex. 10200" maxlength="12"></label>
+          </div>
+          <label class="field">Pays<input class="input" id="cc-country" autocomplete="billing country-name" list="pay-countries" placeholder="Ex. Sénégal" maxlength="80"></label>
+          <datalist id="pay-countries"><option value="Sénégal"><option value="Côte d’Ivoire"><option value="Maroc"><option value="France"><option value="Belgique"><option value="Suisse"><option value="Canada"><option value="États-Unis"><option value="Royaume-Uni"><option value="Nigeria"><option value="Ghana"><option value="Cameroun"><option value="Gabon"><option value="Afrique du Sud"><option value="Kenya"><option value="Émirats arabes unis"></datalist>
+          <p class="muted pay-note">Vos données bancaires ne sont jamais enregistrées par Ophir Club.</p>
+        </form>
       </div>
       <div class="pay-panel" data-panel="virement" hidden>
         <dl class="kv pay-bank">
@@ -89,11 +98,11 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=66"></script>
-<script src="/assets/config.js?v=66"></script>
-<script src="/assets/listings.js?v=66"></script>
-<script src="/assets/pro.js?v=66"></script>
-<script src="/assets/app.js?v=66"></script>
+<script src="/assets/i18n.js?v=67"></script>
+<script src="/assets/config.js?v=67"></script>
+<script src="/assets/listings.js?v=67"></script>
+<script src="/assets/pro.js?v=67"></script>
+<script src="/assets/app.js?v=67"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const L = window.ophirListings, esc = L.esc;
@@ -146,23 +155,62 @@ document.addEventListener('ophir:ready', async () => {
   document.addEventListener('ophir:currency', paint);
 
   /* Moyen de paiement */
-  let method = o.method || 'mobile-money';
+  let method = o.method === 'virement' ? 'virement' : 'carte';
   const setMethod = (m) => {
     method = m;
     document.querySelectorAll('[data-method]').forEach((b) => b.setAttribute('aria-checked', b.dataset.method === m));
     document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== m; });
-    document.getElementById('pay-btn').textContent = m === 'virement' ? 'J’ai compris, je fais le virement' : 'Payer ' + total.textContent;
+    document.getElementById('pay-btn').textContent = m === 'virement' ? 'Je fais le virement' : 'Payer ' + total.textContent;
   };
   document.querySelector('.pay-methods').addEventListener('click', (e) => { const b = e.target.closest('[data-method]'); if (b) setMethod(b.dataset.method); });
   setMethod(method);
+
+  /* Carte bancaire : mise en forme et vérifications (rien n'est envoyé ni enregistré) */
+  const cc = (id) => document.getElementById(id);
+  const digits = (v) => v.replace(/\D/g, '');
+  const brandOf = (n) => /^4/.test(n) ? 'Visa' : /^(5[1-5]|2[2-7])/.test(n) ? 'Mastercard' : '';
+  const luhn = (n) => { let s = 0; n.split('').reverse().forEach((d, i) => { let x = +d; if (i % 2) { x *= 2; if (x > 9) x -= 9; } s += x; }); return n.length >= 13 && s % 10 === 0; };
+  cc('cc-number').addEventListener('input', (e) => {
+    const n = digits(e.target.value).slice(0, 19);
+    e.target.value = n.replace(/(\d{4})(?=\d)/g, '$1 ');
+    cc('cc-brand').textContent = brandOf(n);
+  });
+  cc('cc-exp').addEventListener('input', (e) => {
+    const n = digits(e.target.value).slice(0, 4);
+    e.target.value = n.length > 2 ? n.slice(0, 2) + ' / ' + n.slice(2) : n;
+  });
+  cc('card-form').addEventListener('input', (e) => { if (e.target.classList.contains('invalid')) { e.target.classList.remove('invalid'); document.getElementById('pay-msg').hidden = true; } });
+  cc('card-form').addEventListener('submit', (e) => { e.preventDefault(); document.getElementById('pay-btn').click(); });
+  cc('cc-cvc').addEventListener('input', (e) => { e.target.value = digits(e.target.value).slice(0, 4); });
+  function checkCard() {
+    const n = digits(cc('cc-number').value), exp = digits(cc('cc-exp').value);
+    const mm = +exp.slice(0, 2), yy = +exp.slice(2, 4), now = new Date();
+    const expOk = exp.length === 4 && mm >= 1 && mm <= 12 && (2000 + yy > now.getFullYear() || (2000 + yy === now.getFullYear() && mm >= now.getMonth() + 1));
+    const checks = [
+      [cc('cc-name'), cc('cc-name').value.trim().length >= 2, 'Indiquez le nom inscrit sur la carte.'],
+      [cc('cc-number'), luhn(n), 'Le numéro de carte n’est pas valide.'],
+      [cc('cc-exp'), expOk, 'La date d’expiration n’est pas valide.'],
+      [cc('cc-cvc'), /^\d{3,4}$/.test(cc('cc-cvc').value), 'Le code de sécurité n’est pas valide.'],
+      [cc('cc-addr'), cc('cc-addr').value.trim().length >= 3, 'Indiquez votre adresse de facturation.'],
+      [cc('cc-city'), cc('cc-city').value.trim().length >= 2, 'Indiquez votre ville.'],
+      [cc('cc-country'), cc('cc-country').value.trim().length >= 2, 'Indiquez votre pays.']
+    ];
+    document.querySelectorAll('#card-form .input').forEach((i) => i.classList.remove('invalid'));
+    const bad = checks.find(([, ok]) => !ok);
+    if (bad) { bad[0].classList.add('invalid'); bad[0].focus(); return bad[2]; }
+    return null;
+  }
 
   /* Paiement : le prestataire sera branché ici. En attendant, la commande est enregistrée avec le moyen choisi. */
   const msg = document.getElementById('pay-msg');
   document.getElementById('pay-btn').addEventListener('click', async (e) => {
     const btn = e.currentTarget;
-    if (method === 'mobile-money' && !/^\+?[\d\s.-]{8,20}$/.test(document.getElementById('pay-phone').value.trim())) {
-      document.getElementById('pay-phone').focus();
-      return ophirForm(document.createElement('form'), msg, 'Entrez votre numéro de mobile money.', true);
+    if (method === 'carte') {
+      const err = checkCard();
+      if (err) return ophirForm(document.createElement('form'), msg, err, true);
+      /* Les données de la carte restent dans le navigateur : on les efface aussitôt */
+      ['cc-number', 'cc-exp', 'cc-cvc'].forEach((id) => { cc(id).value = ''; });
+      cc('cc-brand').textContent = '';
     }
     btn.disabled = true;
     await ophirDb.from('orders').update({ method }).eq('id', o.id);

@@ -1016,3 +1016,13 @@ a.pro-row-title:hover { text-decoration: underline; text-underline-offset: 3px; 
 .vx-sub { margin: -4px 0 4px; font-size: 14px; max-width: 420px; }
 .pf-notes { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 32px; font-size: 15px; }
 .pf-notes li { display: flex; align-items: center; gap: 8px; }
+/* Formulaire carte bancaire */
+.card-form { display: flex; flex-direction: column; gap: 14px; }
+.card-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.card-sub { margin: 8px 0 0; font-size: 15px; font-weight: 500; }
+.card-form .input { min-height: 48px; font-size: 15px; }
+.card-form .input.invalid { border-color: #c0392b; }
+.cc-box { position: relative; display: block; }
+.cc-box .input { padding-right: 110px; }
+.cc-brand { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: .02em; }
+@media (max-width: 480px) { .card-row { grid-template-columns: 1fr; } }
