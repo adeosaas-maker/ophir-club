@@ -66,7 +66,8 @@ input, textarea { font: 400 16px Inter, sans-serif; }
 .eyebrow { margin: 0; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
 .muted { color: var(--muted); }
 .lead { margin: 0; font-size: 17px; line-height: 1.6; color: var(--muted); }
-.wrap { max-width: 1280px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+:root { --gutter: clamp(28px, 6vw, 88px); }
+.wrap { max-width: calc(1232px + 2 * var(--gutter)); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
 .section { padding-top: 96px; padding-bottom: 96px; }
 .stack { display: flex; flex-direction: column; }
 .alt { background: var(--alt); }
@@ -319,7 +320,7 @@ textarea.input { min-height: 160px; padding: 14px 16px; resize: vertical; line-h
 .faq details p { margin: 0 0 14px; color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 700px; }
 @media (max-width: 900px) {
   .info-layout { grid-template-columns: 1fr; gap: 20px; padding-top: 16px; }
-  .info-nav { position: relative; top: 0; flex-direction: row; gap: 24px; overflow-x: auto; white-space: nowrap; border-bottom: 1px solid var(--line); margin: 0 -24px; padding: 0 24px; scrollbar-width: none; }
+  .info-nav { position: relative; top: 0; flex-direction: row; gap: 24px; overflow-x: auto; white-space: nowrap; border-bottom: 1px solid var(--line); margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); scrollbar-width: none; }
   .info-nav::-webkit-scrollbar { display: none; }
   .info-nav a { padding: 12px 0 14px; border-bottom: 1px solid transparent; margin-bottom: -1px; font-size: 15px; }
   .info-nav a[aria-current="page"] { border-bottom-color: var(--text); }
