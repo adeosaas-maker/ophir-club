@@ -377,3 +377,19 @@ textarea.input { min-height: 160px; padding: 14px 16px; resize: vertical; line-h
 .cat-full { margin-top: 0; }
 @media (max-width: 700px) { .cat-full { margin-top: 0; } }
 @media (max-width: 720px) { .hero .inner { padding-bottom: 124px; } }
+
+/* ---------- Accueil : bas de la grande photo stable (les flèches ne bougent plus) ---------- */
+.hero-foot { display: grid; grid-template-columns: minmax(0, 1fr) 400px; align-items: end; gap: 20px 40px; }
+.hero-foot > .stack { width: 400px; }
+.hero .caption { white-space: nowrap; text-align: right; }
+@media (max-width: 900px) {
+  .hero-foot { grid-template-columns: 1fr; }
+  .hero-foot > .stack { width: 100%; align-items: flex-start !important; }
+  .hero .caption { text-align: left; }
+}
+@media (max-width: 720px) { .hero .inner { padding-bottom: 56px; } }
+
+/* ---------- Accueil : section Catégories, deux images ---------- */
+.cat-small { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; }
+.cat-small .cat-card { aspect-ratio: 4 / 3; min-height: 0; padding: 32px; border-radius: 10px; }
+.cat-small .cat-card .name { font-size: clamp(36px, 3.6vw, 48px); margin-bottom: 8px; }
