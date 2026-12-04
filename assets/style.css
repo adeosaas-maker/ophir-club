@@ -89,7 +89,7 @@ input, textarea { font: 400 16px Inter, sans-serif; }
 
 /* Pied de page */
 .site-footer { background: #0C0C0C; color: #EDEDEB; --hover: #1F1F1F; }
-.site-footer .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 40px; padding-top: 72px; padding-bottom: 72px; font-size: 15px; }
+.site-footer .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 40px; padding-top: 72px; padding-bottom: 72px; font-size: 15px; }
 .site-footer h3 { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.2em; color: #9A9A96; font-weight: 500; }
 .site-footer .col { display: flex; flex-direction: column; gap: 14px; }
 .site-footer address { font-style: normal; color: #9A9A96; line-height: 1.6; }

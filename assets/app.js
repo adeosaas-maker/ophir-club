@@ -80,8 +80,10 @@
     el.outerHTML = `
 <footer class="site-footer">
   <div class="wrap cols">
-    <div class="col"><h3>OPHIR CLUB</h3><a href="/contact">Contact</a><a href="/vendre">Vendre avec nous</a><a href="/agences">Annuaire des agences</a></div>
+    <div class="col"><h3>OPHIR CLUB</h3><a href="/contact">Contact</a><a href="/connexion">Se connecter</a><a href="/connexion#inscription">Créer un compte</a></div>
     <div class="col"><h3>CATÉGORIES</h3><a href="/#immobilier">Immobilier</a><a href="/#automobiles">Automobiles</a></div>
+    <div class="col"><h3>CATALOGUE</h3><a href="/#explorer">Toutes les destinations</a><a href="/#explorer">Toutes les marques</a><a href="/agences">Toutes les agences</a></div>
+    <div class="col"><h3>ENTREPRISES</h3><a href="/vendre">Vendre avec nous</a><a href="/vendre#tarifs">Tarifs</a><a href="/contact?type=pro">Devenir partenaire</a><a href="/agences">Annuaire des agences</a></div>
     <div class="col"><h3>RÉGLAGES</h3>
       <div class="field" style="font-size:12px;color:#9A9A96">Langue<div class="dd" data-dd data-name="lang" data-label="Langue" data-options='["Français","English"]'></div></div>
       <div class="field" style="font-size:12px;color:#9A9A96">Devise<div class="dd" data-dd id="dd-currency" data-name="currency" data-label="Devise" data-value="${CUR_LABEL[getCurrency()]}" data-options='["Franc CFA (FCFA)","Dirham (MAD)","Euro (€)","Dollar ($)"]'></div></div>
