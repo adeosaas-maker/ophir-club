@@ -536,3 +536,11 @@ html.no-scroll { overflow: hidden; }
 
 /* Pendant la traduction au chargement */
 html.i18n-pending body { visibility: hidden; }
+
+/* Mobile : les annonces « À la une » défilent côte à côte (glisser à gauche / à droite) */
+@media (max-width: 700px) {
+  #listings { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter); margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter) 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  #listings::-webkit-scrollbar { display: none; }
+  #listings > .listing { flex: 0 0 82%; scroll-snap-align: start; }
+  #listings::after { content: ""; flex: 0 0 1px; }
+}
