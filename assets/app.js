@@ -68,6 +68,8 @@
   const ICON = {
     theme: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>',
     user: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+    menu: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',
+    close: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     chevron: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
   };
 
@@ -75,6 +77,9 @@
 
   /* ---------- Menus déroulants de la barre de catégories ---------- */
   const MEGA = {
+    pro: { href: '/vendre', label: 'Pour les professionnels', groups: [
+      ['Agences et concessionnaires', [['Vendre avec nous', '/vendre'], ['Tarifs', '/vendre#tarifs'], ['Solutions publicitaires', '/solutions-publicitaires'], ['Devenir partenaire', '/contact?type=pro'], ['Annuaire des agences', '/agences']]]
+    ] },
     immobilier: { href: '/immobilier', label: 'Immobilier', groups: [
       ['Types de biens', [['Villas', '/immobilier?type=villas'], ['Appartements', '/immobilier?type=appartements'], ['Riads', '/immobilier?type=riads'], ['Penthouses', '/immobilier?type=penthouses'], ['Résidences de prestige', '/immobilier?type=residences']]]
     ] },
@@ -96,6 +101,30 @@
         <div class="mega-cols">${m.groups.map(([t, links]) => `<div class="mega-col"><p class="mega-title">${t}</p>${links.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</div>`).join('')}</div>
       </div>
     </div>`;
+  }
+  function initDrawer() {
+    const drawer = document.getElementById('drawer');
+    if (!drawer) return;
+    const veil = document.querySelector('.drawer-veil');
+    const opener = document.querySelector('[data-drawer-open]');
+    const set = (on) => {
+      drawer.hidden = !on; veil.hidden = !on;
+      opener.setAttribute('aria-expanded', on);
+      document.documentElement.classList.toggle('no-scroll', on);
+      if (on) drawer.querySelector('a').focus(); else opener.focus();
+    };
+    opener.addEventListener('click', () => set(true));
+    document.querySelectorAll('[data-drawer-close]').forEach((b) => b.addEventListener('click', () => set(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) set(false); });
+  }
+  /* En-tête transparent par-dessus la grande photo (accueil), plein dès qu'on défile */
+  function initOverlayHeader() {
+    if (!document.body.hasAttribute('data-overlay-header')) return;
+    const h = document.querySelector('.site-header');
+    const upd = () => h.classList.toggle('solid', window.scrollY > 40 || !!h.querySelector('.mega-panel:not([hidden])'));
+    upd();
+    window.addEventListener('scroll', upd, { passive: true });
+    h.addEventListener('mouseover', upd); h.addEventListener('mouseout', () => setTimeout(upd, 260));
   }
   function initMega() {
     const items = [...document.querySelectorAll('[data-mega]')];
@@ -128,22 +157,43 @@
     const page = document.body.dataset.page || '';
     el.outerHTML = `
 <header class="site-header">
-  <div class="wrap top">
-    <a href="/" class="logo" aria-label="Ophir Club, accueil"><span aria-hidden="true">O<small>PHIR</small> C<small>LUB</small></span></a>
-    <div class="header-actions">
-      ${full ? '<a href="/vendre" class="plain">Vendre avec nous</a>' : '<a href="/" class="plain">← Retour à l’accueil</a>'}
-      <button type="button" class="icon-btn" data-theme-toggle aria-label="Changer de thème">${ICON.theme}</button>
-      ${page === 'connexion' ? '' : `<a href="/connexion" class="btn-ghost" data-account-link>${ICON.user}<span>Se connecter</span></a>`}
+  <div class="hdr-row">
+    <div class="wrap top">
+      <div class="hdr-left">
+        ${full ? `<button type="button" class="icon-btn hdr-burger" data-drawer-open aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer">${ICON.menu}</button>` : ''}
+        <a href="/" class="logo" aria-label="Ophir Club, accueil"><span aria-hidden="true">O<small>PHIR</small> C<small>LUB</small></span></a>
+      </div>
+      <div class="header-actions">
+        ${full ? '<a href="/vendre" class="plain hdr-hide-sm">Vendre avec nous</a>' + `<div class="hdr-hide-sm hdr-pro">${megaItem('pro')}</div>` : '<a href="/" class="plain">← Retour à l’accueil</a>'}
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Changer de thème">${ICON.theme}</button>
+        ${page === 'connexion' ? '' : `<a href="/connexion" class="btn-ghost hdr-login" data-account-link>${ICON.user}<span>Se connecter ou s’inscrire</span></a>`}
+      </div>
     </div>
   </div>
-  ${full ? `<nav class="wrap cat-nav" aria-label="Catégories">
-    ${megaItem('immobilier')}
-    ${megaItem('automobiles')}
-    <a href="/agences"${page === 'agences' ? ' aria-current="page"' : ''}>Agences</a>
-    <a href="/contact"${page === 'contact' ? ' aria-current="page"' : ''}>Contact</a>
-    <a href="/magazine"${page === 'magazine' || page === 'article' ? ' aria-current="page"' : ''}>Magazine</a>
-  </nav>` : ''}
-</header>`;
+  ${full ? `<div class="hdr-row">
+    <nav class="wrap cat-nav" aria-label="Catégories">
+      ${megaItem('immobilier')}
+      ${megaItem('automobiles')}
+      <a href="/agences"${page === 'agences' ? ' aria-current="page"' : ''}>Agences</a>
+      <a href="/magazine"${page === 'magazine' || page === 'article' ? ' aria-current="page"' : ''}>Magazine</a>
+      <a href="/contact"${page === 'contact' ? ' aria-current="page"' : ''}>Contact</a>
+    </nav>
+  </div>` : ''}
+</header>
+${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
+<aside class="drawer" id="drawer" aria-label="Menu" hidden>
+  <div class="drawer-head">
+    <a href="/" class="logo" aria-label="Ophir Club, accueil"><span aria-hidden="true">O<small>PHIR</small> C<small>LUB</small></span></a>
+    <button type="button" class="icon-btn" data-drawer-close aria-label="Fermer le menu">${ICON.close}</button>
+  </div>
+  <nav class="drawer-main" aria-label="Menu principal">
+    <a href="/immobilier">Immobilier</a><a href="/automobiles">Automobiles</a><a href="/agences">Agences</a><a href="/magazine">Magazine</a><a href="/contact">Contact</a>
+  </nav>
+  <nav class="drawer-sub" aria-label="Informations">
+    <a href="/vendre">Vendre avec nous</a><a href="/solutions-publicitaires">Solutions publicitaires</a><a href="/acheter-en-toute-securite">Acheter en toute sécurité</a><a href="/a-propos">À propos</a><a href="/faq">FAQ</a>
+  </nav>
+  <a href="/connexion" class="btn" style="margin-top:auto">Se connecter ou s’inscrire</a>
+</aside>` : ''}`;
   }
 
   function renderFooter(el) {
@@ -273,6 +323,7 @@
     const link = document.querySelector('[data-account-link]');
     if (!link || !data.session) return;
     link.querySelector('span').textContent = 'Se déconnecter';
+    const dl = document.querySelector('.drawer .btn'); if (dl) dl.textContent = 'Mon compte';
     link.addEventListener('click', async (e) => {
       e.preventDefault();
       await sb.auth.signOut();
@@ -325,6 +376,8 @@
     }
     setTheme(getTheme());
     initMega();
+    initDrawer();
+    initOverlayHeader();
     document.querySelectorAll('[data-theme-toggle]').forEach((b) =>
       b.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true)));
     document.querySelectorAll('[data-dd]').forEach((dd, n) => initDropdown(dd, n));
