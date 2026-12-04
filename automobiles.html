@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automobiles de prestige — Ophir Club</title>
+<meta name="description" content="Voitures de luxe, sportives et SUV de prestige à vendre à Dakar, Abidjan, Casablanca et Marrakech.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=27">
+</head>
+<body data-page="automobiles" data-catalog="automobiles">
+<div id="site-header" data-nav="full"></div>
+
+<main>
+<section class="wrap stack" style="gap:20px;padding-top:48px;padding-bottom:28px">
+  <h1 class="h1-sm serif">Automobiles de prestige</h1>
+  <p class="lead" style="margin:0;max-width:720px">SUV de luxe, berlines et sportives de prestige, proposées par des concessionnaires et des particuliers vérifiés.</p>
+  <div class="cat-filters">
+    <div class="field muted" style="font-size:12px">Pays<div class="dd" data-dd id="dd-pays" data-name="pays" data-label="Pays" data-options='["Tous les pays", "Sénégal", "Côte d’Ivoire", "Maroc"]'></div></div>
+    <div class="field muted" style="font-size:12px">Marque<div class="dd" data-dd id="dd-marque" data-name="marque" data-label="Marque" data-options='["Toutes les marques", "Bentley", "BMW", "Ferrari", "Lamborghini", "Mercedes-Benz", "Porsche", "Range Rover", "Rolls-Royce"]'></div></div>
+    <div class="field muted" style="font-size:12px">Catégorie<div class="dd" data-dd id="dd-type" data-name="type" data-label="Catégorie" data-options='["Toutes les catégories", "SUV de luxe", "Berlines", "Sportives", "Voitures de collection"]'></div></div>
+    <div class="field muted" style="font-size:12px">Trier par<div class="dd right" data-dd id="dd-sort" data-name="sort" data-label="Trier par" data-options='["Plus récents","Prix croissant","Prix décroissant"]'></div></div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-bottom:96px">
+  <div class="cat-bar">
+    <span id="cat-count" aria-live="polite"></span>
+    <div id="cat-chips" class="chips" hidden></div>
+  </div>
+  <div class="listings cat-grid" id="cat-list"></div>
+  <div id="cat-empty" class="cat-empty" hidden>
+    <p class="serif" style="font-size:28px;margin:0">Aucune annonce ne correspond.</p>
+    <p class="muted" style="margin:0">Élargissez vos critères ou</p>
+    <button type="button" class="btn-ghost" id="cat-reset">Effacer les filtres</button>
+  </div>
+  <p class="muted" style="font-size:13px;margin-top:28px">Annonces d’exemple · les biens réels arriveront avec les premiers partenaires. Les prix convertis dans une autre devise sont indicatifs.</p>
+</section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/config.js?v=27"></script>
+<script src="/assets/catalog.js?v=27"></script>
+<script src="/assets/catalog-page.js?v=27"></script>
+<script src="/assets/app.js?v=27"></script>
+</body>
+</html>

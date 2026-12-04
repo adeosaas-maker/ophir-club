@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=26">
+<link rel="stylesheet" href="/assets/style.css?v=27">
 </head>
 <body data-page="accueil">
 <div id="site-header" data-nav="full"></div>
@@ -61,8 +61,8 @@
 </div>
 
 <section class="wrap section cat-cards" id="immobilier" aria-label="Catégories">
-  <a href="#" class="cat-card"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=75" alt="" loading="lazy"><span class="name">Immobilier</span><span class="sub">Villas, penthouses, domaines<span aria-hidden="true">→</span></span></a>
-  <a href="#" class="cat-card" id="automobiles"><img src="https://images.unsplash.com/photo-1601929862217-f1bf94503333?auto=format&fit=crop&w=1200&q=75" alt="" loading="lazy"><span class="name">Automobiles</span><span class="sub">Sportives, SUV de prestige, collection<span aria-hidden="true">→</span></span></a>
+  <a href="/immobilier" class="cat-card"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=75" alt="" loading="lazy"><span class="name">Immobilier</span><span class="sub">Villas, penthouses, domaines<span aria-hidden="true">→</span></span></a>
+  <a href="/automobiles" class="cat-card" id="automobiles"><img src="https://images.unsplash.com/photo-1601929862217-f1bf94503333?auto=format&fit=crop&w=1200&q=75" alt="" loading="lazy"><span class="name">Automobiles</span><span class="sub">Sportives, SUV de prestige, collection<span aria-hidden="true">→</span></span></a>
 </section>
 
 <section class="wrap stack" style="gap:40px;padding-bottom:96px" aria-labelledby="une-title">
@@ -75,10 +75,10 @@
 
 <section class="alt" id="explorer">
   <div class="wrap section explore">
-    <div class="col"><h3>Pays</h3><a href="#">Sénégal</a><a href="#">Côte d’Ivoire</a><a href="#">Maroc</a></div>
-    <div class="col"><h3>Quartiers prisés</h3><a href="#">Almadies, Dakar</a><a href="#">Saly, Petite Côte</a><a href="#">Cocody, Abidjan</a><a href="#">Assinie</a><a href="#">Palmeraie, Marrakech</a><a href="#">Anfa, Casablanca</a></div>
-    <div class="col"><h3>Marques</h3><a href="#">Mercedes-Benz</a><a href="#">Range Rover</a><a href="#">Porsche</a><a href="#">BMW</a><a href="#">Bentley</a><a href="#">Lamborghini</a></div>
-    <div class="col" style="justify-content:flex-end;align-items:flex-start;gap:20px"><a href="#" class="btn">Voir tous les biens →</a><a href="#" class="btn-ghost">Voir toutes les voitures →</a></div>
+    <div class="col"><h3>Pays</h3><a href="/immobilier?pays=senegal">Sénégal</a><a href="/immobilier?pays=cote-divoire">Côte d’Ivoire</a><a href="/immobilier?pays=maroc">Maroc</a></div>
+    <div class="col"><h3>Quartiers prisés</h3><a href="/immobilier?destination=almadies">Almadies, Dakar</a><a href="/immobilier?destination=saly">Saly, Petite Côte</a><a href="/immobilier?destination=cocody">Cocody, Abidjan</a><a href="/immobilier?destination=assinie">Assinie</a><a href="/immobilier?destination=palmeraie">Palmeraie, Marrakech</a><a href="/immobilier?destination=casablanca">Anfa, Casablanca</a></div>
+    <div class="col"><h3>Marques</h3><a href="/automobiles?marque=mercedes-benz">Mercedes-Benz</a><a href="/automobiles?marque=range-rover">Range Rover</a><a href="/automobiles?marque=porsche">Porsche</a><a href="/automobiles?marque=bmw">BMW</a><a href="/automobiles?marque=bentley">Bentley</a><a href="/automobiles?marque=lamborghini">Lamborghini</a></div>
+    <div class="col" style="justify-content:flex-end;align-items:flex-start;gap:20px"><a href="/immobilier" class="btn">Voir tous les biens →</a><a href="/automobiles" class="btn-ghost">Voir toutes les voitures →</a></div>
   </div>
 </section>
 
@@ -98,8 +98,8 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/config.js?v=26"></script>
-<script src="/assets/app.js?v=26"></script>
+<script src="/assets/config.js?v=27"></script>
+<script src="/assets/app.js?v=27"></script>
 <script>
 document.addEventListener('ophir:ready', () => {
   /* Carrousel */
@@ -289,7 +289,18 @@ document.addEventListener('ophir:ready', () => {
     try { localStorage.setItem('ophir-favs', JSON.stringify(favs)); } catch (e2) {}
   });
 
-  document.getElementById('search-form').addEventListener('submit', (e) => e.preventDefault());
+  /* Recherche : ouvre la page de la catégorie choisie avec le texte et le budget */
+  document.getElementById('search-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const page = (catDd.dataset.value || '').startsWith('Auto') ? '/automobiles' : '/immobilier';
+    const p = new URLSearchParams();
+    const text = (f.q && f.q.value || '').trim();
+    if (text) p.set('q', text);
+    if (minV != null) p.set('min', Math.round(minV));
+    if (maxV != null) p.set('max', Math.round(maxV));
+    location.href = page + (p.toString() ? '?' + p : '');
+  });
 
   /* Newsletter */
   const form = document.getElementById('newsletter-form');

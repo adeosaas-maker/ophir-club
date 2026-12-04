@@ -346,3 +346,21 @@ textarea.input { min-height: 160px; padding: 14px 16px; resize: vertical; line-h
 .mega-all:hover { background: transparent !important; color: var(--text) !important; }
 @media (prefers-reduced-motion: reduce) { .mega-panel { animation: none; } }
 @media (hover: none), (pointer: coarse) { .mega-panel { display: none !important; } }
+
+/* ---------- Cartes Immobilier / Automobiles (accueil) ---------- */
+.cat-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 28px; }
+.cat-card { aspect-ratio: 1 / 0.92; min-height: 420px; padding: 44px; }
+.cat-card .name { font-size: clamp(44px, 5vw, 68px); line-height: 1; margin-bottom: 14px; }
+.cat-card .sub { font-size: 13px; }
+
+/* ---------- Pages catalogue ---------- */
+.cat-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 14px; margin-top: 8px; }
+.cat-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; padding: 14px 0; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
+#cat-count { font-size: 17px; font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips[hidden] { display: none; }
+.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--field); color: var(--text); font-size: 14px; }
+@media (hover: hover) { .chip:hover { background: var(--hover); } }
+.cat-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); row-gap: 40px; }
+.cat-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 40px 0; }
+.cat-empty[hidden] { display: none; }

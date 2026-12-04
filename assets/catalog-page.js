@@ -1,0 +1,148 @@
+/* Ophir Club — pages Immobilier et Automobiles : filtres, tri et liste des annonces.
+   Les filtres se lisent et s'écrivent dans l'adresse (ex. /immobilier?type=villas&pays=senegal). */
+(function () {
+  const KIND = document.body.dataset.catalog; // 'immobilier' ou 'automobiles'
+  const ALL = (window.OPHIR_CATALOG || {})[KIND] || [];
+  const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  /* Filtres disponibles : [nom du paramètre, id du menu, libellé « tous », fonction qui lit la valeur d'une annonce] */
+  const TYPE_SLUGS = { residences: 'Résidences de prestige', suv: 'SUV de luxe', collection: 'Voitures de collection' };
+  const FILTERS = KIND === 'immobilier'
+    ? [['pays', 'dd-pays', 'Tous les pays', (l) => l.country],
+       ['type', 'dd-type', 'Tous les types', (l) => l.type],
+       ['chambres', 'dd-beds', 'Toutes', null]]
+    : [['pays', 'dd-pays', 'Tous les pays', (l) => l.country],
+       ['marque', 'dd-marque', 'Toutes les marques', (l) => l.brand],
+       ['type', 'dd-type', 'Toutes les catégories', (l) => l.type]];
+
+  const qs = new URLSearchParams(location.search);
+  const ddOf = (id) => document.getElementById(id);
+  const optionsOf = (id) => JSON.parse(ddOf(id).dataset.options);
+
+  /* Valeur initiale des menus d'après l'adresse (avant leur création par app.js) */
+  FILTERS.forEach(([param, id]) => {
+    const v = qs.get(param);
+    if (!v) return;
+    const match = optionsOf(id).find((o) => slug(o) === v || slug(o) === slug(TYPE_SLUGS[v] || '') || slug(o).startsWith(v));
+    if (match) ddOf(id).dataset.value = match;
+  });
+  const SORTS = ['Plus récents', 'Prix croissant', 'Prix décroissant'];
+  if (qs.get('tri')) { const s = SORTS.find((o) => slug(o) === qs.get('tri')); if (s) ddOf('dd-sort').dataset.value = s; }
+
+  /* Filtres venus de la recherche ou des menus, sans menu dédié : destination, texte, prix */
+  let dest = qs.get('destination') || '';
+  let q = (qs.get('q') || '').trim();
+  let pmin = Number(qs.get('min')) || null;   // en FCFA
+  let pmax = Number(qs.get('max')) || null;
+
+  const toXof = (l) => l.amount * ((((window.OPHIR_CONFIG || {}).rates || {})[l.cur]) || 1);
+  const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const DEST_LABEL = { almadies: 'Almadies', ngor: 'Ngor', saly: 'Saly', cocody: 'Cocody', riviera: 'Riviera', assinie: 'Assinie', palmeraie: 'Palmeraie', casablanca: 'Casablanca', tanger: 'Tanger', plateau: 'Plateau', mermoz: 'Mermoz', hivernage: 'Hivernage' };
+
+  let favs = [];
+  try { favs = JSON.parse(localStorage.getItem('ophir-favs') || '[]'); } catch (e) {}
+
+  function card(l) {
+    const detail = KIND === 'immobilier'
+      ? `<span class="title" data-area="${l.area}" data-beds="${l.beds}"></span>`
+      : `<span class="title">${l.year} · ${l.km.toLocaleString('fr-FR')} km</span>`;
+    return `<article class="listing">
+      <div class="pic">
+        <img src="${l.img}" alt="${l.title}, ${l.place}" loading="lazy">
+        ${l.badges.length ? `<div class="badges">${l.badges.map((b) => `<span>${b}</span>`).join('')}</div>` : ''}
+        <button type="button" class="fav" data-id="${l.id}" aria-label="Sauvegarder" aria-pressed="${favs.includes(l.id)}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        </button>
+      </div>
+      <span class="price" data-amount="${l.amount}" data-cur="${l.cur}"></span>
+      <span class="title">${l.title} · ${l.place}</span>
+      ${detail}
+    </article>`;
+  }
+
+  function paintDynamic(box) {
+    box.querySelectorAll('[data-amount]').forEach((el) => {
+      const p = ophirPrice(+el.dataset.amount, el.dataset.cur);
+      el.textContent = p.text;
+      el.title = p.converted ? 'Prix indicatif. Prix fixé par le vendeur : ' + p.original : '';
+    });
+    box.querySelectorAll('[data-area]').forEach((el) => {
+      el.textContent = el.dataset.beds + ' chambres · ' + ophirArea(+el.dataset.area);
+    });
+  }
+
+  function render() {
+    const vals = FILTERS.map(([param, id, all, get]) => ({ param, val: ddOf(id).dataset.value, all, get }));
+    let list = ALL.filter((l) => vals.every(({ val, all, get, param }) => {
+      if (!val || val === all) return true;
+      if (param === 'chambres') return l.beds >= parseInt(val, 10);
+      return get(l) === val;
+    }));
+    if (dest) list = list.filter((l) => l.dest === dest);
+    if (q) { const nq = norm(q); list = list.filter((l) => norm(`${l.title} ${l.place} ${l.country} ${l.brand || ''} ${l.type}`).includes(nq)); }
+    if (pmin) list = list.filter((l) => toXof(l) >= pmin);
+    if (pmax) list = list.filter((l) => toXof(l) <= pmax);
+    const sort = ddOf('dd-sort').dataset.value || SORTS[0];
+    list.sort(sort === 'Prix croissant' ? (a, b) => toXof(a) - toXof(b)
+      : sort === 'Prix décroissant' ? (a, b) => toXof(b) - toXof(a)
+      : (a, b) => b.added - a.added);
+
+    const box = document.getElementById('cat-list');
+    const word = KIND === 'immobilier' ? ['bien disponible', 'biens disponibles'] : ['voiture disponible', 'voitures disponibles'];
+    document.getElementById('cat-count').textContent = list.length ? `${list.length} ${list.length > 1 ? word[1] : word[0]}` : (KIND === 'immobilier' ? 'Aucun bien disponible' : 'Aucune voiture disponible');
+    box.innerHTML = list.map(card).join('');
+    document.getElementById('cat-empty').hidden = list.length > 0;
+    paintDynamic(box);
+
+    /* Pastilles des filtres sans menu */
+    const chips = [];
+    if (dest) chips.push(['destination', DEST_LABEL[dest] || dest]);
+    if (q) chips.push(['q', `« ${q} »`]);
+    if (pmin || pmax) {
+      const f = (v) => ophirPrice(v, 'XOF').text;
+      chips.push(['prix', pmin && pmax ? `${f(pmin)} – ${f(pmax)}` : pmin ? `Dès ${f(pmin)}` : `Jusqu’à ${f(pmax)}`]);
+    }
+    const chipBox = document.getElementById('cat-chips');
+    chipBox.innerHTML = chips.map(([k, label]) => `<button type="button" class="chip" data-chip="${k}">${label}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr-only">Retirer ce filtre</span></button>`).join('');
+    chipBox.hidden = !chips.length;
+
+    /* Adresse partageable */
+    const p = new URLSearchParams();
+    vals.forEach(({ param, val, all }) => { if (val && val !== all) p.set(param, param === 'chambres' ? parseInt(val, 10) : slug(val)); });
+    if (dest) p.set('destination', dest);
+    if (q) p.set('q', q);
+    if (pmin) p.set('min', pmin);
+    if (pmax) p.set('max', pmax);
+    if (sort !== SORTS[0]) p.set('tri', slug(sort));
+    history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
+  }
+
+  document.addEventListener('ophir:ready', () => {
+    FILTERS.forEach(([, id]) => ddOf(id).addEventListener('dd:change', render));
+    ddOf('dd-sort').addEventListener('dd:change', render);
+    document.getElementById('cat-chips').addEventListener('click', (e) => {
+      const c = e.target.closest('[data-chip]');
+      if (!c) return;
+      if (c.dataset.chip === 'destination') dest = '';
+      if (c.dataset.chip === 'q') q = '';
+      if (c.dataset.chip === 'prix') { pmin = null; pmax = null; }
+      render();
+    });
+    document.getElementById('cat-reset').addEventListener('click', () => {
+      FILTERS.forEach(([, id, all]) => ddOf(id).ophirSetOptions(optionsOf(id), all));
+      dest = ''; q = ''; pmin = null; pmax = null;
+      render();
+    });
+    document.getElementById('cat-list').addEventListener('click', (e) => {
+      const b = e.target.closest('.fav');
+      if (!b) return;
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', on);
+      favs = on ? [...favs, b.dataset.id] : favs.filter((x) => x !== b.dataset.id);
+      try { localStorage.setItem('ophir-favs', JSON.stringify(favs)); } catch (e2) {}
+    });
+    document.addEventListener('ophir:currency', render);
+    document.addEventListener('ophir:unit', render);
+    render();
+  });
+})();

@@ -75,23 +75,23 @@
 
   /* ---------- Menus déroulants de la barre de catégories ---------- */
   const MEGA = {
-    immobilier: { href: '/#immobilier', label: 'Immobilier', all: ['/#immobilier', 'Voir tout l’immobilier'], groups: [
-      ['Types de biens', [['Villas', '/?categorie=immobilier&type=villas#immobilier'], ['Appartements', '/?categorie=immobilier&type=appartements#immobilier'], ['Riads', '/?categorie=immobilier&type=riads#immobilier'], ['Penthouses', '/?categorie=immobilier&type=penthouses#immobilier'], ['Résidences de prestige', '/?categorie=immobilier&type=residences#immobilier']]]
+    immobilier: { href: '/immobilier', label: 'Immobilier', groups: [
+      ['Types de biens', [['Villas', '/immobilier?type=villas'], ['Appartements', '/immobilier?type=appartements'], ['Riads', '/immobilier?type=riads'], ['Penthouses', '/immobilier?type=penthouses'], ['Résidences de prestige', '/immobilier?type=residences']]]
     ] },
-    automobiles: { href: '/#automobiles', label: 'Automobiles', all: ['/#automobiles', 'Voir toutes les voitures'], groups: [
-      ['Marques', [['Mercedes-Benz', '/?categorie=automobiles&marque=mercedes-benz#automobiles'], ['Range Rover', '/?categorie=automobiles&marque=range-rover#automobiles'], ['Porsche', '/?categorie=automobiles&marque=porsche#automobiles'], ['BMW', '/?categorie=automobiles&marque=bmw#automobiles'], ['Bentley', '/?categorie=automobiles&marque=bentley#automobiles'], ['Lamborghini', '/?categorie=automobiles&marque=lamborghini#automobiles']]],
-      ['Catégories', [['SUV de luxe', '/?categorie=automobiles&type=suv#automobiles'], ['Berlines', '/?categorie=automobiles&type=berlines#automobiles'], ['Sportives', '/?categorie=automobiles&type=sportives#automobiles'], ['Voitures de collection', '/?categorie=automobiles&type=collection#automobiles']]]
+    automobiles: { href: '/automobiles', label: 'Automobiles', groups: [
+      ['Marques', [['Mercedes-Benz', '/automobiles?marque=mercedes-benz'], ['Range Rover', '/automobiles?marque=range-rover'], ['Porsche', '/automobiles?marque=porsche'], ['BMW', '/automobiles?marque=bmw'], ['Bentley', '/automobiles?marque=bentley'], ['Lamborghini', '/automobiles?marque=lamborghini']]],
+      ['Catégories', [['SUV de luxe', '/automobiles?type=suv'], ['Berlines', '/automobiles?type=berlines'], ['Sportives', '/automobiles?type=sportives'], ['Voitures de collection', '/automobiles?type=collection']]]
     ] },
-    destinations: { href: '/#explorer', label: 'Destinations', all: ['/#explorer', 'Toutes les destinations'], groups: [
-      ['Sénégal', [['Dakar · Almadies', '/?destination=almadies#explorer'], ['Dakar · Ngor', '/?destination=ngor#explorer'], ['Saly · Petite Côte', '/?destination=saly#explorer']]],
-      ['Côte d’Ivoire', [['Abidjan · Cocody', '/?destination=cocody#explorer'], ['Abidjan · Riviera', '/?destination=riviera#explorer'], ['Assinie', '/?destination=assinie#explorer']]],
-      ['Maroc', [['Marrakech · Palmeraie', '/?destination=palmeraie#explorer'], ['Casablanca', '/?destination=casablanca#explorer'], ['Tanger', '/?destination=tanger#explorer']]]
+    destinations: { href: '/#explorer', label: 'Destinations', groups: [
+      ['Sénégal', [['Dakar · Almadies', '/immobilier?destination=almadies'], ['Dakar · Ngor', '/immobilier?destination=ngor'], ['Saly · Petite Côte', '/immobilier?destination=saly']]],
+      ['Côte d’Ivoire', [['Abidjan · Cocody', '/immobilier?destination=cocody'], ['Abidjan · Riviera', '/immobilier?destination=riviera'], ['Assinie', '/immobilier?destination=assinie']]],
+      ['Maroc', [['Marrakech · Palmeraie', '/immobilier?destination=palmeraie'], ['Casablanca', '/immobilier?destination=casablanca'], ['Tanger', '/immobilier?destination=tanger']]]
     ] }
   };
   function megaItem(key) {
     const m = MEGA[key];
     return `<div class="mega" data-mega>
-      <a href="${m.href}" class="mega-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="mega-${key}">${m.label}</a>
+      <a href="${m.href}" class="mega-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="mega-${key}"${document.body.dataset.page === key ? ' aria-current="page"' : ''}>${m.label}</a>
       <div class="mega-panel" id="mega-${key}" hidden>
         <div class="mega-cols">${m.groups.map(([t, links]) => `<div class="mega-col"><p class="mega-title">${t}</p>${links.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</div>`).join('')}</div>
       </div>
@@ -152,8 +152,8 @@
 <footer class="site-footer">
   <div class="wrap cols">
     <div class="col"><h3>OPHIR CLUB</h3><a href="/a-propos">À propos</a><a href="/faq">FAQ</a><a href="/contact">Contact</a><a href="/conditions">Conditions</a><a href="/confidentialite">Vie privée</a></div>
-    <div class="col"><h3>CATÉGORIES</h3><a href="/#immobilier">Immobilier</a><a href="/#automobiles">Automobiles</a></div>
-    <div class="col"><h3>CATALOGUE</h3><a href="/#explorer">Toutes les destinations</a><a href="/#explorer">Toutes les marques</a><a href="/agences">Toutes les agences</a></div>
+    <div class="col"><h3>CATÉGORIES</h3><a href="/immobilier">Immobilier</a><a href="/automobiles">Automobiles</a></div>
+    <div class="col"><h3>CATALOGUE</h3><a href="/#explorer">Toutes les destinations</a><a href="/automobiles">Toutes les marques</a><a href="/agences">Toutes les agences</a></div>
     <div class="col"><h3>ENTREPRISES</h3><a href="/vendre">Vendre avec nous</a><a href="/vendre#tarifs">Tarifs</a><a href="/contact?type=pro">Devenir partenaire</a><a href="/agences">Annuaire des agences</a></div>
     <div class="col"><h3>RÉGLAGES</h3>
       <div class="field" style="font-size:12px;color:#9A9A96">Langue<div class="dd" data-dd data-name="lang" data-label="Langue" data-options='["Français","English"]'></div></div>
