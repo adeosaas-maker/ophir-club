@@ -77,17 +77,11 @@
   }
 
   function renderFooter(el) {
-    const c = cfg.contact || {};
     el.outerHTML = `
 <footer class="site-footer">
   <div class="wrap cols">
     <div class="col"><h3>OPHIR CLUB</h3><a href="/contact">Contact</a><a href="/vendre">Vendre avec nous</a><a href="/agences">Annuaire des agences</a></div>
     <div class="col"><h3>CATÉGORIES</h3><a href="/#immobilier">Immobilier</a><a href="/#automobiles">Automobiles</a></div>
-    <div class="col"><h3>NOUS CONTACTER</h3>
-      <a href="mailto:${c.email || ''}">${c.email || '[e-mail de contact]'}</a>
-      <a href="tel:${(c.phone || '').replace(/\s/g, '')}">${c.phone || '[téléphone]'} · WhatsApp</a>
-      <address>${c.address || '[Adresse du siège]<br>[Ville, pays]'}</address>
-    </div>
     <div class="col"><h3>RÉGLAGES</h3>
       <div class="field" style="font-size:12px;color:#9A9A96">Langue<div class="dd" data-dd data-name="lang" data-label="Langue" data-options='["Français","English"]'></div></div>
       <div class="field" style="font-size:12px;color:#9A9A96">Devise<div class="dd" data-dd id="dd-currency" data-name="currency" data-label="Devise" data-value="${CUR_LABEL[getCurrency()]}" data-options='["Franc CFA (FCFA)","Dirham (MAD)","Euro (€)","Dollar ($)"]'></div></div>
