@@ -59,7 +59,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
         </button>
       </div>
-      <span class="price"><span data-amount="${l.amount}" data-cur="${l.cur}"></span>${RENT ? `<span class="per"> ${KIND === 'location-vacances' ? '/ semaine' : '/ jour'}</span>` : ''}</span>
+      <span class="price"><span data-amount="${l.amount}" data-cur="${l.cur}"></span>${RENT ? `<span class="per"> ${KIND === 'location-vacances' ? '/ mois' : '/ jour'}</span>` : ''}</span>
       <span class="title">${l.title} · ${l.place}</span>
       ${detail}
     </article>`;
