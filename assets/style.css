@@ -393,3 +393,6 @@ textarea.input { min-height: 160px; padding: 14px 16px; resize: vertical; line-h
 .cat-small { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; }
 .cat-small .cat-card { aspect-ratio: 4 / 3; min-height: 0; padding: 32px; border-radius: 10px; }
 .cat-small .cat-card .name { font-size: clamp(36px, 3.6vw, 48px); margin-bottom: 8px; }
+
+/* Barre de recherche sur la page Immobilier */
+.catalog-bar.searchbar, [data-catalog] .searchbar { margin-top: 8px; transform: none; }

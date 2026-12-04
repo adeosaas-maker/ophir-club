@@ -118,6 +118,20 @@
   }
 
   document.addEventListener('ophir:ready', () => {
+    /* Barre de recherche (page Immobilier) : lieu + type + budget */
+    const form = document.getElementById('search-form');
+    const price = form && window.ophirPriceRange ? ophirPriceRange(KIND === 'automobiles' ? 'Automobiles' : 'Immobilier') : null;
+    const syncBar = () => { if (!form) return; form.q.value = q; if (price) price.set(pmin, pmax); };
+    if (form) {
+      syncBar();
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        q = form.q.value.trim();
+        if (price) { const v = price.get(); pmin = v.min; pmax = v.max; price.close(); }
+        render();
+        document.getElementById('cat-count').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
     FILTERS.forEach(([, id]) => ddOf(id).addEventListener('dd:change', render));
     ddOf('dd-sort').addEventListener('dd:change', render);
     document.getElementById('cat-chips').addEventListener('click', (e) => {
@@ -126,11 +140,13 @@
       if (c.dataset.chip === 'destination') dest = '';
       if (c.dataset.chip === 'q') q = '';
       if (c.dataset.chip === 'prix') { pmin = null; pmax = null; }
+      syncBar();
       render();
     });
     document.getElementById('cat-reset').addEventListener('click', () => {
       FILTERS.forEach(([, id, all]) => ddOf(id).ophirSetOptions(optionsOf(id), all));
       dest = ''; q = ''; pmin = null; pmax = null;
+      syncBar();
       render();
     });
     document.getElementById('cat-list').addEventListener('click', (e) => {

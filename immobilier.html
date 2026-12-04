@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=30">
+<link rel="stylesheet" href="/assets/style.css?v=31">
 </head>
 <body data-page="immobilier" data-catalog="immobilier">
 <div id="site-header" data-nav="full"></div>
@@ -17,9 +17,29 @@
 <section class="wrap stack" style="gap:20px;padding-top:48px;padding-bottom:28px">
   <h1 class="h1-sm serif">Immobilier de prestige</h1>
   <p class="lead" style="margin:0;max-width:720px">Villas, appartements, riads et penthouses d’exception au Sénégal, en Côte d’Ivoire et au Maroc.</p>
+  <form class="searchbar" role="search" action="/immobilier" id="search-form">
+    <label class="sb-loc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="sr-only">Lieu</span><input type="text" name="q" placeholder="Ville, quartier, pays"></label>
+    <div class="sb-field"><div class="dd" data-dd id="dd-type" data-name="type" data-label="Type de bien" data-options='["Tous les types", "Villas", "Appartements", "Riads", "Penthouses", "Résidences de prestige"]'></div></div>
+    <div class="sb-field sb-price" id="sb-price">
+      <button type="button" class="sb-btn" id="price-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="price-panel"><span id="price-label">Tout prix</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button type="button" class="sb-clear" id="price-clear" aria-label="Effacer le prix" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="dd-panel price-panel" id="price-panel" role="dialog" aria-label="Fourchette de prix" hidden>
+        <div class="price-head"><span class="muted" style="font-size:13px">Budget</span><output class="price-out" id="price-out" aria-live="polite"></output></div>
+        <div class="range" id="price-range"><div class="track"></div><div class="fill"></div>
+          <input type="range" aria-label="Prix minimum">
+          <input type="range" aria-label="Prix maximum">
+        </div>
+        <div class="price-inputs">
+          <div class="pi"><label for="price-min-in">Minimum</label><span class="pi-box"><input type="text" inputmode="decimal" id="price-min-in" name="price_min" placeholder="Sans minimum" title="Ex. 250 M, 1,5 Md ou 300 000 000" autocomplete="off"><span class="pi-unit" data-unit></span><button type="button" class="pi-x" data-clear="min" aria-label="Supprimer le minimum" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
+          <span class="pi-dash" aria-hidden="true">–</span>
+          <div class="pi"><label for="price-max-in">Maximum</label><span class="pi-box"><input type="text" inputmode="decimal" id="price-max-in" name="price_max" placeholder="Sans maximum" title="Ex. 250 M, 1,5 Md ou 300 000 000" autocomplete="off"><span class="pi-unit" data-unit></span><button type="button" class="pi-x" data-clear="max" aria-label="Supprimer le maximum" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
+        </div>
+      </div>
+    </div>
+    <button type="submit" class="sb-submit">Rechercher</button>
+  </form>
   <div class="cat-filters">
     <div class="field muted" style="font-size:12px">Pays<div class="dd" data-dd id="dd-pays" data-name="pays" data-label="Pays" data-options='["Tous les pays", "Sénégal", "Côte d’Ivoire", "Maroc"]'></div></div>
-    <div class="field muted" style="font-size:12px">Type de bien<div class="dd" data-dd id="dd-type" data-name="type" data-label="Type de bien" data-options='["Tous les types", "Villas", "Appartements", "Riads", "Penthouses", "Résidences de prestige"]'></div></div>
     <div class="field muted" style="font-size:12px">Chambres<div class="dd" data-dd id="dd-beds" data-name="beds" data-label="Chambres" data-options='["Toutes", "3 chambres et +", "4 chambres et +", "5 chambres et +", "6 chambres et +"]'></div></div>
     <div class="field muted" style="font-size:12px">Trier par<div class="dd right" data-dd id="dd-sort" data-name="sort" data-label="Trier par" data-options='["Plus récents","Prix croissant","Prix décroissant"]'></div></div>
   </div>
@@ -43,9 +63,10 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/config.js?v=30"></script>
-<script src="/assets/catalog.js?v=30"></script>
-<script src="/assets/catalog-page.js?v=30"></script>
-<script src="/assets/app.js?v=30"></script>
+<script src="/assets/config.js?v=31"></script>
+<script src="/assets/catalog.js?v=31"></script>
+<script src="/assets/searchbar.js?v=31"></script>
+<script src="/assets/catalog-page.js?v=31"></script>
+<script src="/assets/app.js?v=31"></script>
 </body>
 </html>
