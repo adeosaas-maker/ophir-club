@@ -628,3 +628,41 @@ html.i18n-pending body { visibility: hidden; }
 }
 .fp-pair > * { min-width: 0; }
 .fp-seg button { border-radius: 0; }
+
+/* Panneau « Filtres » : version compacte */
+.fpanel { width: min(440px, 100vw); }
+.fp-head { margin: 0 28px; padding: 16px 0 14px; }
+.fp-head h2 { font-size: 19px; }
+.fp-body { padding: 0 28px 28px; }
+.fp-sec { padding-top: 26px; }
+.fp-sec h3 { margin-bottom: 12px; font-size: 15px; font-weight: 500; }
+.fp-n { font-size: 14px; font-weight: 400; }
+.fp-chips { gap: 8px; }
+.fp-chips .chip { min-height: 32px; padding: 0 12px; font-size: 13px; gap: 8px; }
+.fp-checks { gap: 12px; }
+.fp-check { gap: 12px; font-size: 14px; }
+.fp-check input { width: 18px; height: 18px; }
+.fp-check input::after { width: 9px; height: 5px; }
+.fp-sec > .fp-check { margin-top: 14px; }
+.fp-more { font-size: 14px; gap: 6px; margin-top: 0; }
+.fp-range { margin: 0 10px 14px; }
+.fp-pair { gap: 12px; }
+.fp-money { height: 42px; padding: 0 10px 0 14px; gap: 6px; }
+.fp-cur, .fp-money input { font-size: 14px; }
+.fp-pair .dd-trigger { height: 42px; }
+.fp-seg button { height: 40px; font-size: 14px; }
+.fp-amen { gap: 8px; }
+.fp-amen .fp-more { margin-top: 6px; }
+.fp-pill { min-height: 36px; padding: 0 14px 0 12px; gap: 8px; font-size: 14px; }
+.fp-pill svg { width: 18px; height: 18px; }
+.fp-foot { padding: 12px 28px; gap: 18px; }
+.fp-clear { font-size: 14px; }
+.fp-show { min-height: 46px; font-size: 14px; }
+@media (max-width: 600px) {
+  .fp-head { margin: 0 20px; }
+  .fp-body { padding: 0 20px 24px; }
+  .fp-foot { padding: 10px 20px; }
+  .fp-seg button, .fp-money, .fp-pair .dd-trigger { height: 40px; }
+  .fp-pill { min-height: 34px; font-size: 13px; }
+}
+.fp-pair .dd-trigger { min-height: 0; height: 42px; padding-top: 0; padding-bottom: 0; font-size: 14px; }
