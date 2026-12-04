@@ -14,8 +14,7 @@
     if (save) { try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* stockage indisponible */ } }
     document.querySelectorAll('[data-theme-toggle]').forEach((b) => {
       b.setAttribute('aria-label', t === 'light' ? 'Passer en mode sombre' : 'Passer en mode clair');
-      // Mode clair : une lune (pour passer en sombre) ; mode sombre : un soleil (pour passer en clair)
-      if (typeof ICON !== 'undefined') b.innerHTML = t === 'light' ? ICON.moon : ICON.sun;
+
     });
   }
 
@@ -205,7 +204,7 @@
       </div>
       <div class="header-actions">
         ${full ? '<a href="/vendre" class="plain hdr-hide-sm">Vendre avec nous</a>' + `<div class="hdr-hide-sm hdr-pro">${megaItem('pro')}</div>` : '<a href="/" class="plain">← Retour à l’accueil</a>'}
-        <button type="button" class="icon-btn" data-theme-toggle aria-label="Changer de thème">${ICON.theme}</button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Changer de thème"><span class="ti ti-moon">${ICON.moon}</span><span class="ti ti-sun">${ICON.sun}</span></button>
         ${page === 'connexion' ? '' : `<a href="/connexion" class="btn-ghost hdr-login" data-account-link>${ICON.user}<span>Se connecter ou s’inscrire</span></a>`}
       </div>
     </div>
