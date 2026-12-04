@@ -246,7 +246,7 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
   <nav class="drawer-group" aria-labelledby="dg-disc">
     <p class="drawer-title" id="dg-disc">Découvrir</p>
     <a href="/#newsletter">${DI.mail}<span>Newsletter hebdomadaire</span></a>
-    <a href="/magazine">${DI.book}<span>Le Magazine</span></a>
+    <a href="/magazine">${DI.book}<span>Magazine</span></a>
     <a href="/agences">${DI.building}<span>Trouver une agence</span></a>
     <a href="/acheter-en-toute-securite">${DI.shield}<span>Acheter en toute sécurité</span></a>
   </nav>

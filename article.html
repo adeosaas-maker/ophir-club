@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le Magazine — Ophir Club</title>
+<title>Magazine — Ophir Club</title>
 <meta name="description" content="Le magazine du luxe africain.">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=57">
+<link rel="stylesheet" href="/assets/style.css?v=58">
 </head>
 <body data-page="article">
 <div id="site-header" data-nav="full"></div>
@@ -18,10 +18,10 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=57"></script>
-<script src="/assets/config.js?v=57"></script>
-<script src="/assets/magazine.js?v=57"></script>
-<script src="/assets/app.js?v=57"></script>
+<script src="/assets/i18n.js?v=58"></script>
+<script src="/assets/config.js?v=58"></script>
+<script src="/assets/magazine.js?v=58"></script>
+<script src="/assets/app.js?v=58"></script>
 <script>
 document.addEventListener('ophir:ready', () => {
   const box = document.getElementById('article');
@@ -38,7 +38,7 @@ document.addEventListener('ophir:ready', () => {
     : `<h2>${p.h}</h2>`).join('');
   const others = OPHIR_MAG.filter((x) => x.slug !== a.slug).slice(0, 2);
   box.innerHTML = `
-    <a href="/magazine" class="art-back">← Le Magazine</a>
+    <a href="/magazine" class="art-back">← Magazine</a>
     <header class="art-head">
       <p class="mag-date">${ophirMagDate(a.date)} · ${a.cat}</p>
       <h1 class="serif">${a.title}</h1>
