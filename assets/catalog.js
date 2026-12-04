@@ -22,6 +22,28 @@
       { id: 'i15', title: 'Appartement avec terrasse', place: 'Plateau, Abidjan', country: 'Côte d’Ivoire', dest: 'abidjan', type: 'Appartements', amount: 260000000, cur: 'XOF', beds: 3, area: 190, badges: [], img: U('1713832139688-79676097edde'), added: 2 },
       { id: 'i16', title: 'Appartement d’exception', place: 'Victoria Island, Lagos', country: 'Nigeria', dest: 'lagos', type: 'Appartements', amount: 900000, cur: 'USD', beds: 3, area: 260, badges: [], img: U('1680416124510-5eae1beca412'), added: 1 }
     ],
+    'location-vacances': [
+      { id: 'lv1', title: 'Villa de plage', place: 'Saly, Petite Côte', country: 'Sénégal', type: 'Villas', amount: 3500000, cur: 'XOF', beds: 5, guests: 10, badges: ['Nouveau'], img: U('1692736933760-8a8a9b8c1b6f'), added: 10 },
+      { id: 'lv2', title: 'Riad avec piscine', place: 'Palmeraie, Marrakech', country: 'Maroc', type: 'Riads', amount: 45000, cur: 'MAD', beds: 6, guests: 12, badges: [], img: U('1721989518229-3e84837fc398'), added: 9 },
+      { id: 'lv3', title: 'Villa sur la plage', place: 'Nungwi, Zanzibar', country: 'Tanzanie', type: 'Villas', amount: 6500, cur: 'USD', beds: 4, guests: 8, badges: ['Vidéo'], img: U('1664876080601-acf03b40c5e3'), added: 8 },
+      { id: 'lv4', title: 'Villa face à l’océan', place: 'Camps Bay, Le Cap', country: 'Afrique du Sud', type: 'Villas', amount: 12000, cur: 'USD', beds: 6, guests: 12, badges: [], img: U('1670589953903-b4e2f17a70a9'), added: 7 },
+      { id: 'lv5', title: 'Villa face au lagon', place: 'Grand Baie, Île Maurice', country: 'Maurice', type: 'Villas', amount: 8500, cur: 'EUR', beds: 5, guests: 10, badges: [], img: U('1669123547614-5c0a12d6f4b4'), added: 6 },
+      { id: 'lv6', title: 'Résidence au bord de la lagune', place: 'Assinie', country: 'Côte d’Ivoire', type: 'Résidences de prestige', amount: 5900000, cur: 'XOF', beds: 7, guests: 14, badges: [], img: U('1692736933732-ad902fc34626'), added: 5 },
+      { id: 'lv7', title: 'Villa contemporaine', place: 'Hammamet', country: 'Tunisie', type: 'Villas', amount: 3800, cur: 'EUR', beds: 4, guests: 8, badges: [], img: U('1724688078741-6d89e587e809'), added: 4 },
+      { id: 'lv8', title: 'Appartement panoramique', place: 'Ngor, Dakar', country: 'Sénégal', type: 'Appartements', amount: 1900000, cur: 'XOF', beds: 3, guests: 6, badges: [], img: U('1738168246881-40f35f8aba0a'), added: 3 },
+      { id: 'lv9', title: 'Penthouse avec terrasse', place: 'Victoria Island, Lagos', country: 'Nigeria', type: 'Penthouses', amount: 5000, cur: 'USD', beds: 4, guests: 8, badges: [], img: U('1628592102751-ba83b0314276'), added: 2 },
+      { id: 'lv10', title: 'Maison d’architecte', place: 'Shela, Lamu', country: 'Kenya', type: 'Villas', amount: 7500, cur: 'USD', beds: 5, guests: 10, badges: ['Vidéo'], img: U('1738168279272-c08d6dd22002'), added: 1 }
+    ],
+    'location-vehicules': [
+      { id: 'lc1', title: 'Range Rover Vogue', brand: 'Range Rover', type: 'SUV de luxe', place: 'Dakar', country: 'Sénégal', amount: 350000, cur: 'XOF', driver: true, badges: [], img: U('1541348263662-e068662d82af'), added: 8 },
+      { id: 'lc2', title: 'Mercedes-Benz Classe S', brand: 'Mercedes-Benz', type: 'Berlines', place: 'Abidjan', country: 'Côte d’Ivoire', amount: 300000, cur: 'XOF', driver: true, badges: [], img: U('1485291571150-772bcfc10da5'), added: 7 },
+      { id: 'lc3', title: 'Porsche 911 Carrera', brand: 'Porsche', type: 'Sportives', place: 'Marrakech', country: 'Maroc', amount: 6500, cur: 'MAD', badges: [], img: U('1519245659620-e859806a8d3b'), added: 6 },
+      { id: 'lc4', title: 'Mercedes-AMG GT', brand: 'Mercedes-Benz', type: 'Sportives', place: 'Lagos', country: 'Nigeria', amount: 800, cur: 'USD', badges: [], img: U('1757910869244-9f723dc34309'), added: 5 },
+      { id: 'lc5', title: 'Lamborghini Huracán', brand: 'Lamborghini', type: 'Sportives', place: 'Le Cap', country: 'Afrique du Sud', amount: 1400, cur: 'USD', badges: ['Nouveau'], img: U('1777669936863-f0081d45bebc'), added: 4 },
+      { id: 'lc6', title: 'Bentley Continental GT', brand: 'Bentley', type: 'Sportives', place: 'Nairobi', country: 'Kenya', amount: 950, cur: 'USD', badges: [], img: U('1773770214537-56504b065df3'), added: 3 },
+      { id: 'lc7', title: 'Rolls-Royce Ghost', brand: 'Rolls-Royce', type: 'Berlines', place: 'Casablanca', country: 'Maroc', amount: 12000, cur: 'MAD', driver: true, badges: [], img: U('1522255272218-7ac5249be344'), added: 2 },
+      { id: 'lc8', title: 'BMW X7', brand: 'BMW', type: 'SUV de luxe', place: 'Accra', country: 'Ghana', amount: 450, cur: 'USD', badges: [], img: U('1618418721668-0d1f72aa4bab'), added: 1 }
+    ],
     automobiles: [
       { id: 'a1', title: 'Range Rover Autobiography', brand: 'Range Rover', type: 'SUV de luxe', place: 'Abidjan', country: 'Côte d’Ivoire', year: 2024, km: 8000, amount: 95000000, cur: 'XOF', badges: ['Nouveau'], img: U('1555404610-4f6162df064d'), added: 10 },
       { id: 'a2', title: 'Porsche Panamera 4S', brand: 'Porsche', type: 'Berlines', place: 'Dakar', country: 'Sénégal', year: 2023, km: 12000, amount: 110000000, cur: 'XOF', badges: [], img: U('1601929862217-f1bf94503333'), added: 9 },

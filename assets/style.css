@@ -544,3 +544,6 @@ html.i18n-pending body { visibility: hidden; }
   #listings > .listing { flex: 0 0 82%; scroll-snap-align: start; }
   #listings::after { content: ""; flex: 0 0 1px; }
 }
+
+/* Prix de location : période */
+.listing .price .per { font-weight: 400; font-size: 14px; color: var(--muted); }

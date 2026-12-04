@@ -1,13 +1,15 @@
 /* Ophir Club — pages Immobilier et Automobiles : filtres, tri et liste des annonces.
    Les filtres se lisent et s'écrivent dans l'adresse (ex. /immobilier?type=villas&pays=senegal). */
 (function () {
-  const KIND = document.body.dataset.catalog; // 'immobilier' ou 'automobiles'
+  const KIND = document.body.dataset.catalog; // 'immobilier', 'automobiles', 'location-vacances' ou 'location-vehicules'
+  const HOME = KIND === 'immobilier' || KIND === 'location-vacances';
+  const RENT = KIND.startsWith('location');
   const ALL = (window.OPHIR_CATALOG || {})[KIND] || [];
   const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
   /* Filtres disponibles : [nom du paramètre, id du menu, libellé « tous », fonction qui lit la valeur d'une annonce] */
   const TYPE_SLUGS = { residences: 'Résidences de prestige', suv: 'SUV de luxe', collection: 'Voitures de collection' };
-  const FILTERS = (KIND === 'immobilier'
+  const FILTERS = (HOME
     ? [['type', 'dd-type', 'Tous les types', (l) => l.type]]
     : [['marque', 'dd-marque', 'Toutes les marques', (l) => l.brand],
        ['type', 'dd-type', 'Toutes les catégories', (l) => l.type]])
@@ -42,8 +44,12 @@
   try { favs = JSON.parse(localStorage.getItem('ophir-favs') || '[]'); } catch (e) {}
 
   function card(l) {
-    const detail = KIND === 'immobilier'
+    const detail = KIND === 'location-vacances'
+      ? `<span class="title">${l.beds} chambres · ${l.guests} voyageurs</span>`
+      : KIND === 'immobilier'
       ? `<span class="title" data-area="${l.area}" data-beds="${l.beds}"></span>`
+      : KIND === 'location-vehicules'
+      ? `<span class="title">${l.driver ? 'Avec chauffeur' : 'Sans chauffeur'}</span>`
       : `<span class="title">${l.year} · ${l.km.toLocaleString(window.OPHIR_LOCALE || 'fr-FR')} km</span>`;
     return `<article class="listing">
       <div class="pic">
@@ -53,7 +59,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
         </button>
       </div>
-      <span class="price" data-amount="${l.amount}" data-cur="${l.cur}"></span>
+      <span class="price"><span data-amount="${l.amount}" data-cur="${l.cur}"></span>${RENT ? `<span class="per"> ${KIND === 'location-vacances' ? '/ semaine' : '/ jour'}</span>` : ''}</span>
       <span class="title">${l.title} · ${l.place}</span>
       ${detail}
     </article>`;
@@ -87,8 +93,14 @@
       : (a, b) => b.added - a.added);
 
     const box = document.getElementById('cat-list');
-    const word = KIND === 'immobilier' ? ['bien disponible', 'biens disponibles'] : ['voiture disponible', 'voitures disponibles'];
-    document.getElementById('cat-count').textContent = list.length ? `${list.length} ${list.length > 1 ? word[1] : word[0]}` : (KIND === 'immobilier' ? 'Aucun bien disponible' : 'Aucune voiture disponible');
+    const WORDS = {
+      immobilier: ['bien disponible', 'biens disponibles', 'Aucun bien disponible'],
+      automobiles: ['voiture disponible', 'voitures disponibles', 'Aucune voiture disponible'],
+      'location-vacances': ['bien à louer', 'biens à louer', 'Aucun bien à louer'],
+      'location-vehicules': ['voiture à louer', 'voitures à louer', 'Aucune voiture à louer']
+    };
+    const word = WORDS[KIND];
+    document.getElementById('cat-count').textContent = list.length ? `${list.length} ${list.length > 1 ? word[1] : word[0]}` : word[2];
     box.innerHTML = list.map(card).join('');
     document.getElementById('cat-empty').hidden = list.length > 0;
     paintDynamic(box);

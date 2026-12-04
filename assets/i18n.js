@@ -18,6 +18,27 @@
   setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500);
 
   const EN = {
+    "Sans chauffeur": "Self-drive",
+    "Villas, riads et résidences d’exception à louer pour vos séjours en Afrique.": "Exceptional villas, riads and residences to rent for your stays in Africa.",
+    "Voitures de prestige à louer, avec ou sans chauffeur, partout en Afrique.": "Prestige cars to rent, with or without a driver, across Africa.",
+    "Annonces d’exemple · Locations à partir de 2 000 € par semaine. Les prix convertis dans une autre devise sont indicatifs.": "Sample listings · Rentals from €2,000 per week. Prices converted into another currency are indicative.",
+    "Annonces d’exemple · Locations à partir de 300 € par jour. Les prix convertis dans une autre devise sont indicatifs.": "Sample listings · Rentals from €300 per day. Prices converted into another currency are indicative.",
+    "/ semaine": "/ week",
+    "/ jour": "/ day",
+    "Avec chauffeur": "With driver",
+    "Aucun bien à louer": "No properties to rent",
+    "Aucune voiture à louer": "No cars to rent",
+    "Villa sur la plage": "Beachfront villa",
+    "Villa face au lagon": "Lagoon-view villa",
+    "Résidence au bord de la lagune": "Lagoon-side residence",
+    "Villa contemporaine": "Contemporary villa",
+    "Appartement panoramique": "Panoramic apartment",
+    "Penthouse avec terrasse": "Penthouse with terrace",
+    "Maison d’architecte": "Architect-designed house",
+    "Riad avec piscine": "Riad with pool",
+    "Mercedes-Benz Classe S": "Mercedes-Benz S-Class",
+    "Location vacances — Ophir Club": "Holiday rentals — Ophir Club",
+    "Location véhicule — Ophir Club": "Car rental — Ophir Club",
     "Location": "Rentals",
     "Location vacances": "Holiday rentals",
     "Location véhicule": "Car rental",
@@ -198,6 +219,27 @@
   };
 
   const ES = {
+    "Sans chauffeur": "Sin conductor",
+    "Villas, riads et résidences d’exception à louer pour vos séjours en Afrique.": "Villas, riads y residencias excepcionales en alquiler para sus estancias en África.",
+    "Voitures de prestige à louer, avec ou sans chauffeur, partout en Afrique.": "Coches de prestigio en alquiler, con o sin conductor, en toda África.",
+    "Annonces d’exemple · Locations à partir de 2 000 € par semaine. Les prix convertis dans une autre devise sont indicatifs.": "Anuncios de ejemplo · Alquileres desde 2000 € por semana. Los precios convertidos a otra moneda son orientativos.",
+    "Annonces d’exemple · Locations à partir de 300 € par jour. Les prix convertis dans une autre devise sont indicatifs.": "Anuncios de ejemplo · Alquileres desde 300 € al día. Los precios convertidos a otra moneda son orientativos.",
+    "/ semaine": "/ semana",
+    "/ jour": "/ día",
+    "Avec chauffeur": "Con conductor",
+    "Aucun bien à louer": "Ninguna propiedad en alquiler",
+    "Aucune voiture à louer": "Ningún coche en alquiler",
+    "Villa sur la plage": "Villa en la playa",
+    "Villa face au lagon": "Villa frente a la laguna",
+    "Résidence au bord de la lagune": "Residencia junto a la laguna",
+    "Villa contemporaine": "Villa contemporánea",
+    "Appartement panoramique": "Apartamento panorámico",
+    "Penthouse avec terrasse": "Ático con terraza",
+    "Maison d’architecte": "Casa de arquitecto",
+    "Riad avec piscine": "Riad con piscina",
+    "Mercedes-Benz Classe S": "Mercedes-Benz Clase S",
+    "Location vacances — Ophir Club": "Alquiler vacacional — Ophir Club",
+    "Location véhicule — Ophir Club": "Alquiler de vehículos — Ophir Club",
     "Location": "Alquiler",
     "Location vacances": "Alquiler vacacional",
     "Location véhicule": "Alquiler de vehículos",
@@ -562,6 +604,27 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Cuenta creada. Abra el correo de confirmación que le acabamos de enviar para activarla."
   };
   const PT = {
+    "Sans chauffeur": "Sem motorista",
+    "Villas, riads et résidences d’exception à louer pour vos séjours en Afrique.": "Moradias, riads e residências excecionais para alugar nas suas estadias em África.",
+    "Voitures de prestige à louer, avec ou sans chauffeur, partout en Afrique.": "Carros de prestígio para alugar, com ou sem motorista, em toda a África.",
+    "Annonces d’exemple · Locations à partir de 2 000 € par semaine. Les prix convertis dans une autre devise sont indicatifs.": "Anúncios de exemplo · Alugueres a partir de 2000 € por semana. Os preços convertidos noutra moeda são indicativos.",
+    "Annonces d’exemple · Locations à partir de 300 € par jour. Les prix convertis dans une autre devise sont indicatifs.": "Anúncios de exemplo · Alugueres a partir de 300 € por dia. Os preços convertidos noutra moeda são indicativos.",
+    "/ semaine": "/ semana",
+    "/ jour": "/ dia",
+    "Avec chauffeur": "Com motorista",
+    "Aucun bien à louer": "Nenhum imóvel para alugar",
+    "Aucune voiture à louer": "Nenhum carro para alugar",
+    "Villa sur la plage": "Moradia na praia",
+    "Villa face au lagon": "Moradia de frente para a lagoa",
+    "Résidence au bord de la lagune": "Residência à beira da lagoa",
+    "Villa contemporaine": "Moradia contemporânea",
+    "Appartement panoramique": "Apartamento panorâmico",
+    "Penthouse avec terrasse": "Penthouse com terraço",
+    "Maison d’architecte": "Casa de arquiteto",
+    "Riad avec piscine": "Riad com piscina",
+    "Mercedes-Benz Classe S": "Mercedes-Benz Classe S",
+    "Location vacances — Ophir Club": "Aluguer de férias — Ophir Club",
+    "Location véhicule — Ophir Club": "Aluguer de veículos — Ophir Club",
     "Location": "Aluguer",
     "Location vacances": "Aluguer de férias",
     "Location véhicule": "Aluguer de veículos",
@@ -926,6 +989,27 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Conta criada. Abra o e-mail de confirmação que acabámos de lhe enviar para a ativar."
   };
   const DE = {
+    "Sans chauffeur": "Ohne Fahrer",
+    "Villas, riads et résidences d’exception à louer pour vos séjours en Afrique.": "Außergewöhnliche Villen, Riads und Residenzen zur Miete für Ihren Aufenthalt in Afrika.",
+    "Voitures de prestige à louer, avec ou sans chauffeur, partout en Afrique.": "Prestige-Autos zur Miete, mit oder ohne Fahrer, in ganz Afrika.",
+    "Annonces d’exemple · Locations à partir de 2 000 € par semaine. Les prix convertis dans une autre devise sont indicatifs.": "Beispielanzeigen · Mieten ab 2.000 € pro Woche. In andere Währungen umgerechnete Preise sind Richtwerte.",
+    "Annonces d’exemple · Locations à partir de 300 € par jour. Les prix convertis dans une autre devise sont indicatifs.": "Beispielanzeigen · Mieten ab 300 € pro Tag. In andere Währungen umgerechnete Preise sind Richtwerte.",
+    "/ semaine": "/ Woche",
+    "/ jour": "/ Tag",
+    "Avec chauffeur": "Mit Fahrer",
+    "Aucun bien à louer": "Keine Mietobjekte",
+    "Aucune voiture à louer": "Keine Mietwagen",
+    "Villa sur la plage": "Villa am Strand",
+    "Villa face au lagon": "Villa mit Lagunenblick",
+    "Résidence au bord de la lagune": "Residenz an der Lagune",
+    "Villa contemporaine": "Moderne Villa",
+    "Appartement panoramique": "Panorama-Wohnung",
+    "Penthouse avec terrasse": "Penthouse mit Terrasse",
+    "Maison d’architecte": "Architektenhaus",
+    "Riad avec piscine": "Riad mit Pool",
+    "Mercedes-Benz Classe S": "Mercedes-Benz S-Klasse",
+    "Location vacances — Ophir Club": "Ferienvermietung — Ophir Club",
+    "Location véhicule — Ophir Club": "Fahrzeugvermietung — Ophir Club",
     "Location": "Mieten",
     "Location vacances": "Ferienvermietung",
     "Location véhicule": "Fahrzeugvermietung",
@@ -1290,6 +1374,27 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Konto erstellt. Öffnen Sie die Bestätigungs-E-Mail, die wir Ihnen gerade gesendet haben, um es zu aktivieren."
   };
   const IT = {
+    "Sans chauffeur": "Senza autista",
+    "Villas, riads et résidences d’exception à louer pour vos séjours en Afrique.": "Ville, riad e residenze d’eccezione in affitto per i tuoi soggiorni in Africa.",
+    "Voitures de prestige à louer, avec ou sans chauffeur, partout en Afrique.": "Auto di prestigio a noleggio, con o senza autista, in tutta l’Africa.",
+    "Annonces d’exemple · Locations à partir de 2 000 € par semaine. Les prix convertis dans une autre devise sont indicatifs.": "Annunci di esempio · Affitti da 2.000 € a settimana. I prezzi convertiti in un’altra valuta sono indicativi.",
+    "Annonces d’exemple · Locations à partir de 300 € par jour. Les prix convertis dans une autre devise sont indicatifs.": "Annunci di esempio · Noleggi da 300 € al giorno. I prezzi convertiti in un’altra valuta sono indicativi.",
+    "/ semaine": "/ settimana",
+    "/ jour": "/ giorno",
+    "Avec chauffeur": "Con autista",
+    "Aucun bien à louer": "Nessun immobile in affitto",
+    "Aucune voiture à louer": "Nessuna auto a noleggio",
+    "Villa sur la plage": "Villa sulla spiaggia",
+    "Villa face au lagon": "Villa fronte laguna",
+    "Résidence au bord de la lagune": "Residenza sulla laguna",
+    "Villa contemporaine": "Villa contemporanea",
+    "Appartement panoramique": "Appartamento panoramico",
+    "Penthouse avec terrasse": "Attico con terrazza",
+    "Maison d’architecte": "Casa d’autore",
+    "Riad avec piscine": "Riad con piscina",
+    "Mercedes-Benz Classe S": "Mercedes-Benz Classe S",
+    "Location vacances — Ophir Club": "Affitti per le vacanze — Ophir Club",
+    "Location véhicule — Ophir Club": "Noleggio auto — Ophir Club",
     "Location": "Noleggio",
     "Location vacances": "Affitti per le vacanze",
     "Location véhicule": "Noleggio auto",
@@ -1663,18 +1768,18 @@
     pt: { 'Sénégal': 'Senegal', 'Côte d’Ivoire': 'Costa do Marfim', 'Maroc': 'Marrocos', 'Afrique du Sud': 'África do Sul', 'Égypte': 'Egito', 'Tunisie': 'Tunísia', 'Tanzanie': 'Tanzânia', 'Maurice': 'Maurícia', 'Kenya': 'Quénia', 'Rwanda': 'Ruanda', 'Nigeria': 'Nigéria' }
   }[lang];
   const PLACE = {
-    en: { 'Le Cap': 'Cape Town', 'Le Caire': 'Cairo', 'Île Maurice': 'Mauritius', 'Grand Baie, Île Maurice': 'Grand Baie, Mauritius', 'Zamalek, Le Caire': 'Zamalek, Cairo', 'Clifton, Le Cap': 'Clifton, Cape Town' },
-    es: { 'Le Cap': 'Ciudad del Cabo', 'Le Caire': 'El Cairo', 'Île Maurice': 'Isla Mauricio', 'Grand Baie, Île Maurice': 'Grand Baie, Isla Mauricio', 'Zamalek, Le Caire': 'Zamalek, El Cairo', 'Clifton, Le Cap': 'Clifton, Ciudad del Cabo', 'Marrakech': 'Marrakech', 'Tanger': 'Tánger' },
-    de: { 'Le Cap': 'Kapstadt', 'Le Caire': 'Kairo', 'Île Maurice': 'Mauritius', 'Grand Baie, Île Maurice': 'Grand Baie, Mauritius', 'Zamalek, Le Caire': 'Zamalek, Kairo', 'Clifton, Le Cap': 'Clifton, Kapstadt', 'Tanger': 'Tanger' },
-    it: { 'Le Cap': 'Città del Capo', 'Le Caire': 'Il Cairo', 'Île Maurice': 'Mauritius', 'Grand Baie, Île Maurice': 'Grand Baie, Mauritius', 'Zamalek, Le Caire': 'Zamalek, Il Cairo', 'Clifton, Le Cap': 'Clifton, Città del Capo', 'Marrakech': 'Marrakech', 'Tanger': 'Tangeri' },
-    pt: { 'Le Cap': 'Cidade do Cabo', 'Le Caire': 'Cairo', 'Île Maurice': 'Ilha Maurícia', 'Grand Baie, Île Maurice': 'Grand Baie, Ilha Maurícia', 'Zamalek, Le Caire': 'Zamalek, Cairo', 'Clifton, Le Cap': 'Clifton, Cidade do Cabo', 'Marrakech': 'Marraquexe', 'Tanger': 'Tânger' }
+    en: { 'Camps Bay, Le Cap': 'Camps Bay, Cape Town', 'Le Cap': 'Cape Town', 'Le Caire': 'Cairo', 'Île Maurice': 'Mauritius', 'Grand Baie, Île Maurice': 'Grand Baie, Mauritius', 'Zamalek, Le Caire': 'Zamalek, Cairo', 'Clifton, Le Cap': 'Clifton, Cape Town' },
+    es: { 'Camps Bay, Le Cap': 'Camps Bay, Ciudad del Cabo', 'Le Cap': 'Ciudad del Cabo', 'Le Caire': 'El Cairo', 'Île Maurice': 'Isla Mauricio', 'Grand Baie, Île Maurice': 'Grand Baie, Isla Mauricio', 'Zamalek, Le Caire': 'Zamalek, El Cairo', 'Clifton, Le Cap': 'Clifton, Ciudad del Cabo', 'Marrakech': 'Marrakech', 'Tanger': 'Tánger' },
+    de: { 'Camps Bay, Le Cap': 'Camps Bay, Kapstadt', 'Le Cap': 'Kapstadt', 'Le Caire': 'Kairo', 'Île Maurice': 'Mauritius', 'Grand Baie, Île Maurice': 'Grand Baie, Mauritius', 'Zamalek, Le Caire': 'Zamalek, Kairo', 'Clifton, Le Cap': 'Clifton, Kapstadt', 'Tanger': 'Tanger' },
+    it: { 'Camps Bay, Le Cap': 'Camps Bay, Città del Capo', 'Le Cap': 'Città del Capo', 'Le Caire': 'Il Cairo', 'Île Maurice': 'Mauritius', 'Grand Baie, Île Maurice': 'Grand Baie, Mauritius', 'Zamalek, Le Caire': 'Zamalek, Il Cairo', 'Clifton, Le Cap': 'Clifton, Città del Capo', 'Marrakech': 'Marrakech', 'Tanger': 'Tangeri' },
+    pt: { 'Camps Bay, Le Cap': 'Camps Bay, Cidade do Cabo', 'Le Cap': 'Cidade do Cabo', 'Le Caire': 'Cairo', 'Île Maurice': 'Ilha Maurícia', 'Grand Baie, Île Maurice': 'Grand Baie, Ilha Maurícia', 'Zamalek, Le Caire': 'Zamalek, Cairo', 'Clifton, Le Cap': 'Clifton, Cidade do Cabo', 'Marrakech': 'Marraquexe', 'Tanger': 'Tânger' }
   }[lang];
   const P = {
-    en: { prop: ['property available', 'properties available'], car: ['car available', 'cars available'], res: ['result', 'results'], beds: 'bedrooms', indic: 'Indicative price. Seller’s price:', listings: 'listings', from: 'From', upto: 'Up to', only: 'This page is currently available in French only.' },
-    es: { prop: ['propiedad disponible', 'propiedades disponibles'], car: ['coche disponible', 'coches disponibles'], res: ['resultado', 'resultados'], beds: 'dormitorios', indic: 'Precio orientativo. Precio fijado por el vendedor:', listings: 'anuncios', from: 'Desde', upto: 'Hasta', only: 'Por ahora, esta página solo está disponible en francés.' },
-    de: { prop: ['Immobilie verfügbar', 'Immobilien verfügbar'], car: ['Auto verfügbar', 'Autos verfügbar'], res: ['Ergebnis', 'Ergebnisse'], beds: 'Schlafzimmer', indic: 'Richtpreis. Vom Verkäufer festgelegter Preis:', listings: 'Anzeigen', from: 'Ab', upto: 'Bis', only: 'Diese Seite ist derzeit nur auf Französisch verfügbar.' },
-    it: { prop: ['immobile disponibile', 'immobili disponibili'], car: ['auto disponibile', 'auto disponibili'], res: ['risultato', 'risultati'], beds: 'camere', indic: 'Prezzo indicativo. Prezzo fissato dal venditore:', listings: 'annunci', from: 'Da', upto: 'Fino a', only: 'Per ora questa pagina è disponibile solo in francese.' },
-    pt: { prop: ['imóvel disponível', 'imóveis disponíveis'], car: ['carro disponível', 'carros disponíveis'], res: ['resultado', 'resultados'], beds: 'quartos', indic: 'Preço indicativo. Preço fixado pelo vendedor:', listings: 'anúncios', from: 'A partir de', upto: 'Até', only: 'Por agora, esta página só está disponível em francês.' }
+    en: { rprop: ['property to rent', 'properties to rent'], rcar: ['car to rent', 'cars to rent'], guests: 'guests', prop: ['property available', 'properties available'], car: ['car available', 'cars available'], res: ['result', 'results'], beds: 'bedrooms', indic: 'Indicative price. Seller’s price:', listings: 'listings', from: 'From', upto: 'Up to', only: 'This page is currently available in French only.' },
+    es: { rprop: ['propiedad en alquiler', 'propiedades en alquiler'], rcar: ['coche en alquiler', 'coches en alquiler'], guests: 'huéspedes', prop: ['propiedad disponible', 'propiedades disponibles'], car: ['coche disponible', 'coches disponibles'], res: ['resultado', 'resultados'], beds: 'dormitorios', indic: 'Precio orientativo. Precio fijado por el vendedor:', listings: 'anuncios', from: 'Desde', upto: 'Hasta', only: 'Por ahora, esta página solo está disponible en francés.' },
+    de: { rprop: ['Mietobjekt', 'Mietobjekte'], rcar: ['Mietwagen', 'Mietwagen'], guests: 'Gäste', prop: ['Immobilie verfügbar', 'Immobilien verfügbar'], car: ['Auto verfügbar', 'Autos verfügbar'], res: ['Ergebnis', 'Ergebnisse'], beds: 'Schlafzimmer', indic: 'Richtpreis. Vom Verkäufer festgelegter Preis:', listings: 'Anzeigen', from: 'Ab', upto: 'Bis', only: 'Diese Seite ist derzeit nur auf Französisch verfügbar.' },
+    it: { rprop: ['immobile in affitto', 'immobili in affitto'], rcar: ['auto a noleggio', 'auto a noleggio'], guests: 'ospiti', prop: ['immobile disponibile', 'immobili disponibili'], car: ['auto disponibile', 'auto disponibili'], res: ['risultato', 'risultati'], beds: 'camere', indic: 'Prezzo indicativo. Prezzo fissato dal venditore:', listings: 'annunci', from: 'Da', upto: 'Fino a', only: 'Per ora questa pagina è disponibile solo in francese.' },
+    pt: { rprop: ['imóvel para alugar', 'imóveis para alugar'], rcar: ['carro para alugar', 'carros para alugar'], guests: 'hóspedes', prop: ['imóvel disponível', 'imóveis disponíveis'], car: ['carro disponível', 'carros disponíveis'], res: ['resultado', 'resultados'], beds: 'quartos', indic: 'Preço indicativo. Preço fixado pelo vendedor:', listings: 'anúncios', from: 'A partir de', upto: 'Até', only: 'Por agora, esta página só está disponível em francês.' }
   }[lang];
   const tr1 = (t) => D[t] || PLACE[t] || COUNTRY[t];
   const BN = { en: 'bn', es: ' mil M', pt: ' mil M', de: ' Mrd.', it: ' mld' }[lang];
@@ -1683,6 +1788,9 @@
 
   const RULES = [
     [/^(\d+) biens? disponibles?$/, (m, n) => plural(n, P.prop)],
+    [/^(\d+) biens? à louer$/, (m, n) => plural(n, P.rprop)],
+    [/^(\d+) voitures? à louer$/, (m, n) => plural(n, P.rcar)],
+    [/^(\d+) chambres · (\d+) voyageurs$/, (m, n, g) => `${n} ${P.beds} · ${g} ${P.guests}`],
     [/^(\d+) voitures? disponibles?$/, (m, n) => plural(n, P.car)],
     [/^(\d+) résultats?$/, (m, n) => plural(n, P.res)],
     [/^(\d+) chambres · (.+)$/, (m, n, a) => `${n} ${P.beds} · ${a}`],
