@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-theme')||'dark'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=12">
+<link rel="stylesheet" href="/assets/style.css?v=13">
 </head>
 <body data-page="contact">
 <div id="site-header" data-nav="full"></div>
@@ -40,7 +40,7 @@
         <label class="field pro-only" hidden>Agence ou entreprise<input class="input" type="text" name="company" autocomplete="organization" placeholder="Nom de la société"></label>
         <div class="field" style="grid-column:1/-1"><span>Sujet</span><div class="dd" data-dd id="dd-subject" data-name="subject" data-label="Sujet" data-options='["Je cherche un bien immobilier","Je cherche une voiture","Question sur une annonce","Signaler un problème","Autre demande"]'></div></div>
         <label class="field" style="grid-column:1/-1">Message<textarea class="input" name="message" rows="6" required placeholder="Décrivez ce que vous recherchez : ville, budget, type de bien ou de véhicule…"></textarea></label>
-        <label class="check" style="grid-column:1/-1"><input type="checkbox" name="consent" required>J’accepte qu’Ophir Club utilise ces informations pour répondre à ma demande.</label>
+        <label class="check" style="grid-column:1/-1"><input type="checkbox" name="consent" required>J’accepte qu’Ophir Club utilise ces informations pour répondre à ma demande (<a href="/confidentialite" class="link-u">vie privée</a>).</label>
         <!-- Champ piège anti-robots : invisible pour les humains -->
         <label class="sr-only" aria-hidden="true">Ne pas remplir<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
         <button type="submit" class="btn" style="grid-column:1/-1;justify-self:start;padding:0 32px;min-height:56px">Envoyer le message</button>
@@ -72,8 +72,8 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/assets/config.js?v=12"></script>
-<script src="/assets/app.js?v=12"></script>
+<script src="/assets/config.js?v=13"></script>
+<script src="/assets/app.js?v=13"></script>
 <script>
 document.addEventListener('ophir:ready', () => {
   /* Coordonnées depuis config.js */
