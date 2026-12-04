@@ -15,5 +15,9 @@ window.OPHIR_CONFIG = {
     address: '',     // ex. Rue X, Almadies<br>Dakar, Sénégal
     hours: ''        // ex. Lun – ven · 9 h – 18 h
   },
-  social: { instagram: '', linkedin: '', facebook: '', tiktok: '', youtube: '' }
+  social: { instagram: '', linkedin: '', facebook: '', tiktok: '', youtube: '' },
+  // Taux de conversion : combien de francs CFA pour 1 unité de chaque devise.
+  // L'euro est fixe (parité officielle) ; le dollar et le dirham sont à mettre à jour régulièrement.
+  rates: { XOF: 1, EUR: 655.957, USD: 606.5, MAD: 60.65 },
+  ratesUpdated: '2026-12-04'
 };

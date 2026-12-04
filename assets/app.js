@@ -15,6 +15,13 @@
     });
   }
 
+  /* ---------- Devise ---------- */
+  const CUR_LABEL = { XOF: 'Franc CFA (FCFA)', MAD: 'Dirham (MAD)', EUR: 'Euro (€)', USD: 'Dollar ($)' };
+  function getCurrency() {
+    try { const c = localStorage.getItem('ophir-currency'); return CUR_LABEL[c] ? c : 'XOF'; } catch (e) { return 'XOF'; }
+  }
+  window.ophirCurrency = getCurrency;
+
   /* ---------- Supabase ---------- */
   const cfg = window.OPHIR_CONFIG || {};
   const sb = (cfg.supabaseUrl && cfg.supabaseKey && window.supabase)
@@ -69,7 +76,7 @@
     </div>
     <div class="col"><h3>RÉGLAGES</h3>
       <div class="field" style="font-size:12px;color:#9A9A96">Langue<div class="dd" data-dd data-name="lang" data-label="Langue" data-options='["Français","English"]'></div></div>
-      <div class="field" style="font-size:12px;color:#9A9A96">Devise<div class="dd" data-dd data-name="currency" data-label="Devise" data-options='["Franc CFA (FCFA)","Dirham (MAD)","Euro (€)","Dollar ($)"]'></div></div>
+      <div class="field" style="font-size:12px;color:#9A9A96">Devise<div class="dd" data-dd id="dd-currency" data-name="currency" data-label="Devise" data-value="${CUR_LABEL[getCurrency()]}" data-options='["Franc CFA (FCFA)","Dirham (MAD)","Euro (€)","Dollar ($)"]'></div></div>
     </div>
   </div>
   <div class="wrap bottom">
@@ -218,6 +225,12 @@
     document.querySelectorAll('[data-theme-toggle]').forEach((b) =>
       b.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light')));
     document.querySelectorAll('[data-dd]').forEach((dd, n) => initDropdown(dd, n));
+    const curDd = document.getElementById('dd-currency');
+    if (curDd) curDd.addEventListener('dd:change', (e) => {
+      const code = Object.keys(CUR_LABEL).find((k) => CUR_LABEL[k] === e.detail.value) || 'XOF';
+      try { localStorage.setItem('ophir-currency', code); } catch (err) { /* stockage indisponible */ }
+      document.dispatchEvent(new CustomEvent('ophir:currency', { detail: { code } }));
+    });
     paintAccount();
     document.dispatchEvent(new Event('ophir:ready'));
   });
