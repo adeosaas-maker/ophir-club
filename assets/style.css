@@ -435,3 +435,6 @@ textarea.input { min-height: 160px; padding: 14px 16px; resize: vertical; line-h
 .art-body { font-size: 17px; line-height: 1.75; }
 .art-body h2 { margin-top: 32px; }
 .art-more { margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 28px; }
+
+/* Magazine : images à angles droits */
+.mag-lead, .mag-item .pic, .art-hero { border-radius: 0; }
