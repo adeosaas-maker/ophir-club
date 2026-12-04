@@ -30,6 +30,50 @@
     const { data, error } = await ophirDb.from('orders').insert({ listing_id: listingId, product: 'annonce', days: 90, amount: OPHIR_LISTING_PRICE }).select('id').single();
     return error ? null : data.id;
   };
+  /* Cartes des formules (espace pro et page « Vendre avec nous ») */
+  window.ophirPlanCards = function (current, want) {
+    const plan = { plan: current };
+    const CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    const li = (t) => `<li>${CHECK}<span>${t}</span></li>`;
+    return [
+      `<article class="boost">
+        <h2>Particulier</h2>
+        <p class="muted">Une annonce à l’unité, idéale pour vendre un bien ou un véhicule.</p>
+        <ul>${li('Une annonce en ligne pendant 3 mois')}${li('Photos, description et demandes')}${li('Mises en avant en option')}</ul>
+        <p class="boost-price"><span data-amount="${OPHIR_LISTING_PRICE}" data-cur="XOF"></span> <small class="muted">/ annonce</small></p>
+        <a href="/pro/annonce" class="btn-ghost">Déposer une annonce</a>
+      </article>`,
+      ...Object.entries(OPHIR_PLANS).map(([k, P]) => `
+      <article class="boost${k === 'prestige' ? ' featured' : ''}${k === want ? ' wanted' : ''}" data-plan="${k}">
+        ${k === 'prestige' ? '<span class="boost-tag">Le plus choisi</span>' : ''}
+        <h2>${P.name}</h2>
+        <p class="muted">${k === 'essentiel' ? 'Pour démarrer avec plusieurs annonces.' : k === 'prestige' ? 'Pour les agences actives, avec de la visibilité chaque mois.' : 'Pour les grandes agences et concessionnaires.'}</p>
+        <ul>
+          ${li(P.limit ? `Jusqu’à ${P.limit} annonces en ligne` : 'Annonces illimitées')}
+          ${P.top ? li(`${P.top} mises en avant « En tête » par mois`) : ''}
+          ${P.une ? li(`${P.une} mise en avant « À la une » par mois`) : ''}
+          ${k !== 'essentiel' ? li('Page agence dans l’annuaire') : ''}
+          ${li('Mises en avant supplémentaires en option')}
+        </ul>
+        <p class="boost-price"><span data-amount="${P.price}" data-cur="XOF"></span> <small class="muted">/ mois</small></p>
+        <button type="button" class="btn${k === 'prestige' ? '' : '-ghost'}" data-buy="${k}">${plan.plan === k ? 'Renouveler' : 'Choisir'}</button>
+      </article>`)
+    ].join('');
+  };
+  /* « Choisir » : connecté → commande puis paiement ; sinon → inscription puis retour aux formules */
+  window.ophirBindPlanCards = function (box, msgEl) {
+    box.addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-buy]');
+      if (!b) return;
+      const k = b.dataset.buy;
+      const session = window.ophirDb ? (await ophirDb.auth.getSession()).data.session : null;
+      if (!session) { location.href = '/connexion?next=' + encodeURIComponent('/pro/formule?formule=' + k) + '#inscription'; return; }
+      b.disabled = true;
+      const { data, error } = await ophirDb.from('orders').insert({ product: k, days: 30, amount: OPHIR_PLANS[k].price }).select('id').single();
+      if (error) { b.disabled = false; if (msgEl) ophirForm(document.createElement('form'), msgEl, 'Une erreur est survenue. Réessayez dans un instant.', true); return; }
+      location.href = '/paiement?commande=' + data.id;
+    });
+  };
   window.OPHIR_STATUS = { published: 'En ligne', draft: 'Brouillon', paused: 'En pause', pending: 'En attente de paiement' };
   window.OPHIR_KIND_LABEL = { immobilier: 'Immobilier', automobiles: 'Automobiles', 'location-vacances': 'Maison de luxe à louer', 'location-vehicules': 'Location véhicule' };
 
