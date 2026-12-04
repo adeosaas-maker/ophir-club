@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=64">
+<link rel="stylesheet" href="/assets/style.css?v=65">
 </head>
 <body data-page="pro-formule">
 <div id="site-header" data-nav="full"></div>
@@ -20,18 +20,18 @@
   <p class="pro-flash" id="pf-current" hidden></p>
 
   <div class="plans-pick" id="plans-pick"></div>
-  <p class="muted" style="font-size:13px;margin-top:20px">Prix en FCFA, toutes taxes comprises, pour 30 jours. Une mise en avant incluse dure 7 jours ; le compteur repart à chaque mois de formule. Sans commission sur vos ventes.</p>
+  <ul class="pf-notes"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Prix toutes taxes comprises</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Garanti sans commission sur vos ventes</span></li></ul>
   <p class="form-msg" id="pf-msg" role="status" hidden></p>
 </main>
 
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=64"></script>
-<script src="/assets/config.js?v=64"></script>
-<script src="/assets/listings.js?v=64"></script>
-<script src="/assets/pro.js?v=64"></script>
-<script src="/assets/app.js?v=64"></script>
+<script src="/assets/i18n.js?v=65"></script>
+<script src="/assets/config.js?v=65"></script>
+<script src="/assets/listings.js?v=65"></script>
+<script src="/assets/pro.js?v=65"></script>
+<script src="/assets/app.js?v=65"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const L = window.ophirListings;

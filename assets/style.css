@@ -1014,3 +1014,5 @@ a.pro-row-title:hover { text-decoration: underline; text-underline-offset: 3px; 
 .plans-pick .boost.wanted { box-shadow: inset 0 0 0 1px var(--text); border-color: var(--text); }
 .boost-left { margin: -6px 0 0; font-size: 13px; }
 .vx-sub { margin: -4px 0 4px; font-size: 14px; max-width: 420px; }
+.pf-notes { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 32px; font-size: 15px; }
+.pf-notes li { display: flex; align-items: center; gap: 8px; }

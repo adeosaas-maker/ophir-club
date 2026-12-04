@@ -18,6 +18,8 @@
   setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500);
 
   const EN = {
+    "Prix toutes taxes comprises": "All prices include taxes",
+    "Garanti sans commission sur vos ventes": "Guaranteed no commission on your sales",
     "/ annonce": "/ listing",
     "FCFA / annonce": "FCFA / listing",
     "1 mise en avant « À la une » par mois": "1 “Featured” promotion per month",
@@ -602,6 +604,8 @@
   };
 
   const ES = {
+    "Prix toutes taxes comprises": "Precios con impuestos incluidos",
+    "Garanti sans commission sur vos ventes": "Garantizado sin comisión sobre sus ventas",
     "/ annonce": "/ anuncio",
     "FCFA / annonce": "FCFA / anuncio",
     "1 mise en avant « À la une » par mois": "1 promoción «Destacado» al mes",
@@ -1370,6 +1374,8 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Cuenta creada. Abra el correo de confirmación que le acabamos de enviar para activarla."
   };
   const PT = {
+    "Prix toutes taxes comprises": "Preços com impostos incluídos",
+    "Garanti sans commission sur vos ventes": "Garantido sem comissão sobre as suas vendas",
     "/ annonce": "/ anúncio",
     "FCFA / annonce": "FCFA / anúncio",
     "1 mise en avant « À la une » par mois": "1 destaque «Em destaque» por mês",
@@ -2138,6 +2144,8 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Conta criada. Abra o e-mail de confirmação que acabámos de lhe enviar para a ativar."
   };
   const DE = {
+    "Prix toutes taxes comprises": "Preise inklusive aller Steuern",
+    "Garanti sans commission sur vos ventes": "Garantiert keine Provision auf Ihre Verkäufe",
     "/ annonce": "/ Anzeige",
     "FCFA / annonce": "FCFA / Anzeige",
     "1 mise en avant « À la une » par mois": "1 „Empfohlen“-Hervorhebung pro Monat",
@@ -2906,6 +2914,8 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Konto erstellt. Öffnen Sie die Bestätigungs-E-Mail, die wir Ihnen gerade gesendet haben, um es zu aktivieren."
   };
   const IT = {
+    "Prix toutes taxes comprises": "Prezzi tasse incluse",
+    "Garanti sans commission sur vos ventes": "Garantito senza commissioni sulle tue vendite",
     "/ annonce": "/ annuncio",
     "FCFA / annonce": "FCFA / annuncio",
     "1 mise en avant « À la une » par mois": "1 promozione «In evidenza» al mese",
