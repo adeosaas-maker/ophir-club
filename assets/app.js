@@ -80,7 +80,7 @@
     el.outerHTML = `
 <footer class="site-footer">
   <div class="wrap cols">
-    <div class="col"><h3>OPHIR CLUB</h3><a href="/a-propos">À propos</a><a href="/faq">FAQ</a><a href="/contact">Contact</a><a href="/connexion">Se connecter</a><a href="/connexion#inscription">Créer un compte</a><a href="/conditions">Conditions</a><a href="/confidentialite">Vie privée</a></div>
+    <div class="col"><h3>OPHIR CLUB</h3><a href="/a-propos">À propos</a><a href="/faq">FAQ</a><a href="/contact">Contact</a><a href="/conditions">Conditions</a><a href="/confidentialite">Vie privée</a></div>
     <div class="col"><h3>CATÉGORIES</h3><a href="/#immobilier">Immobilier</a><a href="/#automobiles">Automobiles</a></div>
     <div class="col"><h3>CATALOGUE</h3><a href="/#explorer">Toutes les destinations</a><a href="/#explorer">Toutes les marques</a><a href="/agences">Toutes les agences</a></div>
     <div class="col"><h3>ENTREPRISES</h3><a href="/vendre">Vendre avec nous</a><a href="/vendre#tarifs">Tarifs</a><a href="/contact?type=pro">Devenir partenaire</a><a href="/agences">Annuaire des agences</a></div>
