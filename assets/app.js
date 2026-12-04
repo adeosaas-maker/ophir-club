@@ -87,7 +87,6 @@
       <a href="mailto:${c.email || ''}">${c.email || '[e-mail de contact]'}</a>
       <a href="tel:${(c.phone || '').replace(/\s/g, '')}">${c.phone || '[téléphone]'} · WhatsApp</a>
       <address>${c.address || '[Adresse du siège]<br>[Ville, pays]'}</address>
-      <a href="/contact" class="link-u">Formulaire de contact</a>
     </div>
     <div class="col"><h3>RÉGLAGES</h3>
       <div class="field" style="font-size:12px;color:#9A9A96">Langue<div class="dd" data-dd data-name="lang" data-label="Langue" data-options='["Français","English"]'></div></div>
