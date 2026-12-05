@@ -1274,3 +1274,19 @@ p.fi-place { text-decoration: none; }
 .nl-block { display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; border-top: 1px solid var(--line); scroll-margin-top: 96px; }
 /* Page d'une annonce : photos à angles droits */
 .fi-gallery, .fi-gallery .fi-shot, .fi-tile .pic { border-radius: 0; }
+/* Téléphone : rien ne doit dépasser de l'écran */
+.cat-cards { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+.cat-card { min-width: 0; }
+.cat-card .sub { gap: 12px; }
+@media (max-width: 560px) {
+  .cat-card { padding: 22px; }
+  .cat-card .name, .cat-small .cat-card .name { font-size: 38px; overflow-wrap: anywhere; }
+  .cat-card .sub { font-size: 11px; letter-spacing: .14em; }
+  .vx-extra .kv { grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
+  .kv dd { overflow-wrap: anywhere; }
+}
+@media (max-width: 560px) { .cat-cards:not(.cat-small) .cat-card { min-height: 0; aspect-ratio: 1 / 1.05; } }
+/* Téléphone : la ligne des catégories défile ; un fondu à droite montre qu'il y a d'autres choix */
+@media (max-width: 560px) {
+  .site-header .cat-nav { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); padding-right: 28px; }
+}
