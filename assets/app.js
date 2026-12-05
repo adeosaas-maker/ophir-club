@@ -421,6 +421,36 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     document.addEventListener('ophir:avatar', (e) => paintAvatar(e.detail));
   }
 
+  /* ---------- Bloc newsletter réutilisable : <section data-newsletter></section> ---------- */
+  function initNewsletters() {
+    document.querySelectorAll('[data-newsletter]').forEach((box) => {
+      if (box.dataset.ready) return;
+      box.dataset.ready = '1';
+      box.innerHTML = `
+  <div class="stack" style="flex:1 1 420px;gap:16px">
+    <h2 class="h2 serif">Les plus beaux biens, chaque semaine.</h2>
+    <p class="lead">Recevez notre sélection et les nouveautés du marché africain du luxe.</p>
+  </div>
+  <form class="stack" style="flex:1 1 420px;gap:16px" novalidate>
+    <label class="field muted" style="font-size:13px">Adresse e-mail<input class="input" type="email" name="email" required autocomplete="email" placeholder="vous@exemple.com"></label>
+    <button type="submit" class="btn">S’abonner à la newsletter</button>
+    <p class="form-msg" role="status" hidden></p>
+  </form>`;
+      const form = box.querySelector('form'), msg = box.querySelector('.form-msg');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = form.email.value.trim();
+        if (!/^\S+@\S+\.\S+$/.test(email)) return ophirForm(form, msg, 'Entrez une adresse e-mail valide.', true);
+        if (ophirNeedsDb(msg)) return;
+        form.querySelector('[type=submit]').disabled = true;
+        const { error } = await sb.from('newsletter_subscribers').insert({ email });
+        if (error && error.code !== '23505') return ophirForm(form, msg, 'Une erreur est survenue. Réessayez dans un instant.', true);
+        form.reset();
+        ophirForm(form, msg, error ? 'Vous êtes déjà inscrit. Merci !' : 'Merci, vous êtes inscrit à la newsletter.');
+      });
+    });
+  }
+
   /* ---------- Aide formulaires ---------- */
   window.ophirForm = function (form, msgEl, text, isError) {
     msgEl.textContent = text;
@@ -548,6 +578,7 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
       document.body.appendChild(t); setTimeout(() => t.classList.add('out'), 5000); setTimeout(() => t.remove(), 5600);
       history.replaceState(null, '', location.pathname + location.hash);
     }
+    initNewsletters();
     document.dispatchEvent(new Event('ophir:ready'));
     initTitles();
   });
