@@ -104,7 +104,7 @@
     return user;
   };
   window.OPHIR_STATUS = { published: 'En ligne', draft: 'Brouillon', paused: 'En pause', pending: 'En attente de paiement' };
-  window.OPHIR_KIND_LABEL = { immobilier: 'Immobilier', automobiles: 'Automobiles', 'location-vacances': 'Maison de luxe à louer', 'location-vehicules': 'Location véhicule' };
+  window.OPHIR_KIND_LABEL = { immobilier: 'Immobilier', automobiles: 'Automobiles', 'location-vacances': 'Maison de luxe', 'location-vehicules': 'Location véhicule' };
 
   /* Date courte dans la langue choisie */
   window.ophirDate = (d) => new Date(d).toLocaleDateString(window.OPHIR_LOCALE || 'fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });

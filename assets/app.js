@@ -232,7 +232,7 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
   </nav>
   <nav class="drawer-group" aria-labelledby="dg-rent">
     <p class="drawer-title" id="dg-rent">Location</p>
-    <a href="/location-vacances">${DI.palm}<span>Maison de luxe à louer</span></a>
+    <a href="/location-vacances">${DI.palm}<span>Maison de luxe</span></a>
     <a href="/location-vehicules">${DI.key}<span>Location véhicule</span></a>
   </nav>
   <nav class="drawer-group" aria-labelledby="dg-pro">
@@ -272,7 +272,7 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
 <footer class="site-footer">
   <div class="wrap cols">
     <div class="col"><h3>OPHIR CLUB</h3><a href="/a-propos">À propos</a><a href="/magazine">Magazine</a><a href="/vendre">Vendre avec nous</a><a href="/solutions-publicitaires">Solutions publicitaires</a><a href="/contact">Contact</a></div>
-    <div class="col"><h3>ACHETER</h3><a href="/immobilier">Immobilier</a><a href="/automobiles">Automobiles</a><a href="/location-vacances">Maison de luxe à louer</a><a href="/location-vehicules">Location véhicule</a><a href="/agences">Agences</a></div>
+    <div class="col"><h3>ACHETER</h3><a href="/immobilier">Immobilier</a><a href="/automobiles">Automobiles</a><a href="/location-vacances">Maison de luxe</a><a href="/location-vehicules">Location véhicule</a><a href="/agences">Agences</a></div>
     <div class="col"><h3>AIDE</h3><a href="/faq">FAQ</a><a href="/acheter-en-toute-securite">Acheter en toute sécurité</a><a href="/conditions">Conditions d’utilisation</a><a href="/conditions-achat">Conditions d’achat</a><a href="/confidentialite">Confidentialité</a></div>
     <div class="col" id="reglages"><h3>RÉGLAGES</h3>
       <div class="field" style="font-size:12px;color:#9A9A96">Langue<div class="dd" data-dd data-pref="lang" data-name="lang" data-label="Langue" data-value="${(window.OPHIR_LANGS || {})[window.OPHIR_LANG] || 'English'}" data-options='["English","Français","Español","Português","Deutsch","Italiano"]'></div></div>
