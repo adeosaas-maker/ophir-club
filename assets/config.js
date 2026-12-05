@@ -8,8 +8,8 @@ window.OPHIR_CONFIG = {
   supabaseUrl: 'https://apluidqufaadstaenhhz.supabase.co',
   supabaseKey: 'sb_publishable_30AHN-ln4AtIBq7QtRRIFQ_bC7BXk9D',   // clé publique : protégée par les règles RLS
   contact: {
-    email: '',       // ex. contact@ophirclub.com
-    partnersEmail: '',
+    email: 'contact@ophirclub.com',
+    partnersEmail: 'partenaires@ophirclub.com',
     phone: '',       // ex. +221 77 000 00 00
     whatsapp: '',    // ex. 221770000000 (sans + ni espaces)
     address: '',     // ex. Rue X, Almadies<br>Dakar, Sénégal
