@@ -1176,7 +1176,12 @@ a.fi-place { display: inline-flex; align-items: center; gap: 8px; margin: 16px 0
 .fi-card { gap: 16px; padding: 32px; }
 .fi-card .fi-by-who { margin-bottom: 4px; }
 .fi-phone { margin: 0; align-self: flex-start; }
-.fi-country .dd-trigger { min-height: 52px; font-size: 15px; }
+.tel-row { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px; }
+.tel-row .dd-trigger { padding: 0 12px; gap: 6px; font-size: 20px; line-height: 1; }
+.tel-row .dd-trigger > span { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.tel-row .dd-panel { min-width: 280px; }
+.dd-option .flag { margin-right: 10px; font-size: 18px; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.fi-form .tel-row .dd-trigger, #fi-form .tel-row .dd-trigger { min-height: 52px; }
 .fi-msg-label { margin-top: 4px; font-size: 14px; color: var(--muted); }
 .fi-check { align-items: flex-start; gap: 12px; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .fi-check input { width: 20px; height: 20px; margin-top: 1px; }
