@@ -18,6 +18,13 @@
   setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500);
 
   const EN = {
+    /* Paiement en mode test */
+    "Mode test : aucun paiement réel": "Test mode: no real payment",
+    "Paiement accepté :": "Payment accepted:",
+    "Paiement refusé :": "Payment declined:",
+    "N’importe quelle date future et n’importe quel code de sécurité.": "Any future date and any security code.",
+    "Mode test : utilisez une des cartes de test indiquées ci-dessus.": "Test mode: use one of the test cards shown above.",
+    "Seuls le titulaire du compte et les administrateurs peuvent payer.": "Only the account holder and administrators can pay.",
     /* Équipe */
     "Équipe": "Team",
     "Quitter l’équipe": "Leave the team",
@@ -748,6 +755,13 @@
   };
 
   const ES = {
+    /* Paiement en mode test */
+    "Mode test : aucun paiement réel": "Modo de prueba: ningún pago real",
+    "Paiement accepté :": "Pago aceptado:",
+    "Paiement refusé :": "Pago rechazado:",
+    "N’importe quelle date future et n’importe quel code de sécurité.": "Cualquier fecha futura y cualquier código de seguridad.",
+    "Mode test : utilisez une des cartes de test indiquées ci-dessus.": "Modo de prueba: use una de las tarjetas de prueba indicadas arriba.",
+    "Seuls le titulaire du compte et les administrateurs peuvent payer.": "Solo el titular de la cuenta y los administradores pueden pagar.",
     /* Équipe */
     "Équipe": "Equipo",
     "Quitter l’équipe": "Salir del equipo",
@@ -1662,6 +1676,13 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Cuenta creada. Abra el correo de confirmación que le acabamos de enviar para activarla."
   };
   const PT = {
+    /* Paiement en mode test */
+    "Mode test : aucun paiement réel": "Modo de teste: nenhum pagamento real",
+    "Paiement accepté :": "Pagamento aceite:",
+    "Paiement refusé :": "Pagamento recusado:",
+    "N’importe quelle date future et n’importe quel code de sécurité.": "Qualquer data futura e qualquer código de segurança.",
+    "Mode test : utilisez une des cartes de test indiquées ci-dessus.": "Modo de teste: use um dos cartões de teste indicados acima.",
+    "Seuls le titulaire du compte et les administrateurs peuvent payer.": "Só o titular da conta e os administradores podem pagar.",
     /* Équipe */
     "Équipe": "Equipa",
     "Quitter l’équipe": "Sair da equipa",
@@ -2576,6 +2597,13 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Conta criada. Abra o e-mail de confirmação que acabámos de lhe enviar para a ativar."
   };
   const DE = {
+    /* Paiement en mode test */
+    "Mode test : aucun paiement réel": "Testmodus: keine echte Zahlung",
+    "Paiement accepté :": "Zahlung akzeptiert:",
+    "Paiement refusé :": "Zahlung abgelehnt:",
+    "N’importe quelle date future et n’importe quel code de sécurité.": "Beliebiges zukünftiges Datum und beliebiger Sicherheitscode.",
+    "Mode test : utilisez une des cartes de test indiquées ci-dessus.": "Testmodus: Verwenden Sie eine der oben angegebenen Testkarten.",
+    "Seuls le titulaire du compte et les administrateurs peuvent payer.": "Nur der Kontoinhaber und Administratoren können bezahlen.",
     /* Équipe */
     "Équipe": "Team",
     "Quitter l’équipe": "Team verlassen",
@@ -3490,6 +3518,13 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Konto erstellt. Öffnen Sie die Bestätigungs-E-Mail, die wir Ihnen gerade gesendet haben, um es zu aktivieren."
   };
   const IT = {
+    /* Paiement en mode test */
+    "Mode test : aucun paiement réel": "Modalità test: nessun pagamento reale",
+    "Paiement accepté :": "Pagamento accettato:",
+    "Paiement refusé :": "Pagamento rifiutato:",
+    "N’importe quelle date future et n’importe quel code de sécurité.": "Qualsiasi data futura e qualsiasi codice di sicurezza.",
+    "Mode test : utilisez une des cartes de test indiquées ci-dessus.": "Modalità test: usa una delle carte di test indicate sopra.",
+    "Seuls le titulaire du compte et les administrateurs peuvent payer.": "Solo il titolare dell’account e gli amministratori possono pagare.",
     /* Équipe */
     "Équipe": "Team",
     "Quitter l’équipe": "Lascia il team",

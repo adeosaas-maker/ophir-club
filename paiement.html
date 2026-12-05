@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=75">
+<link rel="stylesheet" href="/assets/style.css?v=76">
 </head>
 <body data-page="paiement">
 <div id="site-header" data-nav="full"></div>
@@ -46,6 +46,12 @@
       </div>
 
       <div class="pay-panel" data-panel="carte">
+        <div class="pay-test" id="pay-test" hidden>
+          <strong>Mode test : aucun paiement réel</strong>
+          <span>Paiement accepté : <code>4242 4242 4242 4242</code></span>
+          <span>Paiement refusé : <code>4000 0000 0000 0002</code></span>
+          <span>N’importe quelle date future et n’importe quel code de sécurité.</span>
+        </div>
         <form class="card-form" id="card-form" autocomplete="on" novalidate>
           <label class="field">Nom sur la carte<input class="input" id="cc-name" autocomplete="cc-name" placeholder="Ex. Awa Diop" maxlength="80"></label>
           <label class="field">Numéro de carte
@@ -97,11 +103,11 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=75"></script>
-<script src="/assets/config.js?v=75"></script>
-<script src="/assets/listings.js?v=75"></script>
-<script src="/assets/pro.js?v=75"></script>
-<script src="/assets/app.js?v=75"></script>
+<script src="/assets/i18n.js?v=76"></script>
+<script src="/assets/config.js?v=76"></script>
+<script src="/assets/listings.js?v=76"></script>
+<script src="/assets/pro.js?v=76"></script>
+<script src="/assets/app.js?v=76"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const L = window.ophirListings, esc = L.esc;
@@ -207,6 +213,17 @@ document.addEventListener('ophir:ready', async () => {
     if (method === 'carte') {
       const err = checkCard();
       if (err) return ophirForm(document.createElement('form'), msg, err, true);
+      const number = digits(cc('cc-number').value);
+      /* Mode test : les cartes de test simulent le prestataire */
+      if (testMode) {
+        if (number === '4000000000000002') { location.href = '/paiement?commande=' + o.id + '&statut=echec'; return; }
+        if (number !== '4242424242424242') { cc('cc-number').classList.add('invalid'); cc('cc-number').focus(); return ophirForm(document.createElement('form'), msg, 'Mode test : utilisez une des cartes de test indiquées ci-dessus.', true); }
+        btn.disabled = true;
+        const { error } = await ophirDb.rpc('simulate_card_payment', { order_id: o.id });
+        if (error) { btn.disabled = false; return ophirForm(document.createElement('form'), msg, /DROIT_INSUFFISANT/.test(error.message || '') ? 'Seuls le titulaire du compte et les administrateurs peuvent payer.' : 'Une erreur est survenue. Réessayez dans un instant.', true); }
+        location.href = '/paiement?commande=' + o.id + '&statut=reussi';
+        return;
+      }
       /* Les données de la carte restent dans le navigateur : on les efface aussitôt */
       ['cc-number', 'cc-exp', 'cc-cvc'].forEach((id) => { cc(id).value = ''; });
       cc('cc-brand').textContent = '';
@@ -219,6 +236,8 @@ document.addEventListener('ophir:ready', async () => {
       : `Le paiement en ligne arrive très bientôt. Votre commande ${ref} est enregistrée : notre équipe vous contactera pour la finaliser.`);
   });
 
+  const { data: testMode } = await ophirDb.rpc('payment_test_mode');
+  document.getElementById('pay-test').hidden = !testMode;
   document.getElementById('pay').hidden = false;
 });
 </script>
