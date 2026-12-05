@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=76">
+<link rel="stylesheet" href="/assets/style.css?v=77">
 </head>
 <body data-page="pro-annonce">
 <div id="site-header" data-nav="full"></div>
@@ -38,10 +38,9 @@
         <div class="field">Type<div class="dd" data-dd id="ed-type" data-label="Type" data-options='["Type"]'></div></div>
         <label class="field" data-only="car">Marque<input class="input" name="brand" list="brands" maxlength="80" placeholder="Ex. Porsche"></label>
         <label class="field">Ville ou quartier<input class="input" name="place" maxlength="120" placeholder="Ex. Almadies, Dakar" required></label>
-        <label class="field">Pays<input class="input" name="country" list="countries" maxlength="80" placeholder="Ex. Sénégal" required></label>
+        <div class="field">Pays<div class="dd" data-dd="country-africa" data-name="country" data-label="Pays" data-placeholder="Choisissez un pays"></div></div>
       </div>
       <datalist id="brands"><option value="Aston Martin"><option value="Audi"><option value="Bentley"><option value="BMW"><option value="Bugatti"><option value="Ferrari"><option value="Lamborghini"><option value="Land Rover"><option value="Maserati"><option value="Maybach"><option value="McLaren"><option value="Mercedes-Benz"><option value="Porsche"><option value="Range Rover"><option value="Rolls-Royce"><option value="Toyota"><option value="Lexus"></datalist>
-      <datalist id="countries"><option value="Afrique du Sud"><option value="Algérie"><option value="Angola"><option value="Bénin"><option value="Botswana"><option value="Burkina Faso"><option value="Cameroun"><option value="Cap-Vert"><option value="Congo"><option value="Côte d’Ivoire"><option value="Égypte"><option value="Éthiopie"><option value="Gabon"><option value="Ghana"><option value="Guinée"><option value="Kenya"><option value="Madagascar"><option value="Mali"><option value="Maroc"><option value="Maurice"><option value="Mozambique"><option value="Namibie"><option value="Niger"><option value="Nigeria"><option value="Ouganda"><option value="RD Congo"><option value="Rwanda"><option value="Sénégal"><option value="Seychelles"><option value="Tanzanie"><option value="Togo"><option value="Tunisie"><option value="Zambie"><option value="Zimbabwe"></datalist>
     </section>
 
     <!-- 3. Prix -->
@@ -105,11 +104,11 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=76"></script>
-<script src="/assets/config.js?v=76"></script>
-<script src="/assets/listings.js?v=76"></script>
-<script src="/assets/pro.js?v=76"></script>
-<script src="/assets/app.js?v=76"></script>
+<script src="/assets/i18n.js?v=77"></script>
+<script src="/assets/config.js?v=77"></script>
+<script src="/assets/listings.js?v=77"></script>
+<script src="/assets/pro.js?v=77"></script>
+<script src="/assets/app.js?v=77"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const L = window.ophirListings, esc = L.esc;
@@ -248,7 +247,8 @@ document.addEventListener('ophir:ready', async () => {
     if (!data) { form.innerHTML = '<p class="lead">Cette annonce est introuvable. <a href="/pro" class="link-u">Retour à l’espace pro</a></p>'; return; }
     editStatus = data.status;
     setKind(data.kind, data.type);
-    ['title', 'brand', 'place', 'country', 'beds', 'baths', 'area', 'guests', 'year', 'km', 'description'].forEach((k) => { if (data[k] != null) form[k].value = data[k]; });
+    document.querySelector('[data-name="country"]').ophirSetValue(data.country);
+    ['title', 'brand', 'place', 'beds', 'baths', 'area', 'guests', 'year', 'km', 'description'].forEach((k) => { if (data[k] != null) form[k].value = data[k]; });
     form.amount.value = Number(data.amount).toLocaleString(window.OPHIR_LOCALE || 'fr-FR');
     dd('ed-cur').ophirSetOptions(Object.keys(CUR), CUR_LABEL[data.cur]);
     dd('ed-driver').ophirSetOptions(['Avec chauffeur', 'Sans chauffeur'], data.driver ? 'Avec chauffeur' : 'Sans chauffeur');
@@ -280,7 +280,7 @@ document.addEventListener('ophir:ready', async () => {
     if (status === 'published') {
       if (type === 'Type') return fail('Choisissez le type.', dd('ed-type').querySelector('.dd-trigger'));
       if (row.place.length < 2) return fail('Indiquez la ville ou le quartier.', form.place);
-      if (row.country.length < 2) return fail('Indiquez le pays.', form.country);
+      if (row.country.length < 2) return fail('Choisissez le pays.', document.querySelector('[data-name="country"] .dd-trigger'));
       if (!row.amount) return fail('Indiquez le prix.', form.amount);
       if (row.amount * (rates[cur] || 1) < MIN[kind][0]) return fail(MIN[kind][1], form.amount);
             if (photos.length < 5) return fail('Ajoutez au moins 5 photos.', document.getElementById('ed-files'));

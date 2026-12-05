@@ -18,6 +18,8 @@
   setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500);
 
   const EN = {
+    "Choisissez un pays": "Choose a country",
+    "Choisissez le pays.": "Choose the country.",
     /* Paiement en mode test */
     "Mode test : aucun paiement réel": "Test mode: no real payment",
     "Paiement accepté :": "Payment accepted:",
@@ -755,6 +757,8 @@
   };
 
   const ES = {
+    "Choisissez un pays": "Elija un país",
+    "Choisissez le pays.": "Elija el país.",
     /* Paiement en mode test */
     "Mode test : aucun paiement réel": "Modo de prueba: ningún pago real",
     "Paiement accepté :": "Pago aceptado:",
@@ -1676,6 +1680,8 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Cuenta creada. Abra el correo de confirmación que le acabamos de enviar para activarla."
   };
   const PT = {
+    "Choisissez un pays": "Escolha um país",
+    "Choisissez le pays.": "Escolha o país.",
     /* Paiement en mode test */
     "Mode test : aucun paiement réel": "Modo de teste: nenhum pagamento real",
     "Paiement accepté :": "Pagamento aceite:",
@@ -2597,6 +2603,8 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Conta criada. Abra o e-mail de confirmação que acabámos de lhe enviar para a ativar."
   };
   const DE = {
+    "Choisissez un pays": "Land wählen",
+    "Choisissez le pays.": "Wählen Sie das Land.",
     /* Paiement en mode test */
     "Mode test : aucun paiement réel": "Testmodus: keine echte Zahlung",
     "Paiement accepté :": "Zahlung akzeptiert:",
@@ -3518,6 +3526,8 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Konto erstellt. Öffnen Sie die Bestätigungs-E-Mail, die wir Ihnen gerade gesendet haben, um es zu aktivieren."
   };
   const IT = {
+    "Choisissez un pays": "Scegli un paese",
+    "Choisissez le pays.": "Scegli il paese.",
     /* Paiement en mode test */
     "Mode test : aucun paiement réel": "Modalità test: nessun pagamento reale",
     "Paiement accepté :": "Pagamento accettato:",
@@ -4539,7 +4549,7 @@
   }
   window.ophirTranslate = translate; // utile aux tests
   const ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
-  const SKIP = 'script,style,[data-dd="country"] .dd-list,[data-dd="country-name"] .dd-list,.tw';
+  const SKIP = 'script,style,[data-dd="country"] .dd-list,[data-dd="country-name"] .dd-list,[data-dd="country-africa"] .dd-list,.tw';
   function walk(root) {
     if (root.nodeType === 3) { fixText(root); return; }
     if (root.nodeType !== 1 || root.closest(SKIP)) return;

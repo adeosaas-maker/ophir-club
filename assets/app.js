@@ -288,6 +288,7 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
   }
 
   /* ---------- Listes déroulantes ---------- */
+  const AFRICA = new Set(['Afrique du Sud', 'Algérie', 'Angola', 'Bénin', 'Botswana', 'Burkina Faso', 'Burundi', 'Cameroun', 'Cap-Vert', 'Centrafrique', 'Comores', 'Congo', 'Côte d’Ivoire', 'Djibouti', 'Égypte', 'Érythrée', 'Eswatini', 'Éthiopie', 'Gabon', 'Gambie', 'Ghana', 'Guinée', 'Guinée équatoriale', 'Guinée-Bissau', 'Kenya', 'Lesotho', 'Liberia', 'Libye', 'Madagascar', 'Malawi', 'Mali', 'Maroc', 'Maurice', 'Mauritanie', 'Mozambique', 'Namibie', 'Niger', 'Nigeria', 'Ouganda', 'RD Congo', 'Rwanda', 'São Tomé-et-Príncipe', 'Sénégal', 'Seychelles', 'Sierra Leone', 'Somalie', 'Soudan', 'Soudan du Sud', 'Tanzanie', 'Tchad', 'Togo', 'Tunisie', 'Zambie', 'Zimbabwe']);
   const COUNTRIES = 'Afghanistan +93|Afrique du Sud +27|Albanie +355|Algérie +213|Allemagne +49|Andorre +376|Angola +244|Antigua-et-Barbuda +1|Arabie saoudite +966|Argentine +54|Arménie +374|Australie +61|Autriche +43|Azerbaïdjan +994|Bahamas +1|Bahreïn +973|Bangladesh +880|Barbade +1|Belgique +32|Belize +501|Bénin +229|Bhoutan +975|Biélorussie +375|Birmanie +95|Bolivie +591|Bosnie-Herzégovine +387|Botswana +267|Brésil +55|Brunei +673|Bulgarie +359|Burkina Faso +226|Burundi +257|Cambodge +855|Cameroun +237|Canada +1|Cap-Vert +238|Centrafrique +236|Chili +56|Chine +86|Chypre +357|Colombie +57|Comores +269|Congo +242|Corée du Nord +850|Corée du Sud +82|Costa Rica +506|Côte d’Ivoire +225|Croatie +385|Cuba +53|Danemark +45|Djibouti +253|Dominique +1|Égypte +20|Émirats arabes unis +971|Équateur +593|Érythrée +291|Espagne +34|Estonie +372|Eswatini +268|États-Unis +1|Éthiopie +251|Fidji +679|Finlande +358|France +33|Gabon +241|Gambie +220|Géorgie +995|Ghana +233|Grèce +30|Grenade +1|Guadeloupe +590|Guatemala +502|Guinée +224|Guinée équatoriale +240|Guinée-Bissau +245|Guyana +592|Guyane française +594|Haïti +509|Honduras +504|Hong Kong +852|Hongrie +36|Inde +91|Indonésie +62|Irak +964|Iran +98|Irlande +353|Islande +354|Israël +972|Italie +39|Jamaïque +1|Japon +81|Jordanie +962|Kazakhstan +7|Kenya +254|Kirghizistan +996|Kiribati +686|Kosovo +383|Koweït +965|La Réunion +262|Laos +856|Lesotho +266|Lettonie +371|Liban +961|Liberia +231|Libye +218|Liechtenstein +423|Lituanie +370|Luxembourg +352|Macédoine du Nord +389|Madagascar +261|Malaisie +60|Malawi +265|Maldives +960|Mali +223|Malte +356|Maroc +212|Martinique +596|Maurice +230|Mauritanie +222|Mayotte +262|Mexique +52|Micronésie +691|Moldavie +373|Monaco +377|Mongolie +976|Monténégro +382|Mozambique +258|Namibie +264|Nauru +674|Népal +977|Nicaragua +505|Niger +227|Nigeria +234|Norvège +47|Nouvelle-Calédonie +687|Nouvelle-Zélande +64|Oman +968|Ouganda +256|Ouzbékistan +998|Pakistan +92|Palaos +680|Palestine +970|Panama +507|Papouasie-Nouvelle-Guinée +675|Paraguay +595|Pays-Bas +31|Pérou +51|Philippines +63|Pologne +48|Polynésie française +689|Porto Rico +1|Portugal +351|Qatar +974|RD Congo +243|République dominicaine +1|République tchèque +420|Roumanie +40|Royaume-Uni +44|Russie +7|Rwanda +250|Saint-Kitts-et-Nevis +1|Saint-Marin +378|Saint-Vincent-et-les-Grenadines +1|Sainte-Lucie +1|Salomon +677|Salvador +503|Samoa +685|São Tomé-et-Príncipe +239|Sénégal +221|Serbie +381|Seychelles +248|Sierra Leone +232|Singapour +65|Slovaquie +421|Slovénie +386|Somalie +252|Soudan +249|Soudan du Sud +211|Sri Lanka +94|Suède +46|Suisse +41|Suriname +597|Syrie +963|Tadjikistan +992|Taïwan +886|Tanzanie +255|Tchad +235|Thaïlande +66|Timor oriental +670|Togo +228|Tonga +676|Trinité-et-Tobago +1|Tunisie +216|Turkménistan +993|Turquie +90|Tuvalu +688|Ukraine +380|Uruguay +598|Vanuatu +678|Vatican +39|Venezuela +58|Viêt Nam +84|Yémen +967|Zambie +260|Zimbabwe +263'
     .split('|').map((x) => { const i = x.lastIndexOf(' '); return { label: x.slice(0, i), code: x.slice(i + 1) }; });
 
@@ -304,10 +305,17 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
   }
 
   function initDropdown(dd, n) {
-    const isCountry = dd.dataset.dd === 'country' || dd.dataset.dd === 'country-name'; // « country-name » : pays sans indicatif
-    const items = isCountry ? (dd.dataset.dd === 'country-name' ? COUNTRIES.map((c) => ({ label: c.label })) : COUNTRIES) : JSON.parse(dd.dataset.options || '[]').map((o) => ({ label: o }));
+    /* « country » : pays avec indicatif ; « country-name » : tous les pays ; « country-africa » : les 54 pays d'Afrique */
+    const kind = dd.dataset.dd;
+    const isCountry = kind === 'country' || kind === 'country-name' || kind === 'country-africa';
+    const items = kind === 'country' ? COUNTRIES
+      : kind === 'country-name' ? COUNTRIES.map((c) => ({ label: c.label }))
+      : kind === 'country-africa' ? COUNTRIES.filter((c) => AFRICA.has(c.label)).map((c) => ({ label: c.label }))
+      : JSON.parse(dd.dataset.options || '[]').map((o) => ({ label: o }));
     const label = dd.dataset.label || '';
-    let value = dd.dataset.value || (isCountry ? 'Sénégal' : items[0].label);
+    /* data-placeholder : aucun choix par défaut */
+    const placeholder = dd.dataset.placeholder || '';
+    let value = dd.dataset.value || (placeholder ? '' : isCountry ? 'Sénégal' : items[0].label);
     const id = 'dd' + n;
 
     dd.innerHTML = `
@@ -326,6 +334,13 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
 
     function current() { return items.find((i) => i.label === value) || items[0]; }
     function paint() {
+      if (placeholder && !items.some((i) => i.label === value)) {
+        trigger.querySelector('span').textContent = placeholder;
+        trigger.classList.add('placeholder');
+        hidden.value = ''; dd.dataset.value = '';
+        return;
+      }
+      trigger.classList.remove('placeholder');
       const c = current();
       trigger.querySelector('span').textContent = c.code ? `${c.label} ${c.code}` : c.label;
       hidden.value = c.code ? c.code : c.label;
