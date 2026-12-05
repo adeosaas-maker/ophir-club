@@ -1290,3 +1290,7 @@ p.fi-place { text-decoration: none; }
 @media (max-width: 560px) {
   .site-header .cat-nav { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); padding-right: 28px; }
 }
+/* Aperçu préparé par le serveur, visible un instant avant la page complète */
+.fi-ssr { max-width: 860px; padding: 24px 0 64px; }
+.fi-ssr h1 { font-size: clamp(30px, 3.4vw, 44px); margin: 8px 0 16px; font-weight: 500; }
+.fi-ssr img { width: 100%; height: auto; margin: 16px 0; }

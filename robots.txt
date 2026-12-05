@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /pro
+Disallow: /compte
+Disallow: /paiement
+Disallow: /confirmation
+Disallow: /invitation
+Disallow: /connexion
+Disallow: /templates/
+Disallow: /api/
+
+Sitemap: https://ophirclub.com/sitemap.xml
