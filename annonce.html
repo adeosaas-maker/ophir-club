@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=79">
+<link rel="stylesheet" href="/assets/style.css?v=80">
 </head>
 <body data-page="annonce">
 <div id="site-header" data-nav="full"></div>
@@ -37,12 +37,12 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=79"></script>
-<script src="/assets/config.js?v=79"></script>
-<script src="/assets/catalog.js?v=79"></script>
-<script src="/assets/listings.js?v=79"></script>
-<script src="/assets/magazine.js?v=79"></script>
-<script src="/assets/app.js?v=79"></script>
+<script src="/assets/i18n.js?v=80"></script>
+<script src="/assets/config.js?v=80"></script>
+<script src="/assets/catalog.js?v=80"></script>
+<script src="/assets/listings.js?v=80"></script>
+<script src="/assets/magazine.js?v=80"></script>
+<script src="/assets/app.js?v=80"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const L = window.ophirListings, esc = L.esc;
@@ -122,7 +122,10 @@ document.addEventListener('ophir:ready', async () => {
   const sRole = seller ? (seller.role === 'Vendeur particulier' ? 'Vendeur particulier' : seller.role) : 'Sélection Ophir Club';
   const sSince = seller && seller.since ? new Date(seller.since).getFullYear() : null;
   const sWhere = seller ? [seller.city, seller.country].filter(Boolean).join(', ') : '';
-  const avatar = `<span class="ad-avatar" aria-hidden="true">${seller && seller.name ? esc(seller.name.trim()[0].toUpperCase()) : svg(P.user, 26)}</span>`;
+  /* Logo de l'agence, sinon photo du vendeur, sinon initiale */
+  const avatar = seller && seller.logo ? `<span class="ad-avatar is-logo"><img src="${esc(seller.logo)}" alt="${esc(sName)}"></span>`
+    : seller && seller.avatar ? `<span class="ad-avatar"><img src="${esc(seller.avatar)}" alt="${esc(sName)}"></span>`
+    : `<span class="ad-avatar" aria-hidden="true">${seller && seller.name ? esc(seller.name.trim()[0].toUpperCase()) : svg(P.user, 26)}</span>`;
 
   /* Galerie : une grande photo et quatre petites */
   const shots = imgs.slice(0, 5);

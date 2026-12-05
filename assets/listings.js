@@ -37,9 +37,17 @@
     try {
       let q = sb.from('listings').select('*').eq('status', 'published');
       if (kind) q = q.eq('kind', kind);
-      const { data, error } = await q.order('created_at', { ascending: false }).limit(500);
-      return error || !data ? fromStatic(kind) : data.map(fromRow);
+      const [{ data, error }, logos] = await Promise.all([q.order('created_at', { ascending: false }).limit(500), sellerLogos()]);
+      return error || !data ? fromStatic(kind) : data.map(fromRow).map((l) => (logos[l.owner] ? { ...l, logo: logos[l.owner].logo, seller: logos[l.owner].name } : l));
     } catch (e) { return fromStatic(kind); }
+  }
+  /* Logos des agences et concessionnaires (une seule lecture par page) */
+  let logosP = null;
+  function sellerLogos() {
+    const sb = db();
+    if (!sb) return Promise.resolve({});
+    if (!logosP) logosP = Promise.resolve(sb.rpc('seller_logos')).then(({ data }) => Object.fromEntries((data || []).map((r) => [r.owner_id, r])), () => ({}));
+    return logosP;
   }
   async function get(id) {
     const sb = db();
@@ -89,6 +97,7 @@
       <span class="price"><span data-amount="${l.amount}" data-cur="${l.cur}"></span>${PER[l.kind] ? `<span class="per"> ${PER[l.kind]}</span>` : ''}</span>
       <a class="title stretch" href="/annonce?id=${encodeURIComponent(l.id)}">${esc(l.title)} · ${esc(l.place)}</a>
       ${detail(l)}
+      ${l.logo ? `<span class="card-logo"><img src="${esc(l.logo)}" alt="${esc(l.seller || '')}" loading="lazy"></span>` : ''}
     </article>`;
   }
   /* Prix (devise choisie) et surfaces (unité choisie) */

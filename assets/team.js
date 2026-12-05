@@ -48,11 +48,13 @@
       form.querySelector('[type=submit]').disabled = full;
       list.innerHTML = `
         <article class="team-row">
-          <div class="team-who"><strong>${esc(user.company || '')}</strong><span class="muted"><span>Titulaire du compte</span>${user.teamRole === 'titulaire' ? ' · <span>vous</span>' : ''}</span></div>
+          <div class="team-id"><span class="team-pic">${esc((user.company || 'O').trim()[0].toUpperCase())}</span>
+          <div class="team-who"><strong>${esc(user.company || '')}</strong><span class="muted"><span>Titulaire du compte</span>${user.teamRole === 'titulaire' ? ' · <span>vous</span>' : ''}</span></div></div>
           <span class="pill pill-published">Tous les droits</span>
         </article>` + members.map((m) => `
         <article class="team-row" data-id="${m.id}" data-email="${esc(m.email)}">
-          <div class="team-who"><strong>${esc(m.full_name || m.email)}</strong><span class="muted">${m.full_name ? `<span>${esc(m.email)}</span> · ` : ''}<span>${m.joined_at ? `Membre depuis le ${ophirDate(m.joined_at)}` : `Invité le ${ophirDate(m.created_at)}`}</span>${m.is_me ? ' · <span>vous</span>' : ''}</span></div>
+          <div class="team-id"><span class="team-pic">${m.avatar ? `<img src="${esc(m.avatar)}" alt="">` : esc((m.full_name || m.email).trim()[0].toUpperCase())}</span>
+          <div class="team-who"><strong>${esc(m.full_name || m.email)}</strong><span class="muted">${m.full_name ? `<span>${esc(m.email)}</span> · ` : ''}<span>${m.joined_at ? `Membre depuis le ${ophirDate(m.joined_at)}` : `Invité le ${ophirDate(m.created_at)}`}</span>${m.is_me ? ' · <span>vous</span>' : ''}</span></div></div>
           <div class="team-actions">
             <span class="pill ${m.joined_at ? 'pill-published' : 'pill-pending'}">${m.joined_at ? ROLE[m.role] : 'Invitation envoyée'}</span>
             ${m.is_me ? '' : `

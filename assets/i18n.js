@@ -18,6 +18,22 @@
   setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500);
 
   const EN = {
+    /* Photos et logos */
+    "Photo de profil": "Profile photo",
+    "Logo de l’entreprise": "Company logo",
+    "JPG ou PNG. Elle est affichée sur vos annonces et dans votre compte.": "JPG or PNG. It appears on your listings and in your account.",
+    "PNG à fond transparent de préférence. Il est affiché sur vos annonces et dans l’annuaire.": "Preferably a PNG with a transparent background. It appears on your listings and in the directory.",
+    "Ajouter une photo": "Add a photo",
+    "Changer la photo": "Change photo",
+    "Ajouter un logo": "Add a logo",
+    "Changer le logo": "Change logo",
+    "Envoi en cours…": "Uploading…",
+    "Votre photo est enregistrée.": "Your photo has been saved.",
+    "Votre logo est enregistré.": "Your logo has been saved.",
+    "Votre photo est supprimée.": "Your photo has been deleted.",
+    "Votre logo est supprimé.": "Your logo has been deleted.",
+    "Choisissez une image JPG, PNG ou WebP.": "Choose a JPG, PNG or WebP image.",
+    "L’image n’a pas pu être envoyée. Réessayez avec une autre image.": "The image could not be uploaded. Try another image.",
     /* Page d’une annonce */
     "Retour à la recherche": "Back to search",
     "Enregistré": "Saved",
@@ -809,6 +825,22 @@
   };
 
   const ES = {
+    /* Photos et logos */
+    "Photo de profil": "Foto de perfil",
+    "Logo de l’entreprise": "Logotipo de la empresa",
+    "JPG ou PNG. Elle est affichée sur vos annonces et dans votre compte.": "JPG o PNG. Se muestra en sus anuncios y en su cuenta.",
+    "PNG à fond transparent de préférence. Il est affiché sur vos annonces et dans l’annuaire.": "Preferiblemente PNG con fondo transparente. Se muestra en sus anuncios y en el directorio.",
+    "Ajouter une photo": "Añadir una foto",
+    "Changer la photo": "Cambiar la foto",
+    "Ajouter un logo": "Añadir un logotipo",
+    "Changer le logo": "Cambiar el logotipo",
+    "Envoi en cours…": "Enviando…",
+    "Votre photo est enregistrée.": "Su foto se ha guardado.",
+    "Votre logo est enregistré.": "Su logotipo se ha guardado.",
+    "Votre photo est supprimée.": "Su foto se ha eliminado.",
+    "Votre logo est supprimé.": "Su logotipo se ha eliminado.",
+    "Choisissez une image JPG, PNG ou WebP.": "Elija una imagen JPG, PNG o WebP.",
+    "L’image n’a pas pu être envoyée. Réessayez avec une autre image.": "No se ha podido enviar la imagen. Inténtelo con otra imagen.",
     /* Page d’une annonce */
     "Retour à la recherche": "Volver a la búsqueda",
     "Enregistré": "Guardado",
@@ -1784,6 +1816,22 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Cuenta creada. Abra el correo de confirmación que le acabamos de enviar para activarla."
   };
   const PT = {
+    /* Photos et logos */
+    "Photo de profil": "Foto de perfil",
+    "Logo de l’entreprise": "Logótipo da empresa",
+    "JPG ou PNG. Elle est affichée sur vos annonces et dans votre compte.": "JPG ou PNG. É apresentada nos seus anúncios e na sua conta.",
+    "PNG à fond transparent de préférence. Il est affiché sur vos annonces et dans l’annuaire.": "De preferência PNG com fundo transparente. É apresentado nos seus anúncios e no diretório.",
+    "Ajouter une photo": "Adicionar uma foto",
+    "Changer la photo": "Mudar a foto",
+    "Ajouter un logo": "Adicionar um logótipo",
+    "Changer le logo": "Mudar o logótipo",
+    "Envoi en cours…": "A enviar…",
+    "Votre photo est enregistrée.": "A sua foto foi guardada.",
+    "Votre logo est enregistré.": "O seu logótipo foi guardado.",
+    "Votre photo est supprimée.": "A sua foto foi eliminada.",
+    "Votre logo est supprimé.": "O seu logótipo foi eliminado.",
+    "Choisissez une image JPG, PNG ou WebP.": "Escolha uma imagem JPG, PNG ou WebP.",
+    "L’image n’a pas pu être envoyée. Réessayez avec une autre image.": "Não foi possível enviar a imagem. Tente com outra imagem.",
     /* Page d’une annonce */
     "Retour à la recherche": "Voltar à pesquisa",
     "Enregistré": "Guardado",
@@ -2759,6 +2807,22 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Conta criada. Abra o e-mail de confirmação que acabámos de lhe enviar para a ativar."
   };
   const DE = {
+    /* Photos et logos */
+    "Photo de profil": "Profilfoto",
+    "Logo de l’entreprise": "Firmenlogo",
+    "JPG ou PNG. Elle est affichée sur vos annonces et dans votre compte.": "JPG oder PNG. Es erscheint in Ihren Anzeigen und in Ihrem Konto.",
+    "PNG à fond transparent de préférence. Il est affiché sur vos annonces et dans l’annuaire.": "Vorzugsweise PNG mit transparentem Hintergrund. Es erscheint in Ihren Anzeigen und im Verzeichnis.",
+    "Ajouter une photo": "Foto hinzufügen",
+    "Changer la photo": "Foto ändern",
+    "Ajouter un logo": "Logo hinzufügen",
+    "Changer le logo": "Logo ändern",
+    "Envoi en cours…": "Wird hochgeladen…",
+    "Votre photo est enregistrée.": "Ihr Foto wurde gespeichert.",
+    "Votre logo est enregistré.": "Ihr Logo wurde gespeichert.",
+    "Votre photo est supprimée.": "Ihr Foto wurde gelöscht.",
+    "Votre logo est supprimé.": "Ihr Logo wurde gelöscht.",
+    "Choisissez une image JPG, PNG ou WebP.": "Wählen Sie ein JPG-, PNG- oder WebP-Bild.",
+    "L’image n’a pas pu être envoyée. Réessayez avec une autre image.": "Das Bild konnte nicht hochgeladen werden. Versuchen Sie es mit einem anderen Bild.",
     /* Page d’une annonce */
     "Retour à la recherche": "Zurück zur Suche",
     "Enregistré": "Gespeichert",
@@ -3734,6 +3798,22 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Konto erstellt. Öffnen Sie die Bestätigungs-E-Mail, die wir Ihnen gerade gesendet haben, um es zu aktivieren."
   };
   const IT = {
+    /* Photos et logos */
+    "Photo de profil": "Foto del profilo",
+    "Logo de l’entreprise": "Logo dell’azienda",
+    "JPG ou PNG. Elle est affichée sur vos annonces et dans votre compte.": "JPG o PNG. Appare nei tuoi annunci e nel tuo account.",
+    "PNG à fond transparent de préférence. Il est affiché sur vos annonces et dans l’annuaire.": "Preferibilmente PNG con sfondo trasparente. Appare nei tuoi annunci e nella directory.",
+    "Ajouter une photo": "Aggiungi una foto",
+    "Changer la photo": "Cambia foto",
+    "Ajouter un logo": "Aggiungi un logo",
+    "Changer le logo": "Cambia logo",
+    "Envoi en cours…": "Caricamento…",
+    "Votre photo est enregistrée.": "La tua foto è stata salvata.",
+    "Votre logo est enregistré.": "Il tuo logo è stato salvato.",
+    "Votre photo est supprimée.": "La tua foto è stata eliminata.",
+    "Votre logo est supprimé.": "Il tuo logo è stato eliminato.",
+    "Choisissez une image JPG, PNG ou WebP.": "Scegli un’immagine JPG, PNG o WebP.",
+    "L’image n’a pas pu être envoyée. Réessayez avec une autre image.": "Impossibile caricare l’immagine. Riprova con un’altra immagine.",
     /* Page d’une annonce */
     "Retour à la recherche": "Torna alla ricerca",
     "Enregistré": "Salvato",

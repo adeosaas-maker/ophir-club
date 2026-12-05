@@ -1235,3 +1235,29 @@ a.ad-place { display: inline-flex; align-items: center; gap: 8px; margin: 16px 0
 .ad-visit-row { grid-template-columns: 1fr; }
 .ad-visit-row .ad-go { width: 100%; gap: 10px; }
 @media (max-width: 560px) { .ad-visit-row { grid-template-columns: 1fr; } }
+/* Photos de profil et logos */
+.photo-field { display: flex; align-items: center; gap: 20px; }
+.photo-prev { flex: none; display: grid; place-items: center; overflow: hidden; background: var(--hover); color: var(--muted); border: 1px solid var(--line); }
+.photo-field.is-avatar .photo-prev { width: 88px; height: 88px; border-radius: 50%; }
+.photo-field.is-logo .photo-prev { width: 148px; height: 88px; border-radius: 10px; background: #fff; }
+.photo-field.is-avatar .photo-prev img { width: 100%; height: 100%; object-fit: cover; }
+.photo-field.is-logo .photo-prev img { max-width: 88%; max-height: 76%; object-fit: contain; }
+.photo-label { font-size: 15px; }
+.photo-hint { font-size: 13px; line-height: 1.5; }
+.photo-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.photo-pick { cursor: pointer; }
+.photo-msg { font-size: 13px; }
+.hdr-avatar { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; flex: none; }
+.card-logo { display: flex; align-items: center; height: 44px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.card-logo img { max-height: 32px; max-width: 140px; object-fit: contain; }
+.team-id { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.team-pic { flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--hover); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; }
+.team-pic img { width: 100%; height: 100%; object-fit: cover; }
+.dir-row .logo-box { overflow: hidden; background: #fff; border: 1px solid var(--line); }
+.dir-row .logo-box img { max-width: 86%; max-height: 80%; object-fit: contain; }
+.ad-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.ad-avatar.is-logo { border-radius: 10px; background: #fff; border: 1px solid var(--line); width: 96px; }
+.ad-avatar.is-logo img { object-fit: contain; border-radius: 0; max-width: 84%; max-height: 76%; width: auto; height: auto; }
+.ad-by-logo { display: flex; align-items: center; height: 56px; }
+.ad-by-logo img { max-height: 48px; max-width: 200px; object-fit: contain; }
+@media (max-width: 560px) { .photo-field { align-items: flex-start; } }

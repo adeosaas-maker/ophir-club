@@ -69,13 +69,88 @@
   };
 })();
 
+/* Photo de profil et logo : réduits dans le navigateur, puis envoyés et enregistrés aussitôt */
+(function () {
+  const load = (file) => new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = URL.createObjectURL(file); });
+  /* Photo : carré 400 × 400 (JPEG). Logo : tient dans 600 × 300, fond transparent gardé (PNG). */
+  async function shrink(file, kind) {
+    const img = await load(file);
+    const c = document.createElement('canvas');
+    if (kind === 'avatar') {
+      const side = Math.min(img.width, img.height), out = Math.min(400, side);
+      c.width = c.height = out;
+      c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, out, out);
+      return new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.88));
+    }
+    const k = Math.min(1, 600 / img.width, 300 / img.height);
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return new Promise((ok) => c.toBlob(ok, 'image/png'));
+  }
+  const CAM = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg>';
+  window.ophirPhotoField = function (kind, url) {
+    const avatar = kind === 'avatar';
+    return `<div class="photo-field ${avatar ? 'is-avatar' : 'is-logo'}" data-photo-kind="${kind}">
+      <span class="photo-prev">${url ? `<img src="${url}" alt="">` : CAM}</span>
+      <div class="stack" style="gap:6px">
+        <span class="photo-label">${avatar ? 'Photo de profil' : 'Logo de l’entreprise'}</span>
+        <span class="muted photo-hint">${avatar ? 'JPG ou PNG. Elle est affichée sur vos annonces et dans votre compte.' : 'PNG à fond transparent de préférence. Il est affiché sur vos annonces et dans l’annuaire.'}</span>
+        <div class="photo-btns">
+          <label class="btn-ghost sm photo-pick"><input type="file" accept="image/jpeg,image/png,image/webp" hidden><span>${url ? (avatar ? 'Changer la photo' : 'Changer le logo') : (avatar ? 'Ajouter une photo' : 'Ajouter un logo')}</span></label>
+          <button type="button" class="btn-ghost sm danger photo-del"${url ? '' : ' hidden'}>Supprimer</button>
+        </div>
+        <span class="form-msg photo-msg" role="status" hidden></span>
+      </div>
+    </div>`;
+  };
+  /* Branche un champ photo : folder = dossier du compte, pid = profil à mettre à jour */
+  window.ophirBindPhoto = function (field, folder, pid, onChange) {
+    const kind = field.dataset.photoKind, col = kind === 'avatar' ? 'avatar_url' : 'logo_url';
+    const input = field.querySelector('input[type=file]'), prev = field.querySelector('.photo-prev');
+    const del = field.querySelector('.photo-del'), pickLabel = field.querySelector('.photo-pick span'), msg = field.querySelector('.photo-msg');
+    const say = (t, err) => { msg.textContent = t; msg.hidden = !t; msg.classList.toggle('error', !!err); };
+    const avatar = kind === 'avatar';
+    const paint = (url) => {
+      prev.innerHTML = url ? `<img src="${url}" alt="">` : CAM;
+      del.hidden = !url;
+      pickLabel.textContent = url ? (avatar ? 'Changer la photo' : 'Changer le logo') : (avatar ? 'Ajouter une photo' : 'Ajouter un logo');
+    };
+    input.addEventListener('change', async () => {
+      const file = input.files[0]; input.value = '';
+      if (!file) return;
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return say('Choisissez une image JPG, PNG ou WebP.', true);
+      say('Envoi en cours…');
+      try {
+        const blob = await shrink(file, kind);
+        const path = `${folder}/${kind}-${Date.now()}.${kind === 'avatar' ? 'jpg' : 'png'}`;
+        const up = await ophirDb.storage.from('profile-photos').upload(path, blob, { contentType: blob.type, upsert: false });
+        if (up.error) throw up.error;
+        const url = ophirDb.storage.from('profile-photos').getPublicUrl(path).data.publicUrl;
+        const { error } = await ophirDb.from('profiles').update({ [col]: url, updated_at: new Date().toISOString() }).eq('id', pid);
+        if (error) throw error;
+        paint(url); say(avatar ? 'Votre photo est enregistrée.' : 'Votre logo est enregistré.');
+        if (onChange) onChange(url);
+      } catch (e) { say('L’image n’a pas pu être envoyée. Réessayez avec une autre image.', true); }
+    });
+    del.addEventListener('click', async () => {
+      const { error } = await ophirDb.from('profiles').update({ [col]: null, updated_at: new Date().toISOString() }).eq('id', pid);
+      if (error) return say('Une erreur est survenue. Réessayez dans un instant.', true);
+      paint(null); say(avatar ? 'Votre photo est supprimée.' : 'Votre logo est supprimé.');
+      if (onChange) onChange(null);
+    });
+  };
+})();
+
 /* Éditeur de profil (Mon compte et espace pro) */
 (function () {
   window.ophirProfileEditor = function (box, user, profile, onSaved, opts) {
     /* opts.id : profil à modifier (l'entreprise pour un administrateur) ; opts.lockRole : type de compte non modifiable */
     opts = opts || {};
     const pid = opts.id || user.id;
+    const p0 = profile || {};
     box.innerHTML = `<form class="pro-form stack acc-form" style="gap:18px;max-width:600px" novalidate>
+      ${opts.lockRole ? '' : ophirPhotoField('avatar', p0.avatar_url)}
+      <div class="acc-group" data-for="pro">${ophirPhotoField('logo', p0.logo_url)}</div>
       ${opts.lockRole ? '' : '<label class="field">E-mail<input class="input" value="" data-email disabled></label>'}
       <label class="field">Nom complet<input class="input" name="full_name" autocomplete="name" maxlength="200"></label>
       <div class="field"${opts.lockRole ? ' hidden' : ''}>Type de compte<div class="dd" data-dd data-name="role" data-label="Type de compte" data-options='["Acheteur","Agence immobilière","Concessionnaire automobile","Vendeur particulier"]'></div></div>
@@ -87,6 +162,8 @@
     const form = box.querySelector('form');
     const msg = form.querySelector('.form-msg');
     ophirInitDd(form);
+    form.querySelectorAll('[data-photo-kind]').forEach((f) => ophirBindPhoto(f, f.dataset.photoKind === 'avatar' ? user.id : pid, f.dataset.photoKind === 'avatar' ? user.id : pid,
+      (url) => { if (f.dataset.photoKind === 'avatar') document.dispatchEvent(new CustomEvent('ophir:avatar', { detail: url })); }));
     if (!opts.lockRole) form.querySelector('[data-email]').value = user.email;
     const p = profile || {};
     form.full_name.value = p.full_name || '';
