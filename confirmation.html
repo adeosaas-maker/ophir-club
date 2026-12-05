@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=110">
+<link rel="stylesheet" href="/assets/style.css?v=111">
 </head>
 <body data-page="confirmation">
 <div id="site-header" data-nav="full"></div>
@@ -27,7 +27,7 @@
     <form class="stack" id="cf-form" style="gap:14px" novalidate>
       <label class="sr-only" for="cf-code">Code de confirmation</label>
       <input class="input cf-code" id="cf-code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••" required>
-      <p class="cf-spam muted">L’e-mail peut aussi se trouver dans vos courriers indésirables.</p>
+      <p class="cf-spam muted">Le code est valable 1 heure. L’e-mail peut aussi se trouver dans vos courriers indésirables.</p>
       <button type="submit" class="btn" style="min-height:54px">Confirmer</button>
       <p class="form-msg" id="cf-msg" role="status" hidden></p>
     </form>
@@ -43,9 +43,9 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=110"></script>
-<script src="/assets/config.js?v=110"></script>
-<script src="/assets/app.js?v=110"></script>
+<script src="/assets/i18n.js?v=111"></script>
+<script src="/assets/config.js?v=111"></script>
+<script src="/assets/app.js?v=111"></script>
 <script>
 document.addEventListener('ophir:ready', () => {
   const qs = new URLSearchParams(location.search);
@@ -75,21 +75,30 @@ document.addEventListener('ophir:ready', () => {
   /* Renvoi du code, au plus une fois par minute */
   const resend = document.getElementById('cf-resend');
   const captcha = ophirCaptcha(document.getElementById('captcha-box'));
-  let wait = 0, timer = null;
+  /* Délai avant de pouvoir redemander un code : calculé d'après l'heure réelle (et gardé si on quitte ou recharge la page),
+     pour qu'il ne se fige pas quand l'onglet est en arrière-plan */
+  const KEY = 'ophir-resend-' + email.toLowerCase();
+  let until = 0, timer = null;
+  try { until = Number(sessionStorage.getItem(KEY)) || 0; } catch (e) {}
   const tick = () => {
+    clearTimeout(timer);
+    const wait = Math.max(0, Math.ceil((until - Date.now()) / 1000));
     resend.disabled = wait > 0;
     resend.textContent = wait > 0 ? `Renvoyer le code (${wait} s)` : 'Renvoyer le code';
-    if (wait > 0) { wait--; timer = setTimeout(tick, 1000); }
+    if (wait > 0) timer = setTimeout(tick, 1000);
   };
+  const startWait = () => { until = Date.now() + 60000; try { sessionStorage.setItem(KEY, String(until)); } catch (e) {} tick(); };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
   resend.addEventListener('click', async () => {
-    if (wait > 0 || ophirNeedsDb(msg)) return;
+    if (until > Date.now() || ophirNeedsDb(msg)) return;
     const captchaToken = await captcha.get(); captcha.reset();
     if (captchaToken === null) return ophirForm(form, msg, OPHIR_CAPTCHA_FAIL, true);
     const { error } = await ophirDb.auth.resend({ type: 'signup', email, options: { captchaToken } });
     ophirForm(form, msg, error ? 'Impossible d’envoyer un nouveau code pour le moment. Réessayez dans une minute.' : 'Un nouveau code vient de vous être envoyé.', !!error);
-    clearTimeout(timer); wait = 60; tick();
+    if (!error) startWait();
   });
-  wait = 60; tick();
+  /* Le premier code vient d'être envoyé à l'arrivée sur la page */
+  if (until > Date.now()) tick(); else startWait();
 });
 </script>
 </body>

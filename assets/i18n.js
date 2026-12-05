@@ -18,6 +18,7 @@
   setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500);
 
   const EN = {
+    "Le code est valable 1 heure. L’e-mail peut aussi se trouver dans vos courriers indésirables.": "The code is valid for 1 hour. The email may also be in your spam folder.",
     "Trop d’envois depuis votre connexion. Réessayez dans une heure.": "Too many submissions from your connection. Please try again in an hour.",
     "Vérification anti-robots : patientez un instant puis réessayez.": "Bot check: please wait a moment and try again.",
     "Page introuvable": "Page not found",
@@ -844,6 +845,7 @@
   };
 
   const ES = {
+    "Le code est valable 1 heure. L’e-mail peut aussi se trouver dans vos courriers indésirables.": "El código es válido durante 1 hora. El correo también puede estar en su carpeta de spam.",
     "Trop d’envois depuis votre connexion. Réessayez dans une heure.": "Demasiados envíos desde su conexión. Inténtelo de nuevo dentro de una hora.",
     "Vérification anti-robots : patientez un instant puis réessayez.": "Verificación antirrobots: espere un momento e inténtelo de nuevo.",
     "Page introuvable": "Página no encontrada",
@@ -1854,6 +1856,7 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Cuenta creada. Abra el correo de confirmación que le acabamos de enviar para activarla."
   };
   const PT = {
+    "Le code est valable 1 heure. L’e-mail peut aussi se trouver dans vos courriers indésirables.": "O código é válido durante 1 hora. O e-mail também pode estar na pasta de spam.",
     "Trop d’envois depuis votre connexion. Réessayez dans une heure.": "Demasiados envios a partir da sua ligação. Tente novamente dentro de uma hora.",
     "Vérification anti-robots : patientez un instant puis réessayez.": "Verificação anti-robôs: aguarde um instante e tente novamente.",
     "Page introuvable": "Página não encontrada",
@@ -2864,6 +2867,7 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Conta criada. Abra o e-mail de confirmação que acabámos de lhe enviar para a ativar."
   };
   const DE = {
+    "Le code est valable 1 heure. L’e-mail peut aussi se trouver dans vos courriers indésirables.": "Der Code ist 1 Stunde gültig. Die E-Mail kann auch in Ihrem Spam-Ordner liegen.",
     "Trop d’envois depuis votre connexion. Réessayez dans une heure.": "Zu viele Anfragen von Ihrer Verbindung. Bitte versuchen Sie es in einer Stunde erneut.",
     "Vérification anti-robots : patientez un instant puis réessayez.": "Bot-Prüfung: Bitte einen Moment warten und erneut versuchen.",
     "Page introuvable": "Seite nicht gefunden",
@@ -3874,6 +3878,7 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Konto erstellt. Öffnen Sie die Bestätigungs-E-Mail, die wir Ihnen gerade gesendet haben, um es zu aktivieren."
   };
   const IT = {
+    "Le code est valable 1 heure. L’e-mail peut aussi se trouver dans vos courriers indésirables.": "Il codice è valido per 1 ora. L’e-mail potrebbe trovarsi anche nella cartella spam.",
     "Trop d’envois depuis votre connexion. Réessayez dans une heure.": "Troppi invii dalla tua connessione. Riprova tra un’ora.",
     "Vérification anti-robots : patientez un instant puis réessayez.": "Verifica anti-bot: attendi un istante e riprova.",
     "Page introuvable": "Pagina non trovata",
