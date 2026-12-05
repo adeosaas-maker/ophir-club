@@ -18,6 +18,8 @@
   setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500);
 
   const EN = {
+    "Continuer avec Apple": "Continue with Apple",
+    "La connexion avec Apple n’est pas encore activée.": "Apple sign-in is not enabled yet.",
     "Administration": "Administration",
     "L’e-mail peut aussi se trouver dans vos courriers indésirables.": "The email may also be in your spam folder.",
     "Vous n’avez rien reçu ?": "Nothing received?",
@@ -837,6 +839,8 @@
   };
 
   const ES = {
+    "Continuer avec Apple": "Continuar con Apple",
+    "La connexion avec Apple n’est pas encore activée.": "El inicio de sesión con Apple aún no está activado.",
     "Administration": "Administración",
     "L’e-mail peut aussi se trouver dans vos courriers indésirables.": "El correo también puede estar en su carpeta de correo no deseado.",
     "Vous n’avez rien reçu ?": "¿No ha recibido nada?",
@@ -1840,6 +1844,8 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Cuenta creada. Abra el correo de confirmación que le acabamos de enviar para activarla."
   };
   const PT = {
+    "Continuer avec Apple": "Continuar com a Apple",
+    "La connexion avec Apple n’est pas encore activée.": "A entrada com a Apple ainda não está ativada.",
     "Administration": "Administração",
     "L’e-mail peut aussi se trouver dans vos courriers indésirables.": "O e-mail também pode estar na sua pasta de spam.",
     "Vous n’avez rien reçu ?": "Não recebeu nada?",
@@ -2843,6 +2849,8 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Conta criada. Abra o e-mail de confirmação que acabámos de lhe enviar para a ativar."
   };
   const DE = {
+    "Continuer avec Apple": "Weiter mit Apple",
+    "La connexion avec Apple n’est pas encore activée.": "Die Anmeldung mit Apple ist noch nicht aktiviert.",
     "Administration": "Verwaltung",
     "L’e-mail peut aussi se trouver dans vos courriers indésirables.": "Die E-Mail kann auch in Ihrem Spam-Ordner liegen.",
     "Vous n’avez rien reçu ?": "Nichts erhalten?",
@@ -3846,6 +3854,8 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Konto erstellt. Öffnen Sie die Bestätigungs-E-Mail, die wir Ihnen gerade gesendet haben, um es zu aktivieren."
   };
   const IT = {
+    "Continuer avec Apple": "Continua con Apple",
+    "La connexion avec Apple n’est pas encore activée.": "L’accesso con Apple non è ancora attivo.",
     "Administration": "Amministrazione",
     "L’e-mail peut aussi se trouver dans vos courriers indésirables.": "L’e-mail potrebbe trovarsi anche nella cartella spam.",
     "Vous n’avez rien reçu ?": "Non hai ricevuto nulla?",
