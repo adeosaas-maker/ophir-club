@@ -1176,8 +1176,7 @@ a.fi-place { display: inline-flex; align-items: center; gap: 8px; margin: 16px 0
 .fi-card { gap: 16px; padding: 32px; }
 .fi-card .fi-by-who { margin-bottom: 4px; }
 .fi-phone { margin: 0; align-self: flex-start; }
-.fi-tel { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 8px; }
-.fi-tel .dd-trigger { min-height: 52px; font-size: 15px; padding: 0 12px; }
+.fi-country .dd-trigger { min-height: 52px; font-size: 15px; }
 .fi-msg-label { margin-top: 4px; font-size: 14px; color: var(--muted); }
 .fi-check { align-items: flex-start; gap: 12px; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .fi-check input { width: 20px; height: 20px; margin-top: 1px; }
@@ -1311,6 +1310,3 @@ p.fi-place { text-decoration: none; }
 @keyframes cf-spam-in { to { opacity: .85; } }
 @media (prefers-reduced-motion: reduce) { .cf-spam { animation: none; opacity: .85; } }
 /* Contact : indicatif du pays + numéro */
-.ct-tel { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px; }
-.ct-tel .dd-panel, .fi-tel .dd-panel { min-width: 280px; }
-.ct-tel .dd-trigger { padding: 0 12px; font-size: 15px; }

@@ -348,9 +348,18 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
       }
       trigger.classList.remove('placeholder');
       const c = current();
-      /* data-short : seulement l'indicatif dans le bouton (champ étroit) ; le pays reste lisible dans la liste */
-      trigger.querySelector('span').textContent = c.code ? (dd.dataset.short != null ? c.code : `${c.label} ${c.code}`) : c.label;
-      if (c.code && dd.dataset.short != null) trigger.title = `${c.label} ${c.code}`;
+      /* data-dial : on n'affiche que le pays ; son indicatif est inscrit automatiquement au début du champ téléphone */
+      const dial = dd.dataset.dial != null;
+      trigger.querySelector('span').textContent = c.code && !dial ? `${c.label} ${c.code}` : c.label;
+      if (dial && c.code) {
+        const tel = dd.closest('form')?.querySelector('input[type=tel]');
+        if (tel) {
+          const prev = dd.dataset.code || '';
+          const rest = prev && tel.value.startsWith(prev) ? tel.value.slice(prev.length).trim() : tel.value.replace(/^\+\d+\s*/, '').trim();
+          tel.value = `${c.code} ${rest}`;
+          dd.dataset.code = c.code;
+        }
+      }
       hidden.value = c.code ? c.code : c.label;
       dd.dataset.value = c.label;
     }
@@ -358,7 +367,7 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
       const nq = norm(q || '');
       const shown = items.filter((i) => !nq || norm(i.label).includes(nq) || (i.code || '').includes(nq));
       list.innerHTML = shown.length
-        ? shown.map((i) => `<button type="button" class="dd-option" role="option" aria-selected="${i.label === value}" data-v="${i.label.replace(/"/g, '&quot;')}">${i.label}${i.code ? `<span class="code">${i.code}</span>` : ''}</button>`).join('')
+        ? shown.map((i) => `<button type="button" class="dd-option" role="option" aria-selected="${i.label === value}" data-v="${i.label.replace(/"/g, '&quot;')}">${i.label}${i.code && dd.dataset.dial == null ? `<span class="code">${i.code}</span>` : ''}</button>`).join('')
         : '<p class="dd-empty">Aucun pays trouvé</p>';
     }
     function open() {
