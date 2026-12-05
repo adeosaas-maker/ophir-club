@@ -487,6 +487,8 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     const setHdr = () => { const hh = document.querySelector('.site-header'); if (hh) document.documentElement.style.setProperty('--hdr', hh.offsetHeight + 'px'); };
     setHdr();
     window.addEventListener('resize', setHdr);
+    /* Hauteur de l'en-tête recalculée quand la ligne des catégories se replie (page d'une annonce) */
+    document.addEventListener('animationend', (e) => { if (e.animationName === 'hdr-row-out') setHdr(); });
     const f = document.getElementById('site-footer');
     if (f) renderFooter(f);
     const nav = document.getElementById('info-nav');

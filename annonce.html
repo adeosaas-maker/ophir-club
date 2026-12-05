@@ -8,21 +8,21 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=80">
+<link rel="stylesheet" href="/assets/style.css?v=81">
 </head>
 <body data-page="annonce">
 <div id="site-header" data-nav="full"></div>
 
 <!-- Barre compacte, visible quand on fait défiler la page -->
-<div class="ad-bar" id="ad-bar" hidden>
-  <div class="wrap ad-bar-in">
-    <a href="#" class="ad-back" data-back><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Retour à la recherche</span></a>
-    <div class="ad-tools"></div>
+<div class="fi-bar" id="fi-bar" hidden>
+  <div class="wrap fi-bar-in">
+    <a href="#" class="fi-back" data-back><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Retour à la recherche</span></a>
+    <div class="fi-tools"></div>
   </div>
 </div>
 
-<main class="wrap ad" id="ad" style="padding-top:20px;padding-bottom:24px">
-  <p class="muted" id="ad-loading" style="padding:80px 0">Chargement…</p>
+<main class="wrap fiche" id="fiche" style="padding-top:20px;padding-bottom:24px">
+  <p class="muted" id="fi-loading" style="padding:80px 0">Chargement…</p>
 </main>
 
 <!-- Visionneuse de photos -->
@@ -37,16 +37,16 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=80"></script>
-<script src="/assets/config.js?v=80"></script>
-<script src="/assets/catalog.js?v=80"></script>
-<script src="/assets/listings.js?v=80"></script>
-<script src="/assets/magazine.js?v=80"></script>
-<script src="/assets/app.js?v=80"></script>
+<script src="/assets/i18n.js?v=81"></script>
+<script src="/assets/config.js?v=81"></script>
+<script src="/assets/catalog.js?v=81"></script>
+<script src="/assets/listings.js?v=81"></script>
+<script src="/assets/magazine.js?v=81"></script>
+<script src="/assets/app.js?v=81"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const L = window.ophirListings, esc = L.esc;
-  const box = document.getElementById('ad');
+  const box = document.getElementById('fiche');
   const id = new URLSearchParams(location.search).get('id');
   const SECTION = {
     immobilier: ['Immobilier', '/immobilier'],
@@ -123,144 +123,144 @@ document.addEventListener('ophir:ready', async () => {
   const sSince = seller && seller.since ? new Date(seller.since).getFullYear() : null;
   const sWhere = seller ? [seller.city, seller.country].filter(Boolean).join(', ') : '';
   /* Logo de l'agence, sinon photo du vendeur, sinon initiale */
-  const avatar = seller && seller.logo ? `<span class="ad-avatar is-logo"><img src="${esc(seller.logo)}" alt="${esc(sName)}"></span>`
-    : seller && seller.avatar ? `<span class="ad-avatar"><img src="${esc(seller.avatar)}" alt="${esc(sName)}"></span>`
-    : `<span class="ad-avatar" aria-hidden="true">${seller && seller.name ? esc(seller.name.trim()[0].toUpperCase()) : svg(P.user, 26)}</span>`;
+  const avatar = seller && seller.logo ? `<span class="fi-avatar is-logo"><img src="${esc(seller.logo)}" alt="${esc(sName)}"></span>`
+    : seller && seller.avatar ? `<span class="fi-avatar"><img src="${esc(seller.avatar)}" alt="${esc(sName)}"></span>`
+    : `<span class="fi-avatar" aria-hidden="true">${seller && seller.name ? esc(seller.name.trim()[0].toUpperCase()) : svg(P.user, 26)}</span>`;
 
   /* Galerie : une grande photo et quatre petites */
   const shots = imgs.slice(0, 5);
-  const gallery = `<div class="ad-gallery g-${Math.min(shots.length, 5)}">${shots.map((u, i) => `<button type="button" class="ad-shot${i === 0 ? ' main' : ''}" data-photo="${i}"><img src="${esc(L.img(u, i === 0 ? 1600 : 800))}" alt="${esc(l.title)}"${i ? ' loading="lazy"' : ''}></button>`).join('')}</div>`;
+  const gallery = `<div class="fi-gallery g-${Math.min(shots.length, 5)}">${shots.map((u, i) => `<button type="button" class="fi-shot${i === 0 ? ' main' : ''}" data-photo="${i}"><img src="${esc(L.img(u, i === 0 ? 1600 : 800))}" alt="${esc(l.title)}"${i ? ' loading="lazy"' : ''}></button>`).join('')}</div>`;
 
   const where = `${l.place}, ${l.country}`;
   const mapQ = encodeURIComponent(where);
   const visitWord = HOME ? 'visite' : 'rendez-vous';
   const tools = `
-    <button type="button" class="ad-tool" data-share>${svg(P.share)}<span>Partager</span></button>
-    <button type="button" class="ad-tool ad-fav" data-fav aria-pressed="false">${svg(P.heart)}<span>Enregistrer</span></button>`;
+    <button type="button" class="fi-tool" data-share>${svg(P.share)}<span>Partager</span></button>
+    <button type="button" class="fi-tool fi-fav" data-fav aria-pressed="false">${svg(P.heart)}<span>Enregistrer</span></button>`;
 
   box.innerHTML = `
-    ${l.status && l.status !== 'published' ? `<p class="ad-notice">Cette annonce n’est pas publiée : vous seul pouvez la voir. <a href="/pro" class="link-u">Gérer mes annonces</a></p>` : ''}
-    <div class="ad-top" id="ad-top">
-      <a href="${secUrl}" class="ad-back" data-back>${svg(P.back, 18)}<span>Retour à la recherche</span></a>
-      <nav class="ad-crumbs" aria-label="Fil d’Ariane"><a href="${secUrl}">${secName}</a><span aria-hidden="true">/</span><a href="${secUrl}?q=${encodeURIComponent(l.country)}">${esc(l.country)}</a><span aria-hidden="true">/</span><span>${esc(l.place)}</span></nav>
-      <div class="ad-tools">${tools}</div>
+    ${l.status && l.status !== 'published' ? `<p class="fi-notice">Cette annonce n’est pas publiée : vous seul pouvez la voir. <a href="/pro" class="link-u">Gérer mes annonces</a></p>` : ''}
+    <div class="fi-top" id="fi-top">
+      <a href="${secUrl}" class="fi-back" data-back>${svg(P.back, 18)}<span>Retour à la recherche</span></a>
+      <nav class="fi-crumbs" aria-label="Fil d’Ariane"><a href="${secUrl}">${secName}</a><span aria-hidden="true">/</span><a href="${secUrl}?q=${encodeURIComponent(l.country)}">${esc(l.country)}</a><span aria-hidden="true">/</span><span>${esc(l.place)}</span></nav>
+      <div class="fi-tools">${tools}</div>
     </div>
-    <div class="ad-gal-wrap">
+    <div class="fi-gal-wrap">
       ${gallery}
-      ${l.badges.length ? `<div class="ad-badges">${l.badges.map((b) => `<span${b === 'Premium' ? ' class="b-premium"' : ''}>${esc(b)}</span>`).join('')}</div>` : ''}
-      <button type="button" class="ad-all" data-photo="0">${svg(P.grid, 18)}<span>${imgs.length > 1 ? 'Voir toutes les photos' : 'Agrandir la photo'}</span></button>
+      ${l.badges.length ? `<div class="fi-badges">${l.badges.map((b) => `<span${b === 'Premium' ? ' class="b-premium"' : ''}>${esc(b)}</span>`).join('')}</div>` : ''}
+      <button type="button" class="fi-all" data-photo="0">${svg(P.grid, 18)}<span>${imgs.length > 1 ? 'Voir toutes les photos' : 'Agrandir la photo'}</span></button>
     </div>
 
-    <div class="ad-cols">
-      <div class="ad-main">
-        <p class="ad-price serif"><span data-amount="${l.amount}" data-cur="${l.cur}"></span>${L.PER[l.kind] ? `<span class="per"> ${L.PER[l.kind]}</span>` : ''}</p>
-        <h1 class="serif ad-title">${esc(l.title)}</h1>
-        ${facts.length ? `<p class="ad-facts">${facts.map((f) => `<span>${f}</span>`).join('<span aria-hidden="true"> · </span>')}</p>` : ''}
-        <a class="ad-place" href="#secteur">${svg(P.pin, 18)}<span><span>${esc(l.place)}</span>, <span>${esc(l.country)}</span></span></a>
-        <p class="ad-meta"><span>${svg(P.clock, 16)}<span>Mis à jour le ${day(l.updated || l.added)}</span></span>${l.views ? `<span>${svg(P.eye, 16)}<span>${l.views} vue${l.views > 1 ? 's' : ''}</span></span>` : ''}</p>
+    <div class="fi-cols">
+      <div class="fi-main">
+        <p class="fi-price serif"><span data-amount="${l.amount}" data-cur="${l.cur}"></span>${L.PER[l.kind] ? `<span class="per"> ${L.PER[l.kind]}</span>` : ''}</p>
+        <h1 class="serif fi-title">${esc(l.title)}</h1>
+        ${facts.length ? `<p class="fi-facts">${facts.map((f) => `<span>${f}</span>`).join('<span aria-hidden="true"> · </span>')}</p>` : ''}
+        <a class="fi-place" href="#secteur">${svg(P.pin, 18)}<span><span>${esc(l.place)}</span>, <span>${esc(l.country)}</span></span></a>
+        <p class="fi-meta"><span>${svg(P.clock, 16)}<span>Mis à jour le ${day(l.updated || l.added)}</span></span>${l.views ? `<span>${svg(P.eye, 16)}<span>${l.views} vue${l.views > 1 ? 's' : ''}</span></span>` : ''}</p>
 
-        <div class="ad-tiles">
-          <button type="button" class="ad-tile" data-photo="0"><span class="pic"><img src="${esc(L.img(imgs[0], 400))}" alt="" loading="lazy">${svg(P.camera, 30)}</span><span>Toutes les photos (${imgs.length})</span></button>
-          <a class="ad-tile" href="#secteur"><span class="pic">${imgs[1] ? `<img src="${esc(L.img(imgs[1], 400))}" alt="" loading="lazy">` : ''}${svg(P.map, 30)}</span><span>Voir sur la carte</span></a>
+        <div class="fi-tiles">
+          <button type="button" class="fi-tile" data-photo="0"><span class="pic"><img src="${esc(L.img(imgs[0], 400))}" alt="" loading="lazy">${svg(P.camera, 30)}</span><span>Toutes les photos (${imgs.length})</span></button>
+          <a class="fi-tile" href="#secteur"><span class="pic">${imgs[1] ? `<img src="${esc(L.img(imgs[1], 400))}" alt="" loading="lazy">` : ''}${svg(P.map, 30)}</span><span>Voir sur la carte</span></a>
         </div>
 
-        <section class="ad-sec">
+        <section class="fi-sec">
           <h2 class="serif">${HOME ? 'À propos du bien' : 'À propos du véhicule'}</h2>
-          ${l.description ? `<div class="ad-desc-wrap"><p class="ad-desc" id="ad-desc">${esc(l.description)}</p><button type="button" class="ad-more" id="ad-more" hidden><span>Voir plus</span>${svg('<path d="M6 9l6 6 6-6"/>', 16)}</button></div>` : ''}
-          <dl class="ad-keys">${keys.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-          <a class="ad-report" href="/contact?sujet=signalement&annonce=${encodeURIComponent(l.id)}">${svg(P.flag, 18)}<span>Signaler l’annonce</span></a>
+          ${l.description ? `<div class="fi-desc-wrap"><p class="fi-desc" id="fi-desc">${esc(l.description)}</p><button type="button" class="fi-more" id="fi-more" hidden><span>Voir plus</span>${svg('<path d="M6 9l6 6 6-6"/>', 16)}</button></div>` : ''}
+          <dl class="fi-keys">${keys.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+          <a class="fi-report" href="/contact?sujet=signalement&annonce=${encodeURIComponent(l.id)}">${svg(P.flag, 18)}<span>Signaler l’annonce</span></a>
         </section>
 
-        ${l.amen.length ? `<section class="ad-sec">
+        ${l.amen.length ? `<section class="fi-sec">
           <h2 class="serif">Caractéristiques</h2>
-          <ul class="ad-amen" id="ad-amen">${l.amen.map((a, i) => `<li${i >= 9 ? ' hidden' : ''}>${L.amenIcon(a, 22) || svg(P.check, 22)}<span>${esc(a)}</span></li>`).join('')}</ul>
-          ${l.amen.length > 9 ? `<button type="button" class="ad-link" id="ad-amen-all"><span>Voir les ${l.amen.length} caractéristiques</span>${svg(P.next, 16)}</button>` : ''}
+          <ul class="fi-amen" id="fi-amen">${l.amen.map((a, i) => `<li${i >= 9 ? ' hidden' : ''}>${L.amenIcon(a, 22) || svg(P.check, 22)}<span>${esc(a)}</span></li>`).join('')}</ul>
+          ${l.amen.length > 9 ? `<button type="button" class="fi-link" id="fi-amen-all"><span>Voir les ${l.amen.length} caractéristiques</span>${svg(P.next, 16)}</button>` : ''}
         </section>` : ''}
 
-        <section class="ad-sec" id="secteur">
+        <section class="fi-sec" id="secteur">
           <h2 class="serif">Explorez le secteur</h2>
-          <p class="ad-where"><span>${esc(l.place)}</span>, <span>${esc(l.country)}</span></p>
-          <a class="ad-link" href="https://www.google.com/maps/search/?api=1&query=${mapQ}" target="_blank" rel="noopener"><span>Voir sur Google Maps</span>${svg(P.out, 16)}</a>
-          <div class="ad-map"><iframe title="Carte : ${esc(where)}" src="https://maps.google.com/maps?q=${mapQ}&z=12&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-          <a class="ad-link" id="ad-more-here" href="${secUrl}?q=${encodeURIComponent(l.country)}" hidden></a>
+          <p class="fi-where"><span>${esc(l.place)}</span>, <span>${esc(l.country)}</span></p>
+          <a class="fi-link" href="https://www.google.com/maps/search/?api=1&query=${mapQ}" target="_blank" rel="noopener"><span>Voir sur Google Maps</span>${svg(P.out, 16)}</a>
+          <div class="fi-map"><iframe title="Carte : ${esc(where)}" src="https://maps.google.com/maps?q=${mapQ}&z=12&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <a class="fi-link" id="fi-more-here" href="${secUrl}?q=${encodeURIComponent(l.country)}" hidden></a>
         </section>
 
-        <section class="ad-sec">
+        <section class="fi-sec">
           <h2 class="serif">Publié par</h2>
-          <div class="ad-by">
-            <div class="ad-by-card">
-              <div class="ad-by-who">${avatar}<div><strong>${esc(sName)}</strong><span class="muted">${esc(sRole)}</span></div></div>
-              ${sWhere ? `<p class="ad-by-where">${svg(P.pin, 16)}<span>${[seller.city, seller.country].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join(', ')}</span></p>` : ''}
-              ${seller && seller.agency ? `<a class="ad-link" href="/agences"><span>Voir la fiche de l’agence</span>${svg(P.out, 16)}</a>` : ''}
-              ${seller ? `<dl class="ad-by-nums"><div><dt>Annonces</dt><dd>${seller.listings}</dd></div>${sSince ? `<div><dt>Inscrit</dt><dd>${sSince}</dd></div>` : ''}</dl>` : '<p class="muted" style="margin:0;font-size:14px">Annonce d’exemple présentée par Ophir Club.</p>'}
-              ${mine ? '' : `<div class="ad-by-btns"><a href="#ad-form" class="btn" data-focus-form>Écrire ${PRO ? 'à l’agence' : 'au vendeur'}</a>${seller && seller.phone ? `<a href="tel:${esc(seller.phone.replace(/\s/g, ''))}" class="btn-ghost ad-call" aria-label="Appeler">${svg(P.phone)}</a>` : ''}</div>`}
+          <div class="fi-by">
+            <div class="fi-by-card">
+              <div class="fi-by-who">${avatar}<div><strong>${esc(sName)}</strong><span class="muted">${esc(sRole)}</span></div></div>
+              ${sWhere ? `<p class="fi-by-where">${svg(P.pin, 16)}<span>${[seller.city, seller.country].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join(', ')}</span></p>` : ''}
+              ${seller && seller.agency ? `<a class="fi-link" href="/agences"><span>Voir la fiche de l’agence</span>${svg(P.out, 16)}</a>` : ''}
+              ${seller ? `<dl class="fi-by-nums"><div><dt>Annonces</dt><dd>${seller.listings}</dd></div>${sSince ? `<div><dt>Inscrit</dt><dd>${sSince}</dd></div>` : ''}</dl>` : '<p class="muted" style="margin:0;font-size:14px">Annonce d’exemple présentée par Ophir Club.</p>'}
+              ${mine ? '' : `<div class="fi-by-btns"><a href="#fi-form" class="btn" data-focus-form>Écrire ${PRO ? 'à l’agence' : 'au vendeur'}</a>${seller && seller.phone ? `<a href="tel:${esc(seller.phone.replace(/\s/g, ''))}" class="btn-ghost fi-call" aria-label="Appeler">${svg(P.phone)}</a>` : ''}</div>`}
             </div>
-            ${mine ? '' : `<div class="ad-visit">
+            ${mine ? '' : `<div class="fi-visit">
               ${svg(P.cal, 34)}
               <h3>${HOME ? (RENT ? 'Demander une visite' : 'Réserver une visite') : 'Voir le véhicule'}</h3>
               <p class="muted">Choisissez une date et précisez si vous préférez ${HOME ? 'une visite sur place ou en vidéo' : 'un rendez-vous sur place ou en vidéo'}.</p>
-              <div class="ad-visit-row">
+              <div class="fi-visit-row">
                 <div class="dd" data-dd id="visit-mode" data-label="Type de ${visitWord}" data-options='["Sur place","En vidéo"]'></div>
                 <div class="dd" data-dd id="visit-day" data-label="Date" data-options='["…"]'></div>
-                <button type="button" class="btn ad-go" id="visit-go"><span>Préparer ma demande</span>${svg(P.arrow, 18)}</button>
+                <button type="button" class="btn fi-go" id="visit-go"><span>Préparer ma demande</span>${svg(P.arrow, 18)}</button>
               </div>
             </div>`}
           </div>
         </section>
 
-        <dl class="ad-dates">
+        <dl class="fi-dates">
           <div><dt>Dernière mise à jour</dt><dd>${day(l.updated || l.added)}</dd></div>
           <div><dt>Première mise en ligne</dt><dd>${day(l.added)}</dd></div>
           <div><dt>Référence de l’annonce</dt><dd>${esc(String(l.id).toUpperCase())}</dd></div>
         </dl>
-        <p class="muted ad-safe">Ne versez jamais d’argent avant d’avoir visité le bien ou vu le véhicule. <a href="/acheter-en-toute-securite" class="link-u">Acheter en toute sécurité</a></p>
+        <p class="muted fi-safe">Ne versez jamais d’argent avant d’avoir visité le bien ou vu le véhicule. <a href="/acheter-en-toute-securite" class="link-u">Acheter en toute sécurité</a></p>
       </div>
 
-      <aside class="ad-side">
-        <div class="ad-card">
+      <aside class="fi-side">
+        <div class="fi-card">
           ${mine ? `
           <h2>Votre annonce</h2>
           <p class="muted" style="margin:0;font-size:14px">${l.views} vue${l.views > 1 ? 's' : ''}</p>
           <a href="/pro/annonce?id=${encodeURIComponent(l.id)}" class="btn">Modifier l’annonce</a>
           <a href="/pro/mise-en-avant?id=${encodeURIComponent(l.id)}" class="btn-ghost">Mettre en avant</a>` : `
-          <div class="ad-by-who">${avatar}<div><strong>${esc(sName)}</strong><span class="muted">${sSince ? `Inscrit en ${sSince}` : esc(sRole)}</span></div></div>
-          ${seller && seller.phone ? `<button type="button" class="ad-link ad-phone" id="ad-phone-btn">${svg(P.phone, 18)}<span>Afficher le numéro</span></button>` : ''}
-          <form class="stack" id="ad-form" style="gap:12px" novalidate>
-            <label class="sr-only" for="ad-name">Votre nom</label><input class="input" id="ad-name" name="name" placeholder="Votre nom" autocomplete="name" required>
-            <label class="sr-only" for="ad-email">Votre adresse e-mail</label><input class="input" id="ad-email" name="email" type="email" placeholder="Votre adresse e-mail" autocomplete="email" required>
-            <div class="ad-tel">
+          <div class="fi-by-who">${avatar}<div><strong>${esc(sName)}</strong><span class="muted">${sSince ? `Inscrit en ${sSince}` : esc(sRole)}</span></div></div>
+          ${seller && seller.phone ? `<button type="button" class="fi-link fi-phone" id="fi-phone-btn">${svg(P.phone, 18)}<span>Afficher le numéro</span></button>` : ''}
+          <form class="stack" id="fi-form" style="gap:12px" novalidate>
+            <label class="sr-only" for="fi-name">Votre nom</label><input class="input" id="fi-name" name="name" placeholder="Votre nom" autocomplete="name" required>
+            <label class="sr-only" for="fi-email">Votre adresse e-mail</label><input class="input" id="fi-email" name="email" type="email" placeholder="Votre adresse e-mail" autocomplete="email" required>
+            <div class="fi-tel">
               <div class="dd" data-dd="country" data-name="dial_code" data-label="Indicatif du pays"></div>
-              <label class="sr-only" for="ad-phone">Téléphone (facultatif)</label><input class="input" id="ad-phone" name="phone" type="tel" placeholder="Téléphone (facultatif)" autocomplete="tel-national">
+              <label class="sr-only" for="fi-phone">Téléphone (facultatif)</label><input class="input" id="fi-phone" name="phone" type="tel" placeholder="Téléphone (facultatif)" autocomplete="tel-national">
             </div>
-            <label class="field ad-msg-label" for="ad-msg">Votre message</label>
-            <textarea class="input" id="ad-msg" name="message" rows="4"></textarea>
+            <label class="field fi-msg-label" for="fi-msg">Votre message</label>
+            <textarea class="input" id="fi-msg" name="message" rows="4"></textarea>
             <button type="submit" class="btn">Envoyer le message</button>
-            <label class="fp-check ad-check"><input type="checkbox" id="ad-alert" checked><span>Prévenez-moi par e-mail quand des annonces similaires sont publiées</span></label>
-            <label class="fp-check ad-check"><input type="checkbox" id="ad-terms"><span>J’accepte les <a href="/conditions" class="link-u">conditions d’utilisation</a> et la <a href="/confidentialite" class="link-u">politique de confidentialité</a>. Mes coordonnées sont transmises uniquement au vendeur de cette annonce.</span></label>
-            <p class="form-msg" id="ad-form-msg" role="status" hidden></p>
+            <label class="fp-check fi-check"><input type="checkbox" id="fi-alert" checked><span>Prévenez-moi par e-mail quand des annonces similaires sont publiées</span></label>
+            <label class="fp-check fi-check"><input type="checkbox" id="fi-terms"><span>J’accepte les <a href="/conditions" class="link-u">conditions d’utilisation</a> et la <a href="/confidentialite" class="link-u">politique de confidentialité</a>. Mes coordonnées sont transmises uniquement au vendeur de cette annonce.</span></label>
+            <p class="form-msg" id="fi-form-msg" role="status" hidden></p>
           </form>`}
         </div>
       </aside>
     </div>
 
-    <section class="ad-rail" id="rail-similar" hidden>
-      <div class="ad-rail-head"><h2 class="serif">Annonces similaires</h2><div class="ad-rail-nav"><button type="button" class="ad-arrow" data-dir="-1" aria-label="Précédent">${svg(P.prev)}</button><button type="button" class="ad-arrow" data-dir="1" aria-label="Suivant">${svg(P.next)}</button></div></div>
-      <div class="ad-rail-track listings"></div>
+    <section class="fi-rail" id="rail-similar" hidden>
+      <div class="fi-rail-head"><h2 class="serif">Annonces similaires</h2><div class="fi-rail-nav"><button type="button" class="fi-arrow" data-dir="-1" aria-label="Précédent">${svg(P.prev)}</button><button type="button" class="fi-arrow" data-dir="1" aria-label="Suivant">${svg(P.next)}</button></div></div>
+      <div class="fi-rail-track listings"></div>
     </section>
-    <section class="ad-rail" id="rail-new" hidden>
-      <div class="ad-rail-head"><h2 class="serif" id="rail-new-title"></h2><div class="ad-rail-nav"><button type="button" class="ad-arrow" data-dir="-1" aria-label="Précédent">${svg(P.prev)}</button><button type="button" class="ad-arrow" data-dir="1" aria-label="Suivant">${svg(P.next)}</button></div></div>
-      <div class="ad-rail-track listings"></div>
-      <a class="btn-ghost ad-rail-all" id="rail-new-all" href="${secUrl}?q=${encodeURIComponent(l.country)}&tri=plus-recents">Voir toutes les annonces</a>
+    <section class="fi-rail" id="rail-new" hidden>
+      <div class="fi-rail-head"><h2 class="serif" id="rail-new-title"></h2><div class="fi-rail-nav"><button type="button" class="fi-arrow" data-dir="-1" aria-label="Précédent">${svg(P.prev)}</button><button type="button" class="fi-arrow" data-dir="1" aria-label="Suivant">${svg(P.next)}</button></div></div>
+      <div class="fi-rail-track listings"></div>
+      <a class="btn-ghost fi-rail-all" id="rail-new-all" href="${secUrl}?q=${encodeURIComponent(l.country)}&tri=plus-recents">Voir toutes les annonces</a>
     </section>
-    <section class="ad-explore" id="ad-explore" hidden>
+    <section class="fi-explore" id="fi-explore" hidden>
       <h2 class="serif">Explorez d’autres annonces</h2>
-      <div class="ad-explore-cols" id="ad-explore-cols"></div>
+      <div class="fi-explore-cols" id="fi-explore-cols"></div>
     </section>
-    <section class="ad-rail" id="rail-mag">
-      <div class="ad-rail-head"><h2 class="serif">Guides et articles du Magazine</h2><div class="ad-rail-nav"><button type="button" class="ad-arrow" data-dir="-1" aria-label="Précédent">${svg(P.prev)}</button><button type="button" class="ad-arrow" data-dir="1" aria-label="Suivant">${svg(P.next)}</button></div></div>
-      <div class="ad-rail-track ad-mag"></div>
+    <section class="fi-rail" id="rail-mag">
+      <div class="fi-rail-head"><h2 class="serif">Guides et articles du Magazine</h2><div class="fi-rail-nav"><button type="button" class="fi-arrow" data-dir="-1" aria-label="Précédent">${svg(P.prev)}</button><button type="button" class="fi-arrow" data-dir="1" aria-label="Suivant">${svg(P.next)}</button></div></div>
+      <div class="fi-rail-track fi-mag"></div>
     </section>
-    <section class="ad-news" id="newsletter" aria-labelledby="nl-title">
+    <section class="fi-news" id="newsletter" aria-labelledby="nl-title">
       <div class="stack" style="flex:1 1 420px;gap:16px">
         <h2 class="h2 serif" id="nl-title">Les plus beaux biens, chaque semaine.</h2>
         <p class="lead">Recevez notre sélection et les nouveautés du marché africain du luxe.</p>
@@ -272,8 +272,8 @@ document.addEventListener('ophir:ready', async () => {
       </form>
     </section>
 
-    ${mine ? '' : `<div class="ad-mobile-cta">${seller && seller.phone ? `<a href="tel:${esc(seller.phone.replace(/\s/g, ''))}" class="btn-ghost" aria-label="Appeler">${svg(P.phone)}</a>` : ''}<a href="#ad-form" class="btn" data-focus-form>Contacter ${PRO ? 'l’agence' : 'le vendeur'}</a></div>`}`;
-  document.getElementById('ad-bar').querySelector('.ad-tools').innerHTML = tools;
+    ${mine ? '' : `<div class="fi-mobile-cta">${seller && seller.phone ? `<a href="tel:${esc(seller.phone.replace(/\s/g, ''))}" class="btn-ghost" aria-label="Appeler">${svg(P.phone)}</a>` : ''}<a href="#fi-form" class="btn" data-focus-form>Contacter ${PRO ? 'l’agence' : 'le vendeur'}</a></div>`}`;
+  document.getElementById('fi-bar').querySelector('.fi-tools').innerHTML = tools;
   ophirInitDd(box);
 
   /* Prix, surface et prix au m² dans la devise / l'unité choisies */
@@ -297,8 +297,8 @@ document.addEventListener('ophir:ready', async () => {
   }));
 
   /* Barre compacte quand le haut de page n'est plus visible */
-  const bar = document.getElementById('ad-bar');
-  new IntersectionObserver(([en]) => { bar.hidden = en.isIntersecting || en.boundingClientRect.top > 0; }).observe(document.getElementById('ad-top'));
+  const bar = document.getElementById('fi-bar');
+  new IntersectionObserver(([en]) => { bar.hidden = en.isIntersecting || en.boundingClientRect.top > 0; }).observe(document.getElementById('fi-top'));
 
   /* Enregistrer (favori) */
   let favs = []; try { favs = JSON.parse(localStorage.getItem('ophir-favs') || '[]'); } catch (e) {}
@@ -316,7 +316,7 @@ document.addEventListener('ophir:ready', async () => {
   }));
 
   /* Description : « Voir plus » si elle est longue */
-  const desc = document.getElementById('ad-desc'), more = document.getElementById('ad-more');
+  const desc = document.getElementById('fi-desc'), more = document.getElementById('fi-more');
   if (desc && desc.scrollHeight > desc.clientHeight + 4) {
     more.hidden = false;
     more.addEventListener('click', () => {
@@ -326,8 +326,8 @@ document.addEventListener('ophir:ready', async () => {
     });
   }
   /* Toutes les caractéristiques */
-  const amenAll = document.getElementById('ad-amen-all');
-  if (amenAll) amenAll.addEventListener('click', () => { document.querySelectorAll('#ad-amen li').forEach((li) => { li.hidden = false; }); amenAll.remove(); });
+  const amenAll = document.getElementById('fi-amen-all');
+  if (amenAll) amenAll.addEventListener('click', () => { document.querySelectorAll('#fi-amen li').forEach((li) => { li.hidden = false; }); amenAll.remove(); });
 
   /* Visionneuse */
   const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img');
@@ -350,9 +350,9 @@ document.addEventListener('ophir:ready', async () => {
   });
 
   /* Demande au vendeur */
-  const form = document.getElementById('ad-form');
+  const form = document.getElementById('fi-form');
   if (form) {
-    const msg = document.getElementById('ad-form-msg');
+    const msg = document.getElementById('fi-form-msg');
     /* Messages préremplis, dans la langue du visiteur */
     const LG = window.OPHIR_LANG || 'fr';
     const T = {
@@ -368,9 +368,9 @@ document.addEventListener('ophir:ready', async () => {
     form.message.value = DEFAULT;
     const focusForm = (e) => { if (e) e.preventDefault(); form.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => form.name.focus({ preventScroll: true }), 400); };
     document.querySelectorAll('[data-focus-form]').forEach((a) => a.addEventListener('click', focusForm));
-    const phoneBtn = document.getElementById('ad-phone-btn');
+    const phoneBtn = document.getElementById('fi-phone-btn');
     if (phoneBtn) phoneBtn.addEventListener('click', () => {
-      const a = document.createElement('a'); a.className = 'ad-link ad-phone'; a.href = 'tel:' + seller.phone.replace(/\s/g, '');
+      const a = document.createElement('a'); a.className = 'fi-link fi-phone'; a.href = 'tel:' + seller.phone.replace(/\s/g, '');
       a.innerHTML = svg(P.phone, 18) + `<span>${esc(seller.phone)}</span>`; phoneBtn.replaceWith(a);
     });
     /* Visite : prépare le message */
@@ -392,12 +392,12 @@ document.addEventListener('ophir:ready', async () => {
       const message = form.message.value.trim() || DEFAULT;
       if (!name) { form.name.focus(); return ophirForm(form, msg, 'Indiquez votre nom.', true); }
       if (!/^\S+@\S+\.\S+$/.test(email)) { form.email.focus(); return ophirForm(form, msg, 'Entrez une adresse e-mail valide.', true); }
-      if (!document.getElementById('ad-terms').checked) return ophirForm(form, msg, 'Acceptez les conditions d’utilisation pour envoyer votre message.', true);
+      if (!document.getElementById('fi-terms').checked) return ophirForm(form, msg, 'Acceptez les conditions d’utilisation pour envoyer votre message.', true);
       if (ophirNeedsDb(msg)) return;
       form.querySelector('[type=submit]').disabled = true;
       const { error } = await ophirDb.from('listing_messages').insert({ listing_id: l.id, full_name: name, email, phone: tel ? form.dial_code.value + ' ' + tel : null, message });
       if (error) return ophirForm(form, msg, 'Une erreur est survenue. Réessayez dans un instant.', true);
-      if (document.getElementById('ad-alert').checked) { try { await ophirDb.from('newsletter_subscribers').insert({ email }); } catch (err) {} }
+      if (document.getElementById('fi-alert').checked) { try { await ophirDb.from('newsletter_subscribers').insert({ email }); } catch (err) {} }
       form.name.value = ''; form.email.value = ''; form.phone.value = ''; form.message.value = DEFAULT;
       ophirForm(form, msg, 'Votre message a bien été envoyé au vendeur.');
     });
@@ -410,13 +410,13 @@ document.addEventListener('ophir:ready', async () => {
   } catch (e) {}
 
   /* Carrousels : flèches */
-  box.querySelectorAll('.ad-rail').forEach((rail) => {
-    const track = rail.querySelector('.ad-rail-track');
-    rail.querySelectorAll('.ad-arrow').forEach((b) => b.addEventListener('click', () => track.scrollBy({ left: +b.dataset.dir * track.clientWidth * 0.9, behavior: 'smooth' })));
+  box.querySelectorAll('.fi-rail').forEach((rail) => {
+    const track = rail.querySelector('.fi-rail-track');
+    rail.querySelectorAll('.fi-arrow').forEach((b) => b.addEventListener('click', () => track.scrollBy({ left: +b.dataset.dir * track.clientWidth * 0.9, behavior: 'smooth' })));
   });
   const fillRail = (rid, list) => {
     if (!list.length) return;
-    const rail = document.getElementById(rid), track = rail.querySelector('.ad-rail-track');
+    const rail = document.getElementById(rid), track = rail.querySelector('.fi-rail-track');
     track.innerHTML = list.map((x) => L.card(x)).join('');
     L.paint(track); L.bindFavs(track);
     rail.hidden = false;
@@ -431,7 +431,7 @@ document.addEventListener('ophir:ready', async () => {
   if (here.length) {
     document.getElementById('rail-new-title').innerHTML = `<span>Nouvelles annonces</span> · <span>${esc(l.country)}</span>`;
     fillRail('rail-new', here.slice(0, 8));
-    const mh = document.getElementById('ad-more-here');
+    const mh = document.getElementById('fi-more-here');
     mh.innerHTML = `<span>Voir les autres annonces</span> · <span>${esc(l.country)}</span>${svg(P.out, 16)}`; mh.hidden = false;
   }
 
@@ -443,10 +443,10 @@ document.addEventListener('ophir:ready', async () => {
   const col = (title, items) => items.length ? `<div><h3>${title}</h3><ul>${items.join('')}</ul></div>` : '';
   const cols = col(`<span>${secName}</span> · <span>${esc(l.country)}</span>`, types.map(([t, n]) => `<li><a href="${secUrl}?type=${slug(t)}&q=${encodeURIComponent(l.country)}"><span>${esc(t)}</span> · <span>${esc(l.country)}</span></a> <span class="muted">(${n})</span></li>`))
     + col(`<span>${secName}</span> · <span>Ailleurs en Afrique</span>`, countries.map(([c, n]) => `<li><a href="${secUrl}?q=${encodeURIComponent(c)}"><span>${esc(c)}</span></a> <span class="muted">(${n})</span></li>`));
-  if (cols) { document.getElementById('ad-explore-cols').innerHTML = cols; document.getElementById('ad-explore').hidden = false; }
+  if (cols) { document.getElementById('fi-explore-cols').innerHTML = cols; document.getElementById('fi-explore').hidden = false; }
 
   /* Magazine */
-  const mag = box.querySelector('.ad-mag');
+  const mag = box.querySelector('.fi-mag');
   mag.innerHTML = (window.OPHIR_MAG || []).map((a) => `
     <a class="mag-item" href="/article?a=${a.slug}">
       <span class="pic"><img src="${ophirMagImg(a.img, 800)}" alt="${esc(a.alt)}" loading="lazy"></span>
