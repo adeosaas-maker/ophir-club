@@ -1371,3 +1371,6 @@ p.fi-place { text-decoration: none; }
 }
 .captcha-box:empty { display: none; }
 .captcha-box { min-height: 0; }
+.drawer:focus { outline: none; }
+.cf-timer { margin: 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+.cf-timer.expired { color: #a3392b; }

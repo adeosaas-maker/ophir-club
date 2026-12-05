@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=111">
+<link rel="stylesheet" href="/assets/style.css?v=112">
 </head>
 <body data-page="admin">
 <div id="site-header" data-nav="full"></div>
@@ -135,11 +135,11 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=111"></script>
-<script src="/assets/config.js?v=111"></script>
-<script src="/assets/listings.js?v=111"></script>
-<script src="/assets/pro.js?v=111"></script>
-<script src="/assets/app.js?v=111"></script>
+<script src="/assets/i18n.js?v=112"></script>
+<script src="/assets/config.js?v=112"></script>
+<script src="/assets/listings.js?v=112"></script>
+<script src="/assets/pro.js?v=112"></script>
+<script src="/assets/app.js?v=112"></script>
 <script>
 /* Le code de l'administration n'est chargé qu'après vérification du compte par la base */
 document.addEventListener('ophir:ready', async () => {
@@ -151,7 +151,7 @@ document.addEventListener('ophir:ready', async () => {
   if (!acc || !acc.admin) return deny();
   document.title = 'Administration — Ophir Club';
   const s = document.createElement('script');
-  s.src = '/assets/admin.js?v=111';
+  s.src = '/assets/admin.js?v=112';
   s.onload = () => window.ophirAdminStart(sess.session.user, acc);
   document.body.appendChild(s);
 });

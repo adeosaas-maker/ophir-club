@@ -131,14 +131,16 @@
     document.addEventListener('ophir:unit', prefs);
     const veil = document.querySelector('.drawer-veil');
     const opener = document.querySelector('[data-drawer-open]');
-    const set = (on) => {
+    /* Au doigt ou à la souris, le focus va sur le panneau lui-même (sans cadre) ; au clavier (event.detail === 0), sur le premier lien */
+    const set = (on, kb) => {
       drawer.hidden = !on; veil.hidden = !on;
       opener.setAttribute('aria-expanded', on);
       document.documentElement.classList.toggle('no-scroll', on);
-      if (on) drawer.querySelector('a').focus(); else opener.focus();
+      if (on) (kb ? drawer.querySelector('a') : drawer).focus({ preventScroll: true });
+      else if (kb) opener.focus();
     };
-    opener.addEventListener('click', () => set(true));
-    document.querySelectorAll('[data-drawer-close]').forEach((b) => b.addEventListener('click', () => set(false)));
+    opener.addEventListener('click', (e) => set(true, e.detail === 0));
+    document.querySelectorAll('[data-drawer-close]').forEach((b) => b.addEventListener('click', (e) => set(false, e.detail === 0)));
     const modal = document.querySelector('.prefs');
     const mveil = document.querySelector('.prefs-veil');
     const setPrefs = (on) => {
@@ -153,7 +155,7 @@
     document.querySelectorAll('[data-prefs-close]').forEach((b) => b.addEventListener('click', () => setPrefs(false)));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden && !document.querySelector('.prefs .dd.open')) setPrefs(false); });
     drawer.addEventListener('click', (e) => { if (e.target.closest('a')) { drawer.hidden = true; veil.hidden = true; opener.setAttribute('aria-expanded', false); document.documentElement.classList.remove('no-scroll'); } });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) set(false, true); });
   }
   /* En-tête transparent par-dessus la grande photo (accueil), plein dès qu'on défile */
   function initOverlayHeader() {
@@ -220,7 +222,7 @@
   </div>` : ''}
 </header>
 ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
-<aside class="drawer" id="drawer" aria-label="Menu" hidden>
+<aside class="drawer" id="drawer" aria-label="Menu" tabindex="-1" hidden>
   <div class="drawer-head">
     <a href="/" class="logo" aria-label="Ophir Club, accueil"><span aria-hidden="true">O<small>PHIR</small> C<small>LUB</small></span></a>
     <button type="button" class="icon-btn" data-drawer-close aria-label="Fermer le menu">${ICON.close}</button>
