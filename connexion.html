@@ -180,6 +180,10 @@ document.addEventListener('ophir:ready', () => {
       }
     });
     if (error) return ophirForm(form, msg, /registered|already/i.test(error.message || '') ? 'Un compte existe déjà avec cette adresse. Connectez-vous.' : 'Impossible de créer le compte. Réessayez dans un instant.', true);
+    /* Adresse déjà inscrite et confirmée : Supabase ne renvoie pas d'erreur (ni d'e-mail) mais une identité vide */
+    if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+      return ophirForm(form, msg, 'Un compte existe déjà avec cette adresse. Connectez-vous.', true);
+    }
     if (data.session) { location.href = NEXT; return; }
     /* Un code de confirmation vient d'être envoyé par e-mail */
     location.href = '/confirmation?email=' + encodeURIComponent(email) + (NEXT !== '/' ? '&next=' + encodeURIComponent(NEXT) : '');
