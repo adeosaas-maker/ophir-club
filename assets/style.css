@@ -504,7 +504,7 @@ html.no-scroll { overflow: hidden; }
   .header-actions .btn-ghost.hdr-login span { display: none; }
   .header-actions .btn-ghost.hdr-login { width: 40px; padding: 0; margin-left: 0; }
   .logo { font-size: 24px; }
-  .site-header .cat-nav { gap: 22px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; font-size: 14px; }
+  .site-header .cat-nav { gap: 22px; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; font-size: 14px; }
   .site-header .cat-nav::-webkit-scrollbar { display: none; }
   .site-header .cat-nav > * { flex: none; }
   body[data-overlay-header] .hero .inner { padding-top: 150px; }
