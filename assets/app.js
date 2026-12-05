@@ -408,6 +408,49 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     return true;
   };
 
+
+  /* ---------- Animation des grands titres : les mots montent un à un ---------- */
+  function animateTitle(h) {
+    if (!h || h.dataset.tw || h.closest('[hidden]')) return;
+    h.dataset.tw = '1';
+    /* Seulement les titres faits de texte (et de retours à la ligne) */
+    if ([...h.childNodes].some((n) => n.nodeType === 1 && n.tagName !== 'BR')) return;
+    let i = 0;
+    const frag = document.createDocumentFragment();
+    h.childNodes.forEach((n) => {
+      if (n.nodeType !== 3) { frag.appendChild(n.cloneNode()); return; }
+      n.textContent.split(/( +)/).forEach((part) => {
+        if (!part) return;
+        if (/^ +$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+        const w = document.createElement('span'); w.className = 'tw';
+        const inner = document.createElement('span'); inner.textContent = part; inner.style.setProperty('--i', i++);
+        w.appendChild(inner); frag.appendChild(w);
+      });
+    });
+    h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+    h.textContent = '';
+    h.appendChild(frag);
+    h.style.setProperty('--n', i);
+    if (h.parentElement) h.parentElement.style.setProperty('--n', i);
+    h.classList.add('tw-on');
+  }
+  function initTitles() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const go = () => {
+      document.querySelectorAll('main h1').forEach(animateTitle);
+      /* Titres ajoutés plus tard (page d'une annonce, d'un article…) */
+      const main = document.querySelector('main');
+      if (main) new MutationObserver(() => setTimeout(() => main.querySelectorAll('h1:not([data-tw])').forEach(animateTitle), 40))
+        .observe(main, { childList: true, subtree: true });
+    };
+    /* Attendre la traduction de la page avant de découper les mots */
+    const html = document.documentElement;
+    const ready = () => setTimeout(go, 30);
+    if (!html.classList.contains('i18n-pending')) return ready();
+    const mo = new MutationObserver(() => { if (!html.classList.contains('i18n-pending')) { mo.disconnect(); ready(); } });
+    mo.observe(html, { attributes: true, attributeFilter: ['class'] });
+  }
+
   /* ---------- Démarrage ---------- */
   document.addEventListener('DOMContentLoaded', () => {
     const h = document.getElementById('site-header');
@@ -466,5 +509,6 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     }));
     paintAccount();
     document.dispatchEvent(new Event('ophir:ready'));
+    initTitles();
   });
 })();

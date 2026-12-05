@@ -1027,3 +1027,13 @@ a.pro-row-title:hover { text-decoration: underline; text-underline-offset: 3px; 
 .cc-brand { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: .02em; }
 @media (max-width: 480px) { .card-row { grid-template-columns: 1fr; } }
 .ed-owner { margin-top: 24px; align-items: flex-start; font-size: 14px; line-height: 1.5; } .ed-owner input { margin-top: 1px; }
+
+/* Grands titres : chaque mot monte à son tour, puis l'introduction apparaît */
+h1.tw-on .tw { display: inline-block; overflow: hidden; vertical-align: top; padding: .12em 0 .16em; margin: -.12em 0 -.16em; }
+h1.tw-on .tw > span { display: inline-block; transform: translateY(110%); opacity: 0; animation: tw-up .95s cubic-bezier(.2, .7, .2, 1) forwards; animation-delay: calc(var(--i) * 65ms + 60ms); }
+@keyframes tw-up { 60% { opacity: 1; } to { transform: none; opacity: 1; } }
+h1.tw-on ~ .lead, h1.tw-on ~ .vx-checks, h1.tw-on ~ .vx-start, h1.tw-on ~ .vx-legal, h1.tw-on ~ .hero-foot, .stack:has(> h1.tw-on) ~ .lead, h1.tw-on + .muted {
+  animation: tw-rise .9s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--n, 6) * 65ms + 200ms);
+}
+@keyframes tw-rise { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { h1.tw-on .tw > span, h1.tw-on ~ * { animation: none !important; transform: none !important; opacity: 1 !important; } }

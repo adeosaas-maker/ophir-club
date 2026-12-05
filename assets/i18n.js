@@ -3964,7 +3964,7 @@
   }
   window.ophirTranslate = translate; // utile aux tests
   const ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
-  const SKIP = 'script,style,[data-dd="country"] .dd-list,[data-dd="country-name"] .dd-list';
+  const SKIP = 'script,style,[data-dd="country"] .dd-list,[data-dd="country-name"] .dd-list,.tw';
   function walk(root) {
     if (root.nodeType === 3) { fixText(root); return; }
     if (root.nodeType !== 1 || root.closest(SKIP)) return;
