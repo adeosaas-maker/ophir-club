@@ -1265,3 +1265,7 @@ a.fi-place { display: inline-flex; align-items: center; gap: 8px; margin: 16px 0
 body[data-page="annonce"] .hdr-row:has(> .cat-nav) { overflow: hidden; max-height: 80px; animation: hdr-row-out .55s cubic-bezier(.4, 0, .2, 1) .45s forwards; }
 @keyframes hdr-row-out { to { max-height: 0; opacity: 0; border-bottom-color: transparent; } }
 @media (prefers-reduced-motion: reduce) { body[data-page="annonce"] .hdr-row:has(> .cat-nav) { animation-duration: .01s; animation-delay: 0s; } }
+/* Carte : l'encadré « Agrandir le plan » de Google, en haut à gauche, est rogné (le lien est déjà au-dessus de la carte).
+   Le logo et les mentions de Google, en bas, restent visibles. */
+.fi-map { position: relative; }
+.fi-map iframe { position: absolute; left: 0; top: -110px; width: 100%; height: calc(100% + 110px); }
