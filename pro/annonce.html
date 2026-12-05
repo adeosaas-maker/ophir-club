@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=74">
+<link rel="stylesheet" href="/assets/style.css?v=75">
 </head>
 <body data-page="pro-annonce">
 <div id="site-header" data-nav="full"></div>
@@ -105,11 +105,11 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=74"></script>
-<script src="/assets/config.js?v=74"></script>
-<script src="/assets/listings.js?v=74"></script>
-<script src="/assets/pro.js?v=74"></script>
-<script src="/assets/app.js?v=74"></script>
+<script src="/assets/i18n.js?v=75"></script>
+<script src="/assets/config.js?v=75"></script>
+<script src="/assets/listings.js?v=75"></script>
+<script src="/assets/pro.js?v=75"></script>
+<script src="/assets/app.js?v=75"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const L = window.ophirListings, esc = L.esc;
@@ -230,7 +230,7 @@ document.addEventListener('ophir:ready', async () => {
       pbox.insertBefore(ph, pbox.querySelector('.ed-add'));
             const blob = await shrink(f);
       if (!blob) { ph.remove(); uploading--; ophirForm(form, pmsg, 'Photo trop petite : 1200 × 800 pixels minimum.', true); continue; }
-      const path = `${user.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+      const path = `${user.owner}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
       const { error } = await ophirDb.storage.from('listing-photos').upload(path, blob, { contentType: 'image/jpeg', upsert: false });
       ph.remove(); uploading--;
       if (error) { ophirForm(form, pmsg, 'Une photo n’a pas pu être envoyée. Réessayez.', true); continue; }
@@ -244,7 +244,7 @@ document.addEventListener('ophir:ready', async () => {
   if (editId) {
     document.getElementById('ed-title').textContent = 'Modifier l’annonce';
     document.title = 'Modifier l’annonce — Ophir Club';
-    const { data } = await ophirDb.from('listings').select('*').eq('id', editId).eq('owner_id', user.id).maybeSingle();
+    const { data } = await ophirDb.from('listings').select('*').eq('id', editId).eq('owner_id', user.owner).maybeSingle();
     if (!data) { form.innerHTML = '<p class="lead">Cette annonce est introuvable. <a href="/pro" class="link-u">Retour à l’espace pro</a></p>'; return; }
     editStatus = data.status;
     setKind(data.kind, data.type);
@@ -298,16 +298,18 @@ document.addEventListener('ophir:ready', async () => {
     const q = ophirDb.from('listings');
     const { data, error } = editId
       ? await q.update({ ...row, updated_at: new Date().toISOString() }).eq('id', editId).select('id').single()
-      : await q.insert({ ...row, owner_id: user.id }).select('id').single();
+      : await q.insert({ ...row, owner_id: user.owner }).select('id').single();
     document.querySelectorAll('.ed-foot button').forEach((b) => { b.disabled = false; });
     if (error && /LIMITE_FORMULE/.test(error.message || '')) return fail(`Votre formule permet ${plan.limit} annonces en ligne. Mettez une annonce en pause ou changez de formule.`);
     if (error && /PAIEMENT_REQUIS/.test(error.message || '')) return fail('La publication de cette annonce doit d’abord être payée.');
     if (error) return fail('Une erreur est survenue. Réessayez dans un instant.');
-    if (row.status === 'pending') {
+    if (row.status === 'pending' && !user.manager) location.href = '/pro?ok=attente';
+    else if (row.status === 'pending') {
       const oid = await ophirPayListing(data.id);
       location.href = oid ? '/paiement?commande=' + oid : '/pro';
     } else if (status === 'draft') location.href = '/pro?ok=brouillon';
     else if (editId) location.href = '/pro?ok=modifiee';
+    else if (!user.manager) location.href = '/pro?ok=publiee';
     else location.href = '/pro/mise-en-avant?id=' + encodeURIComponent(data.id) + '&nouvelle=1';
   }
   function fail(text, el) {

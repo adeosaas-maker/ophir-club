@@ -8,11 +8,13 @@
   };
   /* Formules mensuelles (prix en FCFA ; la base applique les mêmes règles) */
   window.OPHIR_PLANS = {
-    essentiel: { name: 'Essentiel', price: 50000, limit: 10, top: 0, une: 0 },
-    prestige: { name: 'Prestige', price: 150000, limit: 30, top: 2, une: 0 },
-    elite: { name: 'Élite', price: 350000, limit: null, top: 2, une: 1 }
+    essentiel: { name: 'Essentiel', price: 50000, limit: 10, top: 0, une: 0, team: 1 },
+    prestige: { name: 'Prestige', price: 150000, limit: 30, top: 2, une: 0, team: 3 },
+    elite: { name: 'Élite', price: 350000, limit: null, top: 2, une: 1, team: null }
   };
   window.OPHIR_LISTING_PRICE = 75000; // particulier : une annonce, 3 mois
+  window.OPHIR_TEAM_FREE = 1; // agence ou concessionnaire sans formule : membres d'équipe
+  window.ophirTeamLabel = (n) => (n == null ? 'Membres d’équipe illimités' : n === 1 ? '1 membre d’équipe' : `${n} membres d’équipe`);
   /* Nom d'une commande, quel que soit le produit */
   window.ophirProductName = (p) => (OPHIR_BOOSTS[p] ? OPHIR_BOOSTS[p].name
     : p === 'annonce' ? 'Publication d’une annonce'
@@ -52,6 +54,7 @@
           ${li(P.limit ? `Jusqu’à ${P.limit} annonces en ligne` : 'Annonces illimitées')}
           ${P.top ? li(`${P.top} mises en avant « En tête » par mois`) : ''}
           ${P.une ? li(`${P.une} mise en avant « À la une » par mois`) : ''}
+          ${li(ophirTeamLabel(P.team))}
           ${k !== 'essentiel' ? li('Page agence dans l’annuaire') : ''}
           ${li('Mises en avant supplémentaires en option')}
         </ul>
@@ -68,8 +71,9 @@
       const k = b.dataset.buy;
       const session = window.ophirDb ? (await ophirDb.auth.getSession()).data.session : null;
       if (!session) { location.href = '/connexion?next=' + encodeURIComponent('/pro/formule?formule=' + k) + '#inscription'; return; }
-      const { data: prof } = await ophirDb.from('profiles').select('role').eq('id', session.user.id).maybeSingle();
-      if (!prof || prof.role === 'Acheteur') { location.href = '/compte?vendre=1#profil'; return; }
+      const acc = await ophirAccount();
+      if (!acc.seller) { location.href = '/compte?vendre=1#profil'; return; }
+      if (acc.team_role === 'editeur') { location.href = '/pro?ok=droits'; return; }
       b.disabled = true;
       const { data, error } = await ophirDb.from('orders').insert({ product: k, days: 30, amount: OPHIR_PLANS[k].price }).select('id').single();
       if (error) { b.disabled = false; if (msgEl) ophirForm(document.createElement('form'), msgEl, 'Une erreur est survenue. Réessayez dans un instant.', true); return; }
@@ -77,11 +81,26 @@
     });
   };
   /* Espace vendeur : un compte acheteur est redirigé vers « Mon compte » */
-  window.ophirRequireSeller = async function () {
+  /* Compte : au nom de qui on agit (titulaire, ou entreprise dont on est membre) et avec quels droits */
+  window.ophirAccount = async function () {
+    const none = { owner: null, team_role: 'titulaire', seller: false, company: null, owner_role: null };
+    if (!window.ophirDb) return none;
+    try { const { data } = await ophirDb.rpc('my_account'); return data || none; } catch (e) { return none; }
+  };
+  /* Espace vendeur : un compte acheteur est redirigé vers « Mon compte ».
+     user.owner = compte au nom duquel on agit ; user.teamRole = 'titulaire' | 'admin' | 'editeur' ;
+     manager = false pour un éditeur (pas de paiement, de formule, de profil ni d'équipe) */
+  window.ophirRequireSeller = async function (opts) {
     const user = await ophirRequireUser();
     if (!user) return null;
-    const { data } = await ophirDb.from('profiles').select('role').eq('id', user.id).maybeSingle();
-    if (!data || data.role === 'Acheteur') { location.replace('/compte?vendre=1#profil'); return null; }
+    const acc = await ophirAccount();
+    if (!acc.seller) { location.replace('/compte?vendre=1#profil'); return null; }
+    user.owner = acc.owner || user.id;
+    user.teamRole = acc.team_role;
+    user.manager = acc.team_role !== 'editeur';
+    user.company = acc.company;
+    user.ownerRole = acc.owner_role;
+    if (opts && opts.manager && !user.manager) { location.replace('/pro?ok=droits'); return null; }
     return user;
   };
   window.OPHIR_STATUS = { published: 'En ligne', draft: 'Brouillon', paused: 'En pause', pending: 'En attente de paiement' };

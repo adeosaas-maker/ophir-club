@@ -71,11 +71,14 @@
 
 /* Éditeur de profil (Mon compte et espace pro) */
 (function () {
-  window.ophirProfileEditor = function (box, user, profile, onSaved) {
+  window.ophirProfileEditor = function (box, user, profile, onSaved, opts) {
+    /* opts.id : profil à modifier (l'entreprise pour un administrateur) ; opts.lockRole : type de compte non modifiable */
+    opts = opts || {};
+    const pid = opts.id || user.id;
     box.innerHTML = `<form class="pro-form stack acc-form" style="gap:18px;max-width:600px" novalidate>
-      <label class="field">E-mail<input class="input" value="" data-email disabled></label>
+      ${opts.lockRole ? '' : '<label class="field">E-mail<input class="input" value="" data-email disabled></label>'}
       <label class="field">Nom complet<input class="input" name="full_name" autocomplete="name" maxlength="200"></label>
-      <div class="field">Type de compte<div class="dd" data-dd data-name="role" data-label="Type de compte" data-options='["Acheteur","Agence immobilière","Concessionnaire automobile","Vendeur particulier"]'></div></div>
+      <div class="field"${opts.lockRole ? ' hidden' : ''}>Type de compte<div class="dd" data-dd data-name="role" data-label="Type de compte" data-options='["Acheteur","Agence immobilière","Concessionnaire automobile","Vendeur particulier"]'></div></div>
       <label class="field"><span class="acc-phone-label">Téléphone</span><input class="input" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Ex. +221 77 000 00 00"></label>
       ${ophirAccountFields()}
       <button type="submit" class="btn" style="align-self:flex-start">Enregistrer</button>
@@ -84,7 +87,7 @@
     const form = box.querySelector('form');
     const msg = form.querySelector('.form-msg');
     ophirInitDd(form);
-    form.querySelector('[data-email]').value = user.email;
+    if (!opts.lockRole) form.querySelector('[data-email]').value = user.email;
     const p = profile || {};
     form.full_name.value = p.full_name || '';
     form.phone.value = p.phone || '';
@@ -106,7 +109,8 @@
       form.querySelector('[type=submit]').disabled = true;
       const row = { full_name: form.full_name.value.trim() || null, role, phone: phone || null, updated_at: new Date().toISOString(),
         company: null, registration_number: null, job_title: null, address: null, website: null, sells: null, ...read.values };
-      const { error } = await ophirDb.from('profiles').update(row).eq('id', user.id);
+      if (opts.lockRole) delete row.role;
+      const { error } = await ophirDb.from('profiles').update(row).eq('id', pid);
       ophirForm(form, msg, error ? 'Une erreur est survenue. Réessayez dans un instant.' : 'Votre profil est enregistré.', !!error);
       if (!error && onSaved) onSaved({ ...p, ...row });
     });

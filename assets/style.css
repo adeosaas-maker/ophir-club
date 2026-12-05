@@ -1055,3 +1055,21 @@ h1.tw-on ~ .lead, h1.tw-on ~ .vx-checks, h1.tw-on ~ .vx-start, h1.tw-on ~ .vx-le
 .toast { position: fixed; z-index: 90; left: 50%; bottom: 28px; transform: translateX(-50%); margin: 0; padding: 14px 22px; border-radius: 10px; background: var(--btn); color: var(--on-btn); font-size: 14px; box-shadow: var(--shadow); animation: toast-in .4s ease both; transition: opacity .5s ease; }
 .toast.out { opacity: 0; }
 @keyframes toast-in { from { opacity: 0; transform: translate(-50%, 10px); } }
+/* Équipe */
+.team { display: flex; flex-direction: column; gap: 22px; max-width: 860px; }
+.team-intro p { margin: 0; }
+.team-count { margin-top: 6px !important; font-size: 14px; }
+.team-invite { display: grid; grid-template-columns: minmax(0, 1fr) 200px auto; gap: 12px; align-items: end; }
+.team-invite .form-msg { grid-column: 1 / -1; margin: 0; }
+.team-roles { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.team-roles strong { color: var(--text); font-weight: 500; }
+.team-list { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; }
+.team-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 16px 20px; }
+.team-row + .team-row { border-top: 1px solid var(--line); }
+.team-who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.team-who strong { font-weight: 500; overflow-wrap: anywhere; }
+.team-who .muted { font-size: 13px; overflow-wrap: anywhere; }
+.team-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+@media (max-width: 720px) { .team-invite { grid-template-columns: 1fr; } }
+/* Invitation */
+.invite-card .team-who { margin: 8px 0 4px; }

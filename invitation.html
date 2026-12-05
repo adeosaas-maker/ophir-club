@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitation — Ophir Club</title>
+<meta name="robots" content="noindex">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=75">
+</head>
+<body data-page="invitation">
+<div id="site-header" data-nav="full"></div>
+
+<main class="wrap confirm-page">
+  <div class="confirm-card invite-card">
+    <span class="confirm-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.8 4.3"/></svg></span>
+    <h1 class="h1-sm serif">Rejoindre une équipe</h1>
+    <p class="lead" id="iv-text">Chargement…</p>
+    <div class="stack" style="gap:12px" id="iv-actions"></div>
+    <p class="form-msg" id="iv-msg" role="status" hidden></p>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/i18n.js?v=75"></script>
+<script src="/assets/config.js?v=75"></script>
+<script src="/assets/app.js?v=75"></script>
+<script>
+document.addEventListener('ophir:ready', async () => {
+  const qs = new URLSearchParams(location.search);
+  const invited = (qs.get('email') || '').trim().toLowerCase();
+  const text = document.getElementById('iv-text');
+  const actions = document.getElementById('iv-actions');
+  const msg = document.getElementById('iv-msg');
+  const say = (t, err) => { msg.textContent = t; msg.hidden = false; msg.classList.toggle('error', !!err); };
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const back = '/invitation' + (invited ? '?email=' + encodeURIComponent(invited) : '');
+  const emailQs = invited ? '&email=' + encodeURIComponent(invited) : '';
+  if (!window.ophirDb) { text.textContent = 'Le service est momentanément indisponible. Réessayez dans un instant.'; return; }
+  const { data: s } = await ophirDb.auth.getSession();
+
+  /* Pas encore connecté : créer son compte ou se connecter avec l'adresse invitée */
+  if (!s.session) {
+    text.innerHTML = invited
+      ? 'Vous avez été invité à gérer le compte d’une agence ou d’un concessionnaire sur Ophir Club. Créez votre compte ou connectez-vous avec l’adresse <strong>' + esc(invited) + '</strong> pour accepter.'
+      : 'Vous avez été invité à gérer le compte d’une agence ou d’un concessionnaire sur Ophir Club. Créez votre compte ou connectez-vous avec l’adresse qui a reçu l’invitation.';
+    actions.innerHTML = '<a class="btn" href="/connexion?invitation=1&next=' + encodeURIComponent(back) + emailQs + '#inscription">Créer mon compte</a>'
+      + '<a class="btn-ghost" href="/connexion?next=' + encodeURIComponent(back) + emailQs + '">J’ai déjà un compte</a>';
+    return;
+  }
+
+  const me = s.session.user.email;
+  const { data: inv } = await ophirDb.rpc('my_invitation');
+  if (!inv) {
+    text.innerHTML = 'Aucune invitation en attente pour <strong>' + esc(me) + '</strong>.'
+      + (invited && invited !== me.toLowerCase() ? ' L’invitation a été envoyée à <strong>' + esc(invited) + '</strong> : connectez-vous avec cette adresse.' : ' Elle a peut-être été retirée ou déjà acceptée.');
+    actions.innerHTML = (invited && invited !== me.toLowerCase() ? '<button type="button" class="btn" id="iv-switch">Changer de compte</button>' : '')
+      + '<a class="btn-ghost" href="/pro">Aller à l’espace pro</a>';
+    const sw = document.getElementById('iv-switch');
+    if (sw) sw.addEventListener('click', async () => { await ophirDb.auth.signOut(); location.href = '/connexion?next=' + encodeURIComponent(back) + emailQs; });
+    return;
+  }
+
+  const ROLE = { admin: 'Administrateur', editeur: 'Éditeur' };
+  text.innerHTML = '<strong>' + esc(inv.company) + '</strong> vous invite à rejoindre son équipe sur Ophir Club, avec le rôle <strong>' + ROLE[inv.role] + '</strong>.';
+  actions.innerHTML = '<p class="muted" style="margin:0;font-size:14px">' + (inv.role === 'admin'
+    ? 'En tant qu’administrateur, vous pourrez tout gérer : annonces, demandes, paiements, formule, profil de l’entreprise et équipe.'
+    : 'En tant qu’éditeur, vous pourrez créer, modifier et publier les annonces, et lire les demandes.') + '</p>'
+    + '<button type="button" class="btn" id="iv-accept">Accepter l’invitation</button>'
+    + '<button type="button" class="btn-ghost" id="iv-decline">Refuser</button>';
+  const ERR = {
+    COMPTE_VENDEUR: 'Ce compte a déjà ses propres annonces ou sa propre équipe. Pour rejoindre cette équipe, utilisez une autre adresse e-mail.',
+    DEJA_MEMBRE: 'Vous faites déjà partie d’une équipe. Quittez-la d’abord depuis l’espace pro.',
+    EMAIL_NON_CONFIRME: 'Confirmez d’abord votre adresse e-mail.'
+  };
+  document.getElementById('iv-accept').addEventListener('click', async (e) => {
+    e.currentTarget.disabled = true;
+    const { error } = await ophirDb.rpc('accept_invitation', { invitation: inv.id });
+    if (error) { e.currentTarget.disabled = false; const k = Object.keys(ERR).find((c) => (error.message || '').includes(c)); return say(k ? ERR[k] : 'Une erreur est survenue. Réessayez dans un instant.', true); }
+    location.href = '/pro?ok=equipe';
+  });
+  const decline = document.getElementById('iv-decline');
+  decline.addEventListener('click', async () => {
+    if (!decline.classList.contains('confirm')) { decline.classList.add('confirm'); decline.textContent = 'Confirmer le refus'; return; }
+    decline.disabled = true;
+    await ophirDb.from('team_members').delete().eq('id', inv.id);
+    location.href = '/';
+  });
+});
+</script>
+</body>
+</html>

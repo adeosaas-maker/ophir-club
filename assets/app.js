@@ -387,8 +387,8 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     const { data } = await sb.auth.getSession();
     if (!data.session) return;
     /* Connecté : « Mon compte » pour un acheteur, « Espace pro » pour un vendeur */
-    const { data: prof } = await sb.from('profiles').select('role').eq('id', data.session.user.id).maybeSingle();
-    const buyer = !prof || prof.role === 'Acheteur';
+    let buyer = true;
+    try { const { data: acc } = await sb.rpc('my_account'); buyer = !(acc && acc.seller); } catch (e) {}
     document.querySelectorAll('[data-account-link], [data-drawer-account]').forEach((a) => {
       a.href = buyer ? '/compte' : '/pro';
       a.querySelector('span').textContent = buyer ? 'Mon compte' : 'Espace pro';

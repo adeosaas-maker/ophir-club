@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=74">
+<link rel="stylesheet" href="/assets/style.css?v=75">
 </head>
 <body data-page="pro-boost">
 <div id="site-header" data-nav="full"></div>
@@ -35,15 +35,15 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=74"></script>
-<script src="/assets/config.js?v=74"></script>
-<script src="/assets/listings.js?v=74"></script>
-<script src="/assets/pro.js?v=74"></script>
-<script src="/assets/app.js?v=74"></script>
+<script src="/assets/i18n.js?v=75"></script>
+<script src="/assets/config.js?v=75"></script>
+<script src="/assets/listings.js?v=75"></script>
+<script src="/assets/pro.js?v=75"></script>
+<script src="/assets/app.js?v=75"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const L = window.ophirListings, esc = L.esc;
-  const user = await ophirRequireSeller();
+  const user = await ophirRequireSeller({ manager: true });
   if (!user) return;
   const qs = new URLSearchParams(location.search);
   const id = qs.get('id');
@@ -51,7 +51,7 @@ document.addEventListener('ophir:ready', async () => {
 
   /* Sans annonce choisie : liste des annonces en ligne du vendeur */
   if (!id) {
-    const { data } = await ophirDb.from('listings').select('*').eq('owner_id', user.id).eq('status', 'published').order('created_at', { ascending: false });
+    const { data } = await ophirDb.from('listings').select('*').eq('owner_id', user.owner).eq('status', 'published').order('created_at', { ascending: false });
     const list = (data || []).map(L.fromRow);
     const box = document.getElementById('boost-pick-list');
     box.innerHTML = list.length ? list.map((l) => `<a class="pro-row pro-row-link" href="?id=${encodeURIComponent(l.id)}">
@@ -64,7 +64,7 @@ document.addEventListener('ophir:ready', async () => {
     return;
   }
 
-  const { data: row } = await ophirDb.from('listings').select('*').eq('id', id).eq('owner_id', user.id).maybeSingle();
+  const { data: row } = await ophirDb.from('listings').select('*').eq('id', id).eq('owner_id', user.owner).maybeSingle();
   if (!row) { document.querySelector('main').insertAdjacentHTML('beforeend', '<p class="lead" style="margin-top:32px">Cette annonce est introuvable. <a href="/pro" class="link-u">Retour à l’espace pro</a></p>'); return; }
   const l = L.fromRow(row);
   const now = [];
