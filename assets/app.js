@@ -403,7 +403,7 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
       if (e.key === 'ArrowDown') { e.preventDefault(); (opts[i + 1] || opts[0])?.focus(); }
       if (e.key === 'ArrowUp') { e.preventDefault(); (opts[i - 1] || search || opts[opts.length - 1])?.focus(); }
     });
-    dd.ophirSetValue = (v) => { if (items.some((i) => i.label === v) || (placeholder && !v)) { value = v || ''; paint(); } };
+    dd.ophirSetValue = (v) => { if (items.some((i) => i.label === v)) { value = v; paint(); } };
     dd.ophirSetOptions = (labels, selected) => {
       items.length = 0;
       labels.forEach((l) => items.push({ label: l }));
