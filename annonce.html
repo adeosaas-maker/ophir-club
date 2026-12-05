@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=84">
+<link rel="stylesheet" href="/assets/style.css?v=85">
 </head>
 <body data-page="annonce">
 <div id="site-header" data-nav="full"></div>
@@ -37,12 +37,12 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=84"></script>
-<script src="/assets/config.js?v=84"></script>
-<script src="/assets/catalog.js?v=84"></script>
-<script src="/assets/listings.js?v=84"></script>
-<script src="/assets/magazine.js?v=84"></script>
-<script src="/assets/app.js?v=84"></script>
+<script src="/assets/i18n.js?v=85"></script>
+<script src="/assets/config.js?v=85"></script>
+<script src="/assets/catalog.js?v=85"></script>
+<script src="/assets/listings.js?v=85"></script>
+<script src="/assets/magazine.js?v=85"></script>
+<script src="/assets/app.js?v=85"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const L = window.ophirListings, esc = L.esc;
@@ -156,12 +156,13 @@ document.addEventListener('ophir:ready', async () => {
         <p class="fi-price serif"><span data-amount="${l.amount}" data-cur="${l.cur}"></span>${L.PER[l.kind] ? `<span class="per"> ${L.PER[l.kind]}</span>` : ''}</p>
         <h1 class="serif fi-title">${esc(l.title)}</h1>
         ${facts.length ? `<p class="fi-facts">${facts.map((f) => `<span>${f}</span>`).join('<span aria-hidden="true"> · </span>')}</p>` : ''}
-        <a class="fi-place" href="#secteur">${svg(P.pin, 18)}<span><span>${esc(l.place)}</span>, <span>${esc(l.country)}</span></span></a>
+        ${HOME ? `<a class="fi-place" href="#secteur">${svg(P.pin, 18)}<span><span>${esc(l.place)}</span>, <span>${esc(l.country)}</span></span></a>`
+          : `<p class="fi-place">${svg(P.pin, 18)}<span><span>${esc(l.place)}</span>, <span>${esc(l.country)}</span></span></p>`}
         <p class="fi-meta"><span>${svg(P.clock, 16)}<span>Mis à jour le ${day(l.updated || l.added)}</span></span>${l.views ? `<span>${svg(P.eye, 16)}<span>${l.views} vue${l.views > 1 ? 's' : ''}</span></span>` : ''}</p>
 
         <div class="fi-tiles">
           <button type="button" class="fi-tile" data-photo="0"><span class="pic"><img src="${esc(L.img(imgs[0], 400))}" alt="" loading="lazy">${svg(P.camera, 30)}</span><span>Toutes les photos (${imgs.length})</span></button>
-          <a class="fi-tile" href="#secteur"><span class="pic">${imgs[1] ? `<img src="${esc(L.img(imgs[1], 400))}" alt="" loading="lazy">` : ''}${svg(P.map, 30)}</span><span>Voir sur la carte</span></a>
+          ${HOME ? `<a class="fi-tile" href="#secteur"><span class="pic">${imgs[1] ? `<img src="${esc(L.img(imgs[1], 400))}" alt="" loading="lazy">` : ''}${svg(P.map, 30)}</span><span>Voir sur la carte</span></a>` : ''}
         </div>
 
         <section class="fi-sec">
@@ -177,13 +178,13 @@ document.addEventListener('ophir:ready', async () => {
           ${l.amen.length > 9 ? `<button type="button" class="fi-link" id="fi-amen-all"><span>Voir les ${l.amen.length} caractéristiques</span>${svg(P.next, 16)}</button>` : ''}
         </section>` : ''}
 
-        <section class="fi-sec" id="secteur">
+${HOME ? `        <section class="fi-sec" id="secteur">
           <h2 class="serif">Explorez le secteur</h2>
           <p class="fi-where"><span>${esc(l.place)}</span>, <span>${esc(l.country)}</span></p>
           <a class="fi-link" href="https://www.google.com/maps/search/?api=1&query=${mapQ}" target="_blank" rel="noopener"><span>Voir sur Google Maps</span>${svg(P.out, 16)}</a>
           <div class="fi-map"><iframe title="Carte : ${esc(where)}" src="https://maps.google.com/maps?q=${mapQ}&z=12&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
           <a class="fi-link" id="fi-more-here" href="${secUrl}?q=${encodeURIComponent(l.country)}" hidden></a>
-        </section>
+        </section>` : ''}
 
         <section class="fi-sec">
           <h2 class="serif">Publié par</h2>
@@ -432,7 +433,7 @@ document.addEventListener('ophir:ready', async () => {
     document.getElementById('rail-new-title').innerHTML = `<span>Nouvelles annonces</span> · <span>${esc(l.country)}</span>`;
     fillRail('rail-new', here.slice(0, 8));
     const mh = document.getElementById('fi-more-here');
-    mh.innerHTML = `<span>Voir les autres annonces</span> · <span>${esc(l.country)}</span>${svg(P.out, 16)}`; mh.hidden = false;
+    if (mh) { mh.innerHTML = `<span>Voir les autres annonces</span> · <span>${esc(l.country)}</span>${svg(P.out, 16)}`; mh.hidden = false; }
   }
 
   /* Explorer : types dans le pays, autres pays */
