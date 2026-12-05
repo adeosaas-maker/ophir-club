@@ -18,6 +18,8 @@
   setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500);
 
   const EN = {
+    "L’e-mail peut aussi se trouver dans vos courriers indésirables.": "The email may also be in your spam folder.",
+    "Vous n’avez rien reçu ?": "Nothing received?",
     "Un compte existe déjà avec cette adresse. Connectez-vous.": "An account already exists with this address. Please log in.",
     "Location — Ophir Club": "Rentals — Ophir Club",
     "Maisons de luxe et véhicules de prestige à louer, partout en Afrique.": "Luxury homes and prestige vehicles for rent, all across Africa.",
@@ -834,6 +836,8 @@
   };
 
   const ES = {
+    "L’e-mail peut aussi se trouver dans vos courriers indésirables.": "El correo también puede estar en su carpeta de correo no deseado.",
+    "Vous n’avez rien reçu ?": "¿No ha recibido nada?",
     "Un compte existe déjà avec cette adresse. Connectez-vous.": "Ya existe una cuenta con esta dirección. Inicie sesión.",
     "Location — Ophir Club": "Alquiler — Ophir Club",
     "Maisons de luxe et véhicules de prestige à louer, partout en Afrique.": "Casas de lujo y vehículos de prestigio en alquiler, en toda África.",
@@ -1834,6 +1838,8 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Cuenta creada. Abra el correo de confirmación que le acabamos de enviar para activarla."
   };
   const PT = {
+    "L’e-mail peut aussi se trouver dans vos courriers indésirables.": "O e-mail também pode estar na sua pasta de spam.",
+    "Vous n’avez rien reçu ?": "Não recebeu nada?",
     "Un compte existe déjà avec cette adresse. Connectez-vous.": "Já existe uma conta com este endereço. Inicie sessão.",
     "Location — Ophir Club": "Aluguer — Ophir Club",
     "Maisons de luxe et véhicules de prestige à louer, partout en Afrique.": "Casas de luxo e veículos de prestígio para alugar, em toda a África.",
@@ -2834,6 +2840,8 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Conta criada. Abra o e-mail de confirmação que acabámos de lhe enviar para a ativar."
   };
   const DE = {
+    "L’e-mail peut aussi se trouver dans vos courriers indésirables.": "Die E-Mail kann auch in Ihrem Spam-Ordner liegen.",
+    "Vous n’avez rien reçu ?": "Nichts erhalten?",
     "Un compte existe déjà avec cette adresse. Connectez-vous.": "Mit dieser Adresse existiert bereits ein Konto. Bitte melden Sie sich an.",
     "Location — Ophir Club": "Mieten — Ophir Club",
     "Maisons de luxe et véhicules de prestige à louer, partout en Afrique.": "Luxusimmobilien und Prestigefahrzeuge zur Miete, in ganz Afrika.",
@@ -3834,6 +3842,8 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Konto erstellt. Öffnen Sie die Bestätigungs-E-Mail, die wir Ihnen gerade gesendet haben, um es zu aktivieren."
   };
   const IT = {
+    "L’e-mail peut aussi se trouver dans vos courriers indésirables.": "L’e-mail potrebbe trovarsi anche nella cartella spam.",
+    "Vous n’avez rien reçu ?": "Non hai ricevuto nulla?",
     "Un compte existe déjà avec cette adresse. Connectez-vous.": "Esiste già un account con questo indirizzo. Accedi.",
     "Location — Ophir Club": "Noleggio — Ophir Club",
     "Maisons de luxe et véhicules de prestige à louer, partout en Afrique.": "Case di lusso e veicoli di prestigio in affitto, in tutta l’Africa.",

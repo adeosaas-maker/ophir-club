@@ -1306,3 +1306,7 @@ p.fi-place { text-decoration: none; }
 .lp-links ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px; }
 .lp-links a { color: var(--muted); text-decoration: none; }
 @media (hover: hover) { .lp-links a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; } }
+/* Rappel discret : le code peut être dans les indésirables (apparaît doucement après quelques secondes) */
+.cf-spam { margin: -4px 0 0; font-size: 13px; text-align: center; opacity: 0; animation: cf-spam-in .8s ease 4s forwards; }
+@keyframes cf-spam-in { to { opacity: .85; } }
+@media (prefers-reduced-motion: reduce) { .cf-spam { animation: none; opacity: .85; } }
