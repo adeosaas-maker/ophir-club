@@ -75,7 +75,6 @@
       </div>
       <div class="card"><h2>Notre adresse</h2>
         <address style="font-style:normal;font-size:17px;line-height:1.6" data-c="address"></address>
-        <div class="ph" style="height:160px;align-items:center;justify-content:center">[Carte]</div>
       </div>
       <div class="card"><h2>Suivez-nous</h2>
         <div style="display:flex;flex-wrap:wrap;gap:10px" id="social-links"></div>
@@ -98,15 +97,23 @@ document.addEventListener('ophir:ready', () => {
     el.innerHTML = text;
     if (href && el.tagName === 'A') el.href = href;
   });
-  set('email', c.email || '[e-mail de contact]', 'mailto:' + (c.email || ''));
-  set('partnersEmail', c.partnersEmail || c.email || '[e-mail partenaires]', 'mailto:' + (c.partnersEmail || c.email || ''));
-  set('phone', c.phone || '[numéro de téléphone]', 'tel:' + (c.phone || '').replace(/\s/g, ''));
-  document.querySelector('[data-c="whatsapp"]').href = c.whatsapp ? 'https://wa.me/' + c.whatsapp : '#';
-  set('hours', c.hours || '[Jours et horaires d’ouverture]');
-  set('address', c.address || '[Adresse du siège]<br>[Quartier, ville]<br>[Pays]');
+  /* Seules les coordonnées renseignées dans config.js s'affichent ; un bloc vide est masqué */
+  const hide = (key) => document.querySelectorAll(`[data-c="${key}"]`).forEach((el) => { el.hidden = true; });
+  if (c.email) set('email', c.email, 'mailto:' + c.email); else hide('email');
+  const pe = c.partnersEmail || c.email;
+  if (pe) set('partnersEmail', pe, 'mailto:' + pe); else hide('partnersEmail');
+  if (c.phone) set('phone', c.phone, 'tel:' + c.phone.replace(/\s/g, '')); else hide('phone');
+  if (c.whatsapp) document.querySelector('[data-c="whatsapp"]').href = 'https://wa.me/' + c.whatsapp; else hide('whatsapp');
+  if (c.hours) set('hours', c.hours); else hide('hours');
+  if (c.address) set('address', c.address); else hide('address');
+  document.querySelectorAll('.card').forEach((card) => {
+    const items = card.querySelectorAll('[data-c]');
+    if (items.length && [...items].every((el) => el.hidden)) card.hidden = true;
+  });
   const s = (window.OPHIR_CONFIG || {}).social || {};
-  document.getElementById('social-links').innerHTML = ['Instagram', 'LinkedIn', 'Facebook', 'TikTok', 'YouTube']
-    .map((n) => `<a class="btn-ghost" style="min-height:44px;font-size:14px" href="${s[n.toLowerCase()] || '#'}">${n}</a>`).join('');
+  const socials = ['Instagram', 'LinkedIn', 'Facebook', 'TikTok', 'YouTube'].filter((n) => s[n.toLowerCase()]);
+  document.getElementById('social-links').innerHTML = socials.map((n) => `<a class="btn-ghost" style="min-height:44px;font-size:14px" href="${s[n.toLowerCase()]}" target="_blank" rel="noopener">${n}</a>`).join('');
+  if (!socials.length) document.getElementById('social-links').closest('.card').hidden = true;
 
   /* Acheteur / professionnel */
   const subjects = {
