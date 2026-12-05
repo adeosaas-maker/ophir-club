@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=106">
+<link rel="stylesheet" href="/assets/style.css?v=109">
 </head>
 <body data-page="confirmation">
 <div id="site-header" data-nav="full"></div>
@@ -33,6 +33,7 @@
     </form>
     <div class="confirm-help">
       <p class="muted">Vous n’avez rien reçu ?</p>
+      <div class="captcha-box" id="captcha-box"></div>
       <button type="button" class="link-u cf-resend" id="cf-resend">Renvoyer le code</button>
       <a href="/connexion#inscription" class="link-u">Modifier l’adresse e-mail</a>
     </div>
@@ -42,9 +43,9 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=106"></script>
-<script src="/assets/config.js?v=106"></script>
-<script src="/assets/app.js?v=106"></script>
+<script src="/assets/i18n.js?v=109"></script>
+<script src="/assets/config.js?v=109"></script>
+<script src="/assets/app.js?v=109"></script>
 <script>
 document.addEventListener('ophir:ready', () => {
   const qs = new URLSearchParams(location.search);
@@ -73,6 +74,7 @@ document.addEventListener('ophir:ready', () => {
 
   /* Renvoi du code, au plus une fois par minute */
   const resend = document.getElementById('cf-resend');
+  const captcha = ophirCaptcha(document.getElementById('captcha-box'));
   let wait = 0, timer = null;
   const tick = () => {
     resend.disabled = wait > 0;
@@ -81,7 +83,9 @@ document.addEventListener('ophir:ready', () => {
   };
   resend.addEventListener('click', async () => {
     if (wait > 0 || ophirNeedsDb(msg)) return;
-    const { error } = await ophirDb.auth.resend({ type: 'signup', email });
+    const captchaToken = await captcha.get(); captcha.reset();
+    if (captchaToken === null) return ophirForm(form, msg, OPHIR_CAPTCHA_FAIL, true);
+    const { error } = await ophirDb.auth.resend({ type: 'signup', email, options: { captchaToken } });
     ophirForm(form, msg, error ? 'Impossible d’envoyer un nouveau code pour le moment. Réessayez dans une minute.' : 'Un nouveau code vient de vous être envoyé.', !!error);
     clearTimeout(timer); wait = 60; tick();
   });

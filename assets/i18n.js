@@ -18,6 +18,11 @@
   setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500);
 
   const EN = {
+    "Trop d’envois depuis votre connexion. Réessayez dans une heure.": "Too many submissions from your connection. Please try again in an hour.",
+    "Vérification anti-robots : patientez un instant puis réessayez.": "Bot check: please wait a moment and try again.",
+    "Page introuvable": "Page not found",
+    "Cette page n’existe pas ou a été déplacée.": "This page doesn’t exist or has been moved.",
+    "Retour à l’accueil": "Back to home",
     "Continuer avec Apple": "Continue with Apple",
     "La connexion avec Apple n’est pas encore activée.": "Apple sign-in is not enabled yet.",
     "Administration": "Administration",
@@ -839,6 +844,11 @@
   };
 
   const ES = {
+    "Trop d’envois depuis votre connexion. Réessayez dans une heure.": "Demasiados envíos desde su conexión. Inténtelo de nuevo dentro de una hora.",
+    "Vérification anti-robots : patientez un instant puis réessayez.": "Verificación antirrobots: espere un momento e inténtelo de nuevo.",
+    "Page introuvable": "Página no encontrada",
+    "Cette page n’existe pas ou a été déplacée.": "Esta página no existe o se ha movido.",
+    "Retour à l’accueil": "Volver al inicio",
     "Continuer avec Apple": "Continuar con Apple",
     "La connexion avec Apple n’est pas encore activée.": "El inicio de sesión con Apple aún no está activado.",
     "Administration": "Administración",
@@ -1844,6 +1854,11 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Cuenta creada. Abra el correo de confirmación que le acabamos de enviar para activarla."
   };
   const PT = {
+    "Trop d’envois depuis votre connexion. Réessayez dans une heure.": "Demasiados envios a partir da sua ligação. Tente novamente dentro de uma hora.",
+    "Vérification anti-robots : patientez un instant puis réessayez.": "Verificação anti-robôs: aguarde um instante e tente novamente.",
+    "Page introuvable": "Página não encontrada",
+    "Cette page n’existe pas ou a été déplacée.": "Esta página não existe ou foi movida.",
+    "Retour à l’accueil": "Voltar ao início",
     "Continuer avec Apple": "Continuar com a Apple",
     "La connexion avec Apple n’est pas encore activée.": "A entrada com a Apple ainda não está ativada.",
     "Administration": "Administração",
@@ -2849,6 +2864,11 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Conta criada. Abra o e-mail de confirmação que acabámos de lhe enviar para a ativar."
   };
   const DE = {
+    "Trop d’envois depuis votre connexion. Réessayez dans une heure.": "Zu viele Anfragen von Ihrer Verbindung. Bitte versuchen Sie es in einer Stunde erneut.",
+    "Vérification anti-robots : patientez un instant puis réessayez.": "Bot-Prüfung: Bitte einen Moment warten und erneut versuchen.",
+    "Page introuvable": "Seite nicht gefunden",
+    "Cette page n’existe pas ou a été déplacée.": "Diese Seite existiert nicht oder wurde verschoben.",
+    "Retour à l’accueil": "Zur Startseite",
     "Continuer avec Apple": "Weiter mit Apple",
     "La connexion avec Apple n’est pas encore activée.": "Die Anmeldung mit Apple ist noch nicht aktiviert.",
     "Administration": "Verwaltung",
@@ -3854,6 +3874,11 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Konto erstellt. Öffnen Sie die Bestätigungs-E-Mail, die wir Ihnen gerade gesendet haben, um es zu aktivieren."
   };
   const IT = {
+    "Trop d’envois depuis votre connexion. Réessayez dans une heure.": "Troppi invii dalla tua connessione. Riprova tra un’ora.",
+    "Vérification anti-robots : patientez un instant puis réessayez.": "Verifica anti-bot: attendi un istante e riprova.",
+    "Page introuvable": "Pagina non trovata",
+    "Cette page n’existe pas ou a été déplacée.": "Questa pagina non esiste o è stata spostata.",
+    "Retour à l’accueil": "Torna alla homepage",
     "Continuer avec Apple": "Continua con Apple",
     "La connexion avec Apple n’est pas encore activée.": "L’accesso con Apple non è ancora attivo.",
     "Administration": "Amministrazione",

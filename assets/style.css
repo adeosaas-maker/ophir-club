@@ -1369,3 +1369,5 @@ p.fi-place { text-decoration: none; }
   .adm-avatar { width: 44px; height: 44px; }
   .adm-cell-actions { white-space: normal; }
 }
+.captcha-box:empty { display: none; }
+.captcha-box { min-height: 0; }

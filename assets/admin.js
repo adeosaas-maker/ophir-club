@@ -1,16 +1,7 @@
 /* Ophir Club — administration du site (réservée aux adresses autorisées ; chaque action est vérifiée par la base). */
-document.addEventListener('ophir:ready', async () => {
+window.ophirAdminStart = async (me, acc) => {
   const L = window.ophirListings, esc = L.esc;
   const $ = (id) => document.getElementById(id);
-  const loading = $('adm-loading');
-
-  if (!window.ophirDb) { loading.textContent = 'La base de données n’est pas configurée.'; return; }
-  const { data: sess } = await ophirDb.auth.getSession();
-  if (!sess.session) { location.href = '/connexion?next=' + encodeURIComponent('/admin' + location.hash); return; }
-  const me = sess.session.user;
-  const { data: acc } = await ophirDb.rpc('my_account');
-  loading.hidden = true;
-  if (!acc || !acc.admin) { $('adm-denied').hidden = false; return; }
   $('adm-app').hidden = false;
   $('adm-who').textContent = me.email;
   $('adm-account').href = acc.seller ? '/pro' : '/compte';
@@ -449,4 +440,4 @@ document.addEventListener('ophir:ready', async () => {
   if (start !== 'bord') { loaded.bord = true; loadStats(); }
   /* Revenir sur le tableau de bord recharge les chiffres si une action a eu lieu */
   $('t-bord').addEventListener('click', () => { if (!loaded.bord) { loaded.bord = true; loadStats(); } });
-});
+};

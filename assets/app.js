@@ -464,7 +464,7 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
         if (ophirNeedsDb(msg)) return;
         form.querySelector('[type=submit]').disabled = true;
         const { error } = await sb.from('newsletter_subscribers').insert({ email });
-        if (error && error.code !== '23505') return ophirForm(form, msg, 'Une erreur est survenue. Réessayez dans un instant.', true);
+        if (error && error.code !== '23505') return ophirForm(form, msg, ophirTooMany(error) ? OPHIR_TOO_MANY : 'Une erreur est survenue. Réessayez dans un instant.', true);
         form.reset();
         ophirForm(form, msg, error ? 'Vous êtes déjà inscrit. Merci !' : 'Merci, vous êtes inscrit à la newsletter.');
       });
@@ -472,6 +472,36 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
   }
 
   /* ---------- Aide formulaires ---------- */
+  /* Vérification anti-robots (Cloudflare Turnstile) : active seulement si une clé publique est indiquée dans config.js.
+     Le contrôle reste invisible pour un visiteur normal ; il n'apparaît qu'en cas de doute. Chaque jeton ne sert qu'une fois. */
+  window.ophirCaptcha = function (box) {
+    const key = (window.OPHIR_CONFIG || {}).turnstileSiteKey;
+    if (!key || !box) return { get: async () => undefined, reset() {} };
+    let id = null, token = null, waiting = [];
+    const ready = window.turnstile ? Promise.resolve() : (window._ophirTs = window._ophirTs || new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.async = true; s.onload = resolve; s.onerror = resolve;
+      document.head.appendChild(s);
+    }));
+    ready.then(() => {
+      if (!window.turnstile) return;
+      id = window.turnstile.render(box, {
+        sitekey: key, appearance: 'interaction-only', language: window.OPHIR_LANG || 'auto', size: 'flexible',
+        callback: (t) => { token = t; waiting.splice(0).forEach((w) => w(t)); },
+        'expired-callback': () => { token = null; },
+        'error-callback': () => { token = null; }
+      });
+    });
+    return {
+      get: () => token ? Promise.resolve(token) : new Promise((resolve) => { waiting.push(resolve); setTimeout(() => resolve(null), 20000); }),
+      reset() { token = null; if (id != null && window.turnstile) window.turnstile.reset(id); }
+    };
+  };
+  window.OPHIR_CAPTCHA_FAIL = 'Vérification anti-robots : patientez un instant puis réessayez.';
+  /* Limite anti-robots atteinte (la base refuse avec TROP_DE_MESSAGES) */
+  window.ophirTooMany = (error) => /TROP_DE_MESSAGES/.test((error && error.message) || '');
+  window.OPHIR_TOO_MANY = 'Trop d’envois depuis votre connexion. Réessayez dans une heure.';
   window.ophirForm = function (form, msgEl, text, isError) {
     msgEl.textContent = text;
     msgEl.className = 'form-msg' + (isError ? ' error' : '');

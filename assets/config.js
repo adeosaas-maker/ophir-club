@@ -7,6 +7,9 @@
 window.OPHIR_CONFIG = {
   supabaseUrl: 'https://apluidqufaadstaenhhz.supabase.co',
   supabaseKey: 'sb_publishable_30AHN-ln4AtIBq7QtRRIFQ_bC7BXk9D',   // clé publique : protégée par les règles RLS
+  // Vérification anti-robots Cloudflare Turnstile : clé « site » (publique). Vide = désactivée.
+  // La clé « secrète » se colle uniquement dans Supabase (Authentication → Attack Protection), jamais ici.
+  turnstileSiteKey: '',
   contact: {
     email: 'contact@ophirclub.com',
     partnersEmail: 'partenaires@ophirclub.com',
