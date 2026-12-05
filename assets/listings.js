@@ -19,7 +19,7 @@
       type: r.type, brand: r.brand || '', amount: Number(r.amount), cur: r.cur,
       beds: r.beds, baths: r.baths, guests: r.guests, area: r.area, year: r.year, km: r.km, driver: r.driver,
       amen: r.amen || [], images: r.images || [], img: (r.images || [])[0] || '', badges,
-      added: new Date(r.created_at).getTime(), views: r.views || 0,
+      added: new Date(r.created_at).getTime(), updated: new Date(r.updated_at || r.created_at).getTime(), views: r.views || 0,
       paidUntil: r.paid_until, featuredUntil: r.featured_until, topUntil: r.top_until, premiumUntil: r.premium_until,
       featured: active(r.featured_until) || premium, top: active(r.top_until) || premium, premium
     };

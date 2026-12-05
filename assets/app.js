@@ -51,6 +51,8 @@
   }
   window.ophirUnit = getUnit;
   // Surface stockée en m², affichée dans l'unité choisie
+  /* Unité de surface choisie : [m² par unité, symbole] */
+  window.ophirUnitDef = () => UNIT_DEF[getUnit()];
   window.ophirArea = function (m2) {
     const [per, sym] = UNIT_DEF[getUnit()];
     const v = m2 / per;

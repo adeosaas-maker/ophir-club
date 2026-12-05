@@ -8,12 +8,20 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=77">
+<link rel="stylesheet" href="/assets/style.css?v=79">
 </head>
 <body data-page="annonce">
 <div id="site-header" data-nav="full"></div>
 
-<main class="wrap ad" id="ad" style="padding-top:24px;padding-bottom:72px">
+<!-- Barre compacte, visible quand on fait défiler la page -->
+<div class="ad-bar" id="ad-bar" hidden>
+  <div class="wrap ad-bar-in">
+    <a href="#" class="ad-back" data-back><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Retour à la recherche</span></a>
+    <div class="ad-tools"></div>
+  </div>
+</div>
+
+<main class="wrap ad" id="ad" style="padding-top:20px;padding-bottom:24px">
   <p class="muted" id="ad-loading" style="padding:80px 0">Chargement…</p>
 </main>
 
@@ -29,11 +37,12 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=77"></script>
-<script src="/assets/config.js?v=77"></script>
-<script src="/assets/catalog.js?v=77"></script>
-<script src="/assets/listings.js?v=77"></script>
-<script src="/assets/app.js?v=77"></script>
+<script src="/assets/i18n.js?v=79"></script>
+<script src="/assets/config.js?v=79"></script>
+<script src="/assets/catalog.js?v=79"></script>
+<script src="/assets/listings.js?v=79"></script>
+<script src="/assets/magazine.js?v=79"></script>
+<script src="/assets/app.js?v=79"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const L = window.ophirListings, esc = L.esc;
@@ -51,80 +60,159 @@ document.addEventListener('ophir:ready', async () => {
     return;
   }
   const [secName, secUrl] = SECTION[l.kind];
+  const HOME = l.kind === 'immobilier' || l.kind === 'location-vacances';
+  const RENT = l.kind.startsWith('location');
   document.title = `${l.title} · ${l.place} — Ophir Club`;
   const meta = document.querySelector('meta[name=description]'); if (meta) meta.content = (l.description || `${l.title}, ${l.place}`).slice(0, 160);
   const imgs = l.images.length ? l.images : [l.img];
-
-  /* Caractéristiques principales */
-  const I = {
-    bed: '<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M3 18v2M21 18v2M6 10V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M12 10V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/>',
-    bath: '<path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM6 12V5a2 2 0 0 1 3.5-1.3M7 20l-1 1.5M17 20l1 1.5"/>',
-    area: '<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9h3M4 14h2M9 4v3M14 4v2"/>',
-    guests: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 20a6 6 0 0 0-3-5.2"/>',
-    year: '<rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',
-    km: '<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/>',
-    brand: '<path d="M5 15l1.6-5.2A2 2 0 0 1 8.5 8.5h7a2 2 0 0 1 1.9 1.3L19 15M4 15h16v4H4z"/>',
-    driver: '<circle cx="12" cy="7.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
-    type: '<path d="M4 11l8-6 8 6v9H4zM10 20v-5h4v5"/>'
-  };
-  const ico = (k) => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
-  const facts = [];
   const nf = (n) => Number(n).toLocaleString(window.OPHIR_LOCALE || 'fr-FR');
-  if (l.kind === 'immobilier' || l.kind === 'location-vacances') {
-    if (l.beds) facts.push(['bed', `${l.beds} chambre${l.beds > 1 ? 's' : ''}`]);
-    if (l.baths) facts.push(['bath', `${l.baths} salle${l.baths > 1 ? 's' : ''} de bains`]);
-    if (l.area) facts.push(['area', `<span data-area-only="${l.area}"></span>`]);
-    if (l.guests) facts.push(['guests', `${l.guests} voyageurs`]);
+  const day = (t) => new Date(t).toLocaleDateString(window.OPHIR_LOCALE || 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const svg = (d, w) => `<svg width="${w || 20}" height="${w || 20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const P = {
+    back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+    share: '<path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',
+    heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    pin: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+    camera: '<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/>',
+    map: '<path d="M9 4L3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4zM9 4v13M15 6.5v13"/>',
+    grid: '<path d="M6 6h.01M12 6h.01M18 6h.01M6 12h.01M12 12h.01M18 12h.01M6 18h.01M12 18h.01M18 18h.01"/>',
+    flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    out: '<path d="M7 17L17 7M9 7h8v8"/>',
+    phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    cal: '<rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    prev: '<path d="M15 6l-6 6 6 6"/>', next: '<path d="M9 6l6 6-6 6"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+  };
+
+  /* Ligne de caractéristiques : « 4 chambres · 5 salles de bains · 568 m² » */
+  const facts = [];
+  if (HOME) {
+    if (l.beds) facts.push(`${l.beds} chambre${l.beds > 1 ? 's' : ''}`);
+    if (l.baths) facts.push(`${l.baths} salle${l.baths > 1 ? 's' : ''} de bains`);
+    if (l.area) facts.push(`<span data-area-only="${l.area}"></span>`);
+    if (l.guests) facts.push(`${l.guests} voyageurs`);
   } else {
-    if (l.brand) facts.push(['brand', esc(l.brand)]);
-    if (l.year) facts.push(['year', String(l.year)]);
-    if (l.km != null && l.kind === 'automobiles') facts.push(['km', `${nf(l.km)} km`]);
-    if (l.kind === 'location-vehicules') facts.push(['driver', l.driver ? 'Avec chauffeur' : 'Sans chauffeur']);
+    if (l.brand) facts.push(esc(l.brand));
+    if (l.year) facts.push(String(l.year));
+    if (l.km != null && l.kind === 'automobiles') facts.push(`${nf(l.km)} km`);
+    if (l.kind === 'location-vehicules') facts.push(l.driver ? 'Avec chauffeur' : 'Sans chauffeur');
   }
-  facts.push(['type', esc(l.type)]);
 
-  const gallery = imgs.length >= 3
-    ? `<div class="ad-gallery g-multi">${imgs.slice(0, 5).map((u, i) => `<button type="button" class="ad-shot${i === 0 ? ' main' : ''}" data-photo="${i}"><img src="${esc(L.img(u, i === 0 ? 1600 : 800))}" alt="${esc(l.title)}"${i ? ' loading="lazy"' : ''}></button>`).join('')}</div>`
-    : `<div class="ad-gallery g-one"><button type="button" class="ad-shot main" data-photo="0"><img src="${esc(L.img(imgs[0], 1600))}" alt="${esc(l.title)}"></button></div>`;
+  /* Chiffres clés sous la description */
+  const keys = [['Type', esc(l.type)]];
+  if (HOME && l.area && !RENT) keys.push(['Prix au mètre carré', `<span data-ppa="${l.amount / l.area}" data-cur="${l.cur}"></span>`]);
+  if (HOME && l.area) keys.push(['Surface', `<span data-area-only="${l.area}"></span>`]);
+  if (!HOME && l.year) keys.push(['Année', String(l.year)]);
+  if (l.kind === 'automobiles' && l.km != null) keys.push(['Kilométrage', `${nf(l.km)} km`]);
+  if (l.kind === 'location-vehicules') keys.push(['Chauffeur', l.driver ? 'Avec chauffeur' : 'Sans chauffeur']);
 
-  const owner = await (async () => { if (!window.ophirDb) return null; const { data } = await ophirDb.auth.getSession(); return data.session ? data.session.user.id : null; })();
-  const mine = owner && l.owner === owner;
+  const owner = await (async () => { if (!window.ophirDb) return null; const { data } = await ophirDb.auth.getSession(); return data.session ? data.session.user : null; })();
+  const ownerId = owner ? ((await (async () => { try { return (await ophirDb.rpc('my_account')).data; } catch (e) { return null; } })()) || {}).owner || owner.id : null;
+  const mine = ownerId && l.owner === ownerId;
+
+  /* Vendeur (annonce publiée) */
+  let seller = null;
+  if (l.owner && window.ophirDb) { try { seller = (await ophirDb.rpc('listing_seller', { listing: l.id })).data; } catch (e) {} }
+  const PRO = seller && ['Agence immobilière', 'Concessionnaire automobile'].includes(seller.role);
+  const sName = seller ? (seller.name || 'Vendeur') : 'Ophir Club';
+  const sRole = seller ? (seller.role === 'Vendeur particulier' ? 'Vendeur particulier' : seller.role) : 'Sélection Ophir Club';
+  const sSince = seller && seller.since ? new Date(seller.since).getFullYear() : null;
+  const sWhere = seller ? [seller.city, seller.country].filter(Boolean).join(', ') : '';
+  const avatar = `<span class="ad-avatar" aria-hidden="true">${seller && seller.name ? esc(seller.name.trim()[0].toUpperCase()) : svg(P.user, 26)}</span>`;
+
+  /* Galerie : une grande photo et quatre petites */
+  const shots = imgs.slice(0, 5);
+  const gallery = `<div class="ad-gallery g-${Math.min(shots.length, 5)}">${shots.map((u, i) => `<button type="button" class="ad-shot${i === 0 ? ' main' : ''}" data-photo="${i}"><img src="${esc(L.img(u, i === 0 ? 1600 : 800))}" alt="${esc(l.title)}"${i ? ' loading="lazy"' : ''}></button>`).join('')}</div>`;
+
+  const where = `${l.place}, ${l.country}`;
+  const mapQ = encodeURIComponent(where);
+  const visitWord = HOME ? 'visite' : 'rendez-vous';
+  const tools = `
+    <button type="button" class="ad-tool" data-share>${svg(P.share)}<span>Partager</span></button>
+    <button type="button" class="ad-tool ad-fav" data-fav aria-pressed="false">${svg(P.heart)}<span>Enregistrer</span></button>`;
 
   box.innerHTML = `
     ${l.status && l.status !== 'published' ? `<p class="ad-notice">Cette annonce n’est pas publiée : vous seul pouvez la voir. <a href="/pro" class="link-u">Gérer mes annonces</a></p>` : ''}
-    <nav class="ad-crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="${secUrl}">${secName}</a><span aria-hidden="true">/</span><span>${esc(l.title)}</span></nav>
+    <div class="ad-top" id="ad-top">
+      <a href="${secUrl}" class="ad-back" data-back>${svg(P.back, 18)}<span>Retour à la recherche</span></a>
+      <nav class="ad-crumbs" aria-label="Fil d’Ariane"><a href="${secUrl}">${secName}</a><span aria-hidden="true">/</span><a href="${secUrl}?q=${encodeURIComponent(l.country)}">${esc(l.country)}</a><span aria-hidden="true">/</span><span>${esc(l.place)}</span></nav>
+      <div class="ad-tools">${tools}</div>
+    </div>
     <div class="ad-gal-wrap">
       ${gallery}
       ${l.badges.length ? `<div class="ad-badges">${l.badges.map((b) => `<span${b === 'Premium' ? ' class="b-premium"' : ''}>${esc(b)}</span>`).join('')}</div>` : ''}
-      <button type="button" class="ad-all btn-ghost" data-photo="0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>${imgs.length > 1 ? `Voir les ${imgs.length} photos` : 'Agrandir'}</span></button>
+      <button type="button" class="ad-all" data-photo="0">${svg(P.grid, 18)}<span>${imgs.length > 1 ? 'Voir toutes les photos' : 'Agrandir la photo'}</span></button>
     </div>
+
     <div class="ad-cols">
       <div class="ad-main">
-        <div class="ad-head">
-          <div>
-            <h1 class="serif ad-title">${esc(l.title)}</h1>
-            <p class="ad-place"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><span>${esc(l.place)}</span>, <span>${esc(l.country)}</span></span></p>
-          </div>
-          <div class="ad-actions">
-            <button type="button" class="icon-btn ad-fav" data-id="${esc(l.id)}" aria-label="Sauvegarder" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
-            <button type="button" class="icon-btn" id="ad-share" aria-label="Partager"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button>
-          </div>
+        <p class="ad-price serif"><span data-amount="${l.amount}" data-cur="${l.cur}"></span>${L.PER[l.kind] ? `<span class="per"> ${L.PER[l.kind]}</span>` : ''}</p>
+        <h1 class="serif ad-title">${esc(l.title)}</h1>
+        ${facts.length ? `<p class="ad-facts">${facts.map((f) => `<span>${f}</span>`).join('<span aria-hidden="true"> · </span>')}</p>` : ''}
+        <a class="ad-place" href="#secteur">${svg(P.pin, 18)}<span><span>${esc(l.place)}</span>, <span>${esc(l.country)}</span></span></a>
+        <p class="ad-meta"><span>${svg(P.clock, 16)}<span>Mis à jour le ${day(l.updated || l.added)}</span></span>${l.views ? `<span>${svg(P.eye, 16)}<span>${l.views} vue${l.views > 1 ? 's' : ''}</span></span>` : ''}</p>
+
+        <div class="ad-tiles">
+          <button type="button" class="ad-tile" data-photo="0"><span class="pic"><img src="${esc(L.img(imgs[0], 400))}" alt="" loading="lazy">${svg(P.camera, 30)}</span><span>Toutes les photos (${imgs.length})</span></button>
+          <a class="ad-tile" href="#secteur"><span class="pic">${imgs[1] ? `<img src="${esc(L.img(imgs[1], 400))}" alt="" loading="lazy">` : ''}${svg(P.map, 30)}</span><span>Voir sur la carte</span></a>
         </div>
-        <p class="ad-price"><span data-amount="${l.amount}" data-cur="${l.cur}"></span>${L.PER[l.kind] ? `<span class="per"> ${L.PER[l.kind]}</span>` : ''}</p>
-        <ul class="ad-facts">${facts.map(([k, t]) => `<li>${ico(k)}<span>${t}</span></li>`).join('')}</ul>
-        ${l.description ? `<section class="ad-sec"><h2>Description</h2><p class="ad-desc">${esc(l.description)}</p></section>` : ''}
-        ${l.amen.length ? `<section class="ad-sec"><h2>Commodités</h2><ul class="ad-amen">${l.amen.map((a) => `<li>${L.amenIcon(a, 20) || '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'}<span>${esc(a)}</span></li>`).join('')}</ul></section>` : ''}
-        <section class="ad-sec"><h2>Informations</h2>
-          <dl class="ad-info">
-            <div><dt>Catégorie</dt><dd>${secName}</dd></div>
-            <div><dt>Type</dt><dd>${esc(l.type)}</dd></div>
-            <div><dt>Lieu</dt><dd>${esc(l.place)}</dd></div>
-            <div><dt>Pays</dt><dd>${esc(l.country)}</dd></div>
-            <div><dt>Référence</dt><dd>${esc(l.id.toUpperCase())}</dd></div>
-          </dl>
+
+        <section class="ad-sec">
+          <h2 class="serif">${HOME ? 'À propos du bien' : 'À propos du véhicule'}</h2>
+          ${l.description ? `<div class="ad-desc-wrap"><p class="ad-desc" id="ad-desc">${esc(l.description)}</p><button type="button" class="ad-more" id="ad-more" hidden><span>Voir plus</span>${svg('<path d="M6 9l6 6 6-6"/>', 16)}</button></div>` : ''}
+          <dl class="ad-keys">${keys.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+          <a class="ad-report" href="/contact?sujet=signalement&annonce=${encodeURIComponent(l.id)}">${svg(P.flag, 18)}<span>Signaler l’annonce</span></a>
         </section>
+
+        ${l.amen.length ? `<section class="ad-sec">
+          <h2 class="serif">Caractéristiques</h2>
+          <ul class="ad-amen" id="ad-amen">${l.amen.map((a, i) => `<li${i >= 9 ? ' hidden' : ''}>${L.amenIcon(a, 22) || svg(P.check, 22)}<span>${esc(a)}</span></li>`).join('')}</ul>
+          ${l.amen.length > 9 ? `<button type="button" class="ad-link" id="ad-amen-all"><span>Voir les ${l.amen.length} caractéristiques</span>${svg(P.next, 16)}</button>` : ''}
+        </section>` : ''}
+
+        <section class="ad-sec" id="secteur">
+          <h2 class="serif">Explorez le secteur</h2>
+          <p class="ad-where"><span>${esc(l.place)}</span>, <span>${esc(l.country)}</span></p>
+          <a class="ad-link" href="https://www.google.com/maps/search/?api=1&query=${mapQ}" target="_blank" rel="noopener"><span>Voir sur Google Maps</span>${svg(P.out, 16)}</a>
+          <div class="ad-map"><iframe title="Carte : ${esc(where)}" src="https://maps.google.com/maps?q=${mapQ}&z=12&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <a class="ad-link" id="ad-more-here" href="${secUrl}?q=${encodeURIComponent(l.country)}" hidden></a>
+        </section>
+
+        <section class="ad-sec">
+          <h2 class="serif">Publié par</h2>
+          <div class="ad-by">
+            <div class="ad-by-card">
+              <div class="ad-by-who">${avatar}<div><strong>${esc(sName)}</strong><span class="muted">${esc(sRole)}</span></div></div>
+              ${sWhere ? `<p class="ad-by-where">${svg(P.pin, 16)}<span>${[seller.city, seller.country].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join(', ')}</span></p>` : ''}
+              ${seller && seller.agency ? `<a class="ad-link" href="/agences"><span>Voir la fiche de l’agence</span>${svg(P.out, 16)}</a>` : ''}
+              ${seller ? `<dl class="ad-by-nums"><div><dt>Annonces</dt><dd>${seller.listings}</dd></div>${sSince ? `<div><dt>Inscrit</dt><dd>${sSince}</dd></div>` : ''}</dl>` : '<p class="muted" style="margin:0;font-size:14px">Annonce d’exemple présentée par Ophir Club.</p>'}
+              ${mine ? '' : `<div class="ad-by-btns"><a href="#ad-form" class="btn" data-focus-form>Écrire ${PRO ? 'à l’agence' : 'au vendeur'}</a>${seller && seller.phone ? `<a href="tel:${esc(seller.phone.replace(/\s/g, ''))}" class="btn-ghost ad-call" aria-label="Appeler">${svg(P.phone)}</a>` : ''}</div>`}
+            </div>
+            ${mine ? '' : `<div class="ad-visit">
+              ${svg(P.cal, 34)}
+              <h3>${HOME ? (RENT ? 'Demander une visite' : 'Réserver une visite') : 'Voir le véhicule'}</h3>
+              <p class="muted">Choisissez une date et précisez si vous préférez ${HOME ? 'une visite sur place ou en vidéo' : 'un rendez-vous sur place ou en vidéo'}.</p>
+              <div class="ad-visit-row">
+                <div class="dd" data-dd id="visit-mode" data-label="Type de ${visitWord}" data-options='["Sur place","En vidéo"]'></div>
+                <div class="dd" data-dd id="visit-day" data-label="Date" data-options='["…"]'></div>
+                <button type="button" class="btn ad-go" id="visit-go"><span>Préparer ma demande</span>${svg(P.arrow, 18)}</button>
+              </div>
+            </div>`}
+          </div>
+        </section>
+
+        <dl class="ad-dates">
+          <div><dt>Dernière mise à jour</dt><dd>${day(l.updated || l.added)}</dd></div>
+          <div><dt>Première mise en ligne</dt><dd>${day(l.added)}</dd></div>
+          <div><dt>Référence de l’annonce</dt><dd>${esc(String(l.id).toUpperCase())}</dd></div>
+        </dl>
         <p class="muted ad-safe">Ne versez jamais d’argent avant d’avoir visité le bien ou vu le véhicule. <a href="/acheter-en-toute-securite" class="link-u">Acheter en toute sécurité</a></p>
       </div>
+
       <aside class="ad-side">
         <div class="ad-card">
           ${mine ? `
@@ -132,66 +220,128 @@ document.addEventListener('ophir:ready', async () => {
           <p class="muted" style="margin:0;font-size:14px">${l.views} vue${l.views > 1 ? 's' : ''}</p>
           <a href="/pro/annonce?id=${encodeURIComponent(l.id)}" class="btn">Modifier l’annonce</a>
           <a href="/pro/mise-en-avant?id=${encodeURIComponent(l.id)}" class="btn-ghost">Mettre en avant</a>` : `
-          <h2>Contacter le vendeur</h2>
+          <div class="ad-by-who">${avatar}<div><strong>${esc(sName)}</strong><span class="muted">${sSince ? `Inscrit en ${sSince}` : esc(sRole)}</span></div></div>
+          ${seller && seller.phone ? `<button type="button" class="ad-link ad-phone" id="ad-phone-btn">${svg(P.phone, 18)}<span>Afficher le numéro</span></button>` : ''}
           <form class="stack" id="ad-form" style="gap:12px" novalidate>
-            <label class="sr-only" for="ad-name">Nom complet</label><input class="input" id="ad-name" name="name" placeholder="Nom complet" autocomplete="name" required>
-            <label class="sr-only" for="ad-email">E-mail</label><input class="input" id="ad-email" name="email" type="email" placeholder="E-mail" autocomplete="email" required>
-            <label class="sr-only" for="ad-phone">Téléphone</label><input class="input" id="ad-phone" name="phone" type="tel" placeholder="Téléphone (facultatif)" autocomplete="tel">
-            <label class="sr-only" for="ad-msg">Message</label><textarea class="input" id="ad-msg" name="message" rows="4" placeholder="Bonjour, je souhaite avoir plus d’informations sur cette annonce."></textarea>
-            <button type="submit" class="btn">Envoyer la demande</button>
+            <label class="sr-only" for="ad-name">Votre nom</label><input class="input" id="ad-name" name="name" placeholder="Votre nom" autocomplete="name" required>
+            <label class="sr-only" for="ad-email">Votre adresse e-mail</label><input class="input" id="ad-email" name="email" type="email" placeholder="Votre adresse e-mail" autocomplete="email" required>
+            <div class="ad-tel">
+              <div class="dd" data-dd="country" data-name="dial_code" data-label="Indicatif du pays"></div>
+              <label class="sr-only" for="ad-phone">Téléphone (facultatif)</label><input class="input" id="ad-phone" name="phone" type="tel" placeholder="Téléphone (facultatif)" autocomplete="tel-national">
+            </div>
+            <label class="field ad-msg-label" for="ad-msg">Votre message</label>
+            <textarea class="input" id="ad-msg" name="message" rows="4"></textarea>
+            <button type="submit" class="btn">Envoyer le message</button>
+            <label class="fp-check ad-check"><input type="checkbox" id="ad-alert" checked><span>Prévenez-moi par e-mail quand des annonces similaires sont publiées</span></label>
+            <label class="fp-check ad-check"><input type="checkbox" id="ad-terms"><span>J’accepte les <a href="/conditions" class="link-u">conditions d’utilisation</a> et la <a href="/confidentialite" class="link-u">politique de confidentialité</a>. Mes coordonnées sont transmises uniquement au vendeur de cette annonce.</span></label>
             <p class="form-msg" id="ad-form-msg" role="status" hidden></p>
-            <p class="muted" style="margin:0;font-size:12px;line-height:1.5">Vos coordonnées sont transmises uniquement au vendeur de cette annonce. <a href="/confidentialite" class="link-u">Confidentialité</a></p>
           </form>`}
         </div>
       </aside>
     </div>
-    <section class="ad-similar" id="ad-similar" hidden>
-      <h2 class="serif">Annonces similaires</h2>
-      <div class="listings" id="ad-similar-list"></div>
-    </section>`;
 
-  /* Prix et surface dans la devise / l'unité choisies */
+    <section class="ad-rail" id="rail-similar" hidden>
+      <div class="ad-rail-head"><h2 class="serif">Annonces similaires</h2><div class="ad-rail-nav"><button type="button" class="ad-arrow" data-dir="-1" aria-label="Précédent">${svg(P.prev)}</button><button type="button" class="ad-arrow" data-dir="1" aria-label="Suivant">${svg(P.next)}</button></div></div>
+      <div class="ad-rail-track listings"></div>
+    </section>
+    <section class="ad-rail" id="rail-new" hidden>
+      <div class="ad-rail-head"><h2 class="serif" id="rail-new-title"></h2><div class="ad-rail-nav"><button type="button" class="ad-arrow" data-dir="-1" aria-label="Précédent">${svg(P.prev)}</button><button type="button" class="ad-arrow" data-dir="1" aria-label="Suivant">${svg(P.next)}</button></div></div>
+      <div class="ad-rail-track listings"></div>
+      <a class="btn-ghost ad-rail-all" id="rail-new-all" href="${secUrl}?q=${encodeURIComponent(l.country)}&tri=plus-recents">Voir toutes les annonces</a>
+    </section>
+    <section class="ad-explore" id="ad-explore" hidden>
+      <h2 class="serif">Explorez d’autres annonces</h2>
+      <div class="ad-explore-cols" id="ad-explore-cols"></div>
+    </section>
+    <section class="ad-rail" id="rail-mag">
+      <div class="ad-rail-head"><h2 class="serif">Guides et articles du Magazine</h2><div class="ad-rail-nav"><button type="button" class="ad-arrow" data-dir="-1" aria-label="Précédent">${svg(P.prev)}</button><button type="button" class="ad-arrow" data-dir="1" aria-label="Suivant">${svg(P.next)}</button></div></div>
+      <div class="ad-rail-track ad-mag"></div>
+    </section>
+    <section class="ad-news" id="newsletter" aria-labelledby="nl-title">
+      <div class="stack" style="flex:1 1 420px;gap:16px">
+        <h2 class="h2 serif" id="nl-title">Les plus beaux biens, chaque semaine.</h2>
+        <p class="lead">Recevez notre sélection et les nouveautés du marché africain du luxe.</p>
+      </div>
+      <form class="stack" style="flex:1 1 420px;gap:16px" id="newsletter-form" novalidate>
+        <label class="field muted" style="font-size:13px">Adresse e-mail<input class="input" type="email" name="email" required autocomplete="email" placeholder="vous@exemple.com"></label>
+        <button type="submit" class="btn">S’abonner à la newsletter</button>
+        <p class="form-msg" id="newsletter-msg" role="status" hidden></p>
+      </form>
+    </section>
+
+    ${mine ? '' : `<div class="ad-mobile-cta">${seller && seller.phone ? `<a href="tel:${esc(seller.phone.replace(/\s/g, ''))}" class="btn-ghost" aria-label="Appeler">${svg(P.phone)}</a>` : ''}<a href="#ad-form" class="btn" data-focus-form>Contacter ${PRO ? 'l’agence' : 'le vendeur'}</a></div>`}`;
+  document.getElementById('ad-bar').querySelector('.ad-tools').innerHTML = tools;
+  ophirInitDd(box);
+
+  /* Prix, surface et prix au m² dans la devise / l'unité choisies */
   const paint = () => {
     L.paint(box);
     box.querySelectorAll('[data-area-only]').forEach((el) => { el.textContent = ophirArea(+el.dataset.areaOnly); });
+    box.querySelectorAll('[data-ppa]').forEach((el) => {
+      const [per, sym] = ophirUnitDef();
+      el.textContent = ophirPrice(+el.dataset.ppa * per, el.dataset.cur).text + ' / ' + sym;
+    });
   };
   paint();
   document.addEventListener('ophir:currency', paint);
   document.addEventListener('ophir:unit', paint);
 
-  /* Favori */
-  const fav = box.querySelector('.ad-fav');
+  /* Retour à la recherche : page précédente du site si possible */
+  document.querySelectorAll('[data-back]').forEach((a) => a.addEventListener('click', (e) => {
+    let fromSite = false; try { fromSite = document.referrer && new URL(document.referrer).origin === location.origin && !/\/annonce/.test(new URL(document.referrer).pathname); } catch (err) {}
+    if (fromSite && history.length > 1) { e.preventDefault(); history.back(); }
+    else if (a.getAttribute('href') === '#') { e.preventDefault(); location.href = secUrl; }
+  }));
+
+  /* Barre compacte quand le haut de page n'est plus visible */
+  const bar = document.getElementById('ad-bar');
+  new IntersectionObserver(([en]) => { bar.hidden = en.isIntersecting || en.boundingClientRect.top > 0; }).observe(document.getElementById('ad-top'));
+
+  /* Enregistrer (favori) */
   let favs = []; try { favs = JSON.parse(localStorage.getItem('ophir-favs') || '[]'); } catch (e) {}
-  fav.setAttribute('aria-pressed', favs.includes(l.id));
-  fav.addEventListener('click', () => {
-    const on = fav.getAttribute('aria-pressed') !== 'true';
-    fav.setAttribute('aria-pressed', on);
-    favs = on ? [...favs, l.id] : favs.filter((x) => x !== l.id);
+  const paintFav = () => document.querySelectorAll('[data-fav]').forEach((b) => { const on = favs.includes(l.id); b.setAttribute('aria-pressed', on); b.querySelector('span').textContent = on ? 'Enregistré' : 'Enregistrer'; });
+  paintFav();
+  document.querySelectorAll('[data-fav]').forEach((b) => b.addEventListener('click', () => {
+    favs = favs.includes(l.id) ? favs.filter((x) => x !== l.id) : [...favs, l.id];
     try { localStorage.setItem('ophir-favs', JSON.stringify(favs)); } catch (e) {}
-  });
+    paintFav();
+  }));
   /* Partager */
-  document.getElementById('ad-share').addEventListener('click', async () => {
-    const data = { title: l.title, url: location.href };
-    if (navigator.share) { try { await navigator.share(data); } catch (e) {} return; }
-    try { await navigator.clipboard.writeText(location.href); document.getElementById('ad-share').setAttribute('aria-label', 'Lien copié'); } catch (e) {}
-  });
+  document.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', async () => {
+    if (navigator.share) { try { await navigator.share({ title: l.title, url: location.href }); } catch (e) {} return; }
+    try { await navigator.clipboard.writeText(location.href); const s = b.querySelector('span'); s.textContent = 'Lien copié'; setTimeout(() => { s.textContent = 'Partager'; }, 2000); } catch (e) {}
+  }));
+
+  /* Description : « Voir plus » si elle est longue */
+  const desc = document.getElementById('ad-desc'), more = document.getElementById('ad-more');
+  if (desc && desc.scrollHeight > desc.clientHeight + 4) {
+    more.hidden = false;
+    more.addEventListener('click', () => {
+      const open = desc.classList.toggle('open');
+      more.querySelector('span').textContent = open ? 'Voir moins' : 'Voir plus';
+      more.classList.toggle('open', open);
+    });
+  }
+  /* Toutes les caractéristiques */
+  const amenAll = document.getElementById('ad-amen-all');
+  if (amenAll) amenAll.addEventListener('click', () => { document.querySelectorAll('#ad-amen li').forEach((li) => { li.hidden = false; }); amenAll.remove(); });
 
   /* Visionneuse */
   const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img');
   let cur = 0;
   const show = (i) => { cur = (i + imgs.length) % imgs.length; lbImg.src = L.img(imgs[cur], 2000); lbImg.alt = l.title; document.getElementById('lb-count').textContent = `${cur + 1} / ${imgs.length}`; };
-  const open = (i) => { show(i); lb.hidden = false; document.documentElement.classList.add('no-scroll'); lb.querySelector('[data-lb=close]').focus(); };
-  const close = () => { lb.hidden = true; document.documentElement.classList.remove('no-scroll'); };
+  const openLb = (i) => { show(i); lb.hidden = false; document.documentElement.classList.add('no-scroll'); lb.querySelector('[data-lb=close]').focus(); };
+  const closeLb = () => { lb.hidden = true; document.documentElement.classList.remove('no-scroll'); };
   lb.querySelectorAll('.lb-nav').forEach((b) => { b.hidden = imgs.length < 2; });
-  box.addEventListener('click', (e) => { const t = e.target.closest('[data-photo]'); if (t) open(+t.dataset.photo); });
+  box.addEventListener('click', (e) => { const t = e.target.closest('[data-photo]'); if (t) openLb(+t.dataset.photo); });
   lb.addEventListener('click', (e) => {
     const b = e.target.closest('[data-lb]');
-    if (b) { if (b.dataset.lb === 'close') close(); else show(cur + (b.dataset.lb === 'next' ? 1 : -1)); }
-    else if (e.target === lb) close();
+    if (b) { if (b.dataset.lb === 'close') closeLb(); else show(cur + (b.dataset.lb === 'next' ? 1 : -1)); }
+    else if (e.target === lb) closeLb();
   });
   document.addEventListener('keydown', (e) => {
     if (lb.hidden) return;
-    if (e.key === 'Escape') close();
+    if (e.key === 'Escape') closeLb();
     if (e.key === 'ArrowRight') show(cur + 1);
     if (e.key === 'ArrowLeft') show(cur - 1);
   });
@@ -200,18 +350,53 @@ document.addEventListener('ophir:ready', async () => {
   const form = document.getElementById('ad-form');
   if (form) {
     const msg = document.getElementById('ad-form-msg');
+    /* Messages préremplis, dans la langue du visiteur */
+    const LG = window.OPHIR_LANG || 'fr';
+    const T = {
+      fr: { ask: (t) => `Bonjour, je souhaite avoir plus d’informations sur « ${t} ».`, visit: (home, video, d) => `Bonjour, je souhaiterais ${home ? 'visiter ce bien' : 'voir ce véhicule'} ${video ? 'en vidéo' : 'sur place'} le ${d}. Pouvez-vous me confirmer un horaire ?` },
+      en: { ask: (t) => `Hello, I would like more information about “${t}”.`, visit: (home, video, d) => `Hello, I would like to ${home ? 'visit this property' : 'see this vehicle'} ${video ? 'by video call' : 'in person'} on ${d}. Could you confirm a time?` },
+      es: { ask: (t) => `Hola, me gustaría recibir más información sobre «${t}».`, visit: (home, video, d) => `Hola, me gustaría ${home ? 'visitar esta propiedad' : 'ver este vehículo'} ${video ? 'por videollamada' : 'en persona'} el ${d}. ¿Podría confirmarme una hora?` },
+      pt: { ask: (t) => `Olá, gostaria de obter mais informações sobre «${t}».`, visit: (home, video, d) => `Olá, gostaria de ${home ? 'visitar este imóvel' : 'ver este veículo'} ${video ? 'por videochamada' : 'presencialmente'} em ${d}. Pode confirmar-me um horário?` },
+      de: { ask: (t) => `Guten Tag, ich hätte gerne mehr Informationen zu „${t}“.`, visit: (home, video, d) => `Guten Tag, ich möchte ${home ? 'diese Immobilie' : 'dieses Fahrzeug'} am ${d} ${video ? 'per Videoanruf' : 'vor Ort'} ${home ? 'besichtigen' : 'ansehen'}. Können Sie mir eine Uhrzeit bestätigen?` },
+      it: { ask: (t) => `Buongiorno, vorrei avere maggiori informazioni su «${t}».`, visit: (home, video, d) => `Buongiorno, vorrei ${home ? 'visitare questo immobile' : 'vedere questo veicolo'} ${video ? 'in videochiamata' : 'di persona'} ${d}. Può confermarmi un orario?` }
+    }[LG] || null;
+    const TT = T || { ask: (t) => `Bonjour, je souhaite avoir plus d’informations sur « ${t} ».`, visit: () => '' };
+    const DEFAULT = TT.ask(l.title);
+    form.message.value = DEFAULT;
+    const focusForm = (e) => { if (e) e.preventDefault(); form.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => form.name.focus({ preventScroll: true }), 400); };
+    document.querySelectorAll('[data-focus-form]').forEach((a) => a.addEventListener('click', focusForm));
+    const phoneBtn = document.getElementById('ad-phone-btn');
+    if (phoneBtn) phoneBtn.addEventListener('click', () => {
+      const a = document.createElement('a'); a.className = 'ad-link ad-phone'; a.href = 'tel:' + seller.phone.replace(/\s/g, '');
+      a.innerHTML = svg(P.phone, 18) + `<span>${esc(seller.phone)}</span>`; phoneBtn.replaceWith(a);
+    });
+    /* Visite : prépare le message */
+    const dayDd = document.getElementById('visit-day');
+    if (dayDd) {
+      const LOC = window.OPHIR_LOCALE || 'fr-FR';
+      const dates = Array.from({ length: 14 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i + 1); return d; });
+      const opts = dates.map((d) => d.toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long' }));
+      dayDd.ophirSetOptions(opts, opts[0]);
+      document.getElementById('visit-go').addEventListener('click', () => {
+        const video = document.getElementById('visit-mode').dataset.value === 'En vidéo';
+        form.message.value = TT.visit(HOME, video, dayDd.dataset.value);
+        focusForm();
+      });
+    }
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = form.name.value.trim(), email = form.email.value.trim(), phone = form.phone.value.trim();
-      const message = form.message.value.trim() || form.message.placeholder;
-      if (!name) return ophirForm(form, msg, 'Indiquez votre nom.', true);
-      if (!/^\S+@\S+\.\S+$/.test(email)) return ophirForm(form, msg, 'Entrez une adresse e-mail valide.', true);
+      const name = form.name.value.trim(), email = form.email.value.trim(), tel = form.phone.value.trim();
+      const message = form.message.value.trim() || DEFAULT;
+      if (!name) { form.name.focus(); return ophirForm(form, msg, 'Indiquez votre nom.', true); }
+      if (!/^\S+@\S+\.\S+$/.test(email)) { form.email.focus(); return ophirForm(form, msg, 'Entrez une adresse e-mail valide.', true); }
+      if (!document.getElementById('ad-terms').checked) return ophirForm(form, msg, 'Acceptez les conditions d’utilisation pour envoyer votre message.', true);
       if (ophirNeedsDb(msg)) return;
       form.querySelector('[type=submit]').disabled = true;
-      const { error } = await ophirDb.from('listing_messages').insert({ listing_id: l.id, full_name: name, email, phone: phone || null, message });
+      const { error } = await ophirDb.from('listing_messages').insert({ listing_id: l.id, full_name: name, email, phone: tel ? form.dial_code.value + ' ' + tel : null, message });
       if (error) return ophirForm(form, msg, 'Une erreur est survenue. Réessayez dans un instant.', true);
-      form.reset();
-      ophirForm(form, msg, 'Votre demande a bien été envoyée au vendeur.');
+      if (document.getElementById('ad-alert').checked) { try { await ophirDb.from('newsletter_subscribers').insert({ email }); } catch (err) {} }
+      form.name.value = ''; form.email.value = ''; form.phone.value = ''; form.message.value = DEFAULT;
+      ophirForm(form, msg, 'Votre message a bien été envoyé au vendeur.');
     });
   }
 
@@ -221,15 +406,65 @@ document.addEventListener('ophir:ready', async () => {
     if (window.ophirDb && !mine && l.status === 'published' && !sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); ophirDb.rpc('count_listing_view', { listing: l.id }).then(() => {}, () => {}); }
   } catch (e) {}
 
-  /* Annonces similaires */
-  const others = (await L.list(l.kind)).filter((x) => x.id !== l.id);
-  others.sort((a, b) => (b.type === l.type) - (a.type === l.type) || (b.country === l.country) - (a.country === l.country) || b.added - a.added);
-  if (others.length) {
-    const sim = document.getElementById('ad-similar-list');
-    sim.innerHTML = others.slice(0, 4).map((x) => L.card(x)).join('');
-    L.paint(sim); L.bindFavs(sim);
-    document.getElementById('ad-similar').hidden = false;
+  /* Carrousels : flèches */
+  box.querySelectorAll('.ad-rail').forEach((rail) => {
+    const track = rail.querySelector('.ad-rail-track');
+    rail.querySelectorAll('.ad-arrow').forEach((b) => b.addEventListener('click', () => track.scrollBy({ left: +b.dataset.dir * track.clientWidth * 0.9, behavior: 'smooth' })));
+  });
+  const fillRail = (rid, list) => {
+    if (!list.length) return;
+    const rail = document.getElementById(rid), track = rail.querySelector('.ad-rail-track');
+    track.innerHTML = list.map((x) => L.card(x)).join('');
+    L.paint(track); L.bindFavs(track);
+    rail.hidden = false;
+  };
+
+  /* Annonces similaires (même type et même pays d'abord) et nouvelles annonces dans le pays */
+  const all = await L.list(l.kind);
+  const others = all.filter((x) => x.id !== l.id);
+  const sim = [...others].sort((a, b) => (b.type === l.type) - (a.type === l.type) || (b.country === l.country) - (a.country === l.country) || Math.abs(a.amount - l.amount) - Math.abs(b.amount - l.amount));
+  fillRail('rail-similar', sim.slice(0, 8));
+  const here = others.filter((x) => x.country === l.country).sort((a, b) => b.added - a.added);
+  if (here.length) {
+    document.getElementById('rail-new-title').innerHTML = `<span>Nouvelles annonces</span> · <span>${esc(l.country)}</span>`;
+    fillRail('rail-new', here.slice(0, 8));
+    const mh = document.getElementById('ad-more-here');
+    mh.innerHTML = `<span>Voir les autres annonces</span> · <span>${esc(l.country)}</span>${svg(P.out, 16)}`; mh.hidden = false;
   }
+
+  /* Explorer : types dans le pays, autres pays */
+  const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const count = (arr, f) => arr.reduce((m, x) => m.set(f(x), (m.get(f(x)) || 0) + 1), new Map());
+  const types = [...count(all.filter((x) => x.country === l.country), (x) => x.type)].sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const countries = [...count(all.filter((x) => x.country !== l.country), (x) => x.country)].sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const col = (title, items) => items.length ? `<div><h3>${title}</h3><ul>${items.join('')}</ul></div>` : '';
+  const cols = col(`<span>${secName}</span> · <span>${esc(l.country)}</span>`, types.map(([t, n]) => `<li><a href="${secUrl}?type=${slug(t)}&q=${encodeURIComponent(l.country)}"><span>${esc(t)}</span> · <span>${esc(l.country)}</span></a> <span class="muted">(${n})</span></li>`))
+    + col(`<span>${secName}</span> · <span>Ailleurs en Afrique</span>`, countries.map(([c, n]) => `<li><a href="${secUrl}?q=${encodeURIComponent(c)}"><span>${esc(c)}</span></a> <span class="muted">(${n})</span></li>`));
+  if (cols) { document.getElementById('ad-explore-cols').innerHTML = cols; document.getElementById('ad-explore').hidden = false; }
+
+  /* Magazine */
+  const mag = box.querySelector('.ad-mag');
+  mag.innerHTML = (window.OPHIR_MAG || []).map((a) => `
+    <a class="mag-item" href="/article?a=${a.slug}">
+      <span class="pic"><img src="${ophirMagImg(a.img, 800)}" alt="${esc(a.alt)}" loading="lazy"></span>
+      <span class="mag-date">${ophirMagDate(a.date)} · ${a.cat}</span>
+      <span class="mag-title">${a.title}</span>
+    </a>`).join('');
+  if (!mag.children.length) document.getElementById('rail-mag').hidden = true;
+
+  /* Newsletter */
+  const nf2 = document.getElementById('newsletter-form'), nmsg = document.getElementById('newsletter-msg');
+  nf2.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = nf2.email.value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) return ophirForm(nf2, nmsg, 'Entrez une adresse e-mail valide.', true);
+    if (ophirNeedsDb(nmsg)) return;
+    nf2.querySelector('[type=submit]').disabled = true;
+    const { error } = await ophirDb.from('newsletter_subscribers').insert({ email });
+    if (error && error.code !== '23505') return ophirForm(nf2, nmsg, 'Une erreur est survenue. Réessayez dans un instant.', true);
+    nf2.reset();
+    ophirForm(nf2, nmsg, error ? 'Vous êtes déjà inscrit. Merci !' : 'Merci, vous êtes inscrit à la newsletter.');
+  });
 });
 </script>
 </body>
