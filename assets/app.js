@@ -107,7 +107,7 @@
       ['Marques', [['Mercedes-Benz', '/automobiles?marque=mercedes-benz'], ['Range Rover', '/automobiles?marque=range-rover'], ['Porsche', '/automobiles?marque=porsche'], ['BMW', '/automobiles?marque=bmw'], ['Bentley', '/automobiles?marque=bentley'], ['Lamborghini', '/automobiles?marque=lamborghini']]],
       ['Catégories', [['SUV de luxe', '/automobiles?type=suv'], ['Berlines', '/automobiles?type=berlines'], ['Sportives', '/automobiles?type=sportives'], ['Voitures de collection', '/automobiles?type=collection']]]
     ] },
-    location: { href: '/location-vacances', label: 'Location', pages: ['location-vacances', 'location-vehicules'], groups: [
+    location: { href: '/location', label: 'Location', pages: ['location', 'location-vacances', 'location-vehicules'], groups: [
       ['', [['Maison de luxe', '/location-vacances'], ['Véhicule', '/location-vehicules']]]
     ] }
   };
