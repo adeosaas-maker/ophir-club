@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ophir Club</title>
+<meta name="description" content="">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=96">
+</head>
+<body data-page="{{PAGE}}">
+<div id="site-header" data-nav="full"></div>
+
+<main>
+<!--CONTENT-->
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/i18n.js?v=96"></script>
+<script src="/assets/config.js?v=96"></script>
+<script src="/assets/catalog.js?v=96"></script>
+<script src="/assets/listings.js?v=96"></script>
+<script src="/assets/app.js?v=96"></script>
+<script>
+/* Page préparée par le serveur : prix dans la devise choisie, surfaces dans l'unité choisie, favoris */
+document.addEventListener('ophir:ready', () => {
+  const L = window.ophirListings, box = document.getElementById('lp-list');
+  if (!box) return;
+  L.paint(box); L.bindFavs(box);
+  let favs = []; try { favs = JSON.parse(localStorage.getItem('ophir-favs') || '[]'); } catch (e) {}
+  box.querySelectorAll('.fav').forEach((b) => b.setAttribute('aria-pressed', favs.includes(b.dataset.id)));
+  document.addEventListener('ophir:currency', () => L.paint(box));
+  document.addEventListener('ophir:unit', () => L.paint(box));
+});
+</script>
+</body>
+</html>

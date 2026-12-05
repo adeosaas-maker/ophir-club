@@ -59,6 +59,14 @@
     {
       "source": "/sitemap.xml",
       "destination": "/api/sitemap"
+    },
+    {
+      "source": "/:section(immobilier|automobiles|location-vacances|location-vehicules)/:a/:b",
+      "destination": "/api/landing?section=:section&a=:a&b=:b"
+    },
+    {
+      "source": "/:section(immobilier|automobiles|location-vacances|location-vehicules)/:a",
+      "destination": "/api/landing?section=:section&a=:a"
     }
   ],
   "functions": {

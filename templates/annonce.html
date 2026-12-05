@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=95">
+<link rel="stylesheet" href="/assets/style.css?v=96">
 </head>
 <body data-page="annonce">
 <div id="site-header" data-nav="full"></div>
@@ -37,12 +37,12 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=95"></script>
-<script src="/assets/config.js?v=95"></script>
-<script src="/assets/catalog.js?v=95"></script>
-<script src="/assets/listings.js?v=95"></script>
-<script src="/assets/magazine.js?v=95"></script>
-<script src="/assets/app.js?v=95"></script>
+<script src="/assets/i18n.js?v=96"></script>
+<script src="/assets/config.js?v=96"></script>
+<script src="/assets/catalog.js?v=96"></script>
+<script src="/assets/listings.js?v=96"></script>
+<script src="/assets/magazine.js?v=96"></script>
+<script src="/assets/app.js?v=96"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const L = window.ophirListings, esc = L.esc;
@@ -60,6 +60,10 @@ document.addEventListener('ophir:ready', async () => {
     return;
   }
   const [secName, secUrl] = SECTION[l.kind];
+  /* Adresses des pages par pays et par type (ex. /immobilier/villas/senegal) */
+  const slugOf = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const typeSlugOf = (t) => ({ 'Résidences de prestige': 'residences', 'SUV de luxe': 'suv', 'Voitures de collection': 'collection' }[t] || slugOf(t));
+  const countryUrl = (c) => `${secUrl}/${slugOf(c)}`;
   const HOME = l.kind === 'immobilier' || l.kind === 'location-vacances';
   const RENT = l.kind.startsWith('location');
   document.title = `${l.title} · ${l.place} — Ophir Club`;
@@ -142,7 +146,7 @@ document.addEventListener('ophir:ready', async () => {
     ${l.status && l.status !== 'published' ? `<p class="fi-notice">Cette annonce n’est pas publiée : vous seul pouvez la voir. <a href="/pro" class="link-u">Gérer mes annonces</a></p>` : ''}
     <div class="fi-top" id="fi-top">
       <a href="${secUrl}" class="fi-back" data-back>${svg(P.back, 18)}<span>Retour à la recherche</span></a>
-      <nav class="fi-crumbs" aria-label="Fil d’Ariane"><a href="${secUrl}">${secName}</a><span aria-hidden="true">/</span><a href="${secUrl}?q=${encodeURIComponent(l.country)}">${esc(l.country)}</a><span aria-hidden="true">/</span><span>${esc(l.place)}</span></nav>
+      <nav class="fi-crumbs" aria-label="Fil d’Ariane"><a href="${secUrl}">${secName}</a><span aria-hidden="true">/</span><a href="${countryUrl(l.country)}">${esc(l.country)}</a><span aria-hidden="true">/</span><span>${esc(l.place)}</span></nav>
       <div class="fi-tools">${tools}</div>
     </div>
     <div class="fi-gal-wrap">
@@ -183,7 +187,7 @@ ${HOME ? `        <section class="fi-sec" id="secteur">
           <p class="fi-where"><span>${esc(l.place)}</span>, <span>${esc(l.country)}</span></p>
           <a class="fi-link" href="https://www.google.com/maps/search/?api=1&query=${mapQ}" target="_blank" rel="noopener"><span>Voir sur Google Maps</span>${svg(P.out, 16)}</a>
           <div class="fi-map"><iframe title="Carte : ${esc(where)}" src="https://maps.google.com/maps?q=${mapQ}&z=12&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-          <a class="fi-link" id="fi-more-here" href="${secUrl}?q=${encodeURIComponent(l.country)}" hidden></a>
+          <a class="fi-link" id="fi-more-here" href="${countryUrl(l.country)}" hidden></a>
         </section>` : ''}
 
         <section class="fi-sec">
@@ -251,7 +255,7 @@ ${HOME ? `        <section class="fi-sec" id="secteur">
     <section class="fi-rail" id="rail-new" hidden>
       <div class="fi-rail-head"><h2 class="serif" id="rail-new-title"></h2><div class="fi-rail-nav"><button type="button" class="fi-arrow" data-dir="-1" aria-label="Précédent">${svg(P.prev)}</button><button type="button" class="fi-arrow" data-dir="1" aria-label="Suivant">${svg(P.next)}</button></div></div>
       <div class="fi-rail-track listings"></div>
-      <a class="btn-ghost fi-rail-all" id="rail-new-all" href="${secUrl}?q=${encodeURIComponent(l.country)}&tri=plus-recents">Voir toutes les annonces</a>
+      <a class="btn-ghost fi-rail-all" id="rail-new-all" href="${countryUrl(l.country)}">Voir toutes les annonces</a>
     </section>
     <section class="fi-explore" id="fi-explore" hidden>
       <h2 class="serif">Explorez d’autres annonces</h2>
@@ -442,8 +446,8 @@ ${HOME ? `        <section class="fi-sec" id="secteur">
   const types = [...count(all.filter((x) => x.country === l.country), (x) => x.type)].sort((a, b) => b[1] - a[1]).slice(0, 8);
   const countries = [...count(all.filter((x) => x.country !== l.country), (x) => x.country)].sort((a, b) => b[1] - a[1]).slice(0, 8);
   const col = (title, items) => items.length ? `<div><h3>${title}</h3><ul>${items.join('')}</ul></div>` : '';
-  const cols = col(`<span>${secName}</span> · <span>${esc(l.country)}</span>`, types.map(([t, n]) => `<li><a href="${secUrl}?type=${slug(t)}&q=${encodeURIComponent(l.country)}"><span>${esc(t)}</span> · <span>${esc(l.country)}</span></a> <span class="muted">(${n})</span></li>`))
-    + col(`<span>${secName}</span> · <span>Ailleurs en Afrique</span>`, countries.map(([c, n]) => `<li><a href="${secUrl}?q=${encodeURIComponent(c)}"><span>${esc(c)}</span></a> <span class="muted">(${n})</span></li>`));
+  const cols = col(`<span>${secName}</span> · <span>${esc(l.country)}</span>`, types.map(([t, n]) => `<li><a href="${secUrl}/${typeSlugOf(t)}/${slugOf(l.country)}"><span>${esc(t)}</span> · <span>${esc(l.country)}</span></a> <span class="muted">(${n})</span></li>`))
+    + col(`<span>${secName}</span> · <span>Ailleurs en Afrique</span>`, countries.map(([c, n]) => `<li><a href="${countryUrl(c)}"><span>${esc(c)}</span></a> <span class="muted">(${n})</span></li>`));
   if (cols) { document.getElementById('fi-explore-cols').innerHTML = cols; document.getElementById('fi-explore').hidden = false; }
 
   /* Magazine */

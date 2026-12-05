@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const { SITE, rest } = require('./_seo');
+const { allPaths, SECTIONS } = require('./_facets');
 
 const PAGES = ['/', '/immobilier', '/automobiles', '/location', '/location-vacances', '/location-vehicules', '/agences', '/magazine',
   '/vendre', '/solutions-publicitaires', '/a-propos', '/faq', '/contact', '/acheter-en-toute-securite'];
@@ -11,7 +12,9 @@ module.exports = async (req, res) => {
   const today = new Date().toISOString().slice(0, 10);
   const urls = PAGES.map((p) => ({ loc: SITE + p, lastmod: today, freq: p === '/' ? 'daily' : 'weekly' }));
   try {
-    const rows = await rest('listings?status=eq.published&select=id,updated_at&order=updated_at.desc&limit=5000');
+    const rows = await rest('listings?status=eq.published&select=id,updated_at,kind,country,type,brand&order=updated_at.desc&limit=5000');
+    /* Pages par pays, type et marque qui ont au moins une annonce */
+    Object.keys(SECTIONS).forEach((k) => allPaths(k, rows.filter((r) => r.kind === k)).sort().forEach((p) => urls.push({ loc: SITE + p, lastmod: today, freq: 'daily' })));
     rows.forEach((r) => urls.push({ loc: `${SITE}/annonce?id=${encodeURIComponent(r.id)}`, lastmod: String(r.updated_at).slice(0, 10), freq: 'weekly' }));
   } catch (e) { /* base indisponible : on publie au moins les pages fixes */ }
   try {
