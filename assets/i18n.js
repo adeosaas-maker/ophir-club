@@ -18,6 +18,8 @@
   setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500);
 
   const EN = {
+    "Maison de luxe": "Luxury home",
+    "Véhicule": "Vehicle",
     "Louer": "Rent",
     /* Photos et logos */
     "Photo de profil": "Profile photo",
@@ -826,6 +828,8 @@
   };
 
   const ES = {
+    "Maison de luxe": "Casa de lujo",
+    "Véhicule": "Vehículo",
     "Louer": "Alquilar",
     /* Photos et logos */
     "Photo de profil": "Foto de perfil",
@@ -1818,6 +1822,8 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Cuenta creada. Abra el correo de confirmación que le acabamos de enviar para activarla."
   };
   const PT = {
+    "Maison de luxe": "Casa de luxo",
+    "Véhicule": "Veículo",
     "Louer": "Arrendar",
     /* Photos et logos */
     "Photo de profil": "Foto de perfil",
@@ -2810,6 +2816,8 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Conta criada. Abra o e-mail de confirmação que acabámos de lhe enviar para a ativar."
   };
   const DE = {
+    "Maison de luxe": "Luxusvilla",
+    "Véhicule": "Fahrzeug",
     "Louer": "Mieten",
     /* Photos et logos */
     "Photo de profil": "Profilfoto",
@@ -3802,6 +3810,8 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Konto erstellt. Öffnen Sie die Bestätigungs-E-Mail, die wir Ihnen gerade gesendet haben, um es zu aktivieren."
   };
   const IT = {
+    "Maison de luxe": "Casa di lusso",
+    "Véhicule": "Veicolo",
     "Louer": "Affittare",
     /* Photos et logos */
     "Photo de profil": "Foto del profilo",

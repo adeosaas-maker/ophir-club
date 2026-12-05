@@ -108,7 +108,7 @@
       ['Catégories', [['SUV de luxe', '/automobiles?type=suv'], ['Berlines', '/automobiles?type=berlines'], ['Sportives', '/automobiles?type=sportives'], ['Voitures de collection', '/automobiles?type=collection']]]
     ] },
     location: { href: '/location-vacances', label: 'Location', pages: ['location-vacances', 'location-vehicules'], groups: [
-      ['Louer', [['Maison de luxe à louer', '/location-vacances'], ['Location véhicule', '/location-vehicules']]]
+      ['', [['Maison de luxe', '/location-vacances'], ['Véhicule', '/location-vehicules']]]
     ] }
   };
   function megaItem(key) {
@@ -116,7 +116,7 @@
     return `<div class="mega" data-mega>
       <a href="${m.href}" class="mega-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="mega-${key}"${(m.pages || [key]).includes(document.body.dataset.page) ? ' aria-current="page"' : ''}>${m.label}</a>
       <div class="mega-panel" id="mega-${key}" hidden>
-        <div class="mega-cols">${m.groups.map(([t, links]) => `<div class="mega-col"><p class="mega-title">${t}</p>${links.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</div>`).join('')}</div>
+        <div class="mega-cols">${m.groups.map(([t, links]) => `<div class="mega-col">${t ? `<p class="mega-title">${t}</p>` : ''}${links.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</div>`).join('')}</div>
       </div>
     </div>`;
   }
