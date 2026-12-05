@@ -1269,3 +1269,4 @@ body[data-page="annonce"] .hdr-row:has(> .cat-nav) { overflow: hidden; max-heigh
    Le logo et les mentions de Google, en bas, restent visibles. */
 .fi-map { position: relative; }
 .fi-map iframe { position: absolute; left: 0; top: -170px; width: 100%; height: calc(100% + 170px); }
+@media (max-width: 560px) { .fi-map { aspect-ratio: 1; } }
