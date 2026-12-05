@@ -1272,3 +1272,5 @@ body[data-page="annonce"] .hdr-row:has(> .cat-nav) { overflow: hidden; max-heigh
 @media (max-width: 560px) { .fi-map { aspect-ratio: 1; } }
 p.fi-place { text-decoration: none; }
 .nl-block { display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; border-top: 1px solid var(--line); scroll-margin-top: 96px; }
+/* Page d'une annonce : photos à angles droits */
+.fi-gallery, .fi-gallery .fi-shot, .fi-tile .pic { border-radius: 0; }
