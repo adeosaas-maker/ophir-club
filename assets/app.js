@@ -348,7 +348,9 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
       }
       trigger.classList.remove('placeholder');
       const c = current();
-      trigger.querySelector('span').textContent = c.code ? `${c.label} ${c.code}` : c.label;
+      /* data-short : seulement l'indicatif dans le bouton (champ étroit) ; le pays reste lisible dans la liste */
+      trigger.querySelector('span').textContent = c.code ? (dd.dataset.short != null ? c.code : `${c.label} ${c.code}`) : c.label;
+      if (c.code && dd.dataset.short != null) trigger.title = `${c.label} ${c.code}`;
       hidden.value = c.code ? c.code : c.label;
       dd.dataset.value = c.label;
     }
