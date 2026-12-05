@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirmez votre e-mail — Ophir Club</title>
+<meta name="robots" content="noindex">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=74">
+</head>
+<body data-page="confirmation">
+<div id="site-header" data-nav="full"></div>
+
+<main class="wrap confirm-page">
+  <div class="confirm-card">
+    <span class="confirm-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 7l9 6 9-6"/></svg></span>
+    <h1 class="h1-sm serif">Confirmez votre e-mail</h1>
+    <p class="lead" id="cf-intro">Nous venons d’envoyer un code de confirmation à <strong id="cf-email"></strong>. Saisissez-le ci-dessous pour activer votre compte.</p>
+    <form class="stack" id="cf-form" style="gap:14px" novalidate>
+      <label class="sr-only" for="cf-code">Code de confirmation</label>
+      <input class="input cf-code" id="cf-code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••" required>
+      <button type="submit" class="btn" style="min-height:54px">Confirmer</button>
+      <p class="form-msg" id="cf-msg" role="status" hidden></p>
+    </form>
+    <div class="confirm-help">
+      <p class="muted">Vous n’avez rien reçu ? Vérifiez vos courriers indésirables, ou</p>
+      <button type="button" class="link-u cf-resend" id="cf-resend">Renvoyer le code</button>
+      <a href="/connexion#inscription" class="link-u">Modifier l’adresse e-mail</a>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/i18n.js?v=74"></script>
+<script src="/assets/config.js?v=74"></script>
+<script src="/assets/app.js?v=74"></script>
+<script>
+document.addEventListener('ophir:ready', () => {
+  const qs = new URLSearchParams(location.search);
+  const email = (qs.get('email') || '').trim();
+  if (!/^\S+@\S+\.\S+$/.test(email)) { location.replace('/connexion#inscription'); return; }
+  document.getElementById('cf-email').textContent = email;
+  const form = document.getElementById('cf-form');
+  const code = document.getElementById('cf-code');
+  const msg = document.getElementById('cf-msg');
+  if (qs.get('renvoye')) ophirForm(form, msg, 'Votre compte n’est pas encore confirmé : nous vous avons renvoyé un code.');
+  code.addEventListener('input', () => { code.value = code.value.replace(/\D/g, '').slice(0, 8); });
+  code.focus();
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const token = code.value;
+    if (token.length < 6) return ophirForm(form, msg, 'Saisissez le code reçu par e-mail.', true);
+    if (ophirNeedsDb(msg)) return;
+    form.querySelector('[type=submit]').disabled = true;
+    const { error } = await ophirDb.auth.verifyOtp({ email, token, type: 'signup' });
+    if (error) return ophirForm(form, msg, 'Ce code n’est pas valide ou a expiré. Vérifiez-le, ou demandez-en un nouveau.', true);
+    /* Compte confirmé et connecté : direction l'accueil */
+    location.href = '/?bienvenue=1';
+  });
+
+  /* Renvoi du code, au plus une fois par minute */
+  const resend = document.getElementById('cf-resend');
+  let wait = 0, timer = null;
+  const tick = () => {
+    resend.disabled = wait > 0;
+    resend.textContent = wait > 0 ? `Renvoyer le code (${wait} s)` : 'Renvoyer le code';
+    if (wait > 0) { wait--; timer = setTimeout(tick, 1000); }
+  };
+  resend.addEventListener('click', async () => {
+    if (wait > 0 || ophirNeedsDb(msg)) return;
+    const { error } = await ophirDb.auth.resend({ type: 'signup', email });
+    ophirForm(form, msg, error ? 'Impossible d’envoyer un nouveau code pour le moment. Réessayez dans une minute.' : 'Un nouveau code vient de vous être envoyé.', !!error);
+    clearTimeout(timer); wait = 60; tick();
+  });
+  wait = 60; tick();
+});
+</script>
+</body>
+</html>

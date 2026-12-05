@@ -68,11 +68,21 @@
       const k = b.dataset.buy;
       const session = window.ophirDb ? (await ophirDb.auth.getSession()).data.session : null;
       if (!session) { location.href = '/connexion?next=' + encodeURIComponent('/pro/formule?formule=' + k) + '#inscription'; return; }
+      const { data: prof } = await ophirDb.from('profiles').select('role').eq('id', session.user.id).maybeSingle();
+      if (!prof || prof.role === 'Acheteur') { location.href = '/compte?vendre=1#profil'; return; }
       b.disabled = true;
       const { data, error } = await ophirDb.from('orders').insert({ product: k, days: 30, amount: OPHIR_PLANS[k].price }).select('id').single();
       if (error) { b.disabled = false; if (msgEl) ophirForm(document.createElement('form'), msgEl, 'Une erreur est survenue. Réessayez dans un instant.', true); return; }
       location.href = '/paiement?commande=' + data.id;
     });
+  };
+  /* Espace vendeur : un compte acheteur est redirigé vers « Mon compte » */
+  window.ophirRequireSeller = async function () {
+    const user = await ophirRequireUser();
+    if (!user) return null;
+    const { data } = await ophirDb.from('profiles').select('role').eq('id', user.id).maybeSingle();
+    if (!data || data.role === 'Acheteur') { location.replace('/compte?vendre=1#profil'); return null; }
+    return user;
   };
   window.OPHIR_STATUS = { published: 'En ligne', draft: 'Brouillon', paused: 'En pause', pending: 'En attente de paiement' };
   window.OPHIR_KIND_LABEL = { immobilier: 'Immobilier', automobiles: 'Automobiles', 'location-vacances': 'Maison de luxe à louer', 'location-vehicules': 'Location véhicule' };

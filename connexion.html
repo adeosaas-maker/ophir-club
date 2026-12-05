@@ -8,7 +8,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=73">
+<link rel="stylesheet" href="/assets/style.css?v=74">
 </head>
 <body data-page="connexion">
 <div id="site-header" data-nav="simple"></div>
@@ -36,13 +36,14 @@
       <div class="stack signup-only" style="gap:18px" hidden>
         <label class="field">Nom complet<input class="input" type="text" name="full_name" autocomplete="name" placeholder="Prénom Nom"></label>
         <div class="field"><span>Vous êtes</span><div class="dd" data-dd data-name="role" data-label="Vous êtes" data-options='["Acheteur","Agence immobilière","Concessionnaire automobile","Vendeur particulier"]'></div></div>
-        <div class="field"><span id="tel-label">Téléphone (WhatsApp de préférence)</span>
+        <div class="field"><span id="tel-label">Téléphone (facultatif)</span>
           <div style="display:flex;gap:8px">
             <div class="dd" data-dd="country" data-name="dial_code" data-label="Indicatif du pays" style="flex:0 0 200px"></div>
             <input class="input" type="tel" name="phone" autocomplete="tel-national" aria-labelledby="tel-label" placeholder="77 123 45 67" style="flex:1;min-width:0">
           </div>
-          <span class="muted" style="font-size:12px">Les vendeurs pourront vous rappeler. Vous pourrez aussi vous connecter avec ce numéro.</span>
+          <span class="muted" style="font-size:12px" id="tel-hint">Les vendeurs pourront vous rappeler.</span>
         </div>
+        <div class="stack" style="gap:18px" id="acc-fields"></div>
       </div>
       <label class="field">Adresse e-mail<input class="input" type="email" name="email" required autocomplete="email" placeholder="vous@exemple.com"></label>
       <label class="field">Mot de passe
@@ -72,9 +73,11 @@
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=73"></script>
-<script src="/assets/config.js?v=73"></script>
-<script src="/assets/app.js?v=73"></script>
+<script src="/assets/i18n.js?v=74"></script>
+<script src="/assets/config.js?v=74"></script>
+<script src="/assets/account.js?v=74"></script>
+<script>document.getElementById('acc-fields').innerHTML = ophirAccountFields();</script>
+<script src="/assets/app.js?v=74"></script>
 <script>
   /* Après connexion : retour à la page demandée (?next=/pro), sinon l'accueil */
   /* E-mail venu de la page « Vendre avec nous » */
@@ -101,6 +104,19 @@ document.addEventListener('ophir:ready', () => {
   }
   document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.tab)));
   if (location.hash === '#inscription') setMode('signup');
+
+  /* Champs selon le type de compte */
+  const roleDd = form.querySelector('[data-name="role"]');
+  const acc = document.getElementById('acc-fields');
+  const paintRole = () => {
+    const role = roleDd.dataset.value;
+    ophirAccountToggle(acc, role);
+    const seller = ophirAccountKind(role) !== 'acheteur';
+    document.getElementById('tel-label').textContent = seller ? 'Téléphone (WhatsApp de préférence)' : 'Téléphone (facultatif)';
+    document.getElementById('tel-hint').textContent = seller ? 'Les acheteurs pourront vous joindre à ce numéro.' : 'Les vendeurs pourront vous rappeler.';
+  };
+  roleDd.addEventListener('dd:change', paintRole);
+  paintRole();
 
   document.getElementById('pw-toggle').addEventListener('click', (e) => {
     const show = form.password.type === 'password';
@@ -136,6 +152,11 @@ document.addEventListener('ophir:ready', () => {
 
     if (mode === 'login') {
       const { error } = await ophirDb.auth.signInWithPassword({ email, password });
+      if (error && /not confirmed/i.test(error.message || '')) {
+        await ophirDb.auth.resend({ type: 'signup', email });
+        location.href = '/confirmation?email=' + encodeURIComponent(email) + '&renvoye=1';
+        return;
+      }
       if (error) return ophirForm(form, msg, 'E-mail ou mot de passe incorrect.', true);
       location.href = NEXT;
       return;
@@ -143,23 +164,22 @@ document.addEventListener('ophir:ready', () => {
 
     const fullName = form.full_name.value.trim();
     if (!fullName) return ophirForm(form, msg, 'Indiquez votre nom complet.', true);
+    const role = roleDd.dataset.value;
     const phone = form.phone.value.trim();
+    const read = ophirAccountRead(acc, role, phone);
+    if (read.error) { if (read.el) read.el.focus(); return ophirForm(form, msg, read.error, true); }
     const { data, error } = await ophirDb.auth.signUp({
       email,
       password,
       options: {
-        emailRedirectTo: location.origin + '/connexion',
-        data: {
-          full_name: fullName,
-          role: form.role.value,
-          phone: phone ? form.dial_code.value + ' ' + phone : null
-        }
+        emailRedirectTo: location.origin + '/',
+        data: { full_name: fullName, role, phone: phone ? form.dial_code.value + ' ' + phone : null, ...read.values }
       }
     });
-    if (error) return ophirForm(form, msg, error.message.includes('registered') ? 'Un compte existe déjà avec cette adresse. Connectez-vous.' : 'Impossible de créer le compte. Réessayez dans un instant.', true);
-    if (data.session) { location.href = NEXT; return; }
-    form.reset();
-    ophirForm(form, msg, 'Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.');
+    if (error) return ophirForm(form, msg, /registered|already/i.test(error.message || '') ? 'Un compte existe déjà avec cette adresse. Connectez-vous.' : 'Impossible de créer le compte. Réessayez dans un instant.', true);
+    if (data.session) { location.href = '/'; return; }
+    /* Un code de confirmation vient d'être envoyé par e-mail */
+    location.href = '/confirmation?email=' + encodeURIComponent(email);
   });
 });
 </script>

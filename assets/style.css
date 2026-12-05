@@ -1037,3 +1037,21 @@ h1.tw-on ~ .lead, h1.tw-on ~ .vx-checks, h1.tw-on ~ .vx-start, h1.tw-on ~ .vx-le
 }
 @keyframes tw-rise { from { opacity: 0; transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) { h1.tw-on .tw > span, h1.tw-on ~ * { animation: none !important; transform: none !important; opacity: 1 !important; } }
+
+/* Confirmation de l'e-mail */
+.confirm-page { display: flex; justify-content: center; padding-top: 72px; padding-bottom: 96px; }
+.confirm-card { width: min(480px, 100%); display: flex; flex-direction: column; gap: 22px; }
+.confirm-icon { width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; }
+.confirm-card .lead { margin: 0; }
+.cf-code { min-height: 64px; text-align: center; font-size: 28px; letter-spacing: .5em; padding-left: .5em; font-variant-numeric: tabular-nums; }
+.confirm-help { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font-size: 14px; }
+.confirm-help p { margin: 0; }
+.cf-resend { background: none; border: 0; padding: 0; font: inherit; color: var(--text); cursor: pointer; }
+.cf-resend:disabled { color: var(--muted); cursor: default; text-decoration: none; }
+/* Champs selon le type de compte */
+.acc-group { display: flex; flex-direction: column; gap: 18px; }
+.acc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 520px) { .acc-row { grid-template-columns: 1fr; } }
+.toast { position: fixed; z-index: 90; left: 50%; bottom: 28px; transform: translateX(-50%); margin: 0; padding: 14px 22px; border-radius: 10px; background: var(--btn); color: var(--on-btn); font-size: 14px; box-shadow: var(--shadow); animation: toast-in .4s ease both; transition: opacity .5s ease; }
+.toast.out { opacity: 0; }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 10px); } }

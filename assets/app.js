@@ -367,6 +367,7 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
       if (e.key === 'ArrowDown') { e.preventDefault(); (opts[i + 1] || opts[0])?.focus(); }
       if (e.key === 'ArrowUp') { e.preventDefault(); (opts[i - 1] || search || opts[opts.length - 1])?.focus(); }
     });
+    dd.ophirSetValue = (v) => { if (items.some((i) => i.label === v)) { value = v; paint(); } };
     dd.ophirSetOptions = (labels, selected) => {
       items.length = 0;
       labels.forEach((l) => items.push({ label: l }));
@@ -385,10 +386,12 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     if (!sb) return;
     const { data } = await sb.auth.getSession();
     if (!data.session) return;
-    /* Connecté : le bouton du compte mène à l'espace pro (la déconnexion s'y trouve) */
+    /* Connecté : « Mon compte » pour un acheteur, « Espace pro » pour un vendeur */
+    const { data: prof } = await sb.from('profiles').select('role').eq('id', data.session.user.id).maybeSingle();
+    const buyer = !prof || prof.role === 'Acheteur';
     document.querySelectorAll('[data-account-link], [data-drawer-account]').forEach((a) => {
-      a.href = '/pro';
-      a.querySelector('span').textContent = 'Espace pro';
+      a.href = buyer ? '/compte' : '/pro';
+      a.querySelector('span').textContent = buyer ? 'Mon compte' : 'Espace pro';
     });
   }
 
@@ -485,6 +488,9 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     document.querySelectorAll('[data-theme-toggle]').forEach((b) =>
       b.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true)));
     document.querySelectorAll('[data-dd]').forEach((dd, n) => initDropdown(dd, n));
+    /* Listes ajoutées après le chargement (formulaires construits en JavaScript) */
+    let ddCount = 1000;
+    window.ophirInitDd = (root) => (root || document).querySelectorAll('[data-dd]').forEach((dd) => { if (!dd.querySelector('.dd-trigger')) initDropdown(dd, ddCount++); });
     /* Réglages (bas de page et fenêtre Préférences) : chaque changement est appliqué partout */
     const prefDds = (k) => [...document.querySelectorAll(`[data-pref="${k}"]`)];
     const syncPref = (k, value, from) => prefDds(k).forEach((d) => { if (d !== from && d.ophirSetOptions) d.ophirSetOptions(JSON.parse(d.dataset.options), value); });
@@ -508,6 +514,12 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
       location.reload();
     }));
     paintAccount();
+    if (new URLSearchParams(location.search).get('bienvenue')) {
+      const t = document.createElement('p'); t.className = 'toast'; t.setAttribute('role', 'status');
+      t.textContent = 'Bienvenue sur Ophir Club : votre compte est confirmé.';
+      document.body.appendChild(t); setTimeout(() => t.classList.add('out'), 5000); setTimeout(() => t.remove(), 5600);
+      history.replaceState(null, '', location.pathname + location.hash);
+    }
     document.dispatchEvent(new Event('ophir:ready'));
     initTitles();
   });
