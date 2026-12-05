@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration — Ophir Club</title>
+<meta name="robots" content="noindex, nofollow">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
+<link rel="icon" href="/favicon.ico?v=7" sizes="48x48">
+<link rel="icon" href="/assets/icon-96.png?v=7" type="image/png" sizes="96x96">
+<link rel="icon" href="/assets/icon-192.png?v=7" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=105">
+</head>
+<body data-page="admin">
+<div id="site-header" data-nav="full"></div>
+
+<main class="wrap pro adm" translate="no" style="padding-top:40px;padding-bottom:72px">
+  <p class="muted" id="adm-loading">Chargement…</p>
+
+  <div class="pro-empty" id="adm-denied" hidden>
+    <p class="serif">Cette page est réservée à l’équipe Ophir Club.</p>
+    <p class="muted">Connectez-vous avec une adresse autorisée pour accéder à l’administration.</p>
+    <a href="/" class="btn">Retour à l’accueil</a>
+  </div>
+
+  <div id="adm-app" hidden>
+    <div class="pro-head">
+      <div class="stack" style="gap:8px">
+        <h1 class="h1-sm serif">Administration</h1>
+        <p class="muted" style="margin:0" id="adm-who"></p>
+      </div>
+      <div class="pro-head-actions">
+        <a href="/compte" class="btn-ghost" id="adm-account">Mon compte</a>
+        <button type="button" class="btn-ghost" id="adm-logout">Se déconnecter</button>
+      </div>
+    </div>
+
+    <p class="pro-flash adm-warn" id="adm-testmode" hidden>Les paiements sont en <strong>mode test</strong> : une carte de test valide les commandes sans encaisser. À désactiver dans <a href="#reglages" class="link-u" data-goto="reglages">Réglages</a> avant l’ouverture au public.</p>
+    <p class="pro-flash" id="adm-flash" role="status" hidden></p>
+
+    <div class="pro-tabs" role="tablist" aria-label="Administration">
+      <button type="button" role="tab" aria-selected="true" aria-controls="tab-bord" id="t-bord">Tableau de bord</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="tab-annonces" id="t-annonces">Annonces</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="tab-membres" id="t-membres">Membres</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="tab-abonnements" id="t-abonnements">Abonnements</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="tab-messages" id="t-messages">Messages</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="tab-newsletter" id="t-newsletter">Newsletter</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="tab-reglages" id="t-reglages">Réglages</button>
+    </div>
+
+    <section role="tabpanel" id="tab-bord" aria-labelledby="t-bord"></section>
+
+    <section role="tabpanel" id="tab-annonces" aria-labelledby="t-annonces" hidden>
+      <div class="adm-tools">
+        <input class="input" type="search" id="f-l-q" placeholder="Rechercher un titre, une ville, un vendeur" aria-label="Rechercher une annonce">
+        <div class="dd" data-dd id="f-l-kind" data-label="Catégorie" data-options='["Toutes les catégories","Immobilier","Automobiles","Maison de luxe","Location véhicule"]'></div>
+        <div class="dd" data-dd id="f-l-status" data-label="Statut" data-options='["Tous les statuts","En ligne","Non visibles","En pause","Brouillons","En attente de paiement","Mises en avant"]'></div>
+        <div class="dd" data-dd id="f-l-owner" data-label="Vendeur" data-options='["Tous les vendeurs","Annonces des membres","Annonces de démonstration"]'></div>
+      </div>
+      <p class="muted adm-count" id="l-count"></p>
+      <div class="pro-list" id="l-list"></div>
+    </section>
+
+    <section role="tabpanel" id="tab-membres" aria-labelledby="t-membres" hidden>
+      <div class="adm-tools">
+        <input class="input" type="search" id="f-m-q" placeholder="Rechercher un nom, une adresse, une société" aria-label="Rechercher un membre">
+        <div class="dd" data-dd id="f-m-role" data-label="Type de compte" data-options='["Tous les types","Acheteur","Agence immobilière","Concessionnaire automobile","Vendeur particulier"]'></div>
+        <div class="dd" data-dd id="f-m-state" data-label="Situation" data-options='["Tous les comptes","Avec une formule","Sans formule","Suspendus","Adresse non confirmée"]'></div>
+      </div>
+      <p class="muted adm-count" id="m-count"></p>
+      <div class="pro-list" id="m-list"></div>
+    </section>
+
+    <section role="tabpanel" id="tab-abonnements" aria-labelledby="t-abonnements" hidden>
+      <h2 class="adm-h2 serif">Formules en cours</h2>
+      <div id="s-plans"></div>
+      <div class="adm-h2-row">
+        <h2 class="adm-h2 serif">Commandes</h2>
+        <div class="dd" data-dd id="f-o-status" data-label="Statut des commandes" data-options='["Toutes les commandes","En attente de paiement","Payées","Annulées"]'></div>
+      </div>
+      <div id="s-orders"></div>
+    </section>
+
+    <section role="tabpanel" id="tab-messages" aria-labelledby="t-messages" hidden>
+      <div class="adm-h2-row">
+        <h2 class="adm-h2 serif">Formulaire de contact</h2>
+        <div class="dd" data-dd id="f-c-status" data-label="Statut des messages" data-options='["Tous les messages","Nouveaux","En cours","Traités"]'></div>
+      </div>
+      <div class="pro-list" id="c-list"></div>
+      <h2 class="adm-h2 serif">Demandes envoyées aux vendeurs</h2>
+      <div class="pro-list" id="r-list"></div>
+    </section>
+
+    <section role="tabpanel" id="tab-newsletter" aria-labelledby="t-newsletter" hidden>
+      <div class="adm-h2-row">
+        <h2 class="adm-h2 serif" id="n-title">Abonnés</h2>
+        <div class="adm-actions">
+          <button type="button" class="btn-ghost sm" id="n-copy">Copier les adresses</button>
+          <button type="button" class="btn sm-btn" id="n-export">Exporter (CSV)</button>
+        </div>
+      </div>
+      <div id="n-list"></div>
+    </section>
+
+    <section role="tabpanel" id="tab-reglages" aria-labelledby="t-reglages" hidden>
+      <div class="adm-settings">
+        <div class="adm-card">
+          <h2 class="adm-h3">Paiements</h2>
+          <p class="muted" id="g-pay-text"></p>
+          <button type="button" class="btn-ghost sm" id="g-pay-btn"></button>
+        </div>
+        <div class="adm-card">
+          <h2 class="adm-h3">Accès à l’administration</h2>
+          <p class="muted">Ces adresses accèdent à cette page une fois connectées (adresse confirmée par le code reçu à l’inscription).</p>
+          <div id="g-admins"></div>
+          <form class="adm-inline" id="g-add" novalidate>
+            <input class="input" type="email" name="email" placeholder="adresse@exemple.com" aria-label="Adresse à autoriser" required>
+            <button type="submit" class="btn sm-btn">Autoriser</button>
+          </form>
+          <p class="form-msg" id="g-msg" role="status" hidden></p>
+        </div>
+        <div class="adm-card">
+          <h2 class="adm-h3">Tarifs en vigueur</h2>
+          <div id="g-prices"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/i18n.js?v=105"></script>
+<script src="/assets/config.js?v=105"></script>
+<script src="/assets/listings.js?v=105"></script>
+<script src="/assets/pro.js?v=105"></script>
+<script src="/assets/app.js?v=105"></script>
+<script src="/assets/admin.js?v=105"></script>
+</body>
+</html>

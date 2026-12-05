@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /pro
+Disallow: /admin
 Disallow: /compte
 Disallow: /paiement
 Disallow: /confirmation

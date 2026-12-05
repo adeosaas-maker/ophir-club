@@ -423,8 +423,8 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     const { data } = await sb.auth.getSession();
     if (!data.session) return;
     /* Connecté : « Mon compte » pour un acheteur, « Espace pro » pour un vendeur */
-    let buyer = true, avatar = null;
-    try { const { data: acc } = await sb.rpc('my_account'); buyer = !(acc && acc.seller); avatar = acc && acc.avatar; } catch (e) {}
+    let buyer = true, avatar = null, admin = false;
+    try { const { data: acc } = await sb.rpc('my_account'); buyer = !(acc && acc.seller); avatar = acc && acc.avatar; admin = !!(acc && acc.admin); } catch (e) {}
     const paintAvatar = (url) => document.querySelectorAll('[data-account-link]').forEach((a) => {
       const old = a.querySelector('.hdr-avatar');
       if (old) old.remove();
@@ -433,8 +433,9 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
       if (url) { const i = document.createElement('img'); i.className = 'hdr-avatar'; i.src = url; i.alt = ''; a.prepend(i); }
     });
     document.querySelectorAll('[data-account-link], [data-drawer-account]').forEach((a) => {
-      a.href = buyer ? '/compte' : '/pro';
-      a.querySelector('span').textContent = buyer ? 'Mon compte' : 'Espace pro';
+      /* Administrateur : l'en-tête mène à l'administration (qui garde un lien vers son compte) */
+      a.href = admin ? '/admin' : buyer ? '/compte' : '/pro';
+      a.querySelector('span').textContent = admin ? 'Administration' : buyer ? 'Mon compte' : 'Espace pro';
     });
     paintAvatar(avatar);
     document.addEventListener('ophir:avatar', (e) => paintAvatar(e.detail));

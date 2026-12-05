@@ -1315,3 +1315,57 @@ p.fi-place { text-decoration: none; }
 @keyframes cf-spam-in { to { opacity: .85; } }
 @media (prefers-reduced-motion: reduce) { .cf-spam { animation: none; opacity: .85; } }
 /* Contact : indicatif du pays + numéro */
+
+/* ---------- Administration ---------- */
+.adm-warn { background: #f6ecd2; color: #5c440e; }
+[data-theme="dark"] .adm-warn { background: #3a3120; color: #ecd9a6; }
+.pro-flash.error { background: #f6e1df; color: #8a2a20; }
+.adm-tiles > a { display: flex; flex-direction: column; gap: 4px; padding: 20px 22px; background: var(--bg); font-size: 13px; color: var(--muted); text-decoration: none; transition: background .2s; }
+.adm-tiles > a:hover { background: var(--hover); }
+.adm-tiles small { font-size: 12px; }
+.adm-break { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+.adm-card { display: flex; flex-direction: column; gap: 12px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 10px; }
+.adm-card > .muted { margin: 0; font-size: 14px; line-height: 1.6; }
+.adm-card > .btn-ghost { align-self: flex-start; }
+.adm-h2 { margin: 36px 0 16px; font-size: 28px; font-weight: 400; }
+.adm-h2-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin: 36px 0 16px; }
+.adm-h2-row .adm-h2 { margin: 0; }
+.adm-h2-row > .dd { width: 260px; }
+.adm-h3 { margin: 0; font-size: 13px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.adm-kv, .adm-todo { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; font-size: 14px; }
+.adm-kv li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.adm-kv li:last-child { border-bottom: 0; }
+.adm-kv li > span:last-child { white-space: nowrap; text-align: right; }
+.adm-todo li { padding: 8px 0; }
+.adm-tools { display: grid; grid-template-columns: minmax(220px, 2fr) repeat(3, minmax(170px, 1fr)); gap: 10px; margin-top: 28px; }
+#tab-membres .adm-tools { grid-template-columns: minmax(220px, 2fr) repeat(2, minmax(170px, 1fr)); }
+.adm-count { margin: 16px 0 12px; font-size: 13px; }
+.adm-row { flex-wrap: wrap; }
+.adm-more, .adm-manage { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; }
+.adm-more[hidden], .adm-manage[hidden] { display: none !important; }
+.adm-manage { display: grid; gap: 14px; align-items: start; }
+.adm-manage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end; }
+.adm-field-btn .btn { width: 100%; min-height: 52px; }
+.adm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.adm-note { margin: 0; font-size: 13px; }
+.adm-moreall { align-self: center; margin-top: 8px; }
+.adm-avatar { flex: none; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--hover); font-size: 15px; color: var(--muted); }
+.adm-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.adm-cell-actions { white-space: nowrap; text-align: right; }
+.adm-cell-actions .btn-ghost + .btn-ghost { margin-left: 6px; }
+.adm-pay { display: inline-flex; gap: 6px; margin-right: 6px; }
+.adm-pay[hidden] { display: none; }
+.adm-settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-top: 28px; align-items: start; }
+.adm-inline { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.adm-inline .btn { min-height: 48px; }
+@media (max-width: 900px) {
+  .adm-tools, #tab-membres .adm-tools { grid-template-columns: 1fr 1fr; }
+  .adm-tools > .input { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .adm-tiles { grid-template-columns: 1fr 1fr; }
+  .adm-tools, #tab-membres .adm-tools { grid-template-columns: 1fr; }
+  .adm-h2-row > .dd { width: 100%; }
+  .adm-avatar { width: 44px; height: 44px; }
+  .adm-cell-actions { white-space: normal; }
+}

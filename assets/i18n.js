@@ -18,6 +18,7 @@
   setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500);
 
   const EN = {
+    "Administration": "Administration",
     "L’e-mail peut aussi se trouver dans vos courriers indésirables.": "The email may also be in your spam folder.",
     "Vous n’avez rien reçu ?": "Nothing received?",
     "Un compte existe déjà avec cette adresse. Connectez-vous.": "An account already exists with this address. Please log in.",
@@ -836,6 +837,7 @@
   };
 
   const ES = {
+    "Administration": "Administración",
     "L’e-mail peut aussi se trouver dans vos courriers indésirables.": "El correo también puede estar en su carpeta de correo no deseado.",
     "Vous n’avez rien reçu ?": "¿No ha recibido nada?",
     "Un compte existe déjà avec cette adresse. Connectez-vous.": "Ya existe una cuenta con esta dirección. Inicie sesión.",
@@ -1838,6 +1840,7 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Cuenta creada. Abra el correo de confirmación que le acabamos de enviar para activarla."
   };
   const PT = {
+    "Administration": "Administração",
     "L’e-mail peut aussi se trouver dans vos courriers indésirables.": "O e-mail também pode estar na sua pasta de spam.",
     "Vous n’avez rien reçu ?": "Não recebeu nada?",
     "Un compte existe déjà avec cette adresse. Connectez-vous.": "Já existe uma conta com este endereço. Inicie sessão.",
@@ -2840,6 +2843,7 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Conta criada. Abra o e-mail de confirmação que acabámos de lhe enviar para a ativar."
   };
   const DE = {
+    "Administration": "Verwaltung",
     "L’e-mail peut aussi se trouver dans vos courriers indésirables.": "Die E-Mail kann auch in Ihrem Spam-Ordner liegen.",
     "Vous n’avez rien reçu ?": "Nichts erhalten?",
     "Un compte existe déjà avec cette adresse. Connectez-vous.": "Mit dieser Adresse existiert bereits ein Konto. Bitte melden Sie sich an.",
@@ -3842,6 +3846,7 @@
     "Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour l’activer.": "Konto erstellt. Öffnen Sie die Bestätigungs-E-Mail, die wir Ihnen gerade gesendet haben, um es zu aktivieren."
   };
   const IT = {
+    "Administration": "Amministrazione",
     "L’e-mail peut aussi se trouver dans vos courriers indésirables.": "L’e-mail potrebbe trovarsi anche nella cartella spam.",
     "Vous n’avez rien reçu ?": "Non hai ricevuto nulla?",
     "Un compte existe déjà avec cette adresse. Connectez-vous.": "Esiste già un account con questo indirizzo. Accedi.",
@@ -4950,7 +4955,7 @@
   }
   window.ophirTranslate = translate; // utile aux tests
   const ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
-  const SKIP = 'script,style,[data-dd="country"] .dd-list,[data-dd="country-name"] .dd-list,[data-dd="country-africa"] .dd-list,.tw';
+  const SKIP = 'script,style,[translate="no"],[data-dd="country"] .dd-list,[data-dd="country-name"] .dd-list,[data-dd="country-africa"] .dd-list,.tw';
   function walk(root) {
     if (root.nodeType === 3) { fixText(root); return; }
     if (root.nodeType !== 1 || root.closest(SKIP)) return;
