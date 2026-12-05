@@ -106,12 +106,15 @@
     automobiles: { href: '/automobiles', label: 'Automobiles', groups: [
       ['Marques', [['Mercedes-Benz', '/automobiles?marque=mercedes-benz'], ['Range Rover', '/automobiles?marque=range-rover'], ['Porsche', '/automobiles?marque=porsche'], ['BMW', '/automobiles?marque=bmw'], ['Bentley', '/automobiles?marque=bentley'], ['Lamborghini', '/automobiles?marque=lamborghini']]],
       ['Catégories', [['SUV de luxe', '/automobiles?type=suv'], ['Berlines', '/automobiles?type=berlines'], ['Sportives', '/automobiles?type=sportives'], ['Voitures de collection', '/automobiles?type=collection']]]
+    ] },
+    location: { href: '/location-vacances', label: 'Location', pages: ['location-vacances', 'location-vehicules'], groups: [
+      ['Louer', [['Maison de luxe à louer', '/location-vacances'], ['Location véhicule', '/location-vehicules']]]
     ] }
   };
   function megaItem(key) {
     const m = MEGA[key];
     return `<div class="mega" data-mega>
-      <a href="${m.href}" class="mega-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="mega-${key}"${document.body.dataset.page === key ? ' aria-current="page"' : ''}>${m.label}</a>
+      <a href="${m.href}" class="mega-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="mega-${key}"${(m.pages || [key]).includes(document.body.dataset.page) ? ' aria-current="page"' : ''}>${m.label}</a>
       <div class="mega-panel" id="mega-${key}" hidden>
         <div class="mega-cols">${m.groups.map(([t, links]) => `<div class="mega-col"><p class="mega-title">${t}</p>${links.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</div>`).join('')}</div>
       </div>
@@ -209,6 +212,7 @@
     <nav class="wrap cat-nav" aria-label="Catégories">
       ${megaItem('immobilier')}
       ${megaItem('automobiles')}
+      ${megaItem('location')}
       <a href="/agences"${page === 'agences' ? ' aria-current="page"' : ''}>Agences</a>
       <a href="/magazine"${page === 'magazine' || page === 'article' ? ' aria-current="page"' : ''}>Magazine</a>
       <a href="/contact"${page === 'contact' ? ' aria-current="page"' : ''}>Contact</a>
