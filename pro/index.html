@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=106">
+<link rel="stylesheet" href="/assets/style.css?v=108">
 </head>
 <body data-page="pro">
 <div id="site-header" data-nav="full"></div>
@@ -47,6 +47,7 @@
     <button type="button" role="tab" aria-selected="true" aria-controls="tab-annonces" id="t-annonces">Annonces</button>
     <button type="button" role="tab" aria-selected="false" aria-controls="tab-demandes" id="t-demandes">Demandes</button>
     <button type="button" role="tab" aria-selected="false" aria-controls="tab-commandes" id="t-commandes">Commandes</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="tab-campagnes" id="t-campagnes">Campagnes</button>
     <button type="button" role="tab" aria-selected="false" aria-controls="tab-equipe" id="t-equipe" hidden>Équipe</button>
     <button type="button" role="tab" aria-selected="false" aria-controls="tab-profil" id="t-profil">Profil</button>
   </div>
@@ -63,6 +64,11 @@
     <div class="pro-list" id="my-orders"></div>
   </section>
 
+ <section role="tabpanel" id="tab-campagnes" aria-labelledby="t-campagnes" hidden>
+    <div class="cmp-head"><p class="muted" style="margin:0;max-width:620px">Bannières, annonces sponsorisées, parrainage de rubrique, vidéo, réseaux sociaux, tournage… Créez une campagne : nous l’étudions et vous envoyons un devis ici.</p><a href="/pro/campagne" class="btn">Nouvelle campagne</a></div>
+    <div class="pro-list" id="my-campaigns"></div>
+  </section>
+
   <section role="tabpanel" id="tab-equipe" aria-labelledby="t-equipe" hidden>
     <div id="team-box"></div>
   </section>
@@ -75,13 +81,13 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=106"></script>
-<script src="/assets/config.js?v=106"></script>
-<script src="/assets/listings.js?v=106"></script>
-<script src="/assets/pro.js?v=106"></script>
-<script src="/assets/account.js?v=106"></script>
-<script src="/assets/team.js?v=106"></script>
-<script src="/assets/app.js?v=106"></script>
+<script src="/assets/i18n.js?v=108"></script>
+<script src="/assets/config.js?v=108"></script>
+<script src="/assets/listings.js?v=108"></script>
+<script src="/assets/pro.js?v=108"></script>
+<script src="/assets/account.js?v=108"></script>
+<script src="/assets/team.js?v=108"></script>
+<script src="/assets/app.js?v=108"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const L = window.ophirListings, esc = L.esc;
@@ -93,7 +99,7 @@ document.addEventListener('ophir:ready', async () => {
   if (member) who.innerHTML = `<span>${L.esc(user.email)}</span> · <span>${TEAM_ROLE[user.teamRole]}</span> · <span>${L.esc(user.company || '')}</span>`;
   else who.textContent = user.email;
   const hasTeam = ['Agence immobilière', 'Concessionnaire automobile'].includes(user.ownerRole) && user.manager;
-  if (!user.manager) ['t-commandes', 't-profil'].forEach((id) => { document.getElementById(id).hidden = true; });
+  if (!user.manager) ['t-commandes', 't-campagnes', 't-profil'].forEach((id) => { document.getElementById(id).hidden = true; });
   document.getElementById('t-equipe').hidden = !hasTeam;
   /* Quitter l'équipe : deuxième clic pour confirmer */
   const leave = document.getElementById('pro-leave');
@@ -114,7 +120,9 @@ document.addEventListener('ophir:ready', async () => {
   const FLASH = { publiee: 'Votre annonce est en ligne.', brouillon: 'Votre brouillon est enregistré.', modifiee: 'Vos modifications sont enregistrées.', miseenavant: 'Votre mise en avant est active pour 7 jours.', vendeur: 'Votre compte vendeur est prêt : vous pouvez déposer votre première annonce.',
     droits: 'Seuls le titulaire du compte et les administrateurs peuvent payer, choisir une formule ou mettre une annonce en avant.',
     attente: 'Votre annonce est enregistrée. Sa publication doit être payée par le titulaire du compte ou un administrateur.',
-    equipe: 'Bienvenue dans l’équipe : vous gérez désormais les annonces de ce compte.' };
+    equipe: 'Bienvenue dans l’équipe : vous gérez désormais les annonces de ce compte.',
+    campagne: 'Votre demande de campagne est envoyée. Nous l’étudions et vous envoyons un devis ici, sous 48 heures ouvrées.',
+    'campagne-brouillon': 'Votre brouillon de campagne est enregistré.' };
   if (FLASH[flash]) { const f = document.getElementById('pro-flash'); f.textContent = FLASH[flash]; f.hidden = false; history.replaceState(null, '', location.pathname + location.hash); }
 
   /* Onglets */
@@ -130,15 +138,17 @@ document.addEventListener('ophir:ready', async () => {
   document.getElementById('pro-logout').addEventListener('click', async () => { await ophirDb.auth.signOut(); location.href = '/'; });
 
   /* Données */
-  let listings = [], messages = [], orders = [], plan = null;
+  let listings = [], messages = [], orders = [], plan = null, campaigns = [];
   async function load() {
-    const [a, b, c, p] = await Promise.all([
+    const [a, b, c, p, k] = await Promise.all([
       ophirDb.from('listings').select('*').eq('owner_id', user.id).order('created_at', { ascending: false }),
       ophirDb.from('listing_messages').select('*').order('created_at', { ascending: false }),
       user.manager ? ophirDb.from('orders').select('*').order('created_at', { ascending: false }) : Promise.resolve({ data: [] }),
-      ophirMyPlan()
+      ophirMyPlan(),
+      user.manager ? ophirDb.from('campaigns').select('*').order('created_at', { ascending: false }) : Promise.resolve({ data: [] })
     ]);
     plan = p;
+    campaigns = k.data || [];
     listings = (a.data || []).map(L.fromRow);
     const ids = new Set(listings.map((l) => l.id));
     messages = (b.data || []).filter((m) => ids.has(m.listing_id));
@@ -180,6 +190,7 @@ document.addEventListener('ophir:ready', async () => {
 
   function paint() {
     paintPlan();
+    if (user.manager) paintCampaigns();
     const live = listings.filter((l) => l.status === 'published');
     document.getElementById('st-live').textContent = live.length;
     document.getElementById('st-views').textContent = listings.reduce((s, l) => s + l.views, 0).toLocaleString(window.OPHIR_LOCALE || 'fr-FR');
@@ -227,9 +238,9 @@ document.addEventListener('ophir:ready', async () => {
       <thead><tr><th>Date</th><th>Annonce</th><th>Offre</th><th>Durée</th><th>Montant</th><th>Statut</th><th></th></tr></thead>
       <tbody>${orders.map((o) => `<tr>
         <td>${ophirDate(o.created_at)}</td>
-        <td>${o.listing_id ? `<a class="link-u" href="/annonce?id=${encodeURIComponent(o.listing_id)}">${esc(titleOf(o.listing_id))}</a>` : '—'}</td>
+        <td>${o.listing_id ? `<a class="link-u" href="/annonce?id=${encodeURIComponent(o.listing_id)}">${esc(titleOf(o.listing_id))}</a>` : o.campaign_id ? esc((campaigns.find((x) => x.id === o.campaign_id) || {}).name || '—') : '—'}</td>
         <td>${ophirProductName(o.product)}</td>
-        <td>${o.days} jours</td>
+        <td>${o.days ? o.days + ' jours' : '—'}</td>
         <td>${o.included ? 'Incluse dans la formule' : `<span data-amount="${o.amount}" data-cur="${o.cur}"></span>`}</td>
         <td><span class="pill pill-${o.status === 'payée' ? 'published' : o.status === 'annulée' ? 'paused' : 'draft'}">${ST[o.status]}</span></td>
         <td>${o.status === 'en attente' ? `<a class="btn-ghost sm" href="/paiement?commande=${o.id}">Payer</a>` : ''}</td>
@@ -237,6 +248,64 @@ document.addEventListener('ophir:ready', async () => {
       : '<div class="pro-empty"><p class="serif">Aucune commande.</p><p class="muted">Mettez une annonce en avant pour qu’elle soit vue en premier.</p></div>';
     L.paint(document.getElementById('my-orders'));
   }
+  /* Campagnes publicitaires */
+  function paintCampaigns() {
+    const box = document.getElementById('my-campaigns');
+    const T = OPHIR_CAMPAIGN_TYPES;
+    const range = (c) => c.start_date ? (c.end_date && c.end_date !== c.start_date ? `Du ${ophirDate(c.start_date)} au ${ophirDate(c.end_date)}` : `Le ${ophirDate(c.start_date)}`) : 'Dates à convenir';
+    const fcfa = (n) => Number(n).toLocaleString(window.OPHIR_LOCALE || 'fr-FR') + ' FCFA';
+    box.innerHTML = campaigns.length ? campaigns.map((c) => {
+      const st = ophirCampaignState(c);
+      const shown = c.status === 'payee' && T[c.type] && T[c.type].display;
+      const ctr = c.views ? (100 * c.clicks / c.views).toLocaleString(window.OPHIR_LOCALE || 'fr-FR', { maximumFractionDigits: 1 }) + ' %' : '—';
+      const acts = {
+        brouillon: '<a class="btn-ghost sm" href="/pro/campagne?id=' + c.id + '">Modifier</a><button type="button" class="btn-ghost sm danger" data-act="delete">Supprimer</button>',
+        en_etude: '<button type="button" class="btn-ghost sm" data-act="reopen">Modifier la demande</button><button type="button" class="btn-ghost sm danger" data-act="cancel">Annuler</button>',
+        devis: '<button type="button" class="btn sm-btn" data-act="accept">Accepter et payer</button><button type="button" class="btn-ghost sm" data-act="reopen">Modifier la demande</button><button type="button" class="btn-ghost sm danger" data-act="cancel">Refuser le devis</button>',
+        refusee: '<button type="button" class="btn-ghost sm danger" data-act="delete">Supprimer</button>',
+        annulee: '<button type="button" class="btn-ghost sm danger" data-act="delete">Supprimer</button>'
+      }[c.status] || '';
+      return `<article class="pro-row adm-row" data-id="${c.id}">
+        <div class="pro-row-main">
+          <div class="pro-row-top"><span class="pill ${ophirCampaignPill(st.key)}">${st.label}</span><span class="muted pro-kind">${T[c.type] ? T[c.type].name : c.type}</span></div>
+          <span class="pro-row-title">${esc(c.name)}</span>
+          <span class="pro-row-meta"><span>${range(c)}</span>${c.submitted_at ? ` · <span>Envoyée le ${ophirDate(c.submitted_at)}</span>` : ''}</span>
+          ${shown ? `<span class="cmp-row-stats"><span>${c.views} vue${c.views > 1 ? 's' : ''}</span><span>${c.clicks} clic${c.clicks > 1 ? 's' : ''}</span><span>Taux de clic : ${ctr}</span></span>` : ''}
+        </div>
+        <div class="pro-row-actions">${acts}</div>
+        ${c.status === 'devis' ? `<div class="cmp-quote"><div><span class="muted">Notre devis</span><br><strong>${fcfa(c.quote_amount)}</strong>${c.quote_note ? `<p>${esc(c.quote_note)}</p>` : ''}</div></div>` : ''}
+        ${c.status === 'refusee' && c.quote_note ? `<div class="cmp-quote"><div><span class="muted">Motif</span><p>${esc(c.quote_note)}</p></div></div>` : ''}
+        ${c.status === 'payee' && c.quote_note && !shown ? `<div class="cmp-quote"><div><span class="muted">Ce qui est prévu</span><p>${esc(c.quote_note)}</p></div></div>` : ''}
+      </article>`;
+    }).join('')
+      : '<div class="pro-empty"><p class="serif">Aucune campagne pour l’instant.</p><p class="muted">Faites connaître vos biens et votre marque auprès des acheteurs du luxe africain.</p><a href="/pro/campagne" class="btn">Créer une campagne</a></div>';
+  }
+  document.getElementById('my-campaigns').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const id = b.closest('[data-id]').dataset.id;
+    const ask = { delete: 'Confirmer la suppression', cancel: 'Confirmer' }[b.dataset.act];
+    if (ask && !b.classList.contains('confirm')) {
+      const old = b.textContent; b.classList.add('confirm'); b.textContent = ask;
+      setTimeout(() => { if (b.isConnected) { b.classList.remove('confirm'); b.textContent = old; } }, 4000);
+      return;
+    }
+    b.disabled = true;
+    if (b.dataset.act === 'accept') {
+      const { data: oid, error } = await ophirDb.rpc('accept_campaign_quote', { campaign: id });
+      if (!error && oid) { location.href = '/paiement?commande=' + oid; return; }
+      b.disabled = false; return;
+    }
+    if (b.dataset.act === 'reopen') {
+      const { error } = await ophirDb.rpc('reopen_campaign', { campaign: id });
+      if (!error) { location.href = '/pro/campagne?id=' + id; return; }
+      b.disabled = false; return;
+    }
+    const { error } = b.dataset.act === 'delete' ? await ophirDb.from('campaigns').delete().eq('id', id) : await ophirDb.rpc('cancel_campaign', { campaign: id });
+    if (error) { b.disabled = false; return; }
+    load();
+  });
+
   document.addEventListener('ophir:currency', () => { L.paint(document.getElementById('my-listings')); L.paint(document.getElementById('my-orders')); });
 
   /* Actions sur une annonce (supprimer : deuxième clic pour confirmer) */

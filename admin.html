@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=106">
+<link rel="stylesheet" href="/assets/style.css?v=108">
 </head>
 <body data-page="admin">
 <div id="site-header" data-nav="full"></div>
@@ -48,6 +48,7 @@
       <button type="button" role="tab" aria-selected="false" aria-controls="tab-annonces" id="t-annonces">Annonces</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="tab-membres" id="t-membres">Membres</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="tab-abonnements" id="t-abonnements">Abonnements</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="tab-campagnes" id="t-campagnes">Campagnes</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="tab-messages" id="t-messages">Messages</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="tab-newsletter" id="t-newsletter">Newsletter</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="tab-reglages" id="t-reglages">Réglages</button>
@@ -84,6 +85,15 @@
         <div class="dd" data-dd id="f-o-status" data-label="Statut des commandes" data-options='["Toutes les commandes","En attente de paiement","Payées","Annulées"]'></div>
       </div>
       <div id="s-orders"></div>
+    </section>
+
+    <section role="tabpanel" id="tab-campagnes" aria-labelledby="t-campagnes" hidden>
+      <div class="adm-tools adm-tools-2">
+        <input class="input" type="search" id="f-k-q" placeholder="Rechercher une campagne, un annonceur" aria-label="Rechercher une campagne">
+        <div class="dd" data-dd id="f-k-status" data-label="Statut des campagnes" data-options='["Toutes les campagnes","À traiter","Devis envoyés","En ligne ou programmées","Terminées","Suspendues","Refusées ou annulées"]'></div>
+      </div>
+      <p class="muted adm-count" id="k-count"></p>
+      <div class="pro-list" id="k-list"></div>
     </section>
 
     <section role="tabpanel" id="tab-messages" aria-labelledby="t-messages" hidden>
@@ -136,11 +146,11 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=106"></script>
-<script src="/assets/config.js?v=106"></script>
-<script src="/assets/listings.js?v=106"></script>
-<script src="/assets/pro.js?v=106"></script>
-<script src="/assets/app.js?v=106"></script>
-<script src="/assets/admin.js?v=106"></script>
+<script src="/assets/i18n.js?v=108"></script>
+<script src="/assets/config.js?v=108"></script>
+<script src="/assets/listings.js?v=108"></script>
+<script src="/assets/pro.js?v=108"></script>
+<script src="/assets/app.js?v=108"></script>
+<script src="/assets/admin.js?v=108"></script>
 </body>
 </html>

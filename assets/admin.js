@@ -52,7 +52,7 @@ document.addEventListener('ophir:ready', async () => {
   /* ---------- Onglets ---------- */
   const tabs = [...document.querySelectorAll('.pro-tabs [role=tab]')];
   const loaded = {};
-  const LOADERS = { bord: loadStats, annonces: loadListings, membres: loadMembers, abonnements: loadSubs, messages: loadMessages, newsletter: loadNewsletter, reglages: loadSettings };
+  const LOADERS = { bord: loadStats, annonces: loadListings, membres: loadMembers, abonnements: loadSubs, campagnes: loadCampaigns, messages: loadMessages, newsletter: loadNewsletter, reglages: loadSettings };
   function go(name) {
     const t = $('t-' + name);
     if (!t) return;
@@ -77,7 +77,7 @@ document.addEventListener('ophir:ready', async () => {
       ['abonnements', fcfa(stats.revenue_month), 'Revenus du mois', `${fcfa(stats.revenue_total)} au total`],
       ['abonnements', stats.orders_pending, 'Commandes en attente', 'À payer par les vendeurs'],
       ['messages', stats.messages_new, 'Nouveaux messages', 'Formulaire de contact'],
-      ['messages', stats.requests_week, 'Demandes aux vendeurs', 'Ces 7 derniers jours'],
+      ['campagnes', stats.campaigns_review, 'Campagnes à étudier', 'Devis à envoyer'],
       ['newsletter', stats.newsletter, 'Abonnés newsletter', 'Inscrits sur le site']
     ];
     const list = (o, labels) => {
@@ -87,6 +87,7 @@ document.addEventListener('ophir:ready', async () => {
     const PLAN_NAMES = Object.fromEntries(Object.entries(OPHIR_PLANS).map(([k, p]) => [k, p.name]));
     const todo = [
       stats.orders_pending ? `<li><a href="#abonnements" data-goto="abonnements" class="link-u">${stats.orders_pending} commande(s) en attente de paiement</a></li>` : '',
+      stats.campaigns_review ? `<li><a href="#campagnes" data-goto="campagnes" class="link-u">${stats.campaigns_review} campagne(s) à étudier : envoyez un devis</a></li>` : '',
       stats.messages_new ? `<li><a href="#messages" data-goto="messages" class="link-u">${stats.messages_new} nouveau(x) message(s) à traiter</a></li>` : '',
       stats.plans_expiring ? `<li><a href="#abonnements" data-goto="abonnements" class="link-u">${stats.plans_expiring} formule(s) arrivent à échéance sous 7 jours</a></li>` : '',
       stats.payment_test ? '<li><a href="#reglages" data-goto="reglages" class="link-u">Désactiver le mode test des paiements avant l’ouverture</a></li>' : ''
@@ -326,6 +327,109 @@ document.addEventListener('ophir:ready', async () => {
       else { await rpc('admin_cancel_order', { order_id: id }); flash('Commande annulée.'); }
       orders = await rpc('admin_orders'); await loadMembers(); paintSubs(); loaded.bord = false; loaded.annonces = false;
     } catch (err) { b.disabled = false; }
+  });
+
+  /* ---------- Campagnes publicitaires ---------- */
+  let camps = [];
+  const KIND_NAME = { immobilier: 'Immobilier', automobiles: 'Automobiles', 'location-vacances': 'Maison de luxe', 'location-vehicules': 'Location véhicule' };
+  async function loadCampaigns() { camps = await rpc('admin_campaigns'); paintCampaigns(); }
+  function paintCampaigns() {
+    const T = OPHIR_CAMPAIGN_TYPES;
+    const q = norm($('f-k-q').value), f = ddv('f-k-status') || 'Toutes les campagnes';
+    const rows = camps.filter((c) => {
+      if (q && !norm([c.name, c.owner_email, c.owner_name, (T[c.type] || {}).name].join(' ')).includes(q)) return false;
+      const k = ophirCampaignState(c).key;
+      return f === 'À traiter' ? c.status === 'en_etude'
+        : f === 'Devis envoyés' ? c.status === 'devis'
+        : f === 'En ligne ou programmées' ? k === 'en_ligne' || k === 'programmee'
+        : f === 'Terminées' ? k === 'terminee'
+        : f === 'Suspendues' ? c.status === 'suspendue'
+        : f === 'Refusées ou annulées' ? c.status === 'refusee' || c.status === 'annulee' : true;
+    });
+    const ORDER = { en_etude: 0, devis: 1, payee: 2, suspendue: 3, refusee: 4, annulee: 5 };
+    rows.sort((a, b) => (ORDER[a.status] - ORDER[b.status]) || (b.updated_at > a.updated_at ? 1 : -1));
+    $('k-count').textContent = `${rows.length} campagne${rows.length > 1 ? 's' : ''}`;
+    const today = new Date().toISOString().slice(0, 10);
+    $('k-list').innerHTML = rows.length ? rows.map((c) => {
+      const st = ophirCampaignState(c), t = T[c.type] || { name: c.type };
+      const pic = c.image_url || c.logo_url;
+      const target = [
+        c.placements.length ? c.placements.map((p) => p === 'accueil' ? 'Page d’accueil' : 'Pages de catégorie').join(', ') : '',
+        c.kinds.length ? c.kinds.map((k) => KIND_NAME[k]).join(', ') : '',
+        c.countries.length ? c.countries.join(', ') : ''
+      ].filter(Boolean).join(' · ');
+      const dates = c.start_date ? `Du ${day(c.start_date)} au ${day(c.end_date || c.start_date)}` : 'Dates à convenir';
+      const media = [
+        c.image_url ? `<a href="${esc(c.image_url)}" target="_blank" rel="noopener" class="link-u">Visuel</a>` : '',
+        c.mobile_image_url ? `<a href="${esc(c.mobile_image_url)}" target="_blank" rel="noopener" class="link-u">Visuel téléphone</a>` : '',
+        c.logo_url ? `<a href="${esc(c.logo_url)}" target="_blank" rel="noopener" class="link-u">Logo</a>` : '',
+        c.video_url ? `<a href="${esc(c.video_url)}" target="_blank" rel="noopener" class="link-u">Vidéo</a>` : '',
+        c.link_url ? `<a href="${esc(c.link_url)}" target="_blank" rel="noopener" class="link-u">Lien de destination</a>` : '',
+        c.listing_id ? `<a href="/annonce?id=${encodeURIComponent(c.listing_id)}" target="_blank" rel="noopener" class="link-u">Annonce : ${esc(c.listing_title || c.listing_id)}</a>` : ''
+      ].filter(Boolean).join(' · ');
+      const quoteForm = `<form class="adm-quote" data-quote>
+          <label class="field">Prix du devis (FCFA)<input class="input" name="amount" inputmode="numeric" required value="${c.quote_amount != null ? Number(c.quote_amount).toLocaleString('fr-FR') : ''}" placeholder="Ex. 250 000"></label>
+          <label class="field"><span>Message à l’annonceur <span class="muted">(facultatif)</span></span><textarea class="input" name="note" rows="2" maxlength="2000" placeholder="Ce que comprend le devis, conditions, dates…">${esc(c.quote_note || '')}</textarea></label>
+          <div class="adm-actions"><button type="submit" class="btn sm-btn">${c.status === 'devis' ? 'Modifier le devis' : 'Envoyer le devis'}</button>
+            <button type="button" class="btn-ghost sm" data-k="payee">Activer sans paiement</button>
+            <button type="button" class="btn-ghost sm danger" data-k="refusee">Refuser</button></div>
+        </form>`;
+      const live = c.status === 'payee' ? `<form class="adm-quote" data-dates>
+          <label class="field">Début<input class="input" type="date" name="starts" value="${esc(c.start_date || today)}"></label>
+          <label class="field">Fin<input class="input" type="date" name="ends" value="${esc(c.end_date || c.start_date || today)}"></label>
+          <div class="adm-actions"><button type="submit" class="btn-ghost sm">Changer les dates</button><button type="button" class="btn-ghost sm danger" data-k="suspendue">Suspendre</button></div>
+        </form>` : c.status === 'suspendue' ? '<div class="adm-actions"><button type="button" class="btn-ghost sm" data-k="payee">Réactiver</button></div>' : '';
+      return `<article class="pro-row adm-row" data-id="${c.id}">
+        <span class="pro-thumb adm-cthumb">${pic ? `<img src="${esc(pic)}" alt="" loading="lazy">` : c.video_url ? `<video src="${esc(c.video_url)}" muted preload="metadata"></video>` : '<span class="pro-noimg" aria-hidden="true"></span>'}</span>
+        <div class="pro-row-main">
+          <div class="pro-row-top"><span class="pill ${ophirCampaignPill(st.key)}">${st.label}</span><span class="muted pro-kind">${t.name}</span>${c.quote_amount != null ? `<span class="muted pro-kind">· ${fcfa(c.quote_amount)}</span>` : ''}</div>
+          <span class="pro-row-title">${esc(c.name)}</span>
+          <span class="pro-row-meta"><a href="#membres" class="link-u" data-member="${esc(c.owner_email || '')}">${esc(c.owner_name || c.owner_email || '')}</a> · ${dates}${c.submitted_at ? ` · Reçue le ${day(c.submitted_at)}` : ''}${c.budget ? ` · Budget envisagé : ${fcfa(c.budget)}` : ''}</span>
+          ${target ? `<span class="pro-row-meta">${esc(target)}</span>` : ''}
+          ${media ? `<span class="pro-row-meta">${media}</span>` : ''}
+          ${c.headline || c.body ? `<span class="pro-row-meta">« ${esc([c.headline, c.body].filter(Boolean).join(' — '))} »</span>` : ''}
+          ${c.brief ? `<p class="pro-msg-text adm-brief">${esc(c.brief)}</p>` : ''}
+          ${c.status === 'payee' && t.display ? `<span class="cmp-row-stats"><span>${c.views} vues</span><span>${c.clicks} clics</span></span>` : ''}
+        </div>
+        <div class="adm-manage">${c.status === 'en_etude' || c.status === 'devis' ? quoteForm : live}</div>
+      </article>`;
+    }).join('') : empty('Aucune campagne.', camps.length ? 'Changez le filtre pour voir les autres campagnes.' : 'Les demandes de campagne envoyées depuis les espaces pro apparaîtront ici.');
+    ophirInitDd($('k-list'));
+  }
+  $('f-k-q').addEventListener('input', paintCampaigns);
+  $('f-k-status').addEventListener('dd:change', paintCampaigns);
+  $('k-list').addEventListener('click', async (e) => {
+    const m = e.target.closest('[data-member]');
+    if (m) { e.preventDefault(); if (m.dataset.member) openMember(m.dataset.member); return; }
+    const b = e.target.closest('[data-k]');
+    if (!b) return;
+    const row = b.closest('[data-id]'), id = row.dataset.id, k = b.dataset.k;
+    const label = { refusee: 'Confirmer le refus', suspendue: 'Confirmer la suspension', payee: k === 'payee' && b.textContent === 'Réactiver' ? null : 'Confirmer : activer sans paiement' }[k];
+    if (label && !confirmed(b, label)) return;
+    b.disabled = true;
+    const note = row.querySelector('textarea[name=note]');
+    try {
+      await rpc('admin_set_campaign_status', { campaign: id, new_status: k, note: k === 'refusee' && note ? note.value : null });
+      flash({ refusee: 'Campagne refusée : l’annonceur voit le motif dans son espace pro.', suspendue: 'Campagne suspendue.', payee: 'Campagne activée.' }[k]);
+      await loadCampaigns(); loaded.bord = false;
+    } catch (err) { b.disabled = false; }
+  });
+  $('k-list').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target, id = form.closest('[data-id]').dataset.id, btn = form.querySelector('[type=submit]');
+    btn.disabled = true;
+    try {
+      if (form.dataset.quote != null) {
+        const amount = Number(String(form.amount.value).replace(/\D/g, ''));
+        if (!amount && form.amount.value.trim() !== '0') { btn.disabled = false; form.amount.focus(); return flash('Indiquez le prix du devis en FCFA.', true); }
+        await rpc('admin_quote_campaign', { campaign: id, amount, note: form.note.value });
+        flash('Devis envoyé : l’annonceur peut l’accepter et payer depuis son espace pro.');
+      } else {
+        await rpc('admin_campaign_dates', { campaign: id, starts: form.starts.value, ends: form.ends.value });
+        flash('Dates mises à jour.');
+      }
+      await loadCampaigns(); loaded.bord = false;
+    } catch (err) { btn.disabled = false; }
   });
 
   /* ---------- Messages ---------- */

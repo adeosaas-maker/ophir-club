@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campagne publicitaire — Ophir Club</title>
+<meta name="robots" content="noindex">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
+<link rel="icon" href="/favicon.ico?v=7" sizes="48x48">
+<link rel="icon" href="/assets/icon-96.png?v=7" type="image/png" sizes="96x96">
+<link rel="icon" href="/assets/icon-192.png?v=7" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=108">
+</head>
+<body data-page="pro-campagne">
+<div id="site-header" data-nav="full"></div>
+
+<main class="wrap pro" style="padding-top:40px;padding-bottom:72px">
+  <a href="/pro#campagnes" class="pro-back">← Espace pro</a>
+  <h1 class="h1-sm serif" style="margin-top:12px" id="c-title">Nouvelle campagne</h1>
+  <p class="lead" style="margin-top:12px;max-width:680px" id="c-lead">Touchez les acheteurs du luxe africain, sur le continent et dans la diaspora. Choisissez un format : nous étudions votre demande et vous envoyons un devis dans votre espace pro.</p>
+
+  <div id="c-types" class="cmp-types" hidden></div>
+
+  <form id="c-form" class="cmp-form" novalidate hidden>
+    <div class="cmp-chosen">
+      <div><span class="muted">Format</span><strong class="serif" id="c-type-name"></strong><span class="muted" id="c-type-text"></span></div>
+      <a href="/pro/campagne" class="btn-ghost sm" id="c-change">Changer de format</a>
+    </div>
+    <div id="c-fields" class="cmp-fields"></div>
+    <div class="cmp-actions">
+      <button type="submit" class="btn" data-send>Envoyer pour étude</button>
+      <button type="button" class="btn-ghost" id="c-save">Enregistrer le brouillon</button>
+    </div>
+    <p class="form-msg" id="c-msg" role="status" hidden></p>
+    <p class="muted cmp-note">Après étude, nous vous envoyons un devis dans votre espace pro (onglet Campagnes). La campagne est réalisée ou diffusée une fois le devis accepté et payé. Toute publicité est signalée comme telle sur le site.</p>
+  </form>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/i18n.js?v=108"></script>
+<script src="/assets/config.js?v=108"></script>
+<script src="/assets/listings.js?v=108"></script>
+<script src="/assets/pro.js?v=108"></script>
+<script src="/assets/app.js?v=108"></script>
+<script>
+document.addEventListener('ophir:ready', async () => {
+  const L = window.ophirListings, esc = L.esc;
+  const user = await ophirRequireSeller({ manager: true });
+  if (!user) return;
+  const T = window.OPHIR_CAMPAIGN_TYPES;
+  const qs = new URLSearchParams(location.search);
+  const $ = (id) => document.getElementById(id);
+  const main = document.querySelector('main');
+
+  /* Campagne existante (brouillon seulement) */
+  let c = null;
+  if (qs.get('id')) {
+    const { data } = await ophirDb.from('campaigns').select('*').eq('id', qs.get('id')).maybeSingle();
+    if (!data) { main.insertAdjacentHTML('beforeend', '<p class="lead" style="margin-top:32px">Cette campagne est introuvable. <a href="/pro#campagnes" class="link-u">Retour aux campagnes</a></p>'); return; }
+    if (data.status !== 'brouillon') { location.replace('/pro#campagnes'); return; }
+    c = data;
+  }
+  const type = c ? c.type : qs.get('type');
+
+  /* Étape 1 : choix du format */
+  if (!T[type]) {
+    $('c-types').innerHTML = Object.entries(T).map(([k, t]) => `
+      <a class="cmp-type" href="?type=${k}"><strong>${t.name}</strong><span class="muted">${t.text}</span><span class="cmp-tag">${t.display ? 'Diffusé sur le site' : 'Réalisé par notre équipe'}</span></a>`).join('') + `
+      <a class="cmp-type cmp-type-alt" href="/pro/mise-en-avant"><strong>Mise en avant d’une annonce</strong><span class="muted">En tête des résultats, à la une ou Premium : prix fixes, actif dès le paiement.</span><span class="cmp-tag">Sans devis</span></a>`;
+    $('c-types').hidden = false;
+    return;
+  }
+
+  /* Étape 2 : formulaire selon le format */
+  const t = T[type];
+  if (c) { $('c-title').textContent = 'Modifier la campagne'; $('c-change').hidden = true; }
+  $('c-lead').hidden = !!c;
+  $('c-type-name').textContent = t.name;
+  $('c-type-text').textContent = t.text;
+  const fields = t.fields.map((f) => ({ key: f.replace('!', ''), req: f.endsWith('!') }));
+  const has = (k) => fields.find((f) => f.key === k);
+  const req = (k) => (has(k) || {}).req;
+  const star = (k) => req(k) ? '' : ' <span class="muted">(facultatif)</span>';
+
+  /* Annonces en ligne du vendeur (annonce sponsorisée, réseaux, tournage) */
+  let listings = [];
+  if (has('listing')) {
+    const { data } = await ophirDb.from('listings').select('id,title,place').eq('owner_id', user.owner).eq('status', 'published').order('created_at', { ascending: false });
+    listings = data || [];
+  }
+  const listingLabel = (l) => `${l.title} · ${l.place}`;
+  const KIND_NAMES = { immobilier: 'Immobilier', automobiles: 'Automobiles', 'location-vacances': 'Maison de luxe', 'location-vehicules': 'Location véhicule' };
+  const MEDIA = {
+    image: { label: type === 'sponsorise' ? 'Photo (format portrait 4:5)' : type === 'video' ? 'Image affichée avant la lecture' : 'Visuel', hint: type === 'banniere' ? 'Format large : 2400 × 400 pixels conseillés. JPG, PNG ou WebP, 5 Mo maximum.' : 'JPG, PNG ou WebP, 5 Mo maximum.', accept: 'image/jpeg,image/png,image/webp', max: 5 },
+    mobile_image: { label: 'Visuel pour téléphone', hint: '1200 × 600 pixels conseillés. Sans visuel dédié, le visuel principal est utilisé.', accept: 'image/jpeg,image/png,image/webp', max: 5 },
+    logo: { label: 'Logo', hint: 'PNG à fond transparent de préférence, 5 Mo maximum.', accept: 'image/png,image/jpeg,image/webp', max: 5 },
+    video: { label: 'Vidéo', hint: type === 'stories' ? 'Format vertical 9:16, MP4, 50 Mo maximum.' : 'Format large, 15 à 30 secondes, sans le son, MP4, 50 Mo maximum.', accept: 'video/mp4', max: 50 }
+  };
+  const BRIEF = {
+    habillage: 'Décrivez votre marque, le temps fort et le message à faire passer.',
+    stories: 'Décrivez le message, les biens ou services à montrer, le ton souhaité.',
+    article: 'Sujet de l’article, angle souhaité, informations et contacts à mettre en avant.',
+    reseaux: 'Biens ou message à relayer, réseaux souhaités, nombre de publications.',
+    tournage: 'Adresse du bien, accès, disponibilités, vidéo classique ou drone, durée souhaitée.',
+    programme: 'Nom du programme, ville, nombre de lots, prix, date de lancement, éléments disponibles (plans, visuels).'
+  };
+  const today = new Date().toISOString().slice(0, 10);
+  const v = (k) => (c && c[k] != null ? c[k] : '');
+
+  const html = [`<label class="field cmp-wide">Nom de la campagne<input class="input" name="name" maxlength="120" required value="${esc(v('name'))}" placeholder="Ex. Lancement Résidence Les Almadies"></label>`];
+  if (has('placements')) html.push(`<fieldset class="field cmp-wide"><legend>Emplacements</legend><div class="cmp-checks">
+      <label class="fp-check"><input type="checkbox" name="placements" value="accueil" ${(v('placements') || []).includes('accueil') ? 'checked' : ''}><span>Page d’accueil</span></label>
+      <label class="fp-check"><input type="checkbox" name="placements" value="categories" ${(v('placements') || []).includes('categories') ? 'checked' : ''}><span>Pages de catégorie (en tête des résultats)</span></label></div></fieldset>`);
+  if (has('kinds')) html.push(`<fieldset class="field cmp-wide"><legend>Catégories${req('kinds') ? '' : ' <span class="muted">(aucune cochée = toutes)</span>'}</legend><div class="cmp-checks">${Object.entries(KIND_NAMES).map(([k, n]) => `<label class="fp-check"><input type="checkbox" name="kinds" value="${k}" ${(v('kinds') || []).includes(k) ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div></fieldset>`);
+  if (has('countries')) html.push(`<div class="field cmp-wide"><span>Pays ciblés <span class="muted">(aucun = tous les pays)</span></span>
+      <div class="cmp-countries"><div class="dd" data-dd="country-africa" id="c-country" data-label="Ajouter un pays" data-placeholder="Ajouter un pays"></div><div class="chips" id="c-chips"></div></div></div>`);
+  if (has('dates')) html.push(`<label class="field"><span>${req('dates') ? 'Début de diffusion' : 'Date souhaitée'}${req('dates') ? '' : ' <span class="muted">(facultatif)</span>'}</span><input class="input" type="date" name="start_date" min="${today}" value="${esc(v('start_date'))}"></label>
+      <label class="field"><span>${req('dates') ? 'Fin de diffusion' : 'Date de fin'}${req('dates') ? '' : ' <span class="muted">(facultatif)</span>'}</span><input class="input" type="date" name="end_date" min="${today}" value="${esc(v('end_date'))}"></label>`);
+  if (has('listing')) html.push(`<div class="field cmp-wide"><span>Annonce concernée${star('listing')}</span>${listings.length
+      ? `<div class="dd" data-dd id="c-listing" data-label="Annonce" data-value="${esc((listings.find((l) => l.id === c?.listing_id) && listingLabel(listings.find((l) => l.id === c.listing_id))) || 'Aucune annonce')}" data-options='${esc(JSON.stringify(['Aucune annonce', ...listings.map(listingLabel)]))}'></div>`
+      : '<p class="muted" style="margin:0;font-size:14px">Vous n’avez pas d’annonce en ligne : décrivez votre bien ou votre marque ci-dessous.</p>'}</div>`);
+  if (has('link')) html.push(`<label class="field cmp-wide"><span>Lien de destination${star('link')}</span><input class="input" type="url" name="link_url" maxlength="500" placeholder="https://" value="${esc(v('link_url'))}"><span class="muted cmp-hint">${type === 'sponsorise' ? 'Sans lien, le clic mène à l’annonce choisie.' : 'Page ouverte quand on clique sur la publicité.'}</span></label>`);
+  ['image', 'mobile_image', 'logo', 'video'].filter(has).forEach((k) => html.push(`<div class="field cmp-media" data-media="${k}"><span>${MEDIA[k].label}${star(k)}</span>
+      <div class="cmp-media-box"><div class="cmp-preview"></div><div class="cmp-media-actions">
+        <label class="btn-ghost sm">Choisir un fichier<input type="file" accept="${MEDIA[k].accept}" hidden></label>
+        <button type="button" class="btn-ghost sm" data-clear hidden>Retirer</button></div></div>
+      <span class="muted cmp-hint">${MEDIA[k].hint}</span></div>`));
+  if (has('headline')) html.push(`<label class="field cmp-wide"><span>${type === 'rubrique' ? 'Phrase d’accroche' : 'Titre'} <span class="muted">(facultatif, 90 caractères)</span></span><input class="input" name="headline" maxlength="90" value="${esc(v('headline'))}" placeholder="${type === 'rubrique' ? 'Ex. L’immobilier au Sénégal, présenté par' : 'Ex. Résidence Les Almadies : livraison 2027'}"></label>`);
+  if (has('body')) html.push(`<label class="field cmp-wide"><span>Texte <span class="muted">(facultatif, 300 caractères)</span></span><textarea class="input" name="body" rows="3" maxlength="300">${esc(v('body'))}</textarea></label>`);
+  if (has('brief')) html.push(`<label class="field cmp-wide">Votre demande<textarea class="input" name="brief" rows="6" maxlength="4000" placeholder="${esc(BRIEF[type] || '')}">${esc(v('brief'))}</textarea></label>`);
+  html.push(`<label class="field cmp-wide"><span>Budget envisagé <span class="muted">(facultatif, en FCFA)</span></span><input class="input" name="budget" inputmode="numeric" placeholder="Ex. 500 000" value="${c && c.budget ? Number(c.budget).toLocaleString('fr-FR') : ''}"><span class="muted cmp-hint">Il nous aide à vous proposer le bon format ; le prix final figure sur le devis.</span></label>`);
+  $('c-fields').innerHTML = html.join('');
+  ophirInitDd($('c-fields'));
+
+  /* Pays ciblés */
+  let countries = (c && c.countries) || [];
+  const paintChips = () => {
+    const box = $('c-chips');
+    if (!box) return;
+    box.innerHTML = countries.map((n) => `<button type="button" class="chip" data-country="${esc(n)}" aria-label="Retirer ${esc(n)}">${esc(n)} <span aria-hidden="true">×</span></button>`).join('');
+  };
+  if ($('c-country')) {
+    $('c-country').addEventListener('dd:change', (e) => {
+      const n = e.detail.value;
+      if (n && !countries.includes(n)) countries.push(n);
+      paintChips();
+      $('c-country').ophirSetValue && $('c-country').ophirSetValue('');
+    });
+    $('c-chips').addEventListener('click', (e) => { const b = e.target.closest('[data-country]'); if (b) { countries = countries.filter((x) => x !== b.dataset.country); paintChips(); } });
+    paintChips();
+  }
+
+  /* Visuels : envoyés dès qu'ils sont choisis */
+  const media = { image: v('image_url') || null, mobile_image: v('mobile_image_url') || null, logo: v('logo_url') || null, video: v('video_url') || null };
+  let uploading = 0;
+  const form = $('c-form'), msg = $('c-msg');
+  const paintMedia = (box) => {
+    const k = box.dataset.media, url = media[k];
+    box.querySelector('.cmp-preview').innerHTML = url ? (k === 'video' ? `<video src="${esc(url)}" muted playsinline controls></video>` : `<img src="${esc(url)}" alt="">`) : '<span class="muted">Aucun fichier</span>';
+    box.querySelector('[data-clear]').hidden = !url;
+  };
+  document.querySelectorAll('[data-media]').forEach((box) => {
+    const k = box.dataset.media;
+    paintMedia(box);
+    box.querySelector('[data-clear]').addEventListener('click', () => { media[k] = null; paintMedia(box); });
+    box.querySelector('input[type=file]').addEventListener('change', async (e) => {
+      const f = e.target.files[0];
+      e.target.value = '';
+      if (!f) return;
+      if (f.size > MEDIA[k].max * 1024 * 1024) return ophirForm(form, msg, `Fichier trop lourd : ${MEDIA[k].max} Mo maximum.`, true);
+      if (!MEDIA[k].accept.split(',').includes(f.type)) return ophirForm(form, msg, 'Format de fichier non accepté.', true);
+      uploading++;
+      box.querySelector('.cmp-preview').innerHTML = '<span class="muted">Envoi en cours…</span>';
+      const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'video/mp4': 'mp4' }[f.type];
+      const path = `${user.owner}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const { error } = await ophirDb.storage.from('campaign-media').upload(path, f, { contentType: f.type, upsert: false });
+      uploading--;
+      if (error) { paintMedia(box); return ophirForm(form, msg, 'L’envoi du fichier a échoué. Réessayez.', true); }
+      media[k] = ophirDb.storage.from('campaign-media').getPublicUrl(path).data.publicUrl;
+      msg.hidden = true;
+      paintMedia(box);
+    });
+  });
+
+  /* Lecture et vérification du formulaire */
+  function read() {
+    const fd = new FormData(form);
+    const listingDd = $('c-listing');
+    const chosen = listingDd ? listings.find((l) => listingLabel(l) === listingDd.dataset.value) : null;
+    const budget = Number(String(fd.get('budget') || '').replace(/\D/g, '')) || null;
+    return {
+      type, name: String(fd.get('name') || '').trim(),
+      placements: fd.getAll('placements'), kinds: fd.getAll('kinds'), countries,
+      start_date: fd.get('start_date') || null, end_date: fd.get('end_date') || null,
+      listing_id: chosen ? chosen.id : null,
+      link_url: String(fd.get('link_url') || '').trim() || null,
+      headline: String(fd.get('headline') || '').trim() || null,
+      body: String(fd.get('body') || '').trim() || null,
+      brief: String(fd.get('brief') || '').trim(),
+      budget,
+      image_url: media.image, mobile_image_url: media.mobile_image, logo_url: media.logo, video_url: media.video
+    };
+  }
+  function check(d) {
+    if (d.name.length < 2) return ['name', 'Donnez un nom à votre campagne.'];
+    if (req('placements') && !d.placements.length) return [null, 'Choisissez au moins un emplacement.'];
+    if (req('kinds') && !d.kinds.length) return [null, 'Choisissez au moins une catégorie.'];
+    if (req('dates') && (!d.start_date || !d.end_date)) return [d.start_date ? 'end_date' : 'start_date', 'Indiquez les dates de diffusion.'];
+    if (d.start_date && d.start_date < today) return ['start_date', 'La date de début est déjà passée.'];
+    if (d.start_date && d.end_date && d.end_date < d.start_date) return ['end_date', 'La date de fin doit suivre la date de début.'];
+    if (d.link_url && !/^https?:\/\/\S+\.\S+/.test(d.link_url)) return ['link_url', 'Le lien doit commencer par https://'];
+    if (req('link') && !d.link_url) return ['link_url', 'Indiquez le lien de destination.'];
+    if (req('image') && !d.image_url) return [null, 'Ajoutez le visuel.'];
+    if (req('logo') && !d.logo_url) return [null, 'Ajoutez votre logo.'];
+    if (req('video') && !d.video_url) return [null, 'Ajoutez la vidéo.'];
+    if (type === 'sponsorise' && !d.listing_id && !d.image_url) return [null, 'Choisissez une annonce ou ajoutez une photo.'];
+    if (req('brief') && d.brief.length < 10) return ['brief', 'Décrivez votre demande en quelques lignes.'];
+    return null;
+  }
+  async function save(send) {
+    if (uploading) return ophirForm(form, msg, 'Patientez : un fichier est en cours d’envoi.', true);
+    const d = read();
+    const bad = send ? check(d) : (d.name.length < 2 ? ['name', 'Donnez un nom à votre campagne.'] : null);
+    if (bad) { if (bad[0] && form[bad[0]]) form[bad[0]].focus(); return ophirForm(form, msg, bad[1], true); }
+    form.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+    let id = c && c.id, error;
+    if (id) ({ error } = await ophirDb.from('campaigns').update({ ...d, updated_at: new Date().toISOString() }).eq('id', id));
+    else { const r = await ophirDb.from('campaigns').insert(d).select('id').single(); error = r.error; id = r.data && r.data.id; if (id) c = { id }; }
+    if (!error && send) ({ error } = await ophirDb.rpc('submit_campaign', { campaign: id }));
+    form.querySelectorAll('button').forEach((b) => { b.disabled = false; });
+    if (error) {
+      const m = error.message || '';
+      return ophirForm(form, msg, /DATE_PASSEE/.test(m) ? 'La date de début est déjà passée.' : /DATES_REQUISES/.test(m) ? 'Indiquez les dates de diffusion.' : 'L’enregistrement a échoué. Réessayez dans un instant.', true);
+    }
+    location.href = '/pro?ok=' + (send ? 'campagne' : 'campagne-brouillon') + '#campagnes';
+  }
+  form.addEventListener('submit', (e) => { e.preventDefault(); save(true); });
+  $('c-save').addEventListener('click', () => save(false));
+  form.hidden = false;
+});
+</script>
+</body>
+</html>

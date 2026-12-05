@@ -15,9 +15,44 @@
   window.OPHIR_LISTING_PRICE = 75000; // particulier : une annonce, 3 mois
   window.OPHIR_TEAM_FREE = 1; // agence ou concessionnaire sans formule : membres d'équipe
   window.ophirTeamLabel = (n) => (n == null ? 'Membres d’équipe illimités' : n === 1 ? '1 membre d’équipe' : `${n} membres d’équipe`);
+  /* Campagnes publicitaires : types proposés et champs demandés pour chacun (« ! » = obligatoire).
+     Les types « display » s'affichent automatiquement sur le site aux dates prévues ; les autres sont réalisés par l'équipe. */
+  window.OPHIR_CAMPAIGN_TYPES = {
+    banniere: { name: 'Bannière', text: 'Une bannière sobre en page d’accueil ou en tête des pages de catégorie.', display: true,
+      fields: ['placements!', 'kinds', 'countries', 'dates!', 'link!', 'image!', 'mobile_image', 'headline'] },
+    sponsorise: { name: 'Annonce sponsorisée', text: 'Votre bien ou votre marque présenté parmi les résultats, signalé comme sponsorisé.', display: true,
+      fields: ['listing', 'kinds', 'countries', 'dates!', 'link', 'image', 'headline', 'body'] },
+    rubrique: { name: 'Parrainage de rubrique', text: '« L’immobilier à Lagos, présenté par… » : votre logo en tête d’une catégorie ou d’un pays.', display: true,
+      fields: ['kinds!', 'countries', 'dates!', 'logo!', 'link!', 'headline'] },
+    video: { name: 'Vidéo dans la bannière', text: 'Un film court, sans le son, diffusé dans les emplacements publicitaires.', display: true,
+      fields: ['placements!', 'kinds', 'countries', 'dates!', 'link!', 'video!', 'image', 'headline'] },
+    habillage: { name: 'Habillage du site', text: 'Votre univers de marque sur l’ensemble d’Ophir Club, pour un lancement ou un temps fort.',
+      fields: ['dates!', 'link', 'image', 'brief!'] },
+    stories: { name: 'Stories vidéo verticales', text: 'Des vidéos verticales pensées pour le téléphone.',
+      fields: ['dates!', 'video', 'link', 'brief!'] },
+    article: { name: 'Article sponsorisé', text: 'Un contenu ou un guide signé dans le Magazine Ophir Club.',
+      fields: ['dates', 'link', 'image', 'brief!'] },
+    reseaux: { name: 'Réseaux sociaux', text: 'Vos biens et votre marque relayés sur nos comptes Instagram, Facebook, LinkedIn et TikTok.',
+      fields: ['listing', 'dates', 'link', 'image', 'brief!'] },
+    tournage: { name: 'Tournage vidéo ou drone', text: 'Un film de votre bien réalisé par nos équipes. À partir de 150 000 FCFA.',
+      fields: ['listing', 'dates', 'brief!'] },
+    programme: { name: 'Lancement de programme immobilier', text: 'Une page dédiée et des mises en avant pour un nouveau programme.',
+      fields: ['kinds', 'countries', 'dates', 'link', 'image', 'brief!'] }
+  };
+  window.OPHIR_CAMPAIGN_STATUS = { brouillon: 'Brouillon', en_etude: 'En cours d’étude', devis: 'Devis à valider', payee: 'Confirmée', suspendue: 'Suspendue', refusee: 'Refusée', annulee: 'Annulée' };
+  /* Statut affiché : une campagne confirmée est « programmée », « en ligne » ou « terminée » selon ses dates */
+  window.ophirCampaignState = (c) => {
+    if (c.status !== 'payee') return { key: c.status, label: OPHIR_CAMPAIGN_STATUS[c.status] };
+    const today = new Date().toISOString().slice(0, 10);
+    if (c.end_date && c.end_date < today) return { key: 'terminee', label: 'Terminée' };
+    if (c.start_date && c.start_date > today) return { key: 'programmee', label: 'Programmée' };
+    return { key: 'en_ligne', label: OPHIR_CAMPAIGN_TYPES[c.type] && OPHIR_CAMPAIGN_TYPES[c.type].display ? 'En ligne' : 'En cours' };
+  };
+  window.ophirCampaignPill = (k) => ({ brouillon: '', en_etude: 'pill-pending', devis: 'pill-boost', en_ligne: 'pill-published', programmee: 'pill-published', terminee: '', suspendue: 'pill-paused', refusee: 'pill-paused', annulee: '' }[k] || '');
   /* Nom d'une commande, quel que soit le produit */
   window.ophirProductName = (p) => (OPHIR_BOOSTS[p] ? OPHIR_BOOSTS[p].name
     : p === 'annonce' ? 'Publication d’une annonce'
+    : p === 'campagne' ? 'Campagne publicitaire'
     : OPHIR_PLANS[p] ? 'Formule ' + OPHIR_PLANS[p].name : p);
   /* Formule en cours : { plan, until, limit, live, top_left, une_left } */
   window.ophirMyPlan = async function () {
