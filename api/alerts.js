@@ -40,13 +40,16 @@ function email(a) {
   </table></td></tr></table></body></html>`;
 }
 
+/* Clé Brevo : le nom attendu est BREVO_API_KEY (BREVO_API_KE est aussi accepté) */
+const BREVO_KEY = () => process.env.BREVO_API_KEY || process.env.BREVO_API_KE || '';
+
 module.exports = async (req, res) => {
   const auth = req.headers.authorization || '';
   if (!process.env.CRON_SECRET || auth !== `Bearer ${process.env.CRON_SECRET}`) { res.statusCode = 401; return res.end('Non autorisé'); }
   if (!process.env.ALERTS_SECRET) { res.statusCode = 200; return res.end('Alertes non configurées'); }
   /* Durées de conservation de la politique de confidentialité : journaux anti-abus */
   try { await rpc('purge_old_logs', { secret: process.env.ALERTS_SECRET }); } catch (e) { /* on continue avec les alertes */ }
-  if (!process.env.BREVO_API_KEY) { res.statusCode = 200; return res.end('Alertes en attente : clé Brevo manquante'); }
+  if (!BREVO_KEY()) { res.statusCode = 200; return res.end('Alertes en attente : clé Brevo manquante'); }
   /* Abonnés à la newsletter : ajoutés à la liste Brevo (BREVO_LIST_ID), pour envoyer la newsletter depuis Brevo */
   let synced = 0;
   const listId = Number(process.env.BREVO_LIST_ID);
@@ -57,7 +60,7 @@ module.exports = async (req, res) => {
       for (const sub of subs || []) {
         const r = await fetch('https://api.brevo.com/v3/contacts', {
           method: 'POST',
-          headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json', accept: 'application/json' },
+          headers: { 'api-key': BREVO_KEY(), 'Content-Type': 'application/json', accept: 'application/json' },
           body: JSON.stringify({ email: sub.email, listIds: [listId], updateEnabled: true, emailBlacklisted: false })
         });
         if (r.ok) done.push(sub.id);
@@ -69,7 +72,7 @@ module.exports = async (req, res) => {
   /* Désinscriptions, dans les deux sens */
   let removed = 0, unsubscribed = 0;
   if (listId) {
-    const H = { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json', accept: 'application/json' };
+    const H = { 'api-key': BREVO_KEY(), 'Content-Type': 'application/json', accept: 'application/json' };
     /* Retirés depuis l'administration du site : retirés aussi de la liste Brevo, puis supprimés du site */
     try {
       const gone = await rpc('newsletter_to_remove', { secret: process.env.ALERTS_SECRET }) || [];
@@ -99,7 +102,7 @@ module.exports = async (req, res) => {
   for (const a of due || []) {
     const r = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
-      headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json', accept: 'application/json' },
+      headers: { 'api-key': BREVO_KEY(), 'Content-Type': 'application/json', accept: 'application/json' },
       body: JSON.stringify({
         sender: { name: 'Ophir Club', email: 'no-reply@ophirclub.com' },
         to: [{ email: a.email }],
