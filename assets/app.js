@@ -31,13 +31,15 @@
     de: { USD: 'US-Dollar', XOF: 'CFA-Franc', MAD: 'Marokkanischer Dirham' },
     it: { USD: 'Dollaro statunitense', XOF: 'Franco CFA', MAD: 'Dirham marocchino' }
   };
+  /* Noms de secours si le navigateur ne connaît pas Intl.DisplayNames */
+  const CUR_FALLBACK = { AED: 'Dirham des Émirats arabes unis', AUD: 'Dollar australien', BRL: 'Réal brésilien', CAD: 'Dollar canadien', CHF: 'Franc suisse', CZK: 'Couronne tchèque', DKK: 'Couronne danoise', EUR: 'Euro', GBP: 'Livre sterling', HKD: 'Dollar de Hong Kong', HUF: 'Forint hongrois', INR: 'Roupie indienne', JPY: 'Yen japonais', KRW: 'Won sud-coréen', MXN: 'Peso mexicain', MYR: 'Ringgit malaisien', NOK: 'Couronne norvégienne', NZD: 'Dollar néo-zélandais', PLN: 'Zloty polonais', RUB: 'Rouble russe', SAR: 'Riyal saoudien', SEK: 'Couronne suédoise', SGD: 'Dollar de Singapour', TRY: 'Livre turque', ZAR: 'Rand sud-africain' };
   const curName = (code) => {
     const fix = (CUR_NAME_FIX[LANG] || {})[code];
     if (fix) return fix;
-    try { const n = new Intl.DisplayNames([LANG], { type: 'currency' }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch (e) { return code; }
+    try { const n = new Intl.DisplayNames([LANG], { type: 'currency' }).of(code); return n ? n.charAt(0).toUpperCase() + n.slice(1) : code; } catch (e) { return CUR_FALLBACK[code] || code; }
   };
   const CUR_LABEL = Object.fromEntries(CUR_CODES.map((c) => [c, `${curName(c)} (${c})`]));
-  const CUR_OPTIONS = Object.values(CUR_LABEL).sort((a, b) => a.localeCompare(b, LANG, { sensitivity: 'base' }));
+  const CUR_OPTIONS = Object.values(CUR_LABEL).sort((a, b) => { try { return a.localeCompare(b, LANG, { sensitivity: 'base' }); } catch (e) { return a < b ? -1 : 1; } });
   const curOptionsAttr = () => JSON.stringify(CUR_OPTIONS).replace(/'/g, '&#39;');
   function getCurrency() {
     try { const c = localStorage.getItem('ophir-currency'); return CUR_LABEL[c] ? c : 'USD'; } catch (e) { return 'USD'; }
@@ -45,15 +47,29 @@
   window.ophirCurrency = getCurrency;
   window.OPHIR_CUR_LABEL = CUR_LABEL;
   /* Mise en forme d'un montant dans une devise (le franc CFA s'écrit « FCFA ») */
+  /* Chaque appel à Intl est protégé : un navigateur ancien (Safari sur un vieil iPhone, par exemple)
+     ne doit jamais bloquer le site ; à défaut, le montant s'affiche avec le code de la devise. */
   const NF = {};
-  const nf = (code) => NF[code] || (NF[code] = new Intl.NumberFormat(LOC, { style: 'currency', currency: code, currencyDisplay: 'symbol', minimumFractionDigits: 0, maximumFractionDigits: 0 }));
-  const nbsp = (t) => t.replace(/[  ]/g, ' ');
-  window.ophirMoney = (v, code) => (code === 'XOF' ? nbsp(Math.round(v).toLocaleString(LOC)) + ' FCFA' : nbsp(nf(code).format(Math.round(v))));
-  window.ophirCurSymbol = (code) => (code === 'XOF' ? 'FCFA' : (nf(code).formatToParts(1).find((p) => p.type === 'currency') || {}).value || code);
+  const nf = (code) => {
+    if (NF[code] !== undefined) return NF[code];
+    try { NF[code] = new Intl.NumberFormat(LOC, { style: 'currency', currency: code, currencyDisplay: 'symbol', minimumFractionDigits: 0, maximumFractionDigits: 0 }); } catch (e) { NF[code] = null; }
+    return NF[code];
+  };
+  const nbsp = (t) => String(t).replace(/[  ]/g, ' ');
+  const plain = (v) => { try { return nbsp(Math.round(v).toLocaleString(LOC)); } catch (e) { return String(Math.round(v)); } };
+  window.ophirMoney = (v, code) => {
+    if (code === 'XOF') return plain(v) + ' FCFA';
+    const f = nf(code);
+    try { if (f) return nbsp(f.format(Math.round(v))); } catch (e) { /* repli ci-dessous */ }
+    return plain(v) + ' ' + code;
+  };
+  window.ophirCurSymbol = (code) => {
+    if (code === 'XOF') return 'FCFA';
+    try { const f = nf(code); return (f && f.formatToParts && (f.formatToParts(1).find((p) => p.type === 'currency') || {}).value) || code; } catch (e) { return code; }
+  };
   window.ophirCurBefore = (code) => {
     if (code === 'XOF') return false;
-    const parts = nf(code).formatToParts(1).map((p) => p.type);
-    return parts.indexOf('currency') < parts.indexOf('integer');
+    try { const f = nf(code); if (!f || !f.formatToParts) return false; const parts = f.formatToParts(1).map((p) => p.type); return parts.indexOf('currency') < parts.indexOf('integer'); } catch (e) { return false; }
   };
   /* Prix d'une annonce dans la devise choisie par le visiteur.
      amount : prix fixé par le vendeur ; cur : sa devise. Les taux (config.js, puis /api/rates) valent une unité en FCFA. */
@@ -72,7 +88,7 @@
   /* Tarifs d'Ophir Club (fixés en FCFA) : toujours affichés en dollars américains */
   window.ophirUsd = function (xof) {
     const usd = (((window.OPHIR_CONFIG || {}).rates || {}).USD) || 606;
-    return new Intl.NumberFormat(LOC, { style: 'currency', currency: 'USD', currencyDisplay: LANG === 'en' ? 'symbol' : 'symbol', maximumFractionDigits: 0 }).format(Math.round(xof / usd)).replace(/[  ]/g, ' ');
+    return ophirMoney(xof / usd, 'USD');
   };
   /* Taux du jour : remplacent les valeurs de secours, puis les prix sont recalculés */
   try {
@@ -677,8 +693,8 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
       (root || document).querySelectorAll('[data-usd]').forEach((el) => { el.textContent = ophirUsd(+el.dataset.usd); });
       (root || document).querySelectorAll('[data-usd-amt]').forEach((el) => { el.textContent = ophirMoney(+el.dataset.usdAmt, 'USD'); });
     };
-    ophirPaintUsd();
-    document.addEventListener('ophir:currency', () => ophirPaintUsd());
+    try { ophirPaintUsd(); } catch (e) { /* ne bloque jamais la page */ }
+    document.addEventListener('ophir:currency', () => { try { ophirPaintUsd(); } catch (e) {} });
     document.dispatchEvent(new Event('ophir:ready'));
     initTitles();
   });
