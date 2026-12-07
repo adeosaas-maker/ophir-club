@@ -383,6 +383,21 @@ window.ophirAdminStart = async (me, acc) => {
       : empty('Aucun abonné pour l’instant.', 'Les inscriptions faites en bas des pages du site apparaîtront ici.');
     $('n-list').insertAdjacentHTML('beforeend', '<p class="muted adm-note">Seules les personnes qui ont demandé la newsletter figurent ici : créer un compte n’inscrit pas à la newsletter. Chaque jour, les nouveaux abonnés sont ajoutés à votre liste Brevo ; ceux qui se désinscrivent depuis une newsletter disparaissent d’ici, et ceux que vous retirez ici sont aussi retirés de Brevo.</p>');
   }
+  /* Synchronisation immédiate avec Brevo (sinon faite chaque matin à 7 h) */
+  $('n-sync').addEventListener('click', async () => {
+    const b = $('n-sync'); b.disabled = true; const old = b.textContent; b.textContent = 'Synchronisation…';
+    try {
+      const { data: sess } = await ophirDb.auth.getSession();
+      const r = await fetch('/api/newsletter-sync', { method: 'POST', headers: { Authorization: 'Bearer ' + (sess.session ? sess.session.access_token : '') } });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || j.error) flash(j.error || 'La synchronisation n’a pas abouti. Réessayez.', true);
+      else {
+        flash(`Brevo à jour${j.listName ? ` (liste « ${j.listName} »` + (j.listTotal != null ? `, ${j.listTotal} contact${j.listTotal > 1 ? 's' : ''})` : ')') : ''} : ${j.synced} ajouté(s), ${j.removed} retiré(s), ${j.unsubscribed} désinscrit(s) reporté(s).`);
+        await loadNewsletter(); loaded.bord = false;
+      }
+    } catch (err) { flash('La synchronisation n’a pas abouti. Réessayez.', true); }
+    b.disabled = false; b.textContent = old;
+  });
   $('n-list').addEventListener('click', async (e) => {
     const b = e.target.closest('[data-act]');
     if (!b || !confirmed(b, 'Confirmer')) return;

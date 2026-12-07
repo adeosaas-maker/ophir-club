@@ -106,6 +106,7 @@
       <div class="adm-h2-row">
         <h2 class="adm-h2 serif" id="n-title">Abonnés</h2>
         <div class="adm-actions">
+          <button type="button" class="btn-ghost sm" id="n-sync">Synchroniser avec Brevo maintenant</button>
           <button type="button" class="btn-ghost sm" id="n-copy">Copier les adresses</button>
           <button type="button" class="btn sm-btn" id="n-export">Exporter (CSV)</button>
         </div>
@@ -158,7 +159,7 @@ document.addEventListener('ophir:ready', async () => {
   if (!acc || !acc.admin) return deny();
   document.title = 'Administration — Ophir Club';
   const s = document.createElement('script');
-  s.src = '/assets/admin.js?v=126';
+  s.src = '/assets/admin.js?v=127';
   s.onload = () => window.ophirAdminStart(sess.session.user, acc);
   document.body.appendChild(s);
 });
