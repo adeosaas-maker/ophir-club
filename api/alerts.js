@@ -58,12 +58,40 @@ module.exports = async (req, res) => {
         const r = await fetch('https://api.brevo.com/v3/contacts', {
           method: 'POST',
           headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json', accept: 'application/json' },
-          body: JSON.stringify({ email: sub.email, listIds: [listId], updateEnabled: true })
+          body: JSON.stringify({ email: sub.email, listIds: [listId], updateEnabled: true, emailBlacklisted: false })
         });
         if (r.ok) done.push(sub.id);
       }
       if (done.length) await rpc('newsletter_mark_synced', { secret: process.env.ALERTS_SECRET, ids: done });
       synced = done.length;
+    } catch (e) { /* on réessaiera demain */ }
+  }
+  /* Désinscriptions, dans les deux sens */
+  let removed = 0, unsubscribed = 0;
+  if (listId) {
+    const H = { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json', accept: 'application/json' };
+    /* Retirés depuis l'administration du site : retirés aussi de la liste Brevo, puis supprimés du site */
+    try {
+      const gone = await rpc('newsletter_to_remove', { secret: process.env.ALERTS_SECRET }) || [];
+      if (gone.length) {
+        const r = await fetch(`https://api.brevo.com/v3/contacts/lists/${listId}/contacts/remove`, { method: 'POST', headers: H, body: JSON.stringify({ emails: gone.map((g) => g.email) }) });
+        /* 400 : adresses déjà absentes de la liste, le retrait est donc acquis */
+        if (r.ok || r.status === 400) { await rpc('newsletter_purge', { secret: process.env.ALERTS_SECRET, ids: gone.map((g) => g.id) }); removed = gone.length; }
+      }
+    } catch (e) { /* on réessaiera demain */ }
+    /* Désinscrits côté Brevo (lien de désinscription d'une newsletter, ou retirés de la liste) : supprimés du site */
+    try {
+      const since = new Date(Date.now() - 3 * 864e5).toISOString();
+      const out = [];
+      for (let offset = 0; offset < 20000; offset += 1000) {
+        const r = await fetch(`https://api.brevo.com/v3/contacts?limit=1000&offset=${offset}&modifiedSince=${encodeURIComponent(since)}`, { headers: H });
+        if (!r.ok) break;
+        const j = await r.json();
+        const list = j.contacts || [];
+        list.forEach((c) => { if (c.email && (c.emailBlacklisted || !(c.listIds || []).includes(listId))) out.push(c.email); });
+        if (list.length < 1000) break;
+      }
+      if (out.length) unsubscribed = await rpc('newsletter_unsubscribed', { secret: process.env.ALERTS_SECRET, emails: out }) || 0;
     } catch (e) { /* on réessaiera demain */ }
   }
   const due = await rpc('alerts_due', { secret: process.env.ALERTS_SECRET });
@@ -84,5 +112,5 @@ module.exports = async (req, res) => {
   }
   if (sent.length) await rpc('alerts_mark_sent', { secret: process.env.ALERTS_SECRET, ids: sent });
   res.setHeader('Content-Type', 'application/json');
-  res.end(JSON.stringify({ alerts: (due || []).length, sent: sent.length, newsletter_synced: synced }));
+  res.end(JSON.stringify({ alerts: (due || []).length, sent: sent.length, newsletter_synced: synced, newsletter_removed: removed, newsletter_unsubscribed: unsubscribed }));
 };
