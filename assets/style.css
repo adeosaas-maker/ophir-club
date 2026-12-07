@@ -1476,3 +1476,14 @@ p.fi-place { text-decoration: none; }
 .map-off { display: grid; place-items: center; height: 100%; margin: 0; }
 /* Bandeaux qui défilent de gauche à droite : jamais de haut en bas (un débordement d'un pixel suffisait à les faire bouger verticalement) */
 .info-nav, .pro-tabs, .pro-table-wrap, .vx-table-wrap, .fi-rail-track, #listings, .cat-nav { overflow-y: hidden; overscroll-behavior-x: contain; }
+.fp-note { font-size: 13px; margin: 8px 0 0; }
+/* Annonce : situation juridique et encadré « Acheter depuis l'étranger » */
+.fi-declared { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; color: var(--muted); }
+.fi-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; counter-reset: st; }
+.fi-steps li { counter-increment: st; display: flex; flex-direction: column; gap: 6px; padding-left: 40px; position: relative; }
+.fi-steps li::before { content: counter(st); position: absolute; left: 0; top: -2px; width: 26px; height: 26px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; font-size: 13px; color: var(--muted); }
+.fi-steps strong { font-weight: 500; }
+.fi-steps span { color: var(--muted); font-size: 15px; line-height: 1.55; }
+.fi-abroad-links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 28px 0 0; }
+.fi-abroad-note { font-size: 13px; margin: 16px 0 0; }
+@media (max-width: 640px) { .fi-steps { grid-template-columns: 1fr; gap: 22px; } }

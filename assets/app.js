@@ -18,10 +18,10 @@
     });
   }
 
-  /* ---------- Devise ---------- */
+  /* ---------- Devise (dollar par défaut ; le choix du visiteur est mémorisé) ---------- */
   const CUR_LABEL = { XOF: 'Franc CFA (FCFA)', MAD: 'Dirham (MAD)', EUR: 'Euro (€)', USD: 'Dollar ($)' };
   function getCurrency() {
-    try { const c = localStorage.getItem('ophir-currency'); return CUR_LABEL[c] ? c : 'XOF'; } catch (e) { return 'XOF'; }
+    try { const c = localStorage.getItem('ophir-currency'); return CUR_LABEL[c] ? c : 'USD'; } catch (e) { return 'USD'; }
   }
   window.ophirCurrency = getCurrency;
   /* Prix d'une annonce dans la devise choisie par le visiteur.
@@ -39,8 +39,10 @@
       v = Math.round(v / p) * p;
     }
     const n = Math.round(v).toLocaleString(window.OPHIR_LOCALE || 'fr-FR').replace(/ /g, ' ');
-    return { text: n + ' ' + CUR_SIGN[to], converted: from !== to,
-      original: Math.round(amount).toLocaleString(window.OPHIR_LOCALE || 'fr-FR').replace(/ /g, ' ') + ' ' + CUR_SIGN[from] };
+    /* En anglais, le dollar et l'euro se placent devant le montant ($1,250,000) */
+    const fmt = (num, c) => (window.OPHIR_LANG === 'en' && (c === 'USD' || c === 'EUR') ? CUR_SIGN[c] + num : num + ' ' + CUR_SIGN[c]);
+    return { text: fmt(n, to), converted: from !== to,
+      original: fmt(Math.round(amount).toLocaleString(window.OPHIR_LOCALE || 'fr-FR').replace(/ /g, ' '), from) };
   };
 
   /* ---------- Unité de surface ---------- */

@@ -17,7 +17,7 @@
       id: r.id, kind: r.kind, owner: r.owner_id, status: r.status,
       title: r.title, description: r.description || '', place: r.place, country: r.country, dest: r.dest || '',
       type: r.type, brand: r.brand || '', amount: Number(r.amount), cur: r.cur,
-      beds: r.beds, baths: r.baths, guests: r.guests, area: r.area, year: r.year, km: r.km, driver: r.driver,
+      beds: r.beds, baths: r.baths, guests: r.guests, area: r.area, land: r.land_area, legal: r.legal_status, year: r.year, km: r.km, driver: r.driver,
       amen: r.amen || [], images: r.images || [], img: (r.images || [])[0] || '', badges,
       added: new Date(r.created_at).getTime(), updated: new Date(r.updated_at || r.created_at).getTime(), views: r.views || 0,
       paidUntil: r.paid_until, featuredUntil: r.featured_until, topUntil: r.top_until, premiumUntil: r.premium_until,

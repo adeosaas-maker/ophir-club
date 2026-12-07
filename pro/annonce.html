@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=117">
+<link rel="stylesheet" href="/assets/style.css?v=119">
 </head>
 <body data-page="pro-annonce">
 <div id="site-header" data-nav="full"></div>
@@ -66,6 +66,8 @@
         <label class="field" data-only="home">Chambres<input class="input" name="beds" type="number" min="0" max="100" inputmode="numeric"></label>
         <label class="field" data-only="home">Salles de bains<input class="input" name="baths" type="number" min="0" max="100" inputmode="numeric"></label>
         <label class="field" data-only="home">Surface habitable (m²)<input class="input" name="area" type="number" min="0" inputmode="numeric"></label>
+        <label class="field" data-only="sale-home">Terrain (m², facultatif)<input class="input" name="land_area" type="number" min="0" inputmode="numeric"></label>
+        <div class="field" data-only="sale-home">Situation juridique<div class="dd" data-dd id="ed-legal" data-label="Situation juridique" data-options='["Non précisée","Titre foncier","Bail","Délibération ou permis d’occuper","Autre"]'></div></div>
         <label class="field" data-only="rent-home">Voyageurs<input class="input" name="guests" type="number" min="0" max="200" inputmode="numeric"></label>
         <label class="field" data-only="car">Année<input class="input" name="year" type="number" min="1900" max="2100" inputmode="numeric"></label>
         <label class="field" data-only="sale-car">Kilométrage (km)<input class="input" name="km" type="number" min="0" inputmode="numeric"></label>
@@ -136,12 +138,12 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=117"></script>
-<script src="/assets/config.js?v=117"></script>
-<script src="/assets/listings.js?v=117"></script>
-<script src="/assets/pro.js?v=117"></script>
-<script src="/assets/app.js?v=117"></script>
-<script src="/assets/map.js?v=117"></script>
+<script src="/assets/i18n.js?v=119"></script>
+<script src="/assets/config.js?v=119"></script>
+<script src="/assets/listings.js?v=119"></script>
+<script src="/assets/pro.js?v=119"></script>
+<script src="/assets/app.js?v=119"></script>
+<script src="/assets/map.js?v=119"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const L = window.ophirListings, esc = L.esc;
@@ -198,7 +200,7 @@ document.addEventListener('ophir:ready', async () => {
     kind = k;
     document.querySelectorAll('[data-kind]').forEach((b) => b.setAttribute('aria-checked', b.dataset.kind === k));
     const home = k === 'immobilier' || k === 'location-vacances', car = !home;
-    const show = { home, car, 'rent-home': k === 'location-vacances', 'sale-car': k === 'automobiles', 'rent-car': k === 'location-vehicules' };
+    const show = { home, car, 'sale-home': k === 'immobilier', 'rent-home': k === 'location-vacances', 'sale-car': k === 'automobiles', 'rent-car': k === 'location-vehicules' };
     document.querySelectorAll('[data-only]').forEach((el) => { el.hidden = !show[el.dataset.only]; });
     /* Numérotation des étapes visibles */
     [...document.querySelectorAll('.ed-sec')].filter((x) => !x.hidden).forEach((x, i) => { const n = x.querySelector('.ed-n'); if (n) n.textContent = i + 1; });
@@ -346,7 +348,8 @@ document.addEventListener('ophir:ready', async () => {
     editStatus = data.status;
     setKind(data.kind, data.type);
     document.querySelector('[data-name="country"]').ophirSetValue(data.country);
-    ['title', 'brand', 'place', 'beds', 'baths', 'area', 'guests', 'year', 'km', 'description'].forEach((k) => { if (data[k] != null) form[k].value = data[k]; });
+    ['title', 'brand', 'place', 'beds', 'baths', 'area', 'land_area', 'guests', 'year', 'km', 'description'].forEach((k) => { if (data[k] != null) form[k].value = data[k]; });
+    dd('ed-legal').ophirSetOptions(JSON.parse(dd('ed-legal').dataset.options), data.legal_status || 'Non précisée');
     form.amount.value = Number(data.amount).toLocaleString(window.OPHIR_LOCALE || 'fr-FR');
     dd('ed-cur').ophirSetOptions(Object.keys(CUR), CUR_LABEL[data.cur]);
     dd('ed-driver').ophirSetOptions(['Avec chauffeur', 'Sans chauffeur'], data.driver ? 'Avec chauffeur' : 'Sans chauffeur');
@@ -374,6 +377,8 @@ document.addEventListener('ophir:ready', async () => {
       brand: home ? null : form.brand.value.trim() || null, amount: amountOf(), cur,
       beds: home ? int(form.beds.value) : null, baths: home ? int(form.baths.value) : null, area: home ? int(form.area.value) : null,
       guests: kind === 'location-vacances' ? int(form.guests.value) : null,
+      land_area: kind === 'immobilier' ? int(form.land_area.value) : null,
+      legal_status: kind === 'immobilier' && !['Non précisée', ''].includes(dd('ed-legal').dataset.value || '') ? dd('ed-legal').dataset.value : null,
       year: home ? null : int(form.year.value), km: kind === 'automobiles' ? int(form.km.value) : null,
       driver: kind === 'location-vehicules' ? dd('ed-driver').dataset.value === 'Avec chauffeur' : null,
       amen: home ? amen : [], images: photos, description: form.description.value.trim(),

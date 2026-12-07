@@ -36,12 +36,14 @@ window.ophirPriceRange = function (kind) {
     if (!t || !isFinite(n) || n < 0) return NaN;
     return Math.round(n * mult * rate());
   }
+  /* En anglais, $ et € se placent devant le montant ($1.5M) */
+  const pre = () => window.OPHIR_LANG === 'en' && ['USD', 'EUR'].includes(ophirCurrency());
+  const money = (v) => (pre() ? unit() + fmt(v) : fmt(v) + ' ' + unit());
   function summary(none) {
-    const u = ' ' + unit();
     if (minV == null && maxV == null) return none;
-    if (maxV == null) return 'Dès ' + fmt(minV) + u;
-    if (minV == null) return 'Jusqu’à ' + fmt(maxV) + u;
-    return fmt(minV) + ' – ' + fmt(maxV) + u;
+    if (maxV == null) return 'Dès ' + money(minV);
+    if (minV == null) return 'Jusqu’à ' + money(maxV);
+    return pre() ? money(minV) + ' – ' + money(maxV) : fmt(minV) + ' – ' + fmt(maxV) + ' ' + unit();
   }
   function render() {
     lo.value = clamp(minV ?? R.min);

@@ -46,7 +46,12 @@
   let guests = Number(qs.get('voyageurs')) || 0;
   let amin = Number(qs.get('surface_min')) || null; // en m²
   let amax = Number(qs.get('surface_max')) || null;
-  const AREAS = [100, 200, 300, 400, 500, 750, 1000];
+  const SALE = KIND === 'immobilier';
+  const AREAS = SALE ? [100, 200, 300, 500, 750, 1000, 1500, 2000] : [100, 200, 300, 400, 500, 750, 1000];
+  /* Immobilier : terrain minimum et titre foncier (informations déclarées par le vendeur) */
+  const LANDS = [250, 500, 1000, 2000, 5000, 10000];
+  let land = Number(qs.get('terrain_min')) || null;
+  let titled = qs.get('titre') === '1';
 
   const toXof = (l) => l.amount * ((((window.OPHIR_CONFIG || {}).rates || {})[l.cur]) || 1);
   const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -129,6 +134,8 @@
     if (beds) list = list.filter((l) => exact ? l.beds === beds : l.beds >= beds);
     if (baths) list = list.filter((l) => (l.baths || 0) >= baths);
     if (guests) list = list.filter((l) => (l.guests || 0) >= guests);
+    if (land) list = list.filter((l) => (l.land || 0) >= land);
+    if (titled) list = list.filter((l) => l.legal === 'Titre foncier');
     if (amin) list = list.filter((l) => (l.area || 0) >= amin);
     if (amax) list = list.filter((l) => (l.area || 0) <= amax);
     if (dest) list = list.filter((l) => l.dest === dest);
@@ -167,6 +174,8 @@
     if (beds) chips.push(['beds', exact ? `${beds} chambre${beds > 1 ? 's' : ''}` : `${beds} chambre${beds > 1 ? 's' : ''} et +`]);
     if (baths) chips.push(['baths', `${baths} salle${baths > 1 ? 's' : ''} de bains et +`]);
     if (guests) chips.push(['guests', `${guests} voyageurs et +`]);
+    if (land) chips.push(['land', `Terrain dès ${ophirArea(land)}`]);
+    if (titled) chips.push(['titled', 'Titre foncier']);
     if (amin || amax) chips.push(['surface', amin && amax ? `${ophirArea(amin)} – ${ophirArea(amax)}` : amin ? `Dès ${ophirArea(amin)}` : `Jusqu’à ${ophirArea(amax)}`]);
     const AMEN_LABEL = {};
     document.querySelectorAll('[data-amen]').forEach((b) => { AMEN_LABEL[slug(b.dataset.amen)] = b.dataset.amen; b.setAttribute('aria-pressed', amen.includes(slug(b.dataset.amen))); });
@@ -194,6 +203,8 @@
     if (beds && exact) p.set('exact', '1');
     if (baths) p.set('sdb', baths);
     if (guests) p.set('voyageurs', guests);
+    if (land) p.set('terrain_min', land);
+    if (titled) p.set('titre', '1');
     if (amin) p.set('surface_min', amin);
     if (amax) p.set('surface_max', amax);
     if (dest) p.set('destination', dest);
@@ -209,7 +220,8 @@
   const { ICON, AMEN_GROUPS } = window.ophirListings;
   const svg = (k) => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
   const MORE = '<button type="button" class="fp-more" aria-expanded="false"><span>Voir plus</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>';
-  const PR = { min: 1.3e6, max: 30e6, step: 250e3 }; // fourchette du curseur, en FCFA (≈ 2 000 € à 45 000 € par mois)
+  /* Fourchette du curseur de prix, en FCFA : location ≈ 2 000 € à 45 000 € par mois ; vente ≈ 150 000 € à 7,5 M€ */
+  const PR = SALE ? { min: 100e6, max: 5e9, step: 25e6 } : { min: 1.3e6, max: 30e6, step: 250e3 };
   const CUR_SIGN = { XOF: 'FCFA', MAD: 'MAD', EUR: '€', USD: '$' };
   const rate = () => (((window.OPHIR_CONFIG || {}).rates || {})[ophirCurrency()] || 1);
   let fpLo, fpHi, fpMin, fpMax;
@@ -217,6 +229,7 @@
   function areaOptions(which) {
     return [which === 'min' ? 'Minimum' : 'Maximum', ...AREAS.map((v) => ophirArea(v))];
   }
+  const landOptions = () => ['Indifférent', ...LANDS.map((v) => 'Dès ' + ophirArea(v))];
   function paintPanel() {
     document.querySelectorAll('#fp-types input').forEach((c) => { c.checked = types.includes(c.value); });
     [['beds', beds], ['baths', baths], ['guests', guests]].forEach(([k, v]) => {
@@ -242,6 +255,9 @@
     const omin = areaOptions('min'), omax = areaOptions('max');
     dmin.ophirSetOptions(omin, omin[ai(amin)]); dmax.ophirSetOptions(omax, omax[ai(amax)]);
     dmin.classList.toggle('has-value', !!amin); dmax.classList.toggle('has-value', !!amax);
+    const dl = ddOf('dd-land');
+    if (dl) { const ol = landOptions(); dl.ophirSetOptions(ol, ol[land ? LANDS.indexOf(land) + 1 : 0]); dl.classList.toggle('has-value', !!land); }
+    const tc = document.getElementById('fp-titled'); if (tc) tc.checked = titled;
   }
 
   function initPanel(removeChip, clearAll, apply) {
@@ -333,6 +349,10 @@
     ddOf('dd-amin').addEventListener('dd:change', (e) => { const i = areaOptions('min').indexOf(e.detail.value); amin = i > 0 ? AREAS[i - 1] : null; if (amin && amax && amin > amax) amax = null; apply(); });
     ddOf('dd-amax').addEventListener('dd:change', (e) => { const i = areaOptions('max').indexOf(e.detail.value); amax = i > 0 ? AREAS[i - 1] : null; if (amin && amax && amin > amax) amin = null; apply(); });
 
+    /* Terrain et titre foncier (immobilier) */
+    if (ddOf('dd-land')) ddOf('dd-land').addEventListener('dd:change', (e) => { const i = landOptions().indexOf(e.detail.value); land = i > 0 ? LANDS[i - 1] : null; apply(); });
+    if (document.getElementById('fp-titled')) document.getElementById('fp-titled').addEventListener('change', (e) => { titled = e.target.checked; apply(); });
+
     document.getElementById('fp-selected').addEventListener('click', removeChip);
     document.getElementById('filters-clear').addEventListener('click', () => clearAll(true));
   }
@@ -350,8 +370,7 @@
         tdd.ophirSetOptions(optionsOf('dd-type'), types.length === 1 ? types[0] : 'Type');
         if (types.length > 1) tdd.querySelector('.dd-trigger span').textContent = `${types.length} types`;
         tdd.classList.toggle('has-value', types.length > 0);
-        const bo = optionsOf('dd-beds');
-        ddOf('dd-beds').ophirSetOptions(bo, beds ? bo[beds] : bo[0]);
+        if (ddOf('dd-beds')) { const bo = optionsOf('dd-beds'); ddOf('dd-beds').ophirSetOptions(bo, beds ? bo[beds] : bo[0]); }
       }
     };
     if (form) {
@@ -360,7 +379,7 @@
         e.preventDefault();
         q = form.q.value.trim();
         if (price) { const v = price.get(); pmin = v.min; pmax = v.max; price.close(); }
-        if (PANEL) { const t = ddOf('dd-type').dataset.value; if (t !== 'Type' || types.length < 2) types = t === 'Type' ? [] : [t]; const bi = optionsOf('dd-beds').indexOf(ddOf('dd-beds').dataset.value); beds = bi > 0 ? bi : 0; }
+        if (PANEL) { const t = ddOf('dd-type').dataset.value; if (t !== 'Type' || types.length < 2) types = t === 'Type' ? [] : [t]; if (ddOf('dd-beds')) { const bi = optionsOf('dd-beds').indexOf(ddOf('dd-beds').dataset.value); beds = bi > 0 ? bi : 0; } }
         render();
         document.getElementById('cat-count').scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
@@ -368,7 +387,7 @@
     FILTERS.forEach(([, id]) => ddOf(id).addEventListener('dd:change', render));
     if (PANEL) {
       ddOf('dd-type').addEventListener('dd:change', (e) => { types = e.detail.value === 'Type' ? [] : [e.detail.value]; syncBar(); render(); });
-      ddOf('dd-beds').addEventListener('dd:change', (e) => { const i = optionsOf('dd-beds').indexOf(e.detail.value); beds = i > 0 ? i : 0; exact = false; render(); });
+      if (ddOf('dd-beds')) ddOf('dd-beds').addEventListener('dd:change', (e) => { const i = optionsOf('dd-beds').indexOf(e.detail.value); beds = i > 0 ? i : 0; exact = false; render(); });
     }
     if (sortDd) sortDd.addEventListener('dd:change', render);
     const removeChip = (e) => {
@@ -382,6 +401,8 @@
       if (k === 'baths') baths = 0;
       if (k === 'guests') guests = 0;
       if (k === 'surface') { amin = null; amax = null; }
+      if (k === 'land') land = null;
+      if (k === 'titled') titled = false;
       if (k.startsWith('type:')) types = types.filter((t) => t !== k.slice(5));
       if (k.startsWith('amen:')) amen = amen.filter((a) => a !== k.slice(5));
       syncBar();
@@ -392,7 +413,7 @@
       FILTERS.forEach(([, id, all]) => ddOf(id).ophirSetOptions(optionsOf(id), all));
       if (!keepText) { dest = ''; q = ''; }
       pmin = null; pmax = null; amen = [];
-      types = []; beds = 0; exact = false; baths = 0; guests = 0; amin = null; amax = null;
+      types = []; beds = 0; exact = false; baths = 0; guests = 0; amin = null; amax = null; land = null; titled = false;
       syncBar();
       render();
     };
