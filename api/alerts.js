@@ -42,7 +42,10 @@ function email(a) {
 module.exports = async (req, res) => {
   const auth = req.headers.authorization || '';
   if (!process.env.CRON_SECRET || auth !== `Bearer ${process.env.CRON_SECRET}`) { res.statusCode = 401; return res.end('Non autorisé'); }
-  if (!process.env.ALERTS_SECRET || !process.env.BREVO_API_KEY) { res.statusCode = 200; return res.end('Alertes non configurées'); }
+  if (!process.env.ALERTS_SECRET) { res.statusCode = 200; return res.end('Alertes non configurées'); }
+  /* Durées de conservation de la politique de confidentialité : journaux anti-abus */
+  try { await rpc('purge_old_logs', { secret: process.env.ALERTS_SECRET }); } catch (e) { /* on continue avec les alertes */ }
+  if (!process.env.BREVO_API_KEY) { res.statusCode = 200; return res.end('Alertes en attente : clé Brevo manquante'); }
   const due = await rpc('alerts_due', { secret: process.env.ALERTS_SECRET });
   const sent = [];
   for (const a of due || []) {

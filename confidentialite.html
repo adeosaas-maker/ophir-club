@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=120">
+<link rel="stylesheet" href="/assets/style.css?v=121">
 </head>
 <body data-page="confidentialite">
 <div id="site-header" data-nav="full"></div>
@@ -46,11 +46,19 @@
       <p><strong>En quoi cela consiste.</strong> Le site enregistre dans votre navigateur vos réglages (thème clair ou sombre, devise, unité de surface), vos biens favoris et, si vous êtes connecté, votre session. Ces informations restent sur votre appareil et ne nous sont pas envoyées. Nous n’utilisons pas, à ce jour, de cookies publicitaires ni d’outil de mesure d’audience. Si cela change, nous vous demanderons votre accord au préalable.</p>
       <p><strong>Base légale.</strong> Notre intérêt légitime à vous offrir un site fonctionnel et sécurisé ; ces enregistrements sont strictement nécessaires au service que vous demandez.</p>
       <p><strong>Données traitées.</strong> Réglages d’affichage, liste de favoris, jeton de connexion. Pour afficher les pages, votre navigateur contacte aussi nos prestataires techniques (voir « Avec qui partageons-nous vos données ? »), qui reçoivent votre adresse IP.</p>
-      <h3>3. Vous envoyer la newsletter</h3>
+      <h3>3. Protéger le site contre les abus</h3>
+      <p><strong>En quoi cela consiste.</strong> Pour bloquer les robots et les envois en masse, la création de compte et la connexion passent par une vérification anti-robots (Cloudflare Turnstile), et le nombre de messages, d’inscriptions et de numéros affichés est limité. Pour appliquer ces limites et compter les vues d’une annonce sans les doubler, nous enregistrons une empreinte de votre adresse IP : elle est chiffrée de façon irréversible et ne permet pas de retrouver votre adresse.</p>
+      <p><strong>Base légale.</strong> Notre intérêt légitime à assurer la sécurité du site et de ses utilisateurs.</p>
+      <p><strong>Données traitées.</strong> Empreinte chiffrée de l’adresse IP, date, et le message ou l’annonce concernés.</p>
+      <h3>4. Afficher les cartes</h3>
+      <p><strong>En quoi cela consiste.</strong> Les annonces et les recherches s’affichent sur une carte. Les fonds de carte viennent d’OpenFreeMap ; la recherche d’une adresse, quand un vendeur place son bien sur la carte, passe par Photon (Komoot). Sur une annonce, seule une zone approximative est montrée : l’adresse exacte du bien n’est jamais publiée.</p>
+      <p><strong>Base légale.</strong> Notre intérêt légitime à vous présenter l’emplacement des biens.</p>
+      <p><strong>Données traitées.</strong> Votre adresse IP, transmise à ces services pour charger la carte, et le texte de la recherche d’adresse.</p>
+      <h3>5. Vous envoyer la newsletter</h3>
       <p><strong>En quoi cela consiste.</strong> Lorsque vous vous inscrivez à la newsletter, nous utilisons votre adresse pour vous envoyer une sélection de biens et des nouvelles d’Ophir Club. Chaque envoi contient un lien de désinscription.</p>
       <p><strong>Base légale.</strong> Votre consentement, que vous pouvez retirer à tout moment.</p>
       <p><strong>Données traitées.</strong> Votre adresse e-mail.</p>
-      <h3>4. Vous mettre en relation avec un annonceur</h3>
+      <h3>6. Vous mettre en relation avec un annonceur</h3>
       <p><strong>En quoi cela consiste.</strong> Le site vous permet de contacter une agence, un concessionnaire ou un particulier au sujet d’un bien.</p>
       <p><strong>Base légale.</strong> Notre intérêt légitime à permettre ces mises en relation, et l’exécution du service que vous demandez.</p>
       <p><strong>Données traitées.</strong> Nom, e-mail, téléphone éventuel, date, le bien concerné et le contenu de votre message, qui sont transmis à l’annonceur.</p>
@@ -60,37 +68,41 @@
       <p><strong>En quoi cela consiste.</strong> Nous utilisons vos données pour créer votre compte, vous permettre de vous connecter et de retrouver vos favoris sur tous vos appareils.</p>
       <p><strong>Base légale.</strong> L’exécution du contrat qui nous lie (les conditions d’utilisation).</p>
       <p><strong>Données traitées.</strong> Nom, e-mail, mot de passe (stocké sous forme chiffrée, illisible pour nous), téléphone, profil (acheteur, agence, concessionnaire, particulier) et, si vous vous connectez avec Google, l’identifiant, le nom et l’e-mail transmis par Google.</p>
-      <h3>2. Vous proposer des biens qui vous correspondent</h3>
-      <p><strong>En quoi cela consiste.</strong> Pour vous aider à trouver le bon bien, nous pouvons vous suggérer des annonces proches de celles que vous avez enregistrées ou consultées, et vous prévenir d’un changement de prix ou de disponibilité de vos favoris.</p>
-      <p><strong>Base légale.</strong> Notre intérêt légitime à vous offrir un service utile. Vous pouvez désactiver ces alertes à tout moment.</p>
-      <p><strong>Données traitées.</strong> Vos favoris, vos recherches et les annonces qui vous ont intéressé.</p>
-      <h3>3. Assurer le service client</h3>
+      <h3>2. Vous prévenir des nouvelles annonces (alertes)</h3>
+      <p><strong>En quoi cela consiste.</strong> Quand vous créez une alerte à partir d’une recherche, nous vous écrivons lorsqu’une nouvelle annonce correspond à vos critères, au plus une fois par jour. Chaque e-mail contient un lien pour supprimer l’alerte ; vous pouvez aussi les gérer dans « Mon compte ».</p>
+      <p><strong>Base légale.</strong> Votre demande (création de l’alerte), que vous pouvez annuler à tout moment.</p>
+      <p><strong>Données traitées.</strong> Votre adresse e-mail, les critères de l’alerte (catégorie, lieu, type, budget…) et la date du dernier envoi.</p>
+      <h3>3. Afficher le numéro d’un vendeur</h3>
+      <p><strong>En quoi cela consiste.</strong> Pour protéger les vendeurs du démarchage et des robots, leur numéro de téléphone ne s’affiche qu’aux membres connectés, dans la limite de 30 numéros par jour.</p>
+      <p><strong>Base légale.</strong> Notre intérêt légitime à protéger les annonceurs et à prévenir les abus.</p>
+      <p><strong>Données traitées.</strong> Votre identifiant, l’annonce ou l’agence concernée et la date de l’affichage.</p>
+      <h3>4. Assurer le service client</h3>
       <p><strong>En quoi cela consiste.</strong> Lorsque vous nous contactez, nous traitons vos données pour répondre à vos questions, traiter vos réclamations ou vous donner des informations complémentaires.</p>
       <p><strong>Base légale.</strong> Notre intérêt légitime à offrir un service client de qualité.</p>
       <p><strong>Données traitées.</strong> Nom, coordonnées et informations échangées.</p>
-      <h3>4. Contacter les annonceurs</h3>
+      <h3>5. Contacter les annonceurs</h3>
       <p><strong>En quoi cela consiste.</strong> Comme pour les visiteurs, votre compte vous permet d’écrire aux annonceurs depuis leurs annonces.</p>
       <p><strong>Base légale.</strong> L’exécution du contrat et notre intérêt légitime à faciliter ces échanges.</p>
       <p><strong>Données traitées.</strong> Nom, e-mail, téléphone éventuel, identifiant, date, langue, pays et contenu des messages.</p>
 
       <h2>III. Annonceurs</h2>
       <p>Agences immobilières, promoteurs, concessionnaires, annonceurs publicitaires et particuliers qui publient une annonce.</p>
-      <h3>1. Exécuter le contrat et encaisser les paiements</h3>
-      <p><strong>En quoi cela consiste.</strong> Pour fournir nos services aux agences, concessionnaires, promoteurs, annonceurs publicitaires et particuliers, et pour les facturer.</p>
+      <h3>1. Exécuter le contrat, facturer et encaisser les paiements</h3>
+      <p><strong>En quoi cela consiste.</strong> Pour fournir nos services aux agences, concessionnaires, promoteurs, annonceurs publicitaires et particuliers, les facturer et mettre leurs factures à disposition dans leur espace pro, ainsi que les statistiques de leurs annonces.</p>
       <p><strong>Base légale.</strong> L’exécution du contrat (conditions d’achat) et nos obligations légales, notamment comptables.</p>
-      <p><strong>Données traitées.</strong> Nom, fonction, entreprise, numéro d’immatriculation de l’entreprise, téléphone, e-mail, adresse de facturation, et références de paiement (références de virement). Nous ne conservons pas les numéros de carte bancaire, traités par notre prestataire de paiement.</p>
-      <h3>2. Publier votre profil et vos annonces</h3>
-      <p><strong>En quoi cela consiste.</strong> Pour que les acheteurs trouvent vos biens et puissent vous contacter, nous publions une page agence et, le cas échéant, le profil de vos conseillers.</p>
+      <p><strong>Données traitées.</strong> Nom, fonction, entreprise, numéro d’immatriculation de l’entreprise, téléphone, e-mail, adresse de facturation, références de paiement et factures. Nous ne conservons pas les numéros de carte bancaire, traités par notre prestataire de paiement.</p>
+      <h3>2. Publier vos annonces et la page de votre agence</h3>
+      <p><strong>En quoi cela consiste.</strong> Pour que les acheteurs trouvent vos biens et puissent vous contacter, nous publions vos annonces avec le nom de votre entreprise ou votre nom. Avec une formule Prestige ou Élite, votre agence a aussi sa page dans l’annuaire. Votre numéro de téléphone n’est affiché qu’aux membres connectés qui le demandent ; votre adresse e-mail n’est jamais publiée.</p>
       <p><strong>Base légale.</strong> L’exécution du contrat.</p>
-      <p><strong>Données traitées.</strong> Nom de l’entreprise, logo, adresse, téléphone, e-mail, et pour chaque conseiller : nom, photo, téléphone, e-mail.</p>
-      <h3>3. Vérifier la propriété des biens des particuliers</h3>
+      <p><strong>Données traitées.</strong> Nom de l’entreprise, logo, présentation, ville, pays, site web, téléphone, et le badge « Agence vérifiée » s’il vous a été accordé.</p>
+      <h3>3. Accorder le badge « Agence vérifiée »</h3>
+      <p><strong>En quoi cela consiste.</strong> Les agences et concessionnaires qui le souhaitent envoient l’extrait d’immatriculation de leur entreprise et une pièce d’identité de leur gérant. Notre équipe les contrôle, puis accorde ou refuse le badge. Le badge est retiré si le nom de l’entreprise ou son immatriculation change.</p>
+      <p><strong>Base légale.</strong> Votre demande, et notre intérêt légitime à renseigner les acheteurs et à prévenir les fraudes.</p>
+      <p><strong>Données traitées.</strong> Les documents envoyés, votre message éventuel et notre décision. Les documents sont conservés dans un espace privé, consultable uniquement par l’administration d’Ophir Club, et ne sont jamais publiés.</p>
+      <h3>4. Vérifier la propriété des biens des particuliers</h3>
       <p><strong>En quoi cela consiste.</strong> Nous pouvons demander à un particulier de prouver qu’il est bien propriétaire ou autorisé à vendre ; son annonce peut être suspendue le temps de la vérification.</p>
       <p><strong>Base légale.</strong> L’exécution du contrat et notre intérêt légitime à prévenir les fraudes.</p>
       <p><strong>Données traitées.</strong> Pièce d’identité, titre de propriété ou carte grise. Ces documents ne sont jamais publiés et sont supprimés au plus tard 3 mois après la fin de l’annonce.</p>
-      <h3>4. Importer vos annonces depuis votre logiciel</h3>
-      <p><strong>En quoi cela consiste.</strong> À votre demande, nous pouvons recevoir vos annonces directement depuis votre logiciel de gestion immobilière ou automobile.</p>
-      <p><strong>Base légale.</strong> L’exécution du contrat.</p>
-      <p><strong>Données traitées.</strong> Les informations des annonces (photos, caractéristiques, prix) et les coordonnées professionnelles de l’agence et du conseiller.</p>
       <h3>5. Communiquer avec vous</h3>
       <p><strong>En quoi cela consiste.</strong> Pour échanger avec vous, répondre à vos questions et réclamations, et vous informer de nos services.</p>
       <p><strong>Base légale.</strong> Notre intérêt légitime ; votre consentement pour la newsletter et les offres commerciales, que vous pouvez retirer à tout moment.</p>
@@ -119,7 +131,7 @@
       <p>Ophir Club ne vend ni n’échange vos données. Elles ne sont partagées que lorsque c’est nécessaire aux finalités décrites ci-dessus :</p>
       <ul>
         <li><strong>Les annonceurs</strong> que vous contactez, qui ne peuvent les utiliser que pour vous répondre et vous présenter des biens correspondants.</li>
-        <li><strong>Nos prestataires techniques</strong>, qui agissent sur nos instructions et sont tenus à la sécurité et à la confidentialité : Supabase (base de données et comptes), Vercel (hébergement du site), Google Fonts (polices d’écriture), Unsplash (photos d’illustration), et nos prestataires d’envoi d’e-mails et de paiement.</li>
+        <li><strong>Nos prestataires techniques</strong>, qui agissent sur nos instructions et sont tenus à la sécurité et à la confidentialité : Supabase (base de données, comptes et fichiers), Vercel (hébergement du site), Cloudflare (vérification anti-robots), Brevo (envoi des e-mails), Google Fonts (polices d’écriture), jsDelivr (bibliothèques du site), OpenFreeMap et Photon (cartes et recherche d’adresse), Unsplash (photos d’illustration) et notre prestataire de paiement. Quand vous lancez une visite 3D, elle est chargée depuis le service choisi par l’annonceur (Matterport, Kuula, CloudPano, Panoee, Lapentor ou 3DVista).</li>
         <li><strong>Notre cabinet comptable</strong> et nos <strong>conseillers juridiques</strong>, pour la tenue des comptes et les conseils nécessaires.</li>
         <li><strong>Nos assureurs</strong> et, en cas d’impayé, les <strong>huissiers ou mandataires</strong> chargés du recouvrement.</li>
         <li><strong>Les autorités</strong> lorsque la loi l’exige, ou pour défendre nos droits.</li>
@@ -137,6 +149,10 @@
         <li>newsletter : jusqu’à votre désinscription ;</li>
         <li>données de facturation : 10 ans, conformément aux obligations comptables ;</li>
         <li>justificatifs de propriété des particuliers : 3 mois après la fin de l’annonce ;</li>
+        <li>documents de vérification des agences : 3 mois après un refus, ou après la fin du badge ;</li>
+        <li>alertes : jusqu’à leur suppression par vous, ou la fermeture de votre compte ;</li>
+        <li>journal des numéros affichés : 12 mois ;</li>
+        <li>empreinte d’adresse IP servant à compter les vues : 24 heures ; celle liée à un message : aussi longtemps que le message ;</li>
         <li>candidatures : 3 mois après la clôture du poste.</li>
       </ul>
       <p>Vous pouvez consulter et modifier une partie de vos données directement depuis votre compte.</p>
@@ -156,7 +172,7 @@
       <p>Vous pouvez aussi saisir l’autorité de protection des données personnelles de votre pays.</p>
 
       <h2>9. Comment protégeons-nous vos données ?</h2>
-      <p>Nous prenons des mesures techniques et organisationnelles adaptées pour éviter la perte ou l’utilisation illicite de vos données : échanges chiffrés (HTTPS), mots de passe chiffrés, règles d’accès qui empêchent un visiteur de lire les données des autres, accès interne limité aux personnes autorisées et tenues à la confidentialité. Nous revoyons régulièrement ces mesures.</p>
+      <p>Nous prenons des mesures techniques et organisationnelles adaptées pour éviter la perte ou l’utilisation illicite de vos données : échanges chiffrés (HTTPS), mots de passe chiffrés, vérification anti-robots, règles d’accès qui empêchent un visiteur de lire les données des autres, numéros de téléphone réservés aux membres connectés, documents de vérification stockés dans un espace privé, accès interne limité aux personnes autorisées et tenues à la confidentialité. Nous revoyons régulièrement ces mesures.</p>
       <p>En cas de violation de données, nous appliquons une procédure qui prévoit, lorsque la loi l’exige, l’information de l’autorité compétente et des personnes concernées.</p>
 
       <h2>10. Modifications et contact</h2>
@@ -167,8 +183,8 @@
 
 <div id="site-footer"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=120"></script>
-<script src="/assets/config.js?v=120"></script>
-<script src="/assets/app.js?v=120"></script>
+<script src="/assets/i18n.js?v=121"></script>
+<script src="/assets/config.js?v=121"></script>
+<script src="/assets/app.js?v=121"></script>
 </body>
 </html>

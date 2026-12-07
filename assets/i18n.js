@@ -5985,17 +5985,6 @@
       else if (m.type === 'attributes') fixAttrs(m.target);
       else m.addedNodes.forEach(walk);
     })).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
-
-    /* Pages longues encore rédigées uniquement en français */
-    const FR_ONLY = ['a-propos', 'faq', 'conditions', 'conditions-achat', 'confidentialite', 'suppression-donnees', 'acheter-en-toute-securite', 'solutions-publicitaires', 'article'];
-    if (FR_ONLY.includes(document.body.dataset.page)) {
-      const main = document.querySelector('main');
-      const note = document.createElement('p');
-      note.className = 'lang-note';
-      note.textContent = P.only;
-      const target = main.querySelector('.info-main, .article') || main;
-      target.prepend(note);
-    }
   }
   document.addEventListener('ophir:ready', () => setTimeout(start, 0));
 })();
