@@ -47,8 +47,11 @@ module.exports = async (req, res) => {
   const url = SITE + f.path;
   const n = list.length;
   const places = [...new Set(list.map((l) => l.place.split(',').pop().trim()))].slice(0, 5);
-  const amounts = list.filter((l) => l.cur === 'XOF').map((l) => Number(l.amount));
-  const range = amounts.length ? (amounts.length > 1 ? `de ${money(Math.min(...amounts), 'XOF')} à ${money(Math.max(...amounts), 'XOF')}` : money(amounts[0], 'XOF')) : '';
+  /* Fourchette de prix en dollars américains (taux de référence ; les prix exacts sont sur chaque annonce) */
+  const TO_XOF = { XOF: 1, EUR: 655.957, USD: 606, MAD: 59.7 };
+  const usd = (v) => { const x = v / 606, p = Math.pow(10, Math.max(0, Math.floor(Math.log10(x)) - 2)); return `${(Math.round(x / p) * p).toLocaleString('fr-FR').replace(/[  ]/g, ' ')} $`; };
+  const amounts = list.map((l) => Number(l.amount) * (TO_XOF[l.cur] || 1));
+  const range = amounts.length ? (amounts.length > 1 ? `de ${usd(Math.min(...amounts))} à ${usd(Math.max(...amounts))}` : usd(amounts[0])) : '';
   const intro = n
     ? `${f.type ? `${n} annonce${n > 1 ? 's' : ''} de ${f.type.toLowerCase()}` : f.brand ? `${n} annonce${n > 1 ? 's' : ''} ${f.brand}` : `${n} ${n > 1 ? S.nouns : S.noun}`} ${S.verb}${f.country ? ' ' + inCountry(f.country) : ' en Afrique'} sur Ophir Club${places.length ? ', à ' + places.join(', ') : ''}.${range ? ` Prix : ${range}${PER[section] ? ' ' + PER[section] : ''}.` : ''} Annonces publiées par des agences, des concessionnaires et des particuliers vérifiés.`
     : `Aucune annonce pour le moment. Revenez bientôt, ou parcourez toutes nos annonces.`;

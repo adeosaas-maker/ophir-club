@@ -18,16 +18,45 @@
     });
   }
 
-  /* ---------- Devise (dollar par défaut ; le choix du visiteur est mémorisé) ---------- */
-  const CUR_LABEL = { XOF: 'Franc CFA (FCFA)', MAD: 'Dirham (MAD)', EUR: 'Euro (€)', USD: 'Dollar ($)' };
+  /* ---------- Devise (dollar américain par défaut ; le choix du visiteur est mémorisé) ----------
+     28 devises : celles de JamesEdition, plus le franc CFA et le dirham marocain.
+     Noms et symboles donnés par le navigateur dans la langue du visiteur (Intl), triés par ordre alphabétique. */
+  const CUR_CODES = ['AED', 'AUD', 'BRL', 'CAD', 'CHF', 'CZK', 'DKK', 'EUR', 'GBP', 'HKD', 'HUF', 'INR', 'JPY', 'KRW', 'MAD', 'MXN', 'MYR', 'NOK', 'NZD', 'PLN', 'RUB', 'SAR', 'SEK', 'SGD', 'TRY', 'USD', 'XOF', 'ZAR'];
+  const LANG = window.OPHIR_LANG || 'fr', LOC = window.OPHIR_LOCALE || 'fr-FR';
+  const CUR_NAME_FIX = {
+    fr: { USD: 'Dollar américain', XOF: 'Franc CFA', AED: 'Dirham des Émirats arabes unis', MAD: 'Dirham marocain' },
+    en: { USD: 'US Dollar', XOF: 'CFA Franc', AED: 'UAE Dirham', MAD: 'Moroccan Dirham' },
+    es: { USD: 'Dólar estadounidense', XOF: 'Franco CFA', MAD: 'Dírham marroquí' },
+    pt: { USD: 'Dólar americano', XOF: 'Franco CFA', MAD: 'Dirham marroquino' },
+    de: { USD: 'US-Dollar', XOF: 'CFA-Franc', MAD: 'Marokkanischer Dirham' },
+    it: { USD: 'Dollaro statunitense', XOF: 'Franco CFA', MAD: 'Dirham marocchino' }
+  };
+  const curName = (code) => {
+    const fix = (CUR_NAME_FIX[LANG] || {})[code];
+    if (fix) return fix;
+    try { const n = new Intl.DisplayNames([LANG], { type: 'currency' }).of(code); return n.charAt(0).toUpperCase() + n.slice(1); } catch (e) { return code; }
+  };
+  const CUR_LABEL = Object.fromEntries(CUR_CODES.map((c) => [c, `${curName(c)} (${c})`]));
+  const CUR_OPTIONS = Object.values(CUR_LABEL).sort((a, b) => a.localeCompare(b, LANG, { sensitivity: 'base' }));
+  const curOptionsAttr = () => JSON.stringify(CUR_OPTIONS).replace(/'/g, '&#39;');
   function getCurrency() {
     try { const c = localStorage.getItem('ophir-currency'); return CUR_LABEL[c] ? c : 'USD'; } catch (e) { return 'USD'; }
   }
   window.ophirCurrency = getCurrency;
+  window.OPHIR_CUR_LABEL = CUR_LABEL;
+  /* Mise en forme d'un montant dans une devise (le franc CFA s'écrit « FCFA ») */
+  const NF = {};
+  const nf = (code) => NF[code] || (NF[code] = new Intl.NumberFormat(LOC, { style: 'currency', currency: code, currencyDisplay: 'symbol', minimumFractionDigits: 0, maximumFractionDigits: 0 }));
+  const nbsp = (t) => t.replace(/[  ]/g, ' ');
+  window.ophirMoney = (v, code) => (code === 'XOF' ? nbsp(Math.round(v).toLocaleString(LOC)) + ' FCFA' : nbsp(nf(code).format(Math.round(v))));
+  window.ophirCurSymbol = (code) => (code === 'XOF' ? 'FCFA' : (nf(code).formatToParts(1).find((p) => p.type === 'currency') || {}).value || code);
+  window.ophirCurBefore = (code) => {
+    if (code === 'XOF') return false;
+    const parts = nf(code).formatToParts(1).map((p) => p.type);
+    return parts.indexOf('currency') < parts.indexOf('integer');
+  };
   /* Prix d'une annonce dans la devise choisie par le visiteur.
-     amount : prix fixé par le vendeur ; cur : sa devise (XOF, MAD, EUR, USD).
-     Les taux (config.js) expriment la valeur d'une unité en FCFA. */
-  const CUR_SIGN = { XOF: 'FCFA', MAD: 'MAD', EUR: '€', USD: '$' };
+     amount : prix fixé par le vendeur ; cur : sa devise. Les taux (config.js, puis /api/rates) valent une unité en FCFA. */
   window.ophirPrice = function (amount, cur) {
     const rates = (window.OPHIR_CONFIG || {}).rates || {};
     const to = getCurrency();
@@ -38,12 +67,23 @@
       const p = Math.pow(10, Math.max(0, Math.floor(Math.log10(v)) - 3)); // 4 chiffres significatifs
       v = Math.round(v / p) * p;
     }
-    const n = Math.round(v).toLocaleString(window.OPHIR_LOCALE || 'fr-FR').replace(/ /g, ' ');
-    /* En anglais, le dollar et l'euro se placent devant le montant ($1,250,000) */
-    const fmt = (num, c) => (window.OPHIR_LANG === 'en' && (c === 'USD' || c === 'EUR') ? CUR_SIGN[c] + num : num + ' ' + CUR_SIGN[c]);
-    return { text: fmt(n, to), converted: from !== to,
-      original: fmt(Math.round(amount).toLocaleString(window.OPHIR_LOCALE || 'fr-FR').replace(/ /g, ' '), from) };
+    return { text: ophirMoney(v, to), converted: from !== to, original: ophirMoney(amount, from) };
   };
+  /* Tarifs d'Ophir Club (fixés en FCFA) : toujours affichés en dollars américains */
+  window.ophirUsd = function (xof) {
+    const usd = (((window.OPHIR_CONFIG || {}).rates || {}).USD) || 606;
+    return new Intl.NumberFormat(LOC, { style: 'currency', currency: 'USD', currencyDisplay: LANG === 'en' ? 'symbol' : 'symbol', maximumFractionDigits: 0 }).format(Math.round(xof / usd)).replace(/[  ]/g, ' ');
+  };
+  /* Taux du jour : remplacent les valeurs de secours, puis les prix sont recalculés */
+  try {
+    fetch('/api/rates').then((r) => (r.ok ? r.json() : null)).then((j) => {
+      if (!j || !j.rates || !window.OPHIR_CONFIG) return;
+      const cur = window.OPHIR_CONFIG.rates;
+      const changed = Object.keys(j.rates).some((k) => !cur[k] || Math.abs(j.rates[k] / cur[k] - 1) > 0.001);
+      Object.assign(cur, j.rates);
+      if (changed) document.dispatchEvent(new CustomEvent('ophir:currency', { detail: { code: getCurrency(), rates: true } }));
+    }).catch(() => {});
+  } catch (e) { /* hors ligne */ }
 
   /* ---------- Unité de surface ---------- */
   const UNIT_LABEL = { m2: 'Mètres carrés (m²)', ha: 'Hectares (ha)', ft2: 'Pieds carrés (ft²)', ac: 'Acres (ac)' };
@@ -126,8 +166,7 @@
     const drawer = document.getElementById('drawer');
     if (!drawer) return;
     const UNIT_SHORT = { m2: 'm²', ha: 'ha', ft2: 'ft²', ac: 'ac' };
-    const CUR_SHORT = { XOF: 'FCFA', MAD: 'MAD', EUR: 'EUR', USD: 'USD' };
-    const prefs = () => { drawer.querySelector('[data-drawer-prefs]').textContent = `${(window.OPHIR_LANGS || {})[window.OPHIR_LANG] || 'English'} · ${CUR_SHORT[getCurrency()]} · ${UNIT_SHORT[getUnit()]}`; };
+    const prefs = () => { drawer.querySelector('[data-drawer-prefs]').textContent = `${(window.OPHIR_LANGS || {})[window.OPHIR_LANG] || 'English'} · ${getCurrency()} · ${UNIT_SHORT[getUnit()]}`; };
     prefs();
     document.addEventListener('ophir:currency', prefs);
     document.addEventListener('ophir:unit', prefs);
@@ -265,7 +304,7 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     <button type="button" class="icon-btn" data-prefs-close aria-label="Fermer">${ICON.close}</button>
   </div>
   <div class="field">Langue<div class="dd" data-dd data-pref="lang" data-label="Langue" data-value="${(window.OPHIR_LANGS || {})[window.OPHIR_LANG] || 'English'}" data-options='["English","Français","Español","Português","Deutsch","Italiano"]'></div></div>
-  <div class="field">Devise<div class="dd" data-dd data-pref="currency" data-label="Devise" data-value="${CUR_LABEL[getCurrency()]}" data-options='["Franc CFA (FCFA)","Dirham (MAD)","Euro (€)","Dollar ($)"]'></div></div>
+  <div class="field">Devise<div class="dd" data-dd data-pref="currency" data-label="Devise" data-value="${CUR_LABEL[getCurrency()]}" data-options='${curOptionsAttr()}'></div></div>
   <div class="field">Unité de surface<div class="dd" data-dd data-pref="unit" data-label="Unité de surface" data-value="${UNIT_LABEL[getUnit()]}" data-options='["Mètres carrés (m²)","Hectares (ha)","Pieds carrés (ft²)","Acres (ac)"]'></div></div>
   <button type="button" class="btn" data-prefs-close>Terminé</button>
 </div>` : ''}`;
@@ -280,7 +319,7 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     <div class="col"><h3>AIDE</h3><a href="/faq">FAQ</a><a href="/acheter-en-toute-securite">Acheter en toute sécurité</a><a href="/conditions">Conditions d’utilisation</a><a href="/conditions-achat">Conditions d’achat</a><a href="/confidentialite">Confidentialité</a></div>
     <div class="col" id="reglages"><h3>RÉGLAGES</h3>
       <div class="field" style="font-size:12px;color:#9A9A96">Langue<div class="dd" data-dd data-pref="lang" data-name="lang" data-label="Langue" data-value="${(window.OPHIR_LANGS || {})[window.OPHIR_LANG] || 'English'}" data-options='["English","Français","Español","Português","Deutsch","Italiano"]'></div></div>
-      <div class="field" style="font-size:12px;color:#9A9A96">Devise<div class="dd" data-dd id="dd-currency" data-pref="currency" data-name="currency" data-label="Devise" data-value="${CUR_LABEL[getCurrency()]}" data-options='["Franc CFA (FCFA)","Dirham (MAD)","Euro (€)","Dollar ($)"]'></div></div>
+      <div class="field" style="font-size:12px;color:#9A9A96">Devise<div class="dd" data-dd id="dd-currency" data-pref="currency" data-name="currency" data-label="Devise" data-value="${CUR_LABEL[getCurrency()]}" data-options='${curOptionsAttr()}'></div></div>
       <div class="field" style="font-size:12px;color:#9A9A96">Unité de surface<div class="dd" data-dd id="dd-unit" data-pref="unit" data-name="unit" data-label="Unité de surface" data-value="${UNIT_LABEL[getUnit()]}" data-options='["Mètres carrés (m²)","Hectares (ha)","Pieds carrés (ft²)","Acres (ac)"]'></div></div>
     </div>
   </div>
@@ -607,7 +646,7 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
     const prefDds = (k) => [...document.querySelectorAll(`[data-pref="${k}"]`)];
     const syncPref = (k, value, from) => prefDds(k).forEach((d) => { if (d !== from && d.ophirSetOptions) d.ophirSetOptions(JSON.parse(d.dataset.options), value); });
     prefDds('currency').forEach((d) => d.addEventListener('dd:change', (e) => {
-      const code = Object.keys(CUR_LABEL).find((k) => CUR_LABEL[k] === e.detail.value) || 'XOF';
+      const code = Object.keys(CUR_LABEL).find((k) => CUR_LABEL[k] === e.detail.value) || 'USD';
       try { localStorage.setItem('ophir-currency', code); } catch (err) { /* stockage indisponible */ }
       syncPref('currency', e.detail.value, d);
       document.dispatchEvent(new CustomEvent('ophir:currency', { detail: { code } }));
@@ -633,6 +672,13 @@ ${full ? `<div class="drawer-veil" data-drawer-close hidden></div>
       history.replaceState(null, '', location.pathname + location.hash);
     }
     initNewsletters();
+    /* Chiffres fixes du site en dollars américains : tarifs (fixés en FCFA, convertis au taux du jour) et seuils (en dollars) */
+    window.ophirPaintUsd = (root) => {
+      (root || document).querySelectorAll('[data-usd]').forEach((el) => { el.textContent = ophirUsd(+el.dataset.usd); });
+      (root || document).querySelectorAll('[data-usd-amt]').forEach((el) => { el.textContent = ophirMoney(+el.dataset.usdAmt, 'USD'); });
+    };
+    ophirPaintUsd();
+    document.addEventListener('ophir:currency', () => ophirPaintUsd());
     document.dispatchEvent(new Event('ophir:ready'));
     initTitles();
   });

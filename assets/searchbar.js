@@ -15,9 +15,8 @@ window.ophirPriceRange = function (kind) {
   const maxIn = document.getElementById('price-max-in');
   let R = RANGES.Immobilier;
   let minV = null, maxV = null; // null = sans limite
-  const UNIT = { XOF: 'FCFA', MAD: 'MAD', EUR: '€', USD: '$' };
   const rate = () => (((window.OPHIR_CONFIG || {}).rates || {})[ophirCurrency()] || 1);
-  const unit = () => UNIT[ophirCurrency()] || 'FCFA';
+  const unit = () => ophirCurSymbol(ophirCurrency());
   const clamp = (v) => Math.min(R.max, Math.max(R.min, v));
   const fmt = (vXof) => {
     const v = vXof / rate();
@@ -25,7 +24,8 @@ window.ophirPriceRange = function (kind) {
     return n.toLocaleString(window.OPHIR_LOCALE || 'fr-FR', { maximumFractionDigits: n >= 100 ? 0 : n >= 10 ? 1 : 2 }) + suf;
   };
   function parseAmount(str) {
-    let t = str.toLowerCase().replace(/[\s\u202f\u00a0]/g, '').replace(/fcfa|cfa|xof|mad|dh|eur|€|usd|\$/g, '');
+    const cc = ophirCurrency(), sym = ophirCurSymbol(cc).toLowerCase().replace(/\s/g, '');
+    let t = str.toLowerCase().replace(/[\s\u202f\u00a0]/g, '').split(sym).join('').split(cc.toLowerCase()).join('').replace(/fcfa|cfa|xof|mad|dh|eur|€|usd|\$/g, '');
     if (!t) return null;
     let mult = 1;
     if (/(md|mds|milliards?|bn|b)$/.test(t)) { mult = 1e9; t = t.replace(/(md|mds|milliards?|bn|b)$/, ''); }
@@ -37,7 +37,7 @@ window.ophirPriceRange = function (kind) {
     return Math.round(n * mult * rate());
   }
   /* En anglais, $ et € se placent devant le montant ($1.5M) */
-  const pre = () => window.OPHIR_LANG === 'en' && ['USD', 'EUR'].includes(ophirCurrency());
+  const pre = () => ophirCurBefore(ophirCurrency());
   const money = (v) => (pre() ? unit() + fmt(v) : fmt(v) + ' ' + unit());
   function summary(none) {
     if (minV == null && maxV == null) return none;

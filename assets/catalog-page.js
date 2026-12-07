@@ -222,7 +222,6 @@
   const MORE = '<button type="button" class="fp-more" aria-expanded="false"><span>Voir plus</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>';
   /* Fourchette du curseur de prix, en FCFA : location ≈ 2 000 € à 45 000 € par mois ; vente ≈ 150 000 € à 7,5 M€ */
   const PR = SALE ? { min: 100e6, max: 5e9, step: 25e6 } : { min: 1.3e6, max: 30e6, step: 250e3 };
-  const CUR_SIGN = { XOF: 'FCFA', MAD: 'MAD', EUR: '€', USD: '$' };
   const rate = () => (((window.OPHIR_CONFIG || {}).rates || {})[ophirCurrency()] || 1);
   let fpLo, fpHi, fpMin, fpMax;
 
@@ -248,7 +247,7 @@
     if (document.activeElement !== fpMax) fpMax.value = pmax == null ? '' : show(pmax);
     document.querySelector('[data-fp-clear=min]').hidden = pmin == null;
     document.querySelector('[data-fp-clear=max]').hidden = pmax == null;
-    document.querySelectorAll('[data-fp-cur]').forEach((el) => { el.textContent = CUR_SIGN[ophirCurrency()] || 'FCFA'; });
+    document.querySelectorAll('[data-fp-cur]').forEach((el) => { el.textContent = ophirCurSymbol(ophirCurrency()); });
     /* Surface */
     const ai = (v) => (v ? AREAS.indexOf(v) + 1 : 0);
     const dmin = ddOf('dd-amin'), dmax = ddOf('dd-amax');
@@ -321,7 +320,8 @@
     fpLo.addEventListener('input', () => { if (+fpLo.value > +fpHi.value - PR.step) fpLo.value = +fpHi.value - PR.step; pmin = +fpLo.value <= PR.min ? null : +fpLo.value; apply(); });
     fpHi.addEventListener('input', () => { if (+fpHi.value < +fpLo.value + PR.step) fpHi.value = +fpLo.value + PR.step; pmax = +fpHi.value >= PR.max ? null : +fpHi.value; apply(); });
     const parse = (str) => {
-      let t = str.toLowerCase().replace(/[\s  ]/g, '').replace(/fcfa|cfa|xof|mad|dh|eur|€|usd|\$/g, '');
+      const cc = ophirCurrency(), sym = ophirCurSymbol(cc).toLowerCase().replace(/\s/g, '');
+      let t = str.toLowerCase().replace(/[\s\u202f\u00a0]/g, '').split(sym).join('').split(cc.toLowerCase()).join('').replace(/fcfa|cfa|xof|mad|dh|eur|€|usd|\$/g, '');
       if (!t) return null;
       let mult = 1;
       if (/m$/.test(t)) { mult = 1e6; t = t.slice(0, -1); } else if (/k$/.test(t)) { mult = 1e3; t = t.slice(0, -1); }

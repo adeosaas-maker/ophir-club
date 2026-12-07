@@ -1488,3 +1488,19 @@ p.fi-place { text-decoration: none; }
 .fi-abroad-note { font-size: 13px; margin: 16px 0 0; }
 @media (max-width: 640px) { .fi-steps { grid-template-columns: 1fr; gap: 22px; } }
 .boost-offers:has(> :only-child) { max-width: 440px; }
+/* Fenêtre « Pourquoi un prix minimum ? » (Vendre avec nous) */
+.why-veil { z-index: 70; }
+.why { position: fixed; z-index: 71; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100vw - 32px)); max-height: min(82vh, 760px); display: flex; flex-direction: column; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); animation: prefs-in .2s ease-out; }
+.why[hidden] { display: none; }
+.why-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 24px 8px 28px; }
+.why-head h2 { margin: 0; font-size: 30px; font-weight: 500; line-height: 1.1; }
+.why-body { overflow-y: auto; scrollbar-width: none; padding: 4px 28px 8px; font-size: 15px; line-height: 1.6; }
+.why-body::-webkit-scrollbar { display: none; }
+.why-body p { margin: 0 0 12px; }
+.why-body h3 { margin: 18px 0 4px; font-size: 15px; font-weight: 500; }
+.why-min { margin: 8px 0 6px; border-top: 1px solid var(--line); }
+.why-min > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.why-min dt { color: var(--muted); }
+.why-min dd { margin: 0; font-weight: 500; text-align: right; }
+.why-foot { padding: 16px 28px 24px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; }
+@media (max-width: 640px) { .why-head h2 { font-size: 26px; } .why-head { padding: 18px 18px 6px 22px; } .why-body { padding: 4px 22px 8px; } .why-foot { padding: 14px 22px 20px; } .why-foot .btn { width: 100%; } }

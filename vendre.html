@@ -23,7 +23,7 @@
 <meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=121">
+<link rel="stylesheet" href="/assets/style.css?v=122">
 </head>
 <body data-page="vendre" data-overlay-header>
 <div id="site-header" data-nav="full"></div>
@@ -37,7 +37,7 @@
     <ul class="vx-checks">
       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Vos annonces devant la diaspora, les investisseurs et les expatriés</span></li>
       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Les demandes arrivent directement dans votre espace pro</span></li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Site en 6 langues, prix affichés en 4 devises</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Site en 6 langues, prix affichés en 28 devises</span></li>
     </ul>
     <form class="vx-start" id="vx-start" novalidate>
       <label class="sr-only" for="vx-email">E-mail professionnel</label>
@@ -54,7 +54,7 @@
   <div class="wrap vx-stats-in">
     <div><span class="serif">54</span><span>pays africains couverts</span></div>
     <div><span class="serif">6</span><span>langues</span></div>
-    <div><span class="serif">4</span><span>devises</span></div>
+    <div><span class="serif">28</span><span>devises</span></div>
     <div><span class="serif">0 %</span><span>de commission sur vos ventes</span></div>
   </div>
 </section>
@@ -113,11 +113,11 @@
         <a href="/pro/mise-en-avant" class="vx-link">Lancer une publicité ciblée <span aria-hidden="true">→</span></a>
       </div>
       <div class="vx-card">
-        <div class="vx-card-head"><span>Publicité ciblée</span><span class="muted">25 000 FCFA / sem.</span></div>
+        <div class="vx-card-head"><span>Publicité ciblée</span><span class="muted"><span data-usd="25000">41 $</span> / sem.</span></div>
         <ul class="vx-lines">
-          <li><span>1 semaine</span><span>25 000 FCFA</span></li>
-          <li><span>2 semaines</span><span>50 000 FCFA</span></li>
-          <li><span>4 semaines</span><span>100 000 FCFA</span></li>
+          <li><span>1 semaine</span><span data-usd="25000">41 $</span></li>
+          <li><span>2 semaines</span><span data-usd="50000">83 $</span></li>
+          <li><span>4 semaines</span><span data-usd="100000">165 $</span></li>
         </ul>
       </div>
     </div>
@@ -174,10 +174,11 @@
   <div class="vx-extra">
     <div class="stack" style="gap:14px"><h3 class="serif" style="margin:0;font-size:28px">Services en option</h3>
       <p class="muted vx-sub">Pour tous les vendeurs, avec ou sans formule. Même prix pour tous.</p>
-      <dl class="kv"><dt>Publicité ciblée pour un bien</dt><dd>25 000 FCFA / sem.</dd><dt>Photos et vidéos professionnelles</dt><dd>Sur devis</dd></dl>
+      <dl class="kv"><dt>Publicité ciblée pour un bien</dt><dd><span data-usd="25000">41 $</span> / sem.</dd><dt>Photos et vidéos professionnelles</dt><dd>Sur devis</dd></dl>
       <p class="muted vx-sub">Photos et vidéos : réalisées avec un prestataire partenaire ; le tarif dépend du bien, du lieu et des contenus. <a href="/contact?sujet=photos#contact-form" class="link-u">Demander un devis</a></p></div>
-    <div class="stack" style="gap:14px"><h3 class="serif" style="margin:0;font-size:28px">Seuils d’admission</h3>
-      <dl class="kv"><dt>Immobilier</dt><dd>dès 150 M FCFA (≈ 230 000 €)</dd><dt>Automobiles</dt><dd>dès 50 M FCFA (≈ 76 000 €)</dd><dt>Maison de luxe</dt><dd>dès 2 000 € / mois</dd><dt>Location véhicule</dt><dd>dès 300 € / jour</dd></dl></div>
+    <div class="stack" style="gap:14px"><h3 class="serif" style="margin:0;font-size:28px">Une sélection exigeante</h3>
+      <p class="muted vx-sub">Ophir Club ne publie que des biens d’exception, à partir d’un prix minimum dans chaque catégorie.</p>
+      <button type="button" class="btn-ghost" style="align-self:flex-start" data-why-open>Pourquoi un prix minimum ?</button></div>
   </div>
 </section>
 
@@ -192,7 +193,7 @@
       <details><summary>À quoi sert la publicité ciblée si j’ai déjà une formule ?</summary><p>La formule publie vos biens et vous donne les demandes des acheteurs. La publicité ciblée, en option, place un bien précis en premier auprès des acheteurs dont la recherche lui correspond, par exemple pour le vendre plus vite.</p></details>
       <details><summary>Plusieurs personnes peuvent-elles gérer notre compte ?</summary><p>Oui, pour les agences et les concessionnaires. Depuis l’onglet « Équipe » de l’espace pro, invitez vos collaborateurs par e-mail. Comptes utilisateurs, titulaire compris : 1 avec Essentiel, 3 avec Prestige, 10 avec Élite. Chaque membre est Administrateur (tous les droits) ou Éditeur (annonces et demandes).</p></details>
       <details><summary>Comment payer une formule ou une publicité ciblée ?</summary><p>Par carte bancaire (Visa, Mastercard) ou par virement bancaire.</p></details>
-      <details><summary>Dans quelles langues mes annonces sont-elles vues ?</summary><p>Le site est disponible en anglais, français, espagnol, portugais, allemand et italien, et les prix s’affichent en FCFA, euros, dollars ou dirhams.</p></details>
+      <details><summary>Dans quelles langues mes annonces sont-elles vues ?</summary><p>Le site est disponible en anglais, français, espagnol, portugais, allemand et italien, et les prix s’affichent dans 28 devises, dont le dollar américain, l’euro, la livre sterling, le franc CFA et le dirham marocain.</p></details>
     </div>
   </div>
 </section>
@@ -204,15 +205,55 @@
 </section>
 </main>
 
+<div class="prefs-veil why-veil" data-why-close hidden></div>
+<div class="why" role="dialog" aria-modal="true" aria-labelledby="why-title" id="why" hidden>
+  <div class="why-head">
+    <h2 id="why-title" class="serif">Pourquoi un prix minimum ?</h2>
+    <button type="button" class="icon-btn" data-why-close aria-label="Fermer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="why-body">
+    <p>Ophir Club est une vitrine réservée au luxe. Pour y être publié, un bien doit atteindre un prix minimum, ou l’équivalent dans sa devise :</p>
+    <dl class="why-min">
+      <div><dt>Immobilier à vendre</dt><dd>dès <span data-usd-amt="250000">250 000 $</span></dd></div>
+      <div><dt>Automobiles à vendre</dt><dd>dès <span data-usd-amt="80000">80 000 $</span></dd></div>
+      <div><dt>Maison de luxe à louer</dt><dd>dès <span data-usd-amt="2000">2 000 $</span> par mois</dd></div>
+      <div><dt>Location de véhicule</dt><dd>dès <span data-usd-amt="300">300 $</span> par jour</dd></div>
+    </dl>
+    <h3>Une sélection homogène</h3>
+    <p>Les acheteurs viennent sur Ophir Club pour trouver des biens d’exception. Le seuil garantit que chaque annonce qu’ils ouvrent correspond à ce qu’ils cherchent, sans avoir à trier des offres de gammes très différentes.</p>
+    <h3>Des demandes sérieuses pour les vendeurs</h3>
+    <p>Nos visiteurs ont le budget des biens présentés. Les demandes que vous recevez viennent d’acheteurs qui peuvent acheter, pas de simples curieux.</p>
+    <h3>Une visibilité qui garde sa valeur</h3>
+    <p>Moins d’annonces, mieux présentées : chaque bien reste visible au lieu d’être noyé parmi des milliers d’offres, et votre marque est vue à côté de biens du même niveau.</p>
+    <h3>Des seuils pensés pour l’Afrique</h3>
+    <p>Ils correspondent aux quartiers les plus recherchés des grandes villes du continent, comme les Almadies, Ikoyi, Cocody ou Anfa, et restent proches des standards des plateformes internationales du luxe.</p>
+    <p class="muted">Votre bien est un peu en dessous du seuil, mais exceptionnel par son emplacement, son architecture ou son histoire ? <a href="/contact?type=pro#contact-form" class="link-u">Écrivez-nous</a> : nous étudions chaque demande.</p>
+  </div>
+  <div class="why-foot"><button type="button" class="btn" data-why-close>J’ai compris</button></div>
+</div>
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=121"></script>
-<script src="/assets/config.js?v=121"></script>
-<script src="/assets/listings.js?v=121"></script>
-<script src="/assets/pro.js?v=121"></script>
-<script src="/assets/app.js?v=121"></script>
+<script src="/assets/i18n.js?v=122"></script>
+<script src="/assets/config.js?v=122"></script>
+<script src="/assets/listings.js?v=122"></script>
+<script src="/assets/pro.js?v=122"></script>
+<script src="/assets/app.js?v=122"></script>
 <script>
+/* « Pourquoi un prix minimum ? » : s'ouvre à l'arrivée sur la page et depuis le bouton des tarifs */
+document.addEventListener('ophir:ready', () => {
+  const box = document.getElementById('why'), veil = document.querySelector('.why-veil');
+  let back = null;
+  const set = (on) => {
+    box.hidden = !on; veil.hidden = !on;
+    document.documentElement.classList.toggle('no-scroll', on);
+    if (on) { back = document.activeElement; box.querySelector('.why-body').scrollTop = 0; box.querySelector('[data-why-close].btn').focus(); } else if (back && back.focus) back.focus();
+  };
+  document.querySelectorAll('[data-why-open]').forEach((b) => b.addEventListener('click', () => set(true)));
+  document.querySelectorAll('[data-why-close]').forEach((b) => b.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) set(false); });
+  setTimeout(() => set(true), 400);
+});
 document.addEventListener('ophir:ready', async () => {
   /* « Commencer » : déjà connecté → dépôt d'annonce ; sinon inscription avec l'e-mail saisi */
   const session = window.ophirDb ? (await ophirDb.auth.getSession()).data.session : null;

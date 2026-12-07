@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=121">
+<link rel="stylesheet" href="/assets/style.css?v=122">
 </head>
 <body data-page="paiement">
 <div id="site-header" data-nav="full"></div>
@@ -109,11 +109,11 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=121"></script>
-<script src="/assets/config.js?v=121"></script>
-<script src="/assets/listings.js?v=121"></script>
-<script src="/assets/pro.js?v=121"></script>
-<script src="/assets/app.js?v=121"></script>
+<script src="/assets/i18n.js?v=122"></script>
+<script src="/assets/config.js?v=122"></script>
+<script src="/assets/listings.js?v=122"></script>
+<script src="/assets/pro.js?v=122"></script>
+<script src="/assets/app.js?v=122"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const L = window.ophirListings, esc = L.esc;
@@ -155,11 +155,11 @@ document.addEventListener('ophir:ready', async () => {
   document.getElementById('pay-ref').textContent = ref;
   const total = document.getElementById('pay-total');
   const paint = () => {
-    total.textContent = Number(o.amount).toLocaleString(window.OPHIR_LOCALE || 'fr-FR') + ' FCFA';
-    const p = ophirPrice(+o.amount, o.cur);
+    /* Tarif affiché en dollars américains ; le montant débité est indiqué en francs CFA, la devise du paiement */
+    total.textContent = ophirUsd(+o.amount);
     const conv = document.getElementById('pay-conv');
-    conv.hidden = !p.converted;
-    conv.textContent = p.converted ? `Soit environ ${p.text}. Le paiement est effectué en FCFA.` : '';
+    conv.hidden = false;
+    conv.textContent = `Montant débité : ${ophirMoney(+o.amount, 'XOF')}, au taux du jour.`;
     document.getElementById('pay-btn').textContent = 'Payer ' + total.textContent;
   };
   paint();

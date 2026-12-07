@@ -20,9 +20,9 @@ window.OPHIR_CONFIG = {
   },
   social: { instagram: '', linkedin: '', facebook: '', tiktok: '', youtube: '' },
   // Taux de conversion : combien de francs CFA pour 1 unité de chaque devise.
-  // L'euro est fixe (parité officielle) ; le dollar et le dirham sont à mettre à jour régulièrement.
-  rates: { XOF: 1, EUR: 655.957, USD: 606.5, MAD: 60.65 },
-  ratesUpdated: '2026-12-04',
+  // Valeurs de secours : le site les remplace chaque jour par les taux du marché (/api/rates). L'euro est fixe (parité officielle).
+  rates: { AED: 165.012, AUD: 398.883, BRL: 106.723, CAD: 425.886, CHF: 710.912, CZK: 26.902, DKK: 87.6368, EUR: 655.957, GBP: 786.197, HKD: 77.3544, HUF: 1.7757, INR: 6.50931, JPY: 3.7701, KRW: 0.459494, MAD: 59.6954, MXN: 30.6551, MYR: 144.819, NOK: 61.0499, NZD: 326.034, PLN: 147.525, RUB: 7.31704, SAR: 161.601, SEK: 58.3995, SGD: 467.867, TRY: 11.8896, USD: 606.006, XOF: 1, ZAR: 34.8109 },
+  ratesUpdated: '2026-12-06',
   // Mentions de l'émetteur sur les factures : à compléter quand la société sera immatriculée.
   invoiceIssuer: { name: 'Ophir Club', legalForm: '', registration: '', taxId: '', address: '', country: '', email: 'contact@ophirclub.com', vatRate: 0, vatNote: 'TVA non applicable' }
 };

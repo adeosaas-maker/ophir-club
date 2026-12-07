@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=121">
+<link rel="stylesheet" href="/assets/style.css?v=122">
 </head>
 <body data-page="pro-annonce">
 <div id="site-header" data-nav="full"></div>
@@ -54,7 +54,7 @@
       <h2><span class="ed-n">3</span>Prix</h2>
       <div class="ed-grid">
         <label class="field"><span id="ed-price-label">Prix de vente</span><input class="input" name="amount" inputmode="numeric" placeholder="Ex. 850 000 000" required></label>
-        <div class="field">Devise<div class="dd" data-dd id="ed-cur" data-label="Devise" data-options='["Franc CFA (FCFA)","Euro (€)","Dollar ($)","Dirham (MAD)"]'></div></div>
+        <div class="field">Devise<div class="dd" data-dd id="ed-cur" data-label="Devise" data-options='["Franc CFA (XOF)"]'></div></div>
       </div>
       <p class="muted ed-hint" id="ed-min"></p>
     </section>
@@ -138,12 +138,12 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=121"></script>
-<script src="/assets/config.js?v=121"></script>
-<script src="/assets/listings.js?v=121"></script>
-<script src="/assets/pro.js?v=121"></script>
-<script src="/assets/app.js?v=121"></script>
-<script src="/assets/map.js?v=121"></script>
+<script src="/assets/i18n.js?v=122"></script>
+<script src="/assets/config.js?v=122"></script>
+<script src="/assets/listings.js?v=122"></script>
+<script src="/assets/pro.js?v=122"></script>
+<script src="/assets/app.js?v=122"></script>
+<script src="/assets/map.js?v=122"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const L = window.ophirListings, esc = L.esc;
@@ -157,7 +157,7 @@ document.addEventListener('ophir:ready', async () => {
     ownerWrap.hidden = !!p.plan;
     const box = document.getElementById('ed-plan');
     if (p.plan) box.innerHTML = `<span>Formule ${OPHIR_PLANS[p.plan].name}</span> · <span>${p.limit ? `${p.live} / ${p.limit} annonces en ligne` : 'Annonces illimitées'}</span>`;
-    else box.innerHTML = `<span>Sans formule, chaque annonce est publiée pour 3 mois au prix de</span> <span data-amount="${OPHIR_LISTING_PRICE}" data-cur="XOF"></span>. <a href="/pro/formule" class="link-u">Voir les formules</a>`;
+    else box.innerHTML = `<span>Sans formule, chaque annonce est publiée pour 3 mois au prix de</span> <span data-usd="${OPHIR_LISTING_PRICE}">${ophirUsd(OPHIR_LISTING_PRICE)}</span>. <a href="/pro/formule" class="link-u">Voir les formules</a>`;
     window.ophirListings.paint(box);
     box.hidden = false;
   });
@@ -171,12 +171,15 @@ document.addEventListener('ophir:ready', async () => {
     'location-vehicules': ['SUV de luxe', 'Berlines', 'Sportives']
   };
   const PRICE_LABEL = { immobilier: 'Prix de vente', automobiles: 'Prix de vente', 'location-vacances': 'Loyer par mois', 'location-vehicules': 'Prix par jour' };
-  /* Seuils d'admission (en FCFA), repris de la page « Vendre avec nous » et des pages de location */
-  const MIN = { immobilier: [150e6, 'Ophir Club publie les biens à partir de 150 M FCFA (≈ 230 000 €).'],
-    automobiles: [50e6, 'Ophir Club publie les véhicules à partir de 50 M FCFA (≈ 76 000 €).'],
-    'location-vacances': [2000 * 655.957, 'Ophir Club publie les locations à partir de 2 000 € par mois.'],
-    'location-vehicules': [300 * 655.957, 'Ophir Club publie les locations de véhicules à partir de 300 € par jour.'] };
-  const CUR = { 'Franc CFA (FCFA)': 'XOF', 'Euro (€)': 'EUR', 'Dollar ($)': 'USD', 'Dirham (MAD)': 'MAD' };
+  /* Seuils d'admission, en dollars américains (voir la fenêtre « Pourquoi un prix minimum ? » de « Vendre avec nous ») */
+  const USD_RATE = () => (((window.OPHIR_CONFIG || {}).rates || {}).USD) || 606;
+  const MIN_USD = { immobilier: 250000, automobiles: 80000, 'location-vacances': 2000, 'location-vehicules': 300 };
+  const MIN_TEXT = { immobilier: 'Ophir Club publie les biens à partir de {p}.', automobiles: 'Ophir Club publie les véhicules à partir de {p}.',
+    'location-vacances': 'Ophir Club publie les locations à partir de {p} par mois.', 'location-vehicules': 'Ophir Club publie les locations de véhicules à partir de {p} par jour.' };
+  const MIN = new Proxy({}, { get: (t, k) => [MIN_USD[k] * USD_RATE(), MIN_TEXT[k].replace('{p}', ophirMoney(MIN_USD[k], 'USD'))] });
+  /* Devises du prix de vente (celles que la base accepte), avec les mêmes noms que le reste du site */
+  const CUR = Object.fromEntries(['EUR', 'MAD', 'USD', 'XOF'].map((c) => [OPHIR_CUR_LABEL[c], c]).sort((a, b) => a[0].localeCompare(b[0])));
+  document.getElementById('ed-cur').ophirSetOptions(Object.keys(CUR), OPHIR_CUR_LABEL.XOF);
   const CUR_LABEL = Object.fromEntries(Object.entries(CUR).map(([k, v]) => [v, k]));
   const rates = (window.OPHIR_CONFIG || {}).rates || {};
 

@@ -1,10 +1,10 @@
 /* Ophir Club — espace pro : éléments communs (connexion obligatoire, offres de mise en avant, libellés). */
 (function () {
-  /* Offres de mise en avant (prix en FCFA ; la base applique les mêmes prix) */
+  /* Publicité ciblée (prix fixés en FCFA dans la base, affichés en dollars américains) */
   window.OPHIR_BOOSTS = {
-    top: { name: 'Publicité ciblée', text: 'Votre annonce est mise en avant auprès des acheteurs dont les critères de recherche lui correspondent.', points: ['Première place dans les recherches correspondantes', 'Plus de vues et de demandes', '25 000 FCFA par semaine'], prices: { 7: 25000, 14: 50000, 28: 100000 } }
+    top: { name: 'Publicité ciblée', text: 'Votre annonce est mise en avant auprès des acheteurs dont les critères de recherche lui correspondent.', points: ['Première place dans les recherches correspondantes', 'Plus de vues et de demandes', 'Facturée à la semaine'], prices: { 7: 25000, 14: 50000, 28: 100000 } }
   };
-  /* Formules mensuelles (prix en FCFA ; la base applique les mêmes règles) */
+  /* Formules mensuelles (prix fixés en FCFA dans la base, affichés en dollars américains) */
   window.OPHIR_PLANS = {
     essentiel: { name: 'Essentiel', price: 112000, limit: 10, top: 0, une: 0, team: 1, stats: 0, page: false },
     prestige: { name: 'Prestige', price: 193000, limit: 30, top: 0, une: 0, team: 3, stats: 90, page: true },
@@ -41,7 +41,7 @@
         <h2>Particulier</h2>
         <p class="muted">Une annonce à l’unité, idéale pour vendre un bien ou un véhicule.</p>
         <ul>${li('Une annonce en ligne pendant 3 mois')}${li('Photos, description et demandes')}${li('Publicité ciblée en option')}</ul>
-        <p class="boost-price"><span data-amount="${OPHIR_LISTING_PRICE}" data-cur="XOF"></span> <small class="muted">/ annonce</small></p>
+        <p class="boost-price"><span data-usd="${OPHIR_LISTING_PRICE}">${ophirUsd(OPHIR_LISTING_PRICE)}</span> <small class="muted">/ annonce</small></p>
         <a href="/pro/annonce" class="btn-ghost">Déposer une annonce</a>
       </article>`,
       ...Object.entries(OPHIR_PLANS).map(([k, P]) => `
@@ -59,7 +59,7 @@
           ${li('Photos et vidéos professionnelles sur devis')}
           ${li('Aucune commission sur vos ventes')}
         </ul>
-        <p class="boost-price"><span data-amount="${P.price}" data-cur="XOF"></span> <small class="muted">/ mois</small></p>
+        <p class="boost-price"><span data-usd="${P.price}">${ophirUsd(P.price)}</span> <small class="muted">/ mois</small></p>
         <button type="button" class="btn${k === 'prestige' ? '' : '-ghost'}" data-buy="${k}">${plan.plan === k ? 'Renouveler' : 'Choisir'}</button>
       </article>`)
     ].join('');
