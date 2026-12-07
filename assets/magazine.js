@@ -1,9 +1,51 @@
-/* Ophir Club — articles du Magazine (contenu de démonstration, rédigé par Ophir Club).
-   Chaque article s'ouvre sur /article?a=<slug>. */
+/* Ophir Club — articles du Magazine. Chaque article s'ouvre sur /article?a=<slug>.
+   Champs : slug, cat, date (AAAA-MM-JJ), title, summary, img (identifiant Unsplash ou adresse complète d'une photo libre de droits),
+   alt, credit (auteur et licence de la photo), body (paragraphes et { h: 'intertitre' }), sources ([{ title, url }]).
+   draft: true → brouillon : absent du site, visible seulement avec ?apercu=1 pour relecture avant publication. */
 (function () {
   const U = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w || 1200}&q=75`;
 
-  window.OPHIR_MAG = [
+  const ALL = [
+    {
+      slug: 'acheter-une-villa-a-dakar-depuis-l-etranger',
+      draft: true,
+      cat: 'Guide',
+      date: '2026-12-07',
+      title: 'Acheter une villa à Dakar depuis l’étranger : les étapes et les frais en 2026',
+      summary: 'Titre foncier, notaire, droits d’enregistrement : ce qu’il faut savoir avant d’acheter aux Almadies, à Ngor ou à Fann quand on vit hors du Sénégal.',
+      img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Pointe_des_Almadies_-_Senegal.jpg/1920px-Pointe_des_Almadies_-_Senegal.jpg',
+      alt: 'La pointe des Almadies, à Dakar, face à l’océan Atlantique',
+      credit: 'Pointe des Almadies, Dakar. Photo : Jeff Attaway, licence CC BY 2.0, via Wikimedia Commons.',
+      body: [
+        'Les Almadies, Ngor, Fann ou le Plateau attirent chaque année des acheteurs de la diaspora et des investisseurs étrangers. Bonne nouvelle : au Sénégal, un étranger peut acheter les mêmes biens résidentiels qu’un Sénégalais (appartement, villa, terrain), sans visa particulier ni obligation de résidence. La condition décisive n’est pas la nationalité de l’acheteur, mais le titre attaché au bien.',
+        { h: 'Le titre foncier, la seule vraie garantie' },
+        'Encadré par la loi n° 2011-07 du 30 mars 2011 sur la propriété foncière, le titre foncier est le seul titre de propriété définitif et inattaquable au Sénégal. Il peut être vendu, transmis et hypothéqué.',
+        'D’autres documents circulent sur le marché et ne donnent pas la pleine propriété. Le bail emphytéotique, souvent appelé simplement « bail », permet d’occuper un terrain de l’État pour une longue durée, généralement de 18 à 99 ans. La délibération municipale n’accorde qu’un droit d’usage sur une parcelle du domaine national. Une arnaque fréquente consiste justement à présenter une délibération ou une lettre d’attribution comme s’il s’agissait d’une propriété : n’engagez aucune somme avant d’avoir vu le titre foncier.',
+        { h: 'Le notaire, une étape obligatoire' },
+        'Toute vente d’un bien doté d’un titre foncier se fait devant notaire, pour les Sénégalais comme pour les étrangers. Choisissez vous-même votre notaire, plutôt que celui proposé par le vendeur. Il vérifie que le vendeur est bien le propriétaire inscrit, que le bien est libre de toute hypothèque ou litige, rédige l’acte, puis fait inscrire votre nom au livre foncier.',
+        'Pour un achat à distance, demandez que le prix transite par la comptabilité du notaire et ne soit versé au vendeur qu’une fois votre droit inscrit. Ne payez jamais en espèces ni sur un compte personnel communiqué par message.',
+        { h: 'Les frais à prévoir en plus du prix' },
+        'Pour un bien déjà immatriculé, les droits d’enregistrement représentent environ 5 % de la valeur du bien, auxquels s’ajoutent environ 1 % de formalités foncières et les honoraires du notaire, calculés selon un barème dégressif (d’environ 4,5 % à 1 % selon les tranches). Au total, les coûts d’acquisition d’un bien ancien avec un titre foncier en règle se situent le plus souvent entre 8 et 12 % du prix.',
+        'Le régime est différent pour un logement neuf vendu par un promoteur, qui peut être soumis à la TVA : faites chiffrer l’ensemble des frais par votre notaire avant de signer.',
+        { h: 'Combien de temps compter ?' },
+        'Une fois l’acte signé et les droits payés, l’inscription au livre foncier prend en général de quelques semaines à quelques mois. Gardez une copie de chaque document et demandez au notaire l’état des droits à jour, qui confirme que le bien est bien à votre nom.',
+        { h: 'Les vérifications sur place' },
+        'Le titre foncier ne dispense pas des règles d’urbanisme : vérifiez le permis de construire et la conformité de la villa, surtout si elle a été agrandie. En bord de mer, renseignez-vous sur les restrictions liées au littoral. Si vous ne pouvez pas vous déplacer, faites visiter le bien par un proche ou un professionnel de confiance, et faites contrôler les limites du terrain par un géomètre agréé.',
+        { h: 'Sur Ophir Club' },
+        'Sur chaque annonce immobilière, la situation juridique indiquée par le vendeur (titre foncier, bail, délibération) apparaît dans les caractéristiques, et l’encadré « Acheter depuis l’étranger » rappelle les étapes essentielles. Ces informations sont déclarées par le vendeur : demandez toujours une copie du titre et faites-la vérifier par votre notaire.',
+        'Cet article donne des repères généraux, à jour en décembre 2026. Il ne remplace pas le conseil d’un notaire ou d’un avocat, qui reste indispensable avant tout engagement.'
+      ],
+      sources: [
+        { title: 'Investir dans l’immobilier au Sénégal : prix, rendements et cadre légal (Les Afriques, septembre 2026)', url: 'https://lesafriques.com/2026/09/investir-dans-limmobilier-au-senegal-prix-rendements-et-cadre-legal-2026/' },
+        { title: 'Les titres de propriété au Sénégal (Au Sénégal)', url: 'https://www.au-senegal.com/les-titres-de-propriete-au-senegal,13788.html?lang=fr' },
+        { title: 'Foreigners’ property rights in Senegal (The Africanvestor, 2026)', url: 'https://theafricanvestor.com/blogs/news/senegal-foreigner-rights' },
+        { title: 'Buying a property in Senegal (Expat.com)', url: 'https://www.expat.com/en/guide/africa/senegal/12214-accommodation-in-dakar.html' },
+        { title: 'Fiscalité immobilière au Sénégal pour les Français (Cyril Jarnias)', url: 'https://www.cyriljarnias.com/immobilier-international/investir-immobilier-senegal/fiscalite-immobiliere-au-senegal-pour-les-francais/' },
+        { title: 'Achat immobilier à Dakar pour la diaspora : procédure, frais, pièges (Kolonell, juin 2026)', url: 'https://kolonell.com/fr/blog/achat-immobilier-dakar-diaspora-guide-procedure-2026' },
+        { title: 'Sécurité foncière au Sénégal : le guide pour éviter les pièges (Seneweb)', url: 'https://www.seneweb.com/en/news/Contribution/land-tenure-security-in-senegal-the-complete-guide-to-avoid-the-pitfalls-by-marieme-diagne-ndiaye_n_491919.html' },
+        { title: 'What foreigners can buy in Dakar (The Africanvestor, 2026)', url: 'https://theafricanvestor.com/blogs/news/dakar-foreigner' }
+      ]
+    },
     {
       slug: 'villas-face-a-l-ocean',
       cat: 'Art de vivre',
@@ -95,8 +137,11 @@
     }
   ];
 
+  window.OPHIR_MAG_ALL = ALL;
+  window.OPHIR_MAG = ALL.filter((a) => !a.draft).sort((a, b) => b.date.localeCompare(a.date));
+
   window.ophirMagDate = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString(window.OPHIR_LOCALE || 'fr-FR', { day: '2-digit', month: 'short', year: 'numeric' }).replace('.', '');
-  window.ophirMagImg = U;
+  window.ophirMagImg = (img, w) => (/^https?:\/\//.test(img) ? img : U(img, w));
 })();
 
 /* Grille du Magazine : un grand article à gauche, des articles côte à côte à droite */
