@@ -1,5 +1,6 @@
 /* Ophir Club — envoi quotidien des alertes acheteurs (déclenché par Vercel Cron).
-   Variables d'environnement (Vercel) : CRON_SECRET, ALERTS_SECRET (son empreinte est dans la base), BREVO_API_KEY.
+   Variables d'environnement (Vercel) : CRON_SECRET, ALERTS_SECRET (son empreinte est dans la base), BREVO_API_KEY,
+   BREVO_LIST_ID (liste Brevo des abonnés à la newsletter, synchronisée au même passage).
    Sans clé Brevo, rien n'est envoyé et les alertes restent en attente pour le prochain passage. */
 const SUPABASE_URL = 'https://apluidqufaadstaenhhz.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_30AHN-ln4AtIBq7QtRRIFQ_bC7BXk9D';
@@ -46,6 +47,25 @@ module.exports = async (req, res) => {
   /* Durées de conservation de la politique de confidentialité : journaux anti-abus */
   try { await rpc('purge_old_logs', { secret: process.env.ALERTS_SECRET }); } catch (e) { /* on continue avec les alertes */ }
   if (!process.env.BREVO_API_KEY) { res.statusCode = 200; return res.end('Alertes en attente : clé Brevo manquante'); }
+  /* Abonnés à la newsletter : ajoutés à la liste Brevo (BREVO_LIST_ID), pour envoyer la newsletter depuis Brevo */
+  let synced = 0;
+  const listId = Number(process.env.BREVO_LIST_ID);
+  if (listId) {
+    try {
+      const subs = await rpc('newsletter_to_sync', { secret: process.env.ALERTS_SECRET });
+      const done = [];
+      for (const sub of subs || []) {
+        const r = await fetch('https://api.brevo.com/v3/contacts', {
+          method: 'POST',
+          headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json', accept: 'application/json' },
+          body: JSON.stringify({ email: sub.email, listIds: [listId], updateEnabled: true })
+        });
+        if (r.ok) done.push(sub.id);
+      }
+      if (done.length) await rpc('newsletter_mark_synced', { secret: process.env.ALERTS_SECRET, ids: done });
+      synced = done.length;
+    } catch (e) { /* on réessaiera demain */ }
+  }
   const due = await rpc('alerts_due', { secret: process.env.ALERTS_SECRET });
   const sent = [];
   for (const a of due || []) {
@@ -64,5 +84,5 @@ module.exports = async (req, res) => {
   }
   if (sent.length) await rpc('alerts_mark_sent', { secret: process.env.ALERTS_SECRET, ids: sent });
   res.setHeader('Content-Type', 'application/json');
-  res.end(JSON.stringify({ alerts: (due || []).length, sent: sent.length }));
+  res.end(JSON.stringify({ alerts: (due || []).length, sent: sent.length, newsletter_synced: synced }));
 };
