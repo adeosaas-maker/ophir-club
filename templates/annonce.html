@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=113">
+<link rel="stylesheet" href="/assets/style.css?v=114">
 </head>
 <body data-page="annonce">
 <div id="site-header" data-nav="full"></div>
@@ -43,12 +43,13 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=113"></script>
-<script src="/assets/config.js?v=113"></script>
-<script src="/assets/catalog.js?v=113"></script>
-<script src="/assets/listings.js?v=113"></script>
-<script src="/assets/magazine.js?v=113"></script>
-<script src="/assets/app.js?v=113"></script>
+<script src="/assets/i18n.js?v=114"></script>
+<script src="/assets/config.js?v=114"></script>
+<script src="/assets/catalog.js?v=114"></script>
+<script src="/assets/listings.js?v=114"></script>
+<script src="/assets/magazine.js?v=114"></script>
+<script src="/assets/app.js?v=114"></script>
+<script src="/assets/map.js?v=114"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const L = window.ophirListings, esc = L.esc;
@@ -95,7 +96,9 @@ document.addEventListener('ophir:ready', async () => {
     cal: '<rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',
     arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     prev: '<path d="M15 6l-6 6 6 6"/>', next: '<path d="M9 6l6 6-6 6"/>',
-    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    zoom: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/>',
+    cube: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>'
   };
 
   /* Ligne de caractéristiques : « 4 chambres · 5 salles de bains · 568 m² » */
@@ -188,11 +191,19 @@ document.addEventListener('ophir:ready', async () => {
           ${l.amen.length > 9 ? `<button type="button" class="fi-link" id="fi-amen-all"><span>Voir les ${l.amen.length} caractéristiques</span>${svg(P.next, 16)}</button>` : ''}
         </section>` : ''}
 
+${HOME && l.plans.length ? `        <section class="fi-sec" id="plans">
+          <h2 class="serif">Plans</h2>
+          <div class="fi-plans">${l.plans.map((u, i) => `<button type="button" class="fi-plan" data-plan="${i}"><img src="${esc(u)}" alt="Plan ${i + 1} : ${esc(l.title)}" loading="lazy"><span>${svg(P.zoom, 16)}<span>Agrandir</span></span></button>`).join('')}</div>
+        </section>` : ''}
+${HOME && l.tour ? `        <section class="fi-sec" id="visite-3d">
+          <h2 class="serif">Visite 3D</h2>
+          <div class="fi-tour" id="fi-tour"><button type="button" class="fi-tour-start" id="fi-tour-start">${imgs[0] ? `<img src="${esc(L.img(imgs[0], 1200))}" alt="" loading="lazy">` : ''}<span class="btn">${svg(P.cube, 18)}<span>Lancer la visite 3D</span></span></button></div>
+        </section>` : ''}
 ${HOME ? `        <section class="fi-sec" id="secteur">
           <h2 class="serif">Explorez le secteur</h2>
           <p class="fi-where"><span>${esc(l.place)}</span>, <span>${esc(l.country)}</span></p>
-          <a class="fi-link" href="https://www.google.com/maps/search/?api=1&query=${mapQ}" target="_blank" rel="noopener"><span>Voir sur Google Maps</span>${svg(P.out, 16)}</a>
-          <div class="fi-map"><iframe title="Carte : ${esc(where)}" src="https://maps.google.com/maps?q=${mapQ}&z=12&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <div class="map-box fi-map2" id="fi-map"></div>
+          <p class="map-note">Zone approximative : l’adresse exacte est communiquée par le vendeur.</p>
           <a class="fi-link" id="fi-more-here" href="${countryUrl(l.country)}" hidden></a>
         </section>` : ''}
 
@@ -200,11 +211,11 @@ ${HOME ? `        <section class="fi-sec" id="secteur">
           <h2 class="serif">Publié par</h2>
           <div class="fi-by">
             <div class="fi-by-card">
-              <div class="fi-by-who">${avatar}<div><strong>${esc(sName)}</strong><span class="muted">${esc(sRole)}</span></div></div>
+              <div class="fi-by-who">${avatar}<div><strong>${esc(sName)}</strong><span class="muted">${esc(sRole)}</span>${seller && seller.verified ? L.verifiedBadge() : ''}</div></div>
               ${sWhere ? `<p class="fi-by-where">${svg(P.pin, 16)}<span>${[seller.city, seller.country].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join(', ')}</span></p>` : ''}
-              ${seller && seller.agency ? `<a class="fi-link" href="/agences"><span>Voir la fiche de l’agence</span>${svg(P.out, 16)}</a>` : ''}
+              ${seller && seller.slug ? `<a class="fi-link" href="/agences/${encodeURIComponent(seller.slug)}"><span>Voir la page de l’agence</span>${svg(P.next, 16)}</a>` : ''}
               ${seller ? `<dl class="fi-by-nums"><div><dt>Annonces</dt><dd>${seller.listings}</dd></div>${sSince ? `<div><dt>Inscrit</dt><dd>${sSince}</dd></div>` : ''}</dl>` : '<p class="muted" style="margin:0;font-size:14px">Annonce d’exemple présentée par Ophir Club.</p>'}
-              ${mine ? '' : `<div class="fi-by-btns"><a href="#fi-form" class="btn" data-focus-form>Écrire ${PRO ? 'à l’agence' : 'au vendeur'}</a>${seller && seller.phone ? `<a href="tel:${esc(seller.phone.replace(/\s/g, ''))}" class="btn-ghost fi-call" aria-label="Appeler">${svg(P.phone)}</a>` : ''}</div>`}
+              ${mine ? '' : `<div class="fi-by-btns"><a href="#fi-form" class="btn" data-focus-form>Écrire ${PRO ? 'à l’agence' : 'au vendeur'}</a>${seller && seller.has_phone ? `<button type="button" class="btn-ghost fi-call" data-call aria-label="Appeler">${svg(P.phone)}</button>` : ''}</div>`}
             </div>
             ${mine ? '' : `<div class="fi-visit">
               ${svg(P.cal, 34)}
@@ -235,7 +246,7 @@ ${HOME ? `        <section class="fi-sec" id="secteur">
           <a href="/pro/annonce?id=${encodeURIComponent(l.id)}" class="btn">Modifier l’annonce</a>
           <a href="/pro/mise-en-avant?id=${encodeURIComponent(l.id)}" class="btn-ghost">Mettre en avant</a>` : `
           <div class="fi-by-who">${avatar}<div><strong>${esc(sName)}</strong><span class="muted">${sSince ? `Inscrit en ${sSince}` : esc(sRole)}</span></div></div>
-          ${seller && seller.phone ? `<button type="button" class="fi-link fi-phone" id="fi-phone-btn">${svg(P.phone, 18)}<span>Afficher le numéro</span></button>` : ''}
+          ${seller && seller.has_phone ? `<button type="button" class="fi-link fi-phone" id="fi-phone-btn">${svg(P.phone, 18)}<span>Afficher le numéro</span></button>` : ''}
           <form class="stack" id="fi-form" style="gap:12px" novalidate>
             <label class="sr-only" for="fi-name">Votre nom</label><input class="input" id="fi-name" name="name" placeholder="Votre nom" autocomplete="name" required>
             <label class="sr-only" for="fi-email">Votre adresse e-mail</label><input class="input" id="fi-email" name="email" type="email" placeholder="Votre adresse e-mail" autocomplete="email" required>
@@ -283,7 +294,7 @@ ${HOME ? `        <section class="fi-sec" id="secteur">
       </form>
     </section>
 
-    ${mine ? '' : `<div class="fi-mobile-cta">${seller && seller.phone ? `<a href="tel:${esc(seller.phone.replace(/\s/g, ''))}" class="btn-ghost" aria-label="Appeler">${svg(P.phone)}</a>` : ''}<a href="#fi-form" class="btn" data-focus-form>Contacter ${PRO ? 'l’agence' : 'le vendeur'}</a></div>`}`;
+    ${mine ? '' : `<div class="fi-mobile-cta">${seller && seller.has_phone ? `<button type="button" class="btn-ghost" data-call aria-label="Appeler">${svg(P.phone)}</button>` : ''}<a href="#fi-form" class="btn" data-focus-form>Contacter ${PRO ? 'l’agence' : 'le vendeur'}</a></div>`}`;
   document.getElementById('fi-bar').querySelector('.fi-tools').innerHTML = tools;
   ophirInitDd(box);
 
@@ -379,11 +390,77 @@ ${HOME ? `        <section class="fi-sec" id="secteur">
     form.message.value = DEFAULT;
     const focusForm = (e) => { if (e) e.preventDefault(); form.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => form.name.focus({ preventScroll: true }), 400); };
     document.querySelectorAll('[data-focus-form]').forEach((a) => a.addEventListener('click', focusForm));
+    /* Numéro du vendeur : affiché seulement à un visiteur connecté (30 numéros par jour au plus) */
+    let phone = null;
+    const reveal = async () => {
+      if (phone) return phone;
+      const { data: sess } = await ophirDb.auth.getSession();
+      if (!sess.session) { location.href = '/connexion?next=' + encodeURIComponent(location.pathname + location.search); return null; }
+      const { data, error } = await ophirDb.rpc('reveal_seller_phone', { listing: l.id });
+      if (error) { const m = document.getElementById('fi-form-msg'); ophirForm(form, m, /TROP_DE_NUMEROS/.test(error.message || '') ? 'Vous avez affiché beaucoup de numéros aujourd’hui. Écrivez au vendeur ou réessayez demain.' : 'Le numéro n’est pas disponible pour le moment.', true); return null; }
+      phone = data;
+      return phone;
+    };
     const phoneBtn = document.getElementById('fi-phone-btn');
-    if (phoneBtn) phoneBtn.addEventListener('click', () => {
-      const a = document.createElement('a'); a.className = 'fi-link fi-phone'; a.href = 'tel:' + seller.phone.replace(/\s/g, '');
-      a.innerHTML = svg(P.phone, 18) + `<span>${esc(seller.phone)}</span>`; phoneBtn.replaceWith(a);
+    if (phoneBtn) {
+      if (!owner) phoneBtn.querySelector('span').textContent = 'Se connecter pour voir le numéro';
+      phoneBtn.addEventListener('click', async () => {
+        const n = await reveal(); if (!n) return;
+        const a = document.createElement('a'); a.className = 'fi-link fi-phone'; a.href = 'tel:' + n.replace(/\s/g, '');
+        a.innerHTML = svg(P.phone, 18) + `<span>${esc(n)}</span>`; phoneBtn.replaceWith(a);
+      });
+    }
+    document.querySelectorAll('[data-call]').forEach((b) => b.addEventListener('click', async () => { const n = await reveal(); if (n) location.href = 'tel:' + n.replace(/\s/g, ''); }));
+
+    /* Plans : agrandis à l'écran, avec zoom */
+    document.querySelectorAll('[data-plan]').forEach((b) => b.addEventListener('click', () => openPlan(+b.dataset.plan)));
+    function openPlan(i) {
+      const v = document.createElement('div');
+      v.className = 'plan-view'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', 'Plan');
+      v.innerHTML = `<div class="plan-bar"><span>${i + 1} / ${l.plans.length}</span><div class="plan-tools">
+          <button type="button" data-z="-1" aria-label="Dézoomer">−</button><button type="button" data-z="0" aria-label="Taille d’origine">1:1</button><button type="button" data-z="1" aria-label="Zoomer">+</button>
+          ${l.plans.length > 1 ? '<button type="button" data-n="-1" aria-label="Plan précédent">←</button><button type="button" data-n="1" aria-label="Plan suivant">→</button>' : ''}
+          <button type="button" data-close aria-label="Fermer">✕</button></div></div>
+        <div class="plan-stage"><img src="${esc(l.plans[i])}" alt="Plan ${i + 1}" draggable="false"></div>`;
+      document.body.appendChild(v); document.documentElement.classList.add('no-scroll');
+      const img = v.querySelector('img'), stage = v.querySelector('.plan-stage');
+      let z = 1, x = 0, y = 0, drag = null;
+      const apply = () => { img.style.transform = `translate(${x}px, ${y}px) scale(${z})`; };
+      const zoom = (f) => { z = Math.min(6, Math.max(1, z * f)); if (z === 1) { x = 0; y = 0; } apply(); };
+      const close = () => { v.remove(); document.documentElement.classList.remove('no-scroll'); document.removeEventListener('keydown', key); };
+      const key = (e) => { if (e.key === 'Escape') close(); if (e.key === '+') zoom(1.4); if (e.key === '-') zoom(1 / 1.4); };
+      document.addEventListener('keydown', key);
+      v.addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.close != null) close();
+        else if (b.dataset.z) { const d = +b.dataset.z; if (d === 0) { z = 1; x = 0; y = 0; apply(); } else zoom(d > 0 ? 1.4 : 1 / 1.4); }
+        else if (b.dataset.n) { close(); openPlan((i + +b.dataset.n + l.plans.length) % l.plans.length); }
+      });
+      stage.addEventListener('wheel', (e) => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15); }, { passive: false });
+      stage.addEventListener('pointerdown', (e) => { if (z > 1) { drag = { px: e.clientX - x, py: e.clientY - y }; stage.setPointerCapture(e.pointerId); } });
+      stage.addEventListener('pointermove', (e) => { if (drag) { x = e.clientX - drag.px; y = e.clientY - drag.py; apply(); } });
+      stage.addEventListener('pointerup', () => { drag = null; });
+      stage.addEventListener('dblclick', () => zoom(z > 1 ? 0 : 2.2));
+      /* Pincer pour zoomer (téléphone) */
+      let pinch = null;
+      stage.addEventListener('touchstart', (e) => { if (e.touches.length === 2) pinch = { d: Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY), z }; }, { passive: true });
+      stage.addEventListener('touchmove', (e) => { if (pinch && e.touches.length === 2) { const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); z = Math.min(6, Math.max(1, pinch.z * d / pinch.d)); apply(); } }, { passive: true });
+      stage.addEventListener('touchend', () => { pinch = null; });
+      v.querySelector('[data-close]').focus();
+    }
+
+    /* Visite 3D : chargée seulement au clic (vitesse et vie privée) */
+    const tourBtn = document.getElementById('fi-tour-start');
+    if (tourBtn) tourBtn.addEventListener('click', () => {
+      document.getElementById('fi-tour').innerHTML = `<iframe src="${esc(l.tour)}" title="Visite 3D : ${esc(l.title)}" allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
     });
+
+    /* Carte du secteur */
+    const mapEl = document.getElementById('fi-map');
+    if (mapEl && window.ophirMap) {
+      const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { io.disconnect(); ophirMap.show(mapEl, l).catch(() => { mapEl.innerHTML = '<p class="muted map-off">La carte ne peut pas s’afficher pour le moment.</p>'; }); } }, { rootMargin: '300px' });
+      io.observe(mapEl);
+    }
     /* Visite : prépare le message */
     const dayDd = document.getElementById('visit-day');
     if (dayDd) {
@@ -408,7 +485,13 @@ ${HOME ? `        <section class="fi-sec" id="secteur">
       form.querySelector('[type=submit]').disabled = true;
       const { error } = await ophirDb.from('listing_messages').insert({ listing_id: l.id, full_name: name, email, phone: tel || null, message });
       if (error) { form.querySelector('[type=submit]').disabled = false; return ophirForm(form, msg, ophirTooMany(error) ? OPHIR_TOO_MANY : 'Une erreur est survenue. Réessayez dans un instant.', true); }
-      if (document.getElementById('fi-alert').checked) { try { await ophirDb.from('newsletter_subscribers').insert({ email }); } catch (err) {} }
+      /* « Prévenez-moi » : alerte sur les annonces similaires si le visiteur est connecté, sinon inscription à la newsletter */
+      if (document.getElementById('fi-alert').checked) {
+        try {
+          if (owner) await ophirDb.from('saved_searches').insert({ kind: l.kind, criteria: { country: l.country, type: l.type }, label: `${l.type} · ${l.country}` });
+          else await ophirDb.from('newsletter_subscribers').insert({ email });
+        } catch (err) {}
+      }
       form.name.value = ''; form.email.value = ''; form.phone.value = form.dial_code.value + ' '; form.message.value = DEFAULT;
       ophirForm(form, msg, 'Votre message a bien été envoyé au vendeur.');
     });

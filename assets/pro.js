@@ -8,9 +8,9 @@
   };
   /* Formules mensuelles (prix en FCFA ; la base applique les mêmes règles) */
   window.OPHIR_PLANS = {
-    essentiel: { name: 'Essentiel', price: 50000, limit: 10, top: 0, une: 0, team: 1 },
-    prestige: { name: 'Prestige', price: 150000, limit: 30, top: 2, une: 0, team: 3 },
-    elite: { name: 'Élite', price: 350000, limit: null, top: 2, une: 1, team: null }
+    essentiel: { name: 'Essentiel', price: 50000, limit: 10, top: 0, une: 0, team: 2, stats: 0 },
+    prestige: { name: 'Prestige', price: 150000, limit: 30, top: 2, une: 0, team: 5, stats: 90 },
+    elite: { name: 'Élite', price: 350000, limit: null, top: 4, une: 1, team: null, stats: 365 }
   };
   window.OPHIR_LISTING_PRICE = 75000; // particulier : une annonce, 3 mois
   window.OPHIR_TEAM_FREE = 1; // agence ou concessionnaire sans formule : membres d'équipe
@@ -55,7 +55,8 @@
           ${P.top ? li(`${P.top} mises en avant « En tête » par mois`) : ''}
           ${P.une ? li(`${P.une} mise en avant « À la une » par mois`) : ''}
           ${li(ophirTeamLabel(P.team))}
-          ${k !== 'essentiel' ? li('Page agence dans l’annuaire') : ''}
+          ${li(k === 'elite' ? 'Page vitrine en tête de l’annuaire' : 'Page vitrine de l’agence')}
+          ${li(P.stats === 365 ? 'Statistiques avancées sur 12 mois, avec export' : P.stats ? 'Statistiques avancées sur 90 jours' : 'Statistiques de vos annonces')}
           ${li('Mises en avant supplémentaires en option')}
         </ul>
         <p class="boost-price"><span data-amount="${P.price}" data-cur="XOF"></span> <small class="muted">/ mois</small></p>

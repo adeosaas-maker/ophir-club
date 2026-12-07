@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=113">
+<link rel="stylesheet" href="/assets/style.css?v=114">
 </head>
 <body data-page="pro-annonce">
 <div id="site-header" data-nav="full"></div>
@@ -81,7 +81,7 @@
 
     <!-- 6. Photos -->
     <section class="ed-sec">
-      <h2><span class="ed-n" data-n-photos>6</span>Photos</h2>
+      <h2><span class="ed-n">6</span>Photos</h2>
       <p class="muted ed-hint" style="margin-top:0">Au moins 5 photos et jusqu’à 20 (JPEG, PNG ou WebP, 1200 × 800 pixels minimum). La première est la photo principale.</p>
       <div class="ed-photos" id="ed-photos">
         <label class="ed-add"><input type="file" id="ed-files" accept="image/jpeg,image/png,image/webp" multiple class="sr-only"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Ajouter des photos</span></label>
@@ -89,9 +89,35 @@
       <p class="form-msg" id="ed-photo-msg" role="status" hidden></p>
     </section>
 
+    <!-- Plans (maisons) -->
+    <section class="ed-sec" data-only="home">
+      <h2><span class="ed-n">7</span>Plans <span class="muted ed-opt">(facultatif)</span></h2>
+      <p class="muted ed-hint" style="margin-top:0">Jusqu’à 10 plans, affichés directement sur l’annonce avec un zoom. Format conseillé : PNG (traits nets) ou JPEG, 10 Mo maximum par plan.</p>
+      <div class="ed-photos ed-plans" id="ed-plans">
+        <label class="ed-add"><input type="file" id="ed-plan-files" accept="image/png,image/jpeg,image/webp" multiple class="sr-only"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Ajouter un plan</span></label>
+      </div>
+      <p class="form-msg" id="ed-plan-msg" role="status" hidden></p>
+    </section>
+
+    <!-- Visite 3D (maisons) -->
+    <section class="ed-sec" data-only="home">
+      <h2><span class="ed-n">8</span>Visite 3D <span class="muted ed-opt">(facultatif)</span></h2>
+      <label class="field">Lien de la visite virtuelle<input class="input" name="tour_url" type="url" maxlength="500" placeholder="https://my.matterport.com/show/?m=…"></label>
+      <p class="muted ed-hint">Liens acceptés : Matterport, Kuula, CloudPano, Panoee, Lapentor et 3DVista. La visite s’affiche dans l’annonce, sans quitter Ophir Club.</p>
+    </section>
+
+    <!-- Emplacement (maisons) -->
+    <section class="ed-sec" data-only="home">
+      <h2><span class="ed-n">9</span>Emplacement sur la carte <span class="muted ed-opt">(conseillé)</span></h2>
+      <p class="muted ed-hint" style="margin-top:0">Cliquez sur la carte ou faites glisser le repère. Les visiteurs ne voient qu’une zone d’environ 600 mètres autour : l’adresse exacte reste privée.</p>
+      <div class="ed-map-search"><input class="input" id="ed-map-q" type="search" placeholder="Rechercher une adresse ou un quartier" aria-label="Rechercher une adresse"><button type="button" class="btn-ghost" id="ed-map-go">Rechercher</button></div>
+      <div class="map-box ed-map" id="ed-map"></div>
+      <p class="map-note" id="ed-map-note">Aucun emplacement choisi : la carte de l’annonce montrera la ville.</p>
+    </section>
+
     <!-- 7. Description -->
     <section class="ed-sec">
-      <h2><span class="ed-n" data-n-desc>7</span>Description</h2>
+      <h2><span class="ed-n">10</span>Description</h2>
       <label class="field"><span class="sr-only">Description</span><textarea class="input" name="description" rows="8" maxlength="8000" placeholder="Décrivez votre bien ou votre véhicule : points forts, environnement, prestations…"></textarea></label>
     </section>
 
@@ -110,11 +136,12 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=113"></script>
-<script src="/assets/config.js?v=113"></script>
-<script src="/assets/listings.js?v=113"></script>
-<script src="/assets/pro.js?v=113"></script>
-<script src="/assets/app.js?v=113"></script>
+<script src="/assets/i18n.js?v=114"></script>
+<script src="/assets/config.js?v=114"></script>
+<script src="/assets/listings.js?v=114"></script>
+<script src="/assets/pro.js?v=114"></script>
+<script src="/assets/app.js?v=114"></script>
+<script src="/assets/map.js?v=114"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const L = window.ophirListings, esc = L.esc;
@@ -133,7 +160,7 @@ document.addEventListener('ophir:ready', async () => {
     box.hidden = false;
   });
   const editId = new URLSearchParams(location.search).get('id');
-  let editStatus = null;
+  let editStatus = null, editLoaded = false;
 
   const TYPES = {
     immobilier: ['Villas', 'Appartements', 'Riads', 'Penthouses', 'Résidences de prestige'],
@@ -173,14 +200,14 @@ document.addEventListener('ophir:ready', async () => {
     const home = k === 'immobilier' || k === 'location-vacances', car = !home;
     const show = { home, car, 'rent-home': k === 'location-vacances', 'sale-car': k === 'automobiles', 'rent-car': k === 'location-vehicules' };
     document.querySelectorAll('[data-only]').forEach((el) => { el.hidden = !show[el.dataset.only]; });
-    document.querySelector('[data-n-photos]').textContent = home ? 6 : 5;
-    document.querySelector('[data-n-desc]').textContent = home ? 7 : 6;
+    /* Numérotation des étapes visibles */
+    [...document.querySelectorAll('.ed-sec')].filter((x) => !x.hidden).forEach((x, i) => { const n = x.querySelector('.ed-n'); if (n) n.textContent = i + 1; });
+    if (home && (!editId || editLoaded)) initMap();
     dd('ed-type').ophirSetOptions(['Type', ...TYPES[k]], type || 'Type');
     document.getElementById('ed-price-label').textContent = PRICE_LABEL[k];
     document.getElementById('ed-min').textContent = MIN[k][1];
   }
   document.querySelector('.ed-kinds').addEventListener('click', (e) => { const b = e.target.closest('[data-kind]'); if (b) setKind(b.dataset.kind); });
-  setKind('immobilier');
 
   /* Montant : espaces automatiques */
   const amountOf = () => Number(form.amount.value.replace(/[^\d]/g, '')) || 0;
@@ -245,6 +272,71 @@ document.addEventListener('ophir:ready', async () => {
     }
   });
 
+  /* Plans : gardés tels quels (PNG sans perte), seulement réduits s'ils dépassent 4000 pixels */
+  let plans = [];
+  const plBox = document.getElementById('ed-plans'), plMsg = document.getElementById('ed-plan-msg');
+  function paintPlans() {
+    plBox.querySelectorAll('.ed-photo').forEach((n) => n.remove());
+    const add = plBox.querySelector('.ed-add');
+    plans.forEach((u, i) => add.insertAdjacentHTML('beforebegin', `<figure class="ed-photo ed-plan" data-i="${i}"><img src="${esc(u)}" alt="Plan ${i + 1}">
+      <button type="button" class="ed-ph-x" data-pl="remove" aria-label="Retirer le plan"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></figure>`));
+    add.hidden = plans.length >= 10;
+  }
+  plBox.addEventListener('click', (e) => { const b = e.target.closest('[data-pl]'); if (!b) return; plans.splice(+b.closest('[data-i]').dataset.i, 1); paintPlans(); });
+  const fitPlan = (file) => new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 4000 / Math.max(img.width, img.height));
+      URL.revokeObjectURL(img.src);
+      if (k === 1) return resolve({ blob: file, type: file.type });
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob((b) => resolve({ blob: b || file, type: b ? 'image/png' : file.type }), 'image/png');
+    };
+    img.onerror = () => resolve({ blob: file, type: file.type });
+    img.src = URL.createObjectURL(file);
+  });
+  document.getElementById('ed-plan-files').addEventListener('change', async (e) => {
+    const files = [...e.target.files].slice(0, 10 - plans.length);
+    e.target.value = ''; plMsg.hidden = true;
+    for (const f of files) {
+      if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { ophirForm(form, plMsg, 'Format non pris en charge : utilisez PNG, JPEG ou WebP.', true); continue; }
+      if (f.size > 10 * 1024 * 1024) { ophirForm(form, plMsg, 'Plan trop lourd : 10 Mo maximum.', true); continue; }
+      uploading++;
+      const ph = document.createElement('figure'); ph.className = 'ed-photo loading'; ph.innerHTML = '<span class="ed-spin" aria-label="Envoi en cours"></span>';
+      plBox.insertBefore(ph, plBox.querySelector('.ed-add'));
+      const { blob, type } = await fitPlan(f);
+      const ext = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' }[type] || 'png';
+      const path = `${user.owner}/plan-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const { error } = await ophirDb.storage.from('listing-photos').upload(path, blob, { contentType: type, upsert: false });
+      ph.remove(); uploading--;
+      if (error) { ophirForm(form, plMsg, 'Un plan n’a pas pu être envoyé. Réessayez.', true); continue; }
+      plans.push(ophirDb.storage.from('listing-photos').getPublicUrl(path).data.publicUrl);
+      paintPlans();
+    }
+  });
+
+  /* Emplacement : carte avec repère déplaçable */
+  let spot = null, picker = null, mapStarted = false;
+  const mapNote = document.getElementById('ed-map-note');
+  const paintSpot = () => { mapNote.textContent = spot ? 'Emplacement choisi. Les visiteurs verront une zone d’environ 600 mètres autour.' : 'Aucun emplacement choisi : la carte de l’annonce montrera la ville.'; };
+  function initMap() {
+    if (mapStarted) return; mapStarted = true;
+    ophirMap.picker(document.getElementById('ed-map'), spot ? { ...spot } : { place: form.place.value, country: form.country.value }, (p) => { spot = p; paintSpot(); })
+      .then((pk) => { picker = pk; })
+      .catch(() => { mapStarted = false; document.getElementById('ed-map').innerHTML = '<p class="muted map-off">La carte ne peut pas s’afficher pour le moment. Réessayez plus tard.</p>'; });
+  }
+  form.place.addEventListener('change', () => picker && picker.center(form.place.value, form.country.value));
+  const goSearch = async () => {
+    const q = document.getElementById('ed-map-q').value.trim();
+    if (!q || !picker) return;
+    const ok = await picker.search(q + (form.country.value ? ', ' + form.country.value : ''));
+    if (!ok) mapNote.textContent = 'Adresse introuvable : cliquez directement sur la carte.';
+  };
+  document.getElementById('ed-map-go').addEventListener('click', goSearch);
+  document.getElementById('ed-map-q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); goSearch(); } });
+  setKind('immobilier');
+
   /* Modification d'une annonce existante */
   if (editId) {
     document.getElementById('ed-title').textContent = 'Modifier l’annonce';
@@ -262,6 +354,11 @@ document.addEventListener('ophir:ready', async () => {
     document.querySelectorAll('[data-amen]').forEach((b) => b.setAttribute('aria-pressed', amen.includes(b.dataset.amen)));
     photos = data.images || [];
     paintPhotos();
+    plans = data.plans || []; paintPlans();
+    if (data.tour_url) form.tour_url.value = data.tour_url;
+    if (data.lat != null) { spot = { lat: data.lat, lng: data.lng }; paintSpot(); }
+    editLoaded = true;
+    if (kind === 'immobilier' || kind === 'location-vacances') initMap();
     document.getElementById('ed-publish').textContent = data.status === 'published' ? 'Enregistrer les modifications' : 'Publier l’annonce';
     document.getElementById('ed-draft').hidden = data.status === 'published';
   }
@@ -279,7 +376,9 @@ document.addEventListener('ophir:ready', async () => {
       guests: kind === 'location-vacances' ? int(form.guests.value) : null,
       year: home ? null : int(form.year.value), km: kind === 'automobiles' ? int(form.km.value) : null,
       driver: kind === 'location-vehicules' ? dd('ed-driver').dataset.value === 'Avec chauffeur' : null,
-      amen: home ? amen : [], images: photos, description: form.description.value.trim()
+      amen: home ? amen : [], images: photos, description: form.description.value.trim(),
+      plans: home ? plans : [], tour_url: home ? (form.tour_url.value.trim() || null) : null,
+      lat: home && spot ? spot.lat : null, lng: home && spot ? spot.lng : null
     };
     /* Vérifications (le brouillon n'exige que le titre) */
     if (row.title.length < 3) return fail('Indiquez un titre (3 caractères minimum).', form.title);
@@ -293,6 +392,7 @@ document.addEventListener('ophir:ready', async () => {
       if (!ownerWrap.hidden && !document.getElementById('ed-owner').checked) return fail('Cochez l’attestation de propriété pour publier.', document.getElementById('ed-owner'));
     }
     if (uploading) return fail('Patientez : des photos sont en cours d’envoi.');
+    if (row.tour_url && !/^https:\/\/(my\.matterport\.com\/show\/|kuula\.co\/share\/|www\.cloudpano\.com\/tours\/|tour\.panoee\.net\/|app\.lapentor\.com\/|www\.3dvista\.com\/)/.test(row.tour_url)) return fail('Ce lien de visite 3D n’est pas accepté. Utilisez un lien Matterport, Kuula, CloudPano, Panoee, Lapentor ou 3DVista.', form.tour_url);
     if (!row.place) row.place = '—'; if (!row.country) row.country = '—';
     if (type === 'Type') row.type = TYPES[kind][0];
     if (!row.amount) row.amount = 1;
@@ -308,6 +408,7 @@ document.addEventListener('ophir:ready', async () => {
     document.querySelectorAll('.ed-foot button').forEach((b) => { b.disabled = false; });
     if (error && /LIMITE_FORMULE/.test(error.message || '')) return fail(`Votre formule permet ${plan.limit} annonces en ligne. Mettez une annonce en pause ou changez de formule.`);
     if (error && /PAIEMENT_REQUIS/.test(error.message || '')) return fail('La publication de cette annonce doit d’abord être payée.');
+    if (error && /PHOTO_EXTERNE/.test(error.message || '')) return fail('Les photos et les plans doivent être envoyés depuis ce formulaire.');
     if (error) return fail('Une erreur est survenue. Réessayez dans un instant.');
     if (row.status === 'pending' && !user.manager) location.href = '/pro?ok=attente';
     else if (row.status === 'pending') {

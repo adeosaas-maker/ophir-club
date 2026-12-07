@@ -105,3 +105,4 @@ ${n ? `<section class="wrap"><div class="listings" id="lp-list">${list.map(card)
   html = html.replace('<!--CONTENT-->', content);
   send(res, html, 200, 600);
 };
+module.exports.card = card;

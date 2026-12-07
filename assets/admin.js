@@ -43,7 +43,7 @@ window.ophirAdminStart = async (me, acc) => {
   /* ---------- Onglets ---------- */
   const tabs = [...document.querySelectorAll('.pro-tabs [role=tab]')];
   const loaded = {};
-  const LOADERS = { bord: loadStats, annonces: loadListings, membres: loadMembers, abonnements: loadSubs, messages: loadMessages, newsletter: loadNewsletter, reglages: loadSettings };
+  const LOADERS = { bord: loadStats, annonces: loadListings, membres: loadMembers, abonnements: loadSubs, verifications: loadVerifs, messages: loadMessages, newsletter: loadNewsletter, reglages: loadSettings };
   function go(name) {
     const t = $('t-' + name);
     if (!t) return;
@@ -77,6 +77,7 @@ window.ophirAdminStart = async (me, acc) => {
     };
     const PLAN_NAMES = Object.fromEntries(Object.entries(OPHIR_PLANS).map(([k, p]) => [k, p.name]));
     const todo = [
+      stats.verifications ? `<li><a href="#verifications" data-goto="verifications" class="link-u">${stats.verifications} demande(s) de badge « Agence vérifiée » à contrôler</a></li>` : '',
       stats.orders_pending ? `<li><a href="#abonnements" data-goto="abonnements" class="link-u">${stats.orders_pending} commande(s) en attente de paiement</a></li>` : '',
       stats.messages_new ? `<li><a href="#messages" data-goto="messages" class="link-u">${stats.messages_new} nouveau(x) message(s) à traiter</a></li>` : '',
       stats.plans_expiring ? `<li><a href="#abonnements" data-goto="abonnements" class="link-u">${stats.plans_expiring} formule(s) arrivent à échéance sous 7 jours</a></li>` : '',
@@ -199,6 +200,7 @@ window.ophirAdminStart = async (me, acc) => {
         m.suspended_at ? '<span class="pill pill-paused">Suspendu</span>' : '',
         !m.confirmed ? '<span class="pill pill-pending">Adresse non confirmée</span>' : '',
         m.admin ? '<span class="pill pill-boost">Administrateur</span>' : '',
+        m.verified_at ? '<span class="pill pill-published">Agence vérifiée</span>' : '',
         m.member_of ? `<span class="pill">Équipe de ${esc(m.member_of)}</span>` : ''
       ].join('');
       const open = openIds.has(m.id);
@@ -222,6 +224,7 @@ window.ophirAdminStart = async (me, acc) => {
           <div class="adm-actions">
             ${seller ? `<button type="button" class="btn-ghost sm" data-act="listings">Voir ses annonces</button>` : ''}
             ${hasPlan ? '<button type="button" class="btn-ghost sm" data-act="noplan">Retirer la formule</button>' : ''}
+            ${['Agence immobilière', 'Concessionnaire automobile'].includes(m.role) ? `<button type="button" class="btn-ghost sm" data-act="${m.verified_at ? 'unverify' : 'verify'}">${m.verified_at ? 'Retirer le badge vérifié' : 'Accorder le badge vérifié'}</button>` : ''}
             ${m.id === me.id ? '' : `<button type="button" class="btn-ghost sm ${m.suspended_at ? '' : 'danger'}" data-act="${m.suspended_at ? 'unsuspend' : 'suspend'}">${m.suspended_at ? 'Réactiver le compte' : 'Suspendre le compte'}</button>`}
           </div>
           ${m.suspended_at ? `<p class="muted adm-note">Suspendu le ${day(m.suspended_at)} : la connexion est bloquée et ses annonces ne sont plus visibles.</p>` : ''}
@@ -259,6 +262,7 @@ window.ophirAdminStart = async (me, acc) => {
         await rpc('admin_set_plan', { member: id, new_plan: plan, days });
         flash(`Formule ${OPHIR_PLANS[plan].name} attribuée pour ${row.querySelector('[data-duration]').dataset.value}.`);
       } else if (b.dataset.act === 'noplan') { await rpc('admin_set_plan', { member: id, new_plan: null, days: 30 }); flash('Formule retirée.'); }
+      else if (b.dataset.act === 'verify' || b.dataset.act === 'unverify') { const v = b.dataset.act === 'verify'; await rpc('admin_set_verified', { member: id, verified: v }); flash(v ? 'Badge « Agence vérifiée » accordé.' : 'Badge retiré.'); }
       else { const s = b.dataset.act === 'suspend'; await rpc('admin_suspend', { member: id, suspend: s }); flash(s ? 'Compte suspendu.' : 'Compte réactivé.'); }
       await loadMembers(); loaded.bord = false; loaded.abonnements = false; loaded.annonces = false;
     } catch (err) { b.disabled = false; }
@@ -267,9 +271,11 @@ window.ophirAdminStart = async (me, acc) => {
   /* ---------- Abonnements et commandes ---------- */
   let orders = [];
   async function loadSubs() {
-    const [o] = await Promise.all([rpc('admin_orders'), members.length ? null : loadMembers()]);
+    const [o, inv] = await Promise.all([rpc('admin_orders'), ophirDb.from('invoices').select('number,order_id'), members.length ? null : loadMembers()]);
+    invoiceOf = Object.fromEntries(((inv && inv.data) || []).map((i) => [i.order_id, i.number]));
     orders = o; paintSubs();
   }
+  let invoiceOf = {};
   function paintSubs() {
     const plans = members.filter((m) => m.plan && active(m.plan_until)).sort((a, b) => new Date(a.plan_until) - new Date(b.plan_until));
     $('s-plans').innerHTML = plans.length ? `<div class="pro-table-wrap"><table class="pro-table">
@@ -298,7 +304,7 @@ window.ophirAdminStart = async (me, acc) => {
             <button type="button" class="btn-ghost sm" data-pay="virement">Virement</button>
             <button type="button" class="btn-ghost sm" data-pay="carte">Carte</button></span>
           <button type="button" class="btn-ghost sm" data-act="paid">Marquer payée</button>
-          <button type="button" class="btn-ghost sm danger" data-act="cancel">Annuler</button>` : ''}</td>
+          <button type="button" class="btn-ghost sm danger" data-act="cancel">Annuler</button>` : invoiceOf[o.id] ? `<a class="btn-ghost sm" href="/facture?n=${encodeURIComponent(invoiceOf[o.id])}" target="_blank" rel="noopener">Facture ${esc(invoiceOf[o.id])}</a>` : ''}</td>
       </tr>`).join('')}</tbody></table></div>`
       : empty('Aucune commande.', 'Les achats de formules, de publications et de mises en avant apparaîtront ici.');
   }
@@ -432,6 +438,48 @@ window.ophirAdminStart = async (me, acc) => {
     const form = e.currentTarget, email = form.email.value.trim();
     if (!/^\S+@\S+\.\S+$/.test(email)) return ophirForm(form, $('g-msg'), 'Entrez une adresse e-mail valide.', true);
     try { await rpc('admin_add_admin', { new_email: email }); form.reset(); $('g-msg').hidden = true; await loadSettings(); flash(email + ' a maintenant accès à l’administration.'); } catch (err) {}
+  });
+
+  /* ---------- Vérifications (badge « Agence vérifiée ») ---------- */
+  let verifs = [];
+  const V_ST = { en_attente: ['À contrôler', 'pending'], acceptee: ['Acceptée', 'published'], refusee: ['Refusée', 'paused'] };
+  async function loadVerifs() { verifs = await rpc('admin_verifications'); paintVerifs(); }
+  function paintVerifs() {
+    $('v-list').innerHTML = verifs.length ? verifs.map((v) => `<article class="pro-row adm-row" data-id="${v.id}">
+      <div class="pro-row-main">
+        <div class="pro-row-top"><span class="pill pill-${(V_ST[v.status] || [])[1] || ''}">${(V_ST[v.status] || [v.status])[0]}</span><span class="pill">${ROLE_SHORT[v.role] || esc(v.role || '')}</span><span class="muted">Envoyée le ${day(v.created_at)}</span>${v.verified_at ? '<span class="pill pill-published">Badge actif</span>' : ''}</div>
+        <span class="pro-row-title">${esc(v.company || v.full_name || v.owner_email)}</span>
+        <span class="pro-row-meta">Immatriculation : <strong>${esc(v.registration_number || '—')}</strong> · ${esc([v.address, v.city, v.country].filter(Boolean).join(', ') || 'Adresse non renseignée')}${v.website ? ` · <a class="link-u" href="${esc(v.website)}" target="_blank" rel="noopener nofollow">${esc(v.website)}</a>` : ''}</span>
+        <span class="pro-row-meta">${esc(v.full_name || '')} · <a class="link-u" href="mailto:${esc(v.owner_email)}">${esc(v.owner_email)}</a></span>
+        ${v.note ? `<p class="pro-msg-text">« ${esc(v.note)} »</p>` : ''}
+        <div class="adm-actions">${(v.files || []).map((f, i) => `<button type="button" class="btn-ghost sm" data-doc="${esc(f)}">Document ${i + 1} (${esc(f.split('.').pop().toUpperCase())})</button>`).join('')}</div>
+        ${v.status === 'en_attente' ? `<div class="adm-verif-decide">
+          <label class="field">Note pour le membre (obligatoire en cas de refus)<input class="input" data-note maxlength="500" placeholder="Ex. Le document d’immatriculation est illisible."></label>
+          <div class="adm-actions"><button type="button" class="btn sm-btn" data-decide="1">Accorder le badge</button><button type="button" class="btn-ghost sm danger" data-decide="0">Refuser</button></div>
+        </div>` : v.admin_note ? `<p class="muted adm-note">Note : ${esc(v.admin_note)}${v.decided_at ? ` · ${day(v.decided_at)}` : ''}</p>` : ''}
+      </div>
+    </article>`).join('') : empty('Aucune demande.', 'Les agences et concessionnaires envoient leurs documents depuis leur espace pro, onglet Profil.');
+  }
+  $('v-list').addEventListener('click', async (e) => {
+    const d = e.target.closest('[data-doc]');
+    if (d) {
+      /* Lien temporaire (5 minutes) : le dossier est privé */
+      const w = window.open('', '_blank');
+      const { data, error } = await ophirDb.storage.from('verification-docs').createSignedUrl(d.dataset.doc, 300);
+      if (error || !data) { if (w) w.close(); flash('Document introuvable.', true); return; }
+      if (w) w.location = data.signedUrl; else location.href = data.signedUrl;
+      return;
+    }
+    const b = e.target.closest('[data-decide]');
+    if (!b) return;
+    const row = b.closest('[data-id]'), note = row.querySelector('[data-note]').value.trim(), ok = b.dataset.decide === '1';
+    if (!ok && !note) { flash('Indiquez la raison du refus : elle sera affichée au membre.', true); row.querySelector('[data-note]').focus(); return; }
+    b.disabled = true;
+    try {
+      await rpc('admin_decide_verification', { request: Number(row.dataset.id), approve: ok, decision_note: note || null });
+      flash(ok ? 'Badge « Agence vérifiée » accordé.' : 'Demande refusée.');
+      await loadVerifs(); loaded.bord = false; loaded.membres = false;
+    } catch (err) { b.disabled = false; }
   });
 
   /* ---------- Démarrage ---------- */

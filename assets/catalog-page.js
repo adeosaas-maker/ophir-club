@@ -53,8 +53,74 @@
   const DEST_LABEL = { dakar: 'Dakar', abidjan: 'Abidjan', lagos: 'Lagos', accra: 'Accra', marrakech: 'Marrakech', casablanca: 'Casablanca', 'le-caire': 'Le Caire', hammamet: 'Hammamet', 'le-cap': 'Le Cap', nairobi: 'Nairobi', zanzibar: 'Zanzibar', kigali: 'Kigali', maurice: 'Île Maurice' };
 
   const L = window.ophirListings;
+  let shown = [], mapOn = false, mapObj = null;
   const card = (l) => L.card(l);
   const paintDynamic = (box) => L.paint(box);
+
+  /* ---------- Vue carte et alertes ---------- */
+  const priceShort = (l) => ophirPrice(l.amount, l.cur).text.replace(/\s?(FCFA|XOF)$/, ' F');
+  function paintMap() {
+    const el = document.getElementById('cat-map');
+    if (!el || !window.ophirMap) return;
+    if (mapObj) { mapObj.markers.forEach((m) => m.remove()); mapObj.map.remove(); mapObj = null; }
+    el.innerHTML = '';
+    ophirMap.listings(el, shown, { label: priceShort }).then((o) => { mapObj = o; })
+      .catch(() => { el.innerHTML = '<p class="muted map-off">La carte ne peut pas s’afficher pour le moment.</p>'; });
+  }
+  function criteria() {
+    const c = {};
+    const t = types.length === 1 ? types[0] : (FILTERS.find(([p]) => p === 'type') ? ddOf(FILTERS.find(([p]) => p === 'type')[1]).dataset.value : null);
+    if (t && !['Type', 'Catégorie'].includes(t)) c.type = t;
+    const br = FILTERS.find(([p]) => p === 'marque'); if (br) { const v = ddOf(br[1]).dataset.value; if (v && v !== 'Marque') c.brand = v; }
+    if (dest) c.dest = dest;
+    if (q) c.q = q;
+    if (pmin) c.min = pmin;
+    if (pmax) c.max = pmax;
+    if (beds) c.beds = beds;
+    return c;
+  }
+  function alertLabel(c) {
+    const SEC = { immobilier: 'Immobilier', automobiles: 'Automobiles', 'location-vacances': 'Maison de luxe', 'location-vehicules': 'Location véhicule' };
+    const parts = [c.type || SEC[KIND]];
+    if (c.brand) parts.push(c.brand);
+    if (c.dest) parts.push(DEST_LABEL[c.dest] || c.dest);
+    if (c.q) parts.push(`« ${c.q} »`);
+    if (c.min || c.max) { const f = (v) => ophirPrice(v, 'XOF').text; parts.push(c.min && c.max ? `${f(c.min)} – ${f(c.max)}` : c.min ? `dès ${f(c.min)}` : `jusqu’à ${f(c.max)}`); }
+    if (c.beds) parts.push(`${c.beds} ch. et +`);
+    return parts.join(' · ').slice(0, 200);
+  }
+  function initTools() {
+    const bar = document.querySelector('.cat-bar');
+    if (!bar) return;
+    const tools = document.createElement('div');
+    tools.className = 'cat-tools';
+    tools.innerHTML = `${HOME ? `<div class="seg-mini" role="group" aria-label="Affichage"><button type="button" aria-pressed="true" data-view="list">Liste</button><button type="button" aria-pressed="false" data-view="map">Carte</button></div>` : ''}
+      <button type="button" class="btn-ghost sm cat-alert" id="cat-alert"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg><span>Créer une alerte</span></button>`;
+    bar.appendChild(tools);
+    const list = document.getElementById('cat-list');
+    const mapEl = document.createElement('div'); mapEl.id = 'cat-map'; mapEl.className = 'map-box cat-map'; mapEl.hidden = true;
+    list.insertAdjacentElement('afterend', mapEl);
+    tools.addEventListener('click', async (e) => {
+      const v = e.target.closest('[data-view]');
+      if (v) {
+        mapOn = v.dataset.view === 'map';
+        tools.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b === v));
+        list.hidden = mapOn; mapEl.hidden = !mapOn;
+        if (mapOn) paintMap();
+        return;
+      }
+      const a = e.target.closest('#cat-alert');
+      if (!a || !window.ophirDb) return;
+      const { data: sess } = await ophirDb.auth.getSession();
+      if (!sess.session) { location.href = '/connexion?next=' + encodeURIComponent(location.pathname + location.search); return; }
+      const c = criteria();
+      a.disabled = true;
+      const { error } = await ophirDb.from('saved_searches').insert({ kind: KIND, criteria: c, label: alertLabel(c) });
+      a.disabled = false;
+      a.querySelector('span').textContent = error ? (/TROP_D_ALERTES/.test(error.message || '') ? 'Limite de 20 alertes atteinte' : 'Réessayez') : 'Alerte créée';
+      if (!error) { a.classList.add('done'); a.insertAdjacentHTML('afterend', '<a href="/compte#alertes" class="link-u cat-alert-link">Gérer mes alertes</a>'); a.disabled = true; }
+    });
+  }
 
   function render() {
     const vals = FILTERS.map(([param, id, all, get]) => ({ param, val: ddOf(id).dataset.value, all, get }));
@@ -85,6 +151,7 @@
     const word = WORDS[KIND];
     document.getElementById('cat-count').textContent = list.length ? `${list.length} ${list.length > 1 ? word[1] : word[0]}` : word[2];
     box.innerHTML = list.map(card).join('');
+    shown = list; if (mapOn) paintMap();
     document.getElementById('cat-empty').hidden = list.length > 0;
     paintDynamic(box);
 
@@ -332,6 +399,7 @@
     document.getElementById('cat-reset').addEventListener('click', () => clearAll(false));
     if (PANEL) initPanel(removeChip, clearAll, () => { syncBar(); render(); });
     L.bindFavs(document.getElementById('cat-list'));
+    initTools();
     document.addEventListener('ophir:currency', render);
     document.addEventListener('ophir:unit', render);
     document.getElementById('cat-count').textContent = '…';

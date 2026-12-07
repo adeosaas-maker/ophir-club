@@ -22,5 +22,7 @@ window.OPHIR_CONFIG = {
   // Taux de conversion : combien de francs CFA pour 1 unité de chaque devise.
   // L'euro est fixe (parité officielle) ; le dollar et le dirham sont à mettre à jour régulièrement.
   rates: { XOF: 1, EUR: 655.957, USD: 606.5, MAD: 60.65 },
-  ratesUpdated: '2026-12-04'
+  ratesUpdated: '2026-12-04',
+  // Mentions de l'émetteur sur les factures : à compléter quand la société sera immatriculée.
+  invoiceIssuer: { name: 'Ophir Club', legalForm: '', registration: '', taxId: '', address: '', country: '', email: 'contact@ophirclub.com', vatRate: 0, vatNote: 'TVA non applicable' }
 };

@@ -1,0 +1,65 @@
+/* Ophir Club — envoi quotidien des alertes acheteurs (déclenché par Vercel Cron).
+   Variables d'environnement (Vercel) : CRON_SECRET, ALERTS_SECRET (son empreinte est dans la base), BREVO_API_KEY.
+   Sans clé Brevo, rien n'est envoyé et les alertes restent en attente pour le prochain passage. */
+const SUPABASE_URL = 'https://apluidqufaadstaenhhz.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_30AHN-ln4AtIBq7QtRRIFQ_bC7BXk9D';
+const SITE = 'https://ophirclub.com';
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const CUR = { XOF: 'FCFA', EUR: '€', USD: '$', MAD: 'MAD' };
+const price = (l) => `${Number(l.amount).toLocaleString('fr-FR').replace(/ /g, ' ')} ${CUR[l.cur] || l.cur}`;
+
+async function rpc(name, args) {
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
+    method: 'POST',
+    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(args)
+  });
+  if (!r.ok) throw new Error(`${name} ${r.status}`);
+  const t = await r.text();
+  return t ? JSON.parse(t) : null;
+}
+
+function email(a) {
+  const items = a.listings.map((l) => `
+    <tr><td style="padding:0 0 22px">
+      <a href="${SITE}/annonce?id=${encodeURIComponent(l.id)}" style="color:#111;text-decoration:none">
+        ${l.image ? `<img src="${esc(l.image)}" alt="" width="520" style="display:block;width:100%;max-width:520px;height:auto;border:0">` : ''}
+        <p style="margin:12px 0 2px;font:500 17px Arial,sans-serif">${esc(price(l))}</p>
+        <p style="margin:0;font:15px Arial,sans-serif;color:#555">${esc(l.title)} · ${esc(l.place)}, ${esc(l.country)}</p>
+      </a></td></tr>`).join('');
+  return `<!doctype html><html><body style="margin:0;background:#f7f6f3">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
+  <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;padding:32px 20px">
+    <tr><td style="padding:0 0 8px;font:700 22px Georgia,serif;letter-spacing:.06em">OPHIR CLUB</td></tr>
+    <tr><td style="padding:0 0 24px;font:15px Arial,sans-serif;color:#333">Bonjour${a.full_name ? ' ' + esc(a.full_name.split(' ')[0]) : ''},<br>
+      ${a.listings.length > 1 ? 'De nouvelles annonces correspondent' : 'Une nouvelle annonce correspond'} à votre alerte « ${esc(a.label)} ».</td></tr>
+    ${items}
+    <tr><td style="padding:12px 0 0;font:12px Arial,sans-serif;color:#888">Vous recevez cet e-mail car vous avez créé une alerte sur ophirclub.com.
+      <a href="${SITE}/alertes?stop=${a.token}" style="color:#888">Supprimer cette alerte</a> · <a href="${SITE}/compte#alertes" style="color:#888">Gérer mes alertes</a></td></tr>
+  </table></td></tr></table></body></html>`;
+}
+
+module.exports = async (req, res) => {
+  const auth = req.headers.authorization || '';
+  if (!process.env.CRON_SECRET || auth !== `Bearer ${process.env.CRON_SECRET}`) { res.statusCode = 401; return res.end('Non autorisé'); }
+  if (!process.env.ALERTS_SECRET || !process.env.BREVO_API_KEY) { res.statusCode = 200; return res.end('Alertes non configurées'); }
+  const due = await rpc('alerts_due', { secret: process.env.ALERTS_SECRET });
+  const sent = [];
+  for (const a of due || []) {
+    const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({
+        sender: { name: 'Ophir Club', email: 'no-reply@ophirclub.com' },
+        to: [{ email: a.email }],
+        subject: a.listings.length > 1 ? `${a.listings.length} nouvelles annonces pour votre alerte` : 'Une nouvelle annonce pour votre alerte',
+        htmlContent: email(a),
+        headers: { 'List-Unsubscribe': `<${SITE}/alertes?stop=${a.token}>` }
+      })
+    });
+    if (r.ok) sent.push(a.id);
+  }
+  if (sent.length) await rpc('alerts_mark_sent', { secret: process.env.ALERTS_SECRET, ids: sent });
+  res.setHeader('Content-Type', 'application/json');
+  res.end(JSON.stringify({ alerts: (due || []).length, sent: sent.length }));
+};

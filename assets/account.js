@@ -156,6 +156,7 @@
       <div class="field"${opts.lockRole ? ' hidden' : ''}>Type de compte<div class="dd" data-dd data-name="role" data-label="Type de compte" data-options='["Acheteur","Agence immobilière","Concessionnaire automobile","Vendeur particulier"]'></div></div>
       <label class="field"><span class="acc-phone-label">Téléphone</span><input class="input" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Ex. +221 77 000 00 00"></label>
       ${ophirAccountFields()}
+      <div class="acc-group" data-for="pro"><label class="field">Présentation (affichée sur la page de votre agence)<textarea class="input" name="about" rows="5" maxlength="2000" placeholder="Votre histoire, vos spécialités, vos quartiers."></textarea></label></div>
       <button type="submit" class="btn" style="align-self:flex-start">Enregistrer</button>
       <p class="form-msg" role="status" hidden></p>
     </form>`;
@@ -171,6 +172,7 @@
     const roleDd = form.querySelector('[data-name="role"]');
     roleDd.ophirSetValue(p.role || 'Acheteur');
     ophirAccountFill(form, p);
+    form.about.value = p.about || '';
     const paint = () => {
       ophirAccountToggle(form, roleDd.dataset.value);
       form.querySelector('.acc-phone-label').textContent = ophirAccountKind(roleDd.dataset.value) === 'acheteur' ? 'Téléphone (facultatif)' : 'Téléphone';
@@ -186,6 +188,7 @@
       form.querySelector('[type=submit]').disabled = true;
       const row = { full_name: form.full_name.value.trim() || null, role, phone: phone || null, updated_at: new Date().toISOString(),
         company: null, registration_number: null, job_title: null, address: null, website: null, sells: null, ...read.values };
+      row.about = ophirAccountKind(role) === 'pro' ? (form.about.value.trim() || null) : null;
       if (opts.lockRole) delete row.role;
       const { error } = await ophirDb.from('profiles').update(row).eq('id', pid);
       ophirForm(form, msg, error ? 'Une erreur est survenue. Réessayez dans un instant.' : 'Votre profil est enregistré.', !!error);

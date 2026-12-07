@@ -21,7 +21,8 @@
       amen: r.amen || [], images: r.images || [], img: (r.images || [])[0] || '', badges,
       added: new Date(r.created_at).getTime(), updated: new Date(r.updated_at || r.created_at).getTime(), views: r.views || 0,
       paidUntil: r.paid_until, featuredUntil: r.featured_until, topUntil: r.top_until, premiumUntil: r.premium_until,
-      featured: active(r.featured_until) || premium, top: active(r.top_until) || premium, premium
+      featured: active(r.featured_until) || premium, top: active(r.top_until) || premium, premium,
+      plans: r.plans || [], tour: r.tour_url || '', lat: r.lat, lng: r.lng
     };
   }
   /* Catalogue d'exemple (si la base ne répond pas) */
@@ -38,7 +39,7 @@
       let q = sb.from('listings').select('*').eq('status', 'published');
       if (kind) q = q.eq('kind', kind);
       const [{ data, error }, logos] = await Promise.all([q.order('created_at', { ascending: false }).limit(500), sellerLogos()]);
-      return error || !data ? fromStatic(kind) : data.map(fromRow).map((l) => (logos[l.owner] ? { ...l, logo: logos[l.owner].logo, seller: logos[l.owner].name } : l));
+      return error || !data ? fromStatic(kind) : data.map(fromRow).map((l) => (logos[l.owner] ? { ...l, logo: logos[l.owner].logo, seller: logos[l.owner].name, verified: !!logos[l.owner].verified } : l));
     } catch (e) { return fromStatic(kind); }
   }
   /* Logos des agences et concessionnaires (une seule lecture par page) */
@@ -97,8 +98,13 @@
       <span class="price"><span data-amount="${l.amount}" data-cur="${l.cur}"></span>${PER[l.kind] ? `<span class="per"> ${PER[l.kind]}</span>` : ''}</span>
       <a class="title stretch" href="/annonce?id=${encodeURIComponent(l.id)}">${esc(l.title)} · ${esc(l.place)}</a>
       ${detail(l)}
-      ${l.logo ? `<span class="card-logo"><img src="${esc(l.logo)}" alt="${esc(l.seller || '')}" loading="lazy"></span>` : ''}
+      ${l.logo || l.verified ? `<span class="card-logo">${l.logo ? `<img src="${esc(l.logo)}" alt="${esc(l.seller || '')}" loading="lazy">` : ''}${l.verified ? verifiedBadge(!l.logo) : ''}</span>` : ''}
     </article>`;
+  }
+  /* Badge « Agence vérifiée » (documents contrôlés par Ophir Club) */
+  const VERIFIED_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path d="M8 12.2l2.7 2.7L16.2 9.4" fill="none" stroke="var(--bg, #fff)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function verifiedBadge(withText) {
+    return `<span class="verified" title="Agence vérifiée : documents contrôlés par Ophir Club">${VERIFIED_SVG}${withText !== false ? '<span>Agence vérifiée</span>' : '<span class="sr-only">Agence vérifiée</span>'}</span>`;
   }
   /* Prix (devise choisie) et surfaces (unité choisie) */
   function paint(box) {
@@ -161,5 +167,5 @@
     return hit ? `<svg width="${size || 20}" height="${size || 20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[hit[1]]}</svg>` : '';
   };
 
-  window.ophirListings = { ICON, AMEN_GROUPS, amenIcon, KINDS, PER, list, get, featured, fromRow, img, card, paint, bindFavs, esc, active };
+  window.ophirListings = { verifiedBadge, ICON, AMEN_GROUPS, amenIcon, KINDS, PER, list, get, featured, fromRow, img, card, paint, bindFavs, esc, active };
 })();

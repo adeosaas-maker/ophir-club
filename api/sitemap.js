@@ -16,6 +16,9 @@ module.exports = async (req, res) => {
     /* Pages par pays, type et marque qui ont au moins une annonce */
     Object.keys(SECTIONS).forEach((k) => allPaths(k, rows.filter((r) => r.kind === k)).sort().forEach((p) => urls.push({ loc: SITE + p, lastmod: today, freq: 'daily' })));
     rows.forEach((r) => urls.push({ loc: `${SITE}/annonce?id=${encodeURIComponent(r.id)}`, lastmod: String(r.updated_at).slice(0, 10), freq: 'weekly' }));
+    /* Pages vitrines des agences */
+    const ags = await rest('agencies?published=eq.true&slug=not.is.null&select=slug');
+    ags.forEach((g) => urls.push({ loc: `${SITE}/agences/${encodeURIComponent(g.slug)}`, lastmod: today, freq: 'weekly' }));
   } catch (e) { /* base indisponible : on publie au moins les pages fixes */ }
   try {
     const ctx = { window: {} };

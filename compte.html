@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=113">
+<link rel="stylesheet" href="/assets/style.css?v=114">
 </head>
 <body data-page="compte">
 <div id="site-header" data-nav="full"></div>
@@ -31,10 +31,15 @@
 
   <div class="pro-tabs" role="tablist" aria-label="Mon compte">
     <button type="button" role="tab" aria-selected="true" aria-controls="tab-favoris" id="t-favoris">Favoris</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="tab-alertes" id="t-alertes">Alertes</button>
     <button type="button" role="tab" aria-selected="false" aria-controls="tab-demandes" id="t-demandes">Mes demandes</button>
     <button type="button" role="tab" aria-selected="false" aria-controls="tab-profil" id="t-profil">Profil</button>
   </div>
   <section role="tabpanel" id="tab-favoris" aria-labelledby="t-favoris"><div class="listings cat-grid" id="me-favs"><p class="muted">Chargement…</p></div></section>
+  <section role="tabpanel" id="tab-alertes" aria-labelledby="t-alertes" hidden>
+    <p class="muted" style="margin:28px 0 16px;max-width:640px">Nous vous écrivons quand une nouvelle annonce correspond à l’une de vos alertes (au plus un e-mail par jour). Pour en créer une, lancez une recherche puis touchez « Créer une alerte ».</p>
+    <div class="pro-list" id="me-alerts"></div>
+  </section>
   <section role="tabpanel" id="tab-demandes" aria-labelledby="t-demandes" hidden><div class="pro-list" id="me-msgs"></div></section>
   <section role="tabpanel" id="tab-profil" aria-labelledby="t-profil" hidden><div id="me-profile"></div></section>
 </main>
@@ -42,13 +47,13 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=113"></script>
-<script src="/assets/config.js?v=113"></script>
-<script src="/assets/catalog.js?v=113"></script>
-<script src="/assets/listings.js?v=113"></script>
-<script src="/assets/pro.js?v=113"></script>
-<script src="/assets/account.js?v=113"></script>
-<script src="/assets/app.js?v=113"></script>
+<script src="/assets/i18n.js?v=114"></script>
+<script src="/assets/config.js?v=114"></script>
+<script src="/assets/catalog.js?v=114"></script>
+<script src="/assets/listings.js?v=114"></script>
+<script src="/assets/pro.js?v=114"></script>
+<script src="/assets/account.js?v=114"></script>
+<script src="/assets/app.js?v=114"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const L = window.ophirListings, esc = L.esc;
@@ -98,6 +103,32 @@ document.addEventListener('ophir:ready', async () => {
       <p class="pro-msg-text">${esc(m.message)}</p>
     </article>`).join('')
     : '<div class="pro-empty"><p class="serif">Aucune demande envoyée.</p><p class="muted">Les messages que vous envoyez aux vendeurs apparaîtront ici.</p></div>';
+
+  /* Alertes acheteurs */
+  const SEC = { immobilier: ['Immobilier', '/immobilier'], automobiles: ['Automobiles', '/automobiles'], 'location-vacances': ['Maison de luxe', '/location-vacances'], 'location-vehicules': ['Location véhicule', '/location-vehicules'] };
+  async function paintAlerts() {
+    const { data: al } = await ophirDb.from('saved_searches').select('*').order('created_at', { ascending: false });
+    const rows = al || [];
+    document.getElementById('me-alerts').innerHTML = rows.length ? rows.map((a) => {
+      const c = a.criteria || {};
+      const params = new URLSearchParams();
+      if (c.q) params.set('q', c.q); if (c.dest) params.set('destination', c.dest); if (c.min) params.set('min', c.min); if (c.max) params.set('max', c.max);
+      if (c.beds) params.set('chambres', c.beds); if (c.country) params.set('pays', c.country);
+      return `<article class="pro-row" data-id="${a.id}">
+        <div class="pro-row-main"><div class="pro-row-top"><span class="pill">${SEC[a.kind][0]}</span><span class="muted">Créée le ${ophirDate(a.created_at)}</span></div>
+          <span class="pro-row-title">${esc(a.label)}</span>
+          <span class="pro-row-meta">${a.last_sent_at ? `Dernier e-mail le ${ophirDate(a.last_sent_at)}` : 'Aucun e-mail envoyé pour l’instant'}</span></div>
+        <div class="pro-row-actions"><a class="btn-ghost sm" href="${SEC[a.kind][1]}${params.toString() ? '?' + params : ''}">Voir les annonces</a><button type="button" class="btn-ghost sm danger" data-del>Supprimer</button></div>
+      </article>`;
+    }).join('') : '<div class="pro-empty"><p class="serif">Aucune alerte.</p><p class="muted">Lancez une recherche (ville, budget, type de bien), puis touchez « Créer une alerte ».</p><a href="/immobilier" class="btn">Rechercher un bien</a></div>';
+  }
+  document.getElementById('me-alerts').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-del]'); if (!b) return;
+    b.disabled = true;
+    await ophirDb.from('saved_searches').delete().eq('id', b.closest('[data-id]').dataset.id);
+    paintAlerts();
+  });
+  paintAlerts();
 
   /* Profil : passer en compte vendeur mène à l'espace pro */
   ophirProfileEditor(document.getElementById('me-profile'), user, prof, (p) => {

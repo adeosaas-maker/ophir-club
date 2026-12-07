@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alertes — Ophir Club</title>
+<meta name="robots" content="noindex">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
+<link rel="icon" href="/favicon.ico?v=7" sizes="48x48">
+<link rel="icon" href="/assets/icon-96.png?v=7" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=114">
+</head>
+<body data-page="alertes">
+<div id="site-header" data-nav="full"></div>
+<main class="wrap stack" style="gap:20px;padding-top:96px;padding-bottom:120px;align-items:flex-start">
+  <h1 class="h1-sm serif" id="al-title">Alertes</h1>
+  <p class="lead" style="margin:0" id="al-text">Un instant…</p>
+  <a href="/compte#alertes" class="btn">Gérer mes alertes</a>
+</main>
+<div id="site-footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/i18n.js?v=114"></script>
+<script src="/assets/config.js?v=114"></script>
+<script src="/assets/app.js?v=114"></script>
+<script>
+/* Lien « Supprimer cette alerte » des e-mails : fonctionne sans être connecté */
+document.addEventListener('ophir:ready', async () => {
+  const t = new URLSearchParams(location.search).get('stop') || '';
+  const text = document.getElementById('al-text');
+  if (!/^[0-9a-f-]{36}$/i.test(t) || !window.ophirDb) { text.textContent = 'Ce lien n’est pas valide.'; return; }
+  const { data, error } = await ophirDb.rpc('unsubscribe_alert', { alert_token: t });
+  document.getElementById('al-title').textContent = !error && data ? 'Alerte supprimée' : 'Alerte introuvable';
+  text.textContent = !error && data ? 'Vous ne recevrez plus d’e-mails pour cette alerte.' : 'Cette alerte a peut-être déjà été supprimée.';
+});
+</script>
+</body>
+</html>

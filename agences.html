@@ -23,7 +23,7 @@
 <meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=113">
+<link rel="stylesheet" href="/assets/style.css?v=114">
 </head>
 <body data-page="agences">
 <div id="site-header" data-nav="full"></div>
@@ -53,9 +53,10 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=113"></script>
-<script src="/assets/config.js?v=113"></script>
-<script src="/assets/app.js?v=113"></script>
+<script src="/assets/i18n.js?v=114"></script>
+<script src="/assets/config.js?v=114"></script>
+<script src="/assets/listings.js?v=114"></script>
+<script src="/assets/app.js?v=114"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const EXAMPLES = [
@@ -66,8 +67,13 @@ document.addEventListener('ophir:ready', async () => {
   ];
   let rows = EXAMPLES, isExample = true;
   if (window.ophirDb) {
-    const { data, error } = await ophirDb.from('agencies').select('id,name,category,city,country,phone,listings_count,created_at,logo_url').eq('published', true);
-    if (!error && data && data.length) { rows = data; isExample = false; }
+    /* Le numéro n'est plus lu ici : il s'affiche à la demande, pour un visiteur connecté */
+    const [{ data, error }, { data: ranks }] = await Promise.all([
+      ophirDb.from('agencies').select('id,name,category,city,country,listings_count,created_at,logo_url,slug,verified_at').eq('published', true),
+      ophirDb.rpc('agency_ranks')
+    ]);
+    const elite = new Set((ranks || []).filter((r) => r.elite).map((r) => r.agency_id));
+    if (!error && data && data.length) { rows = data.map((r) => ({ ...r, elite: elite.has(r.id), phone: true })); isExample = false; }
   }
   document.getElementById('dir-note').hidden = !isExample;
 
@@ -88,28 +94,41 @@ document.addEventListener('ophir:ready', async () => {
     if (sort === 'Ordre alphabétique') list.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
     if (sort === 'Nombre d’annonces') list.sort((a, b) => (b.listings_count || 0) - (a.listings_count || 0));
     if (sort === 'Plus récents') list.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
+    /* Les agences Élite d'abord, puis les agences vérifiées */
+    list.sort((a, b) => (b.elite ? 1 : 0) - (a.elite ? 1 : 0) || (b.verified_at ? 1 : 0) - (a.verified_at ? 1 : 0));
     document.getElementById('dir-count').textContent = list.length + (list.length > 1 ? ' résultats' : ' résultat');
     document.getElementById('dir-list').innerHTML = list.map((r, k) => `
       <article class="dir-row">
         <div style="display:flex;gap:20px;align-items:center">
           <div class="logo-box">${r.logo_url ? `<img src="${esc(r.logo_url)}" alt="${esc(r.name)}" loading="lazy">` : 'Logo'}</div>
           <div class="stack" style="gap:6px">
-            <h2>${esc(r.name)}</h2>
+            <h2>${r.slug ? `<a href="/agences/${encodeURIComponent(r.slug)}" class="dir-name">${esc(r.name)}</a>` : esc(r.name)}</h2>
+            ${r.verified_at ? window.ophirListings.verifiedBadge() : ''}
             <span style="font-size:15px">${esc(r.category)} · ${r.listings_count == null ? '[N] annonces' : esc(r.listings_count) + ' annonces'}</span>
             <span class="muted" style="font-size:14px">${esc(r.city)} · ${esc(r.country)}</span>
           </div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:12px">
-          <button type="button" class="btn-ghost" style="min-width:180px;min-height:52px" data-phone="${esc(r.phone || '')}">Voir le numéro</button>
-          <a href="/contact" class="btn-ghost" style="min-width:140px;min-height:52px;border-color:var(--text)">Message</a>
+          <button type="button" class="btn-ghost" style="min-width:180px;min-height:52px" data-phone="${r.id || ''}">Voir le numéro</button>
+          ${r.slug ? `<a href="/agences/${encodeURIComponent(r.slug)}" class="btn-ghost" style="min-width:140px;min-height:52px;border-color:var(--text)">Voir l’agence</a>` : `<a href="/contact" class="btn-ghost" style="min-width:140px;min-height:52px;border-color:var(--text)">Message</a>`}
         </div>
       </article>`).join('') || '<p class="muted" style="padding:32px 0">Aucune agence ne correspond à votre recherche.</p>';
   }
 
-  document.getElementById('dir-list').addEventListener('click', (e) => {
+  /* Numéro : visible seulement pour un visiteur connecté (30 numéros par jour au plus) */
+  document.getElementById('dir-list').addEventListener('click', async (e) => {
     const b = e.target.closest('[data-phone]');
     if (!b) return;
-    b.textContent = b.dataset.phone || 'Numéro bientôt disponible';
+    if (!b.dataset.phone || !window.ophirDb) { b.textContent = 'Numéro bientôt disponible'; return; }
+    const { data: sess } = await ophirDb.auth.getSession();
+    if (!sess.session) { location.href = '/connexion?next=' + encodeURIComponent('/agences'); return; }
+    b.disabled = true;
+    const { data, error } = await ophirDb.rpc('reveal_agency_phone', { agency: Number(b.dataset.phone) });
+    b.disabled = false;
+    if (error) { b.textContent = /TROP_DE_NUMEROS/.test(error.message || '') ? 'Limite atteinte pour aujourd’hui' : 'Numéro indisponible'; return; }
+    if (!data) { b.textContent = 'Numéro bientôt disponible'; return; }
+    const a = document.createElement('a'); a.className = b.className; a.style.cssText = b.style.cssText; a.href = 'tel:' + data.replace(/\s/g, ''); a.textContent = data;
+    b.replaceWith(a);
   });
   form.addEventListener('submit', (e) => { e.preventDefault(); render(); });
   catDd.addEventListener('dd:change', render);

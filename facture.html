@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facture — Ophir Club</title>
+<meta name="robots" content="noindex">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ophir-mode')||'light'}catch(e){}</script>
+<link rel="icon" href="/favicon.ico?v=7" sizes="48x48">
+<link rel="icon" href="/assets/icon-96.png?v=7" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=114">
+</head>
+<body data-page="facture">
+<div id="site-header" data-nav="full"></div>
+<main class="wrap inv-page" style="padding-top:40px;padding-bottom:72px">
+  <div class="inv-tools no-print"><a href="/pro#commandes" class="pro-back">← Mes commandes</a><button type="button" class="btn" id="inv-print">Imprimer ou enregistrer en PDF</button></div>
+  <article class="inv" id="inv"><p class="muted">Chargement…</p></article>
+</main>
+<div id="site-footer" class="no-print"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/assets/i18n.js?v=114"></script>
+<script src="/assets/config.js?v=114"></script>
+<script src="/assets/listings.js?v=114"></script>
+<script src="/assets/pro.js?v=114"></script>
+<script src="/assets/app.js?v=114"></script>
+<script>
+/* Facture d'une commande payée : lisible par le titulaire du compte (et l'administration) */
+document.addEventListener('ophir:ready', async () => {
+  const box = document.getElementById('inv');
+  document.getElementById('inv-print').addEventListener('click', () => window.print());
+  const user = await ophirRequireUser();
+  if (!user) return;
+  const n = new URLSearchParams(location.search).get('n') || '';
+  const { data: f } = await ophirDb.from('invoices').select('*').eq('number', n).maybeSingle();
+  if (!f) { box.innerHTML = '<h1 class="h1-sm serif">Facture introuvable</h1><p class="muted">Cette facture n’existe pas ou n’est pas liée à votre compte.</p>'; return; }
+  document.title = `Facture ${f.number} — Ophir Club`;
+  const esc = window.ophirListings.esc;
+  const I = (window.OPHIR_CONFIG || window.OPHIR || {}).invoiceIssuer || {};
+  const b = f.buyer || {};
+  const CUR = { XOF: 'FCFA', EUR: '€', USD: '$', MAD: 'MAD' };
+  const money = (v) => `${Number(v).toLocaleString('fr-FR').replace(/ /g, ' ')} ${CUR[f.cur] || f.cur}`;
+  const rate = Number(I.vatRate || 0), ht = rate ? Math.round(Number(f.amount) / (1 + rate / 100)) : Number(f.amount), tva = Number(f.amount) - ht;
+  const METHOD = { card: 'Carte bancaire', carte: 'Carte bancaire', mobile: 'Mobile money', mobile_money: 'Mobile money', virement: 'Virement', test: 'Carte de test' };
+  const lines = (arr) => arr.filter(Boolean).map(esc).join('<br>');
+  const d = (x) => new Date(String(x).length === 10 ? x + 'T12:00:00' : x).toLocaleDateString(window.OPHIR_LOCALE || 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  box.innerHTML = `
+    <header class="inv-top">
+      <div><p class="inv-logo">OPHIR CLUB</p><p class="muted">${lines([I.name + (I.legalForm ? ' ' + I.legalForm : ''), I.address, I.country, I.registration && 'Immatriculation : ' + I.registration, I.taxId && 'N° fiscal : ' + I.taxId, I.email])}</p></div>
+      <div class="inv-meta"><h1 class="serif">Facture</h1><p>N° ${esc(f.number)}</p><p class="muted">Émise le ${d(f.issued_at)}</p><p><span class="pill pill-published">Payée</span></p></div>
+    </header>
+    <section class="inv-to"><p class="muted">Facturé à</p><p>${lines([b.name, b.name !== b.contact && b.contact, b.address, [b.city, b.country].filter(Boolean).join(', '), b.registration_number && 'Immatriculation : ' + b.registration_number, b.email])}</p></section>
+    <table class="inv-table">
+      <thead><tr><th>Désignation</th><th>Période</th><th>Montant</th></tr></thead>
+      <tbody><tr><td>${esc(f.label)}</td><td>du ${d(f.period_from)} au ${d(f.period_to)}</td><td>${money(ht)}</td></tr></tbody>
+    </table>
+    <dl class="inv-total">
+      <div><dt>Total hors taxes</dt><dd>${money(ht)}</dd></div>
+      <div><dt>${rate ? `TVA ${rate} %` : esc(I.vatNote || 'TVA non applicable')}</dt><dd>${money(tva)}</dd></div>
+      <div class="inv-ttc"><dt>Total payé</dt><dd>${money(f.amount)}</dd></div>
+    </dl>
+    <p class="muted inv-foot">Réglée le ${d(f.issued_at)}${f.method ? ' par ' + esc(METHOD[f.method] || f.method) : ''}. Merci de votre confiance.</p>`;
+});
+</script>
+</body>
+</html>

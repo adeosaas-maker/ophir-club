@@ -20,7 +20,15 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=()"
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com https://apluidqufaadstaenhhz.supabase.co https://tiles.openfreemap.org; media-src 'self' blob: https://apluidqufaadstaenhhz.supabase.co; connect-src 'self' https://apluidqufaadstaenhhz.supabase.co wss://apluidqufaadstaenhhz.supabase.co https://tiles.openfreemap.org https://photon.komoot.io https://challenges.cloudflare.com https://cdn.jsdelivr.net; worker-src 'self' blob:; child-src 'self' blob:; frame-src https://challenges.cloudflare.com https://my.matterport.com https://kuula.co https://www.cloudpano.com https://tour.panoee.net https://app.lapentor.com https://www.3dvista.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
         }
       ]
     },
@@ -57,6 +65,10 @@
       "destination": "/api/article"
     },
     {
+      "source": "/agences/:slug",
+      "destination": "/api/agence?slug=:slug"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/api/sitemap"
     },
@@ -73,5 +85,11 @@
     "api/*.js": {
       "includeFiles": "{templates/**,assets/magazine.js}"
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/alerts",
+      "schedule": "0 7 * * *"
+    }
+  ]
 }
