@@ -1487,3 +1487,4 @@ p.fi-place { text-decoration: none; }
 .fi-abroad-links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 28px 0 0; }
 .fi-abroad-note { font-size: 13px; margin: 16px 0 0; }
 @media (max-width: 640px) { .fi-steps { grid-template-columns: 1fr; gap: 22px; } }
+.boost-offers:has(> :only-child) { max-width: 440px; }

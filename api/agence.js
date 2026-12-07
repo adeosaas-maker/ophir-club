@@ -10,7 +10,7 @@ module.exports = async (req, res) => {
   let a = null, list = [];
   if (/^[a-z0-9-]+$/.test(slug)) {
     try {
-      [a] = await rest(`agencies?slug=eq.${encodeURIComponent(slug)}&published=eq.true&select=id,name,category,city,country,website,logo_url,slug,about,verified_at,owner_id,created_at`);
+      [a] = await rest(`agencies?slug=eq.${encodeURIComponent(slug)}&select=id,name,category,city,country,website,logo_url,slug,about,verified_at,owner_id,created_at`);
       if (a) list = await rest(`listings?owner_id=eq.${a.owner_id}&status=eq.published&select=*&order=created_at.desc&limit=200`);
     } catch (e) { a = null; }
   }

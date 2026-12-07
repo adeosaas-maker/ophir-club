@@ -39,11 +39,12 @@
     async function load() {
       const [{ data: rows }, plan] = await Promise.all([ophirDb.rpc('team_list'), ophirMyPlan()]);
       const members = rows || [];
-      const limit = plan.team_limit === undefined ? OPHIR_TEAM_FREE : plan.team_limit;
+      /* team_limit : membres invités en plus du titulaire ; on affiche les comptes, titulaire compris */
+      const limit = plan.team_limit === undefined ? OPHIR_TEAM_FREE - 1 : plan.team_limit;
       const used = members.length;
       full = limit != null && used >= limit;
-      box.querySelector('#team-count').innerHTML = (limit == null ? `<span>${used} membre${used > 1 ? 's' : ''}</span> · <span>Nombre illimité avec votre formule</span>`
-        : `<span>${used} / ${limit} membre${limit > 1 ? 's' : ''}</span>`)
+      box.querySelector('#team-count').innerHTML = (limit == null ? `<span>${used + 1} comptes utilisateurs</span> · <span>Nombre illimité avec votre formule</span>`
+        : `<span>${used + 1} / ${limit + 1} compte${limit > 0 ? 's' : ''} utilisateur${limit > 0 ? 's' : ''}</span>`)
         + (full ? ` · <a class="link-u" href="/pro/formule">Agrandir mon équipe</a>` : '');
       form.querySelector('[type=submit]').disabled = full;
       list.innerHTML = `

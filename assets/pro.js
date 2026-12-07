@@ -2,19 +2,18 @@
 (function () {
   /* Offres de mise en avant (prix en FCFA ; la base applique les mêmes prix) */
   window.OPHIR_BOOSTS = {
-    top: { name: 'En tête des résultats', text: 'Votre annonce apparaît en premier dans sa catégorie.', points: ['Première place dans les résultats', 'Plus de vues et de demandes'], prices: { 7: 25000, 30: 90000 } },
-    une: { name: 'À la une', text: 'Votre annonce est présentée sur la page d’accueil.', points: ['Section « À la une » de l’accueil', 'Visibilité auprès de tous les visiteurs'], prices: { 7: 100000, 30: 350000 } },
-    premium: { name: 'Premium', text: 'Les deux offres réunies, avec le badge Premium.', points: ['À la une + en tête des résultats', 'Badge « Premium » sur l’annonce', 'Le meilleur rapport visibilité / prix'], prices: { 30: 400000 } }
+    top: { name: 'Publicité ciblée', text: 'Votre annonce est mise en avant auprès des acheteurs dont les critères de recherche lui correspondent.', points: ['Première place dans les recherches correspondantes', 'Plus de vues et de demandes', '25 000 FCFA par semaine'], prices: { 7: 25000, 14: 50000, 28: 100000 } }
   };
   /* Formules mensuelles (prix en FCFA ; la base applique les mêmes règles) */
   window.OPHIR_PLANS = {
-    essentiel: { name: 'Essentiel', price: 50000, limit: 10, top: 0, une: 0, team: 2, stats: 0 },
-    prestige: { name: 'Prestige', price: 150000, limit: 30, top: 2, une: 0, team: 5, stats: 90 },
-    elite: { name: 'Élite', price: 350000, limit: null, top: 4, une: 1, team: null, stats: 365 }
+    essentiel: { name: 'Essentiel', price: 112000, limit: 10, top: 0, une: 0, team: 1, stats: 0, page: false },
+    prestige: { name: 'Prestige', price: 193000, limit: 30, top: 0, une: 0, team: 3, stats: 90, page: true },
+    elite: { name: 'Élite', price: 375000, limit: null, top: 0, une: 0, team: 10, stats: 365, page: true }
   };
-  window.OPHIR_LISTING_PRICE = 75000; // particulier : une annonce, 3 mois
-  window.OPHIR_TEAM_FREE = 1; // agence ou concessionnaire sans formule : membres d'équipe
-  window.ophirTeamLabel = (n) => (n == null ? 'Membres d’équipe illimités' : n === 1 ? '1 membre d’équipe' : `${n} membres d’équipe`);
+  window.OPHIR_LISTING_PRICE = 130000; // particulier : une annonce, 3 mois
+  window.OPHIR_TEAM_FREE = 1; // comptes utilisateurs sans formule (le titulaire seul)
+  /* Comptes utilisateurs, titulaire compris */
+  window.ophirTeamLabel = (n) => (n == null ? 'Comptes utilisateurs illimités' : n === 1 ? '1 compte utilisateur' : `${n} comptes utilisateurs`);
   /* Nom d'une commande, quel que soit le produit */
   window.ophirProductName = (p) => (OPHIR_BOOSTS[p] ? OPHIR_BOOSTS[p].name
     : p === 'annonce' ? 'Publication d’une annonce'
@@ -41,7 +40,7 @@
       `<article class="boost">
         <h2>Particulier</h2>
         <p class="muted">Une annonce à l’unité, idéale pour vendre un bien ou un véhicule.</p>
-        <ul>${li('Une annonce en ligne pendant 3 mois')}${li('Photos, description et demandes')}${li('Mises en avant en option')}</ul>
+        <ul>${li('Une annonce en ligne pendant 3 mois')}${li('Photos, description et demandes')}${li('Publicité ciblée en option')}</ul>
         <p class="boost-price"><span data-amount="${OPHIR_LISTING_PRICE}" data-cur="XOF"></span> <small class="muted">/ annonce</small></p>
         <a href="/pro/annonce" class="btn-ghost">Déposer une annonce</a>
       </article>`,
@@ -49,15 +48,16 @@
       <article class="boost${k === 'prestige' ? ' featured' : ''}${k === want ? ' wanted' : ''}" data-plan="${k}">
         ${k === 'prestige' ? '<span class="boost-tag">Le plus choisi</span>' : ''}
         <h2>${P.name}</h2>
-        <p class="muted">${k === 'essentiel' ? 'Pour démarrer avec plusieurs annonces.' : k === 'prestige' ? 'Pour les agences actives, avec de la visibilité chaque mois.' : 'Pour les grandes agences et concessionnaires.'}</p>
+        <p class="muted">${k === 'essentiel' ? 'Pour publier un portefeuille de départ, avec un seul compte professionnel.' : k === 'prestige' ? 'Pour gérer davantage d’annonces et présenter votre activité dans l’annuaire.' : 'Pour un portefeuille étendu, avec toute votre équipe.'}</p>
         <ul>
           ${li(P.limit ? `Jusqu’à ${P.limit} annonces en ligne` : 'Annonces illimitées')}
-          ${P.top ? li(`${P.top} mises en avant « En tête » par mois`) : ''}
-          ${P.une ? li(`${P.une} mise en avant « À la une » par mois`) : ''}
           ${li(ophirTeamLabel(P.team))}
-          ${li(k === 'elite' ? 'Page vitrine en tête de l’annuaire' : 'Page vitrine de l’agence')}
+          ${P.page ? li('Page de l’agence dans l’annuaire') : ''}
+          ${li('Demandes des acheteurs incluses')}
           ${li(P.stats === 365 ? 'Statistiques avancées sur 12 mois, avec export' : P.stats ? 'Statistiques avancées sur 90 jours' : 'Statistiques de vos annonces')}
-          ${li('Mises en avant supplémentaires en option')}
+          ${li('Publicité ciblée en option')}
+          ${li('Photos et vidéos professionnelles sur devis')}
+          ${li('Aucune commission sur vos ventes')}
         </ul>
         <p class="boost-price"><span data-amount="${P.price}" data-cur="XOF"></span> <small class="muted">/ mois</small></p>
         <button type="button" class="btn${k === 'prestige' ? '' : '-ghost'}" data-buy="${k}">${plan.plan === k ? 'Renouveler' : 'Choisir'}</button>
