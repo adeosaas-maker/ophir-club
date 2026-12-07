@@ -1067,7 +1067,8 @@
     "Les agences et concessionnaires publient plusieurs annonces avec un abonnement mensuel, sans commission sur leurs ventes. Sans formule, chaque annonce se paie à l’unité :": "Agencies and dealers publish several listings with a monthly subscription, with no commission on their sales. Without a plan, each listing is paid individually:",
     "pour 3 mois.": "for 3 months.",
     "Prix en dollars américains, toutes taxes comprises. La publicité démarre dès la confirmation du paiement.": "Prices in US dollars, all taxes included. The advertising starts as soon as payment is confirmed.",
-    "Facturée à la semaine": "Billed weekly"
+    "Facturée à la semaine": "Billed weekly",
+    "Je souhaite recevoir la newsletter d’Ophir Club (une fois par mois)": "I would like to receive the Ophir Club newsletter (once a month)"
   };
 
   const ES = {
@@ -2303,7 +2304,8 @@
     "Les agences et concessionnaires publient plusieurs annonces avec un abonnement mensuel, sans commission sur leurs ventes. Sans formule, chaque annonce se paie à l’unité :": "Las agencias y concesionarios publican varios anuncios con una suscripción mensual, sin comisión sobre sus ventas. Sin fórmula, cada anuncio se paga por unidad:",
     "pour 3 mois.": "por 3 meses.",
     "Prix en dollars américains, toutes taxes comprises. La publicité démarre dès la confirmation du paiement.": "Precios en dólares estadounidenses, impuestos incluidos. La publicidad empieza en cuanto se confirma el pago.",
-    "Facturée à la semaine": "Facturada por semana"
+    "Facturée à la semaine": "Facturada por semana",
+    "Je souhaite recevoir la newsletter d’Ophir Club (une fois par mois)": "Deseo recibir la newsletter de Ophir Club (una vez al mes)"
   };
   const PT = {
     "Code expiré : demandez-en un nouveau.": "Código expirado: peça um novo.",
@@ -3538,7 +3540,8 @@
     "Les agences et concessionnaires publient plusieurs annonces avec un abonnement mensuel, sans commission sur leurs ventes. Sans formule, chaque annonce se paie à l’unité :": "As agências e concessionários publicam vários anúncios com uma assinatura mensal, sem comissão sobre as vendas. Sem plano, cada anúncio paga-se à unidade:",
     "pour 3 mois.": "por 3 meses.",
     "Prix en dollars américains, toutes taxes comprises. La publicité démarre dès la confirmation du paiement.": "Preços em dólares americanos, impostos incluídos. A publicidade começa assim que o pagamento for confirmado.",
-    "Facturée à la semaine": "Faturada à semana"
+    "Facturée à la semaine": "Faturada à semana",
+    "Je souhaite recevoir la newsletter d’Ophir Club (une fois par mois)": "Desejo receber a newsletter da Ophir Club (uma vez por mês)"
   };
   const DE = {
     "Code expiré : demandez-en un nouveau.": "Code abgelaufen: Fordern Sie einen neuen an.",
@@ -4773,7 +4776,8 @@
     "Les agences et concessionnaires publient plusieurs annonces avec un abonnement mensuel, sans commission sur leurs ventes. Sans formule, chaque annonce se paie à l’unité :": "Agenturen und Händler veröffentlichen mehrere Inserate mit einem Monatsabo, ohne Provision auf ihre Verkäufe. Ohne Tarif wird jedes Inserat einzeln bezahlt:",
     "pour 3 mois.": "für 3 Monate.",
     "Prix en dollars américains, toutes taxes comprises. La publicité démarre dès la confirmation du paiement.": "Preise in US-Dollar inkl. Steuern. Die Werbung startet, sobald die Zahlung bestätigt ist.",
-    "Facturée à la semaine": "Wöchentlich abgerechnet"
+    "Facturée à la semaine": "Wöchentlich abgerechnet",
+    "Je souhaite recevoir la newsletter d’Ophir Club (une fois par mois)": "Ich möchte den Ophir-Club-Newsletter erhalten (einmal im Monat)"
   };
   const IT = {
     "Code expiré : demandez-en un nouveau.": "Codice scaduto: richiedine uno nuovo.",
@@ -6008,7 +6012,8 @@
     "Les agences et concessionnaires publient plusieurs annonces avec un abonnement mensuel, sans commission sur leurs ventes. Sans formule, chaque annonce se paie à l’unité :": "Agenzie e concessionari pubblicano più annunci con un abbonamento mensile, senza commissioni sulle vendite. Senza piano, ogni annuncio si paga singolarmente:",
     "pour 3 mois.": "per 3 mesi.",
     "Prix en dollars américains, toutes taxes comprises. La publicité démarre dès la confirmation du paiement.": "Prezzi in dollari statunitensi, tasse incluse. La pubblicità parte non appena il pagamento è confermato.",
-    "Facturée à la semaine": "Fatturata a settimana"
+    "Facturée à la semaine": "Fatturata a settimana",
+    "Je souhaite recevoir la newsletter d’Ophir Club (une fois par mois)": "Desidero ricevere la newsletter di Ophir Club (una volta al mese)"
   };
   const D = { en: EN, es: ES, pt: PT, de: DE, it: IT }[lang];
 

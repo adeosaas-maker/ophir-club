@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=124">
+<link rel="stylesheet" href="/assets/style.css?v=125">
 </head>
 <body data-page="annonce">
 <div id="site-header" data-nav="full"></div>
@@ -43,13 +43,13 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=124"></script>
-<script src="/assets/config.js?v=124"></script>
-<script src="/assets/catalog.js?v=124"></script>
-<script src="/assets/listings.js?v=124"></script>
-<script src="/assets/magazine.js?v=124"></script>
-<script src="/assets/app.js?v=124"></script>
-<script src="/assets/map.js?v=124"></script>
+<script src="/assets/i18n.js?v=125"></script>
+<script src="/assets/config.js?v=125"></script>
+<script src="/assets/catalog.js?v=125"></script>
+<script src="/assets/listings.js?v=125"></script>
+<script src="/assets/magazine.js?v=125"></script>
+<script src="/assets/app.js?v=125"></script>
+<script src="/assets/map.js?v=125"></script>
 <script>
 document.addEventListener('ophir:ready', async () => {
   const L = window.ophirListings, esc = L.esc;
@@ -270,7 +270,7 @@ ${l.kind === 'immobilier' ? `        <section class="fi-sec fi-abroad" id="achet
             <label class="field fi-msg-label" for="fi-msg">Votre message</label>
             <textarea class="input" id="fi-msg" name="message" rows="4"></textarea>
             <button type="submit" class="btn">Envoyer le message</button>
-            <label class="fp-check fi-check"><input type="checkbox" id="fi-alert" checked><span>Prévenez-moi par e-mail quand des annonces similaires sont publiées</span></label>
+            <label class="fp-check fi-check"><input type="checkbox" id="fi-alert"><span>${owner ? 'Prévenez-moi par e-mail quand des annonces similaires sont publiées' : 'Je souhaite recevoir la newsletter d’Ophir Club (une fois par mois)'}</span></label>
             <label class="fp-check fi-check"><input type="checkbox" id="fi-terms"><span>J’accepte les <a href="/conditions" class="link-u">conditions d’utilisation</a> et la <a href="/confidentialite" class="link-u">politique de confidentialité</a>. Mes coordonnées sont transmises uniquement au vendeur de cette annonce.</span></label>
             <p class="form-msg" id="fi-form-msg" role="status" hidden></p>
           </form>`}
@@ -498,7 +498,7 @@ ${l.kind === 'immobilier' ? `        <section class="fi-sec fi-abroad" id="achet
       form.querySelector('[type=submit]').disabled = true;
       const { error } = await ophirDb.from('listing_messages').insert({ listing_id: l.id, full_name: name, email, phone: tel || null, message });
       if (error) { form.querySelector('[type=submit]').disabled = false; return ophirForm(form, msg, ophirTooMany(error) ? OPHIR_TOO_MANY : 'Une erreur est survenue. Réessayez dans un instant.', true); }
-      /* « Prévenez-moi » : alerte sur les annonces similaires si le visiteur est connecté, sinon inscription à la newsletter */
+      /* Case non cochée par défaut : connecté, elle crée une alerte ; sinon, elle inscrit à la newsletter (choix explicite) */
       if (document.getElementById('fi-alert').checked) {
         try {
           if (owner) await ophirDb.from('saved_searches').insert({ kind: l.kind, criteria: { country: l.country, type: l.type }, label: `${l.type} · ${l.country}` });

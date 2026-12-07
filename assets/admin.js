@@ -378,9 +378,10 @@ window.ophirAdminStart = async (me, acc) => {
   function paintNewsletter() {
     $('n-title').textContent = `${subs.length} abonné${subs.length > 1 ? 's' : ''}`;
     $('n-list').innerHTML = subs.length ? `<div class="pro-table-wrap"><table class="pro-table">
-      <thead><tr><th>Adresse e-mail</th><th>Inscription</th><th></th></tr></thead>
-      <tbody>${subs.map((s) => `<tr data-id="${s.id}"><td>${esc(s.email)}</td><td>${day(s.created_at)}</td><td class="adm-cell-actions"><button type="button" class="btn-ghost sm danger" data-act="delete">Retirer</button></td></tr>`).join('')}</tbody></table></div>`
+      <thead><tr><th>Adresse e-mail</th><th>Inscription</th><th>Liste Brevo</th><th></th></tr></thead>
+      <tbody>${subs.map((s) => `<tr data-id="${s.id}"><td>${esc(s.email)}</td><td>${day(s.created_at)}</td><td>${s.brevo_synced_at ? `Ajouté le ${day(s.brevo_synced_at)}` : '<span class="muted">En attente</span>'}</td><td class="adm-cell-actions"><button type="button" class="btn-ghost sm danger" data-act="delete">Retirer</button></td></tr>`).join('')}</tbody></table></div>`
       : empty('Aucun abonné pour l’instant.', 'Les inscriptions faites en bas des pages du site apparaîtront ici.');
+    $('n-list').insertAdjacentHTML('beforeend', '<p class="muted adm-note">Seules les personnes qui ont demandé la newsletter figurent ici : créer un compte n’inscrit pas à la newsletter. Les nouveaux abonnés sont ajoutés chaque jour à votre liste Brevo. Retirer un abonné ici ne le retire pas de Brevo : supprimez-le aussi dans Brevo.</p>');
   }
   $('n-list').addEventListener('click', async (e) => {
     const b = e.target.closest('[data-act]');
