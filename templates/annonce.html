@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=126">
+<link rel="stylesheet" href="/assets/style.css?v=127">
 </head>
 <body data-page="annonce">
 <div id="site-header" data-nav="full"></div>
@@ -219,6 +219,26 @@ ${l.kind === 'immobilier' ? `        <section class="fi-sec fi-abroad" id="achet
           </ol>
           <p class="fi-abroad-links"><a class="link-u" href="/acheter-en-toute-securite">Nos conseils pour acheter en toute sécurité</a><a class="link-u" href="/article?a=acheter-depuis-l-etranger">Acheter depuis l’étranger : le guide</a></p>
           <p class="muted fi-abroad-note">Les prix convertis dans votre devise sont indicatifs : seul le prix fixé par le vendeur fait foi.</p>
+        </section>
+` : ''}${!RENT && !mine ? `        <section class="fi-sec fi-fin" id="financement">
+          <h2 class="serif">Financer cet achat</h2>
+          <p class="muted fi-fin-intro">Indiquez le montant que vous souhaitez emprunter : Ophir Club vous recontacte pour étudier votre financement. Votre demande ne vous engage à rien et n’est transmise à une banque qu’avec votre accord.</p>
+          <button type="button" class="btn-ghost" id="fin-open" aria-expanded="false" aria-controls="fin-form">Demander un financement</button>
+          <form class="fi-fin-form" id="fin-form" novalidate hidden>
+            <div class="fi-fin-grid">
+              <label class="field">Montant à emprunter (${esc(l.cur === 'XOF' ? 'FCFA' : l.cur)})<input class="input" name="loan" inputmode="numeric" autocomplete="off" required></label>
+              <label class="field">Apport personnel (${esc(l.cur === 'XOF' ? 'FCFA' : l.cur)})<input class="input" name="down" inputmode="numeric" autocomplete="off" placeholder="Facultatif"></label>
+              <div class="field">Durée souhaitée<div class="dd" data-dd id="fin-years" data-label="Durée souhaitée" data-value="${HOME ? '20 ans' : '5 ans'}" data-options='${JSON.stringify(HOME ? ['5 ans', '10 ans', '15 ans', '20 ans', '25 ans'] : ['2 ans', '3 ans', '4 ans', '5 ans', '7 ans'])}'></div></div>
+              <label class="field">Pays de résidence<input class="input" name="residence" autocomplete="country-name" placeholder="Ex. France, Sénégal"></label>
+              <label class="field">Votre nom<input class="input" name="name" autocomplete="name" required></label>
+              <label class="field">Votre adresse e-mail<input class="input" name="email" type="email" autocomplete="email" required></label>
+              <label class="field">Téléphone (facultatif)<input class="input" name="phone" type="tel" autocomplete="tel"></label>
+              <label class="field fi-fin-wide">Précisions (facultatif)<textarea class="input" name="message" rows="3" placeholder="Revenus, situation, délai d’achat…"></textarea></label>
+            </div>
+            <label class="fp-check fi-check"><input type="checkbox" name="terms"><span>J’accepte que mes informations soient utilisées pour étudier ma demande de financement, conformément à la <a href="/confidentialite" class="link-u">politique de confidentialité</a>.</span></label>
+            <button type="submit" class="btn">Envoyer ma demande</button>
+            <p class="form-msg" id="fin-msg" role="status" hidden></p>
+          </form>
         </section>
 ` : ''}        <section class="fi-sec">
           <h2 class="serif">Publié par</h2>
@@ -507,6 +527,42 @@ ${l.kind === 'immobilier' ? `        <section class="fi-sec fi-abroad" id="achet
       }
       form.name.value = ''; form.email.value = ''; form.phone.value = form.dial_code.value + ' '; form.message.value = DEFAULT;
       ophirForm(form, msg, 'Votre message a bien été envoyé au vendeur.');
+    });
+  }
+
+  /* Demande de financement (annonces à vendre) : enregistrée avec la date, l'annonce et le montant, suivie dans l'administration */
+  const fin = document.getElementById('fin-form');
+  if (fin) {
+    const finMsg = document.getElementById('fin-msg'), finOpen = document.getElementById('fin-open');
+    const fmt = (n) => (n ? Math.round(n).toLocaleString('fr-FR') : '');
+    const num = (s) => { const d = String(s || '').replace(/[^\d]/g, ''); return d ? Number(d) : 0; };
+    fin.loan.value = fmt(Number(l.amount) * 0.8);
+    [fin.loan, fin.down].forEach((i) => i.addEventListener('input', () => { const n = num(i.value); i.value = fmt(n); }));
+    finOpen.addEventListener('click', () => {
+      fin.hidden = false; finOpen.hidden = true; finOpen.setAttribute('aria-expanded', 'true');
+      if (owner && !fin.email.value) fin.email.value = owner.email || '';
+      fin.loan.focus();
+    });
+    fin.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const loan = num(fin.loan.value), down = num(fin.down.value);
+      const name = fin.name.value.trim(), email = fin.email.value.trim(), phone = fin.phone.value.trim();
+      const years = parseInt(document.getElementById('fin-years').dataset.value, 10) || null;
+      if (!loan) { fin.loan.focus(); return ophirForm(fin, finMsg, 'Indiquez le montant à emprunter.', true); }
+      if (!name) { fin.name.focus(); return ophirForm(fin, finMsg, 'Indiquez votre nom.', true); }
+      if (!/^\S+@\S+\.\S+$/.test(email)) { fin.email.focus(); return ophirForm(fin, finMsg, 'Entrez une adresse e-mail valide.', true); }
+      if (!fin.terms.checked) return ophirForm(fin, finMsg, 'Acceptez l’utilisation de vos informations pour envoyer votre demande.', true);
+      if (ophirNeedsDb(finMsg)) return;
+      const btn = fin.querySelector('[type=submit]');
+      btn.disabled = true;
+      const { error } = await ophirDb.from('financing_requests').insert({
+        listing_id: l.id, full_name: name, email, phone: phone || null, residence: fin.residence.value.trim() || null,
+        loan_amount: loan, down_payment: down || null, cur: l.cur, duration_years: years, message: fin.message.value.trim() || null
+      });
+      btn.disabled = false;
+      if (error) return ophirForm(fin, finMsg, ophirTooMany(error) ? OPHIR_TOO_MANY : 'Une erreur est survenue. Réessayez dans un instant.', true);
+      fin.reset(); fin.loan.value = fmt(Number(l.amount) * 0.8);
+      ophirForm(fin, finMsg, 'Votre demande de financement a bien été envoyée. Nous vous recontactons rapidement.');
     });
   }
 

@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=126">
+<link rel="stylesheet" href="/assets/style.css?v=127">
 </head>
 <body data-page="admin">
 <div id="site-header" data-nav="full"></div>
@@ -49,6 +49,7 @@
       <button type="button" role="tab" aria-selected="false" aria-controls="tab-verifications" id="t-verifications">Vérifications</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="tab-abonnements" id="t-abonnements">Abonnements</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="tab-messages" id="t-messages">Messages</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="tab-financements" id="t-financements">Financements</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="tab-newsletter" id="t-newsletter">Newsletter</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="tab-reglages" id="t-reglages">Réglages</button>
     </div>
@@ -100,6 +101,20 @@
       <div class="pro-list" id="c-list"></div>
       <h2 class="adm-h2 serif">Demandes envoyées aux vendeurs</h2>
       <div class="pro-list" id="r-list"></div>
+    </section>
+
+    <section role="tabpanel" id="tab-financements" aria-labelledby="t-financements" hidden>
+      <div class="adm-h2-row">
+        <h2 class="adm-h2 serif">Demandes de financement</h2>
+        <div class="adm-actions">
+          <div class="dd" data-dd id="f-fin-month" data-label="Mois" data-options='["Tous les mois"]'></div>
+          <div class="dd" data-dd id="f-fin-status" data-label="Statut" data-options='["Tous les statuts","Envoyées","Contactées","Acceptées","Signées","Refusées"]'></div>
+          <button type="button" class="btn sm-btn" id="fin-export">Exporter le rapport (CSV)</button>
+        </div>
+      </div>
+      <p class="muted" style="margin:0 0 20px;max-width:680px">Chaque demande envoyée depuis une annonce à vendre est enregistrée ici. Mettez à jour son statut au fil de l’échange avec la banque : ces chiffres servent de rapport mensuel et de base pour renégocier le partenariat.</p>
+      <div class="adm-fin-sum" id="fin-sum"></div>
+      <div class="pro-list" id="fin-list"></div>
     </section>
 
     <section role="tabpanel" id="tab-newsletter" aria-labelledby="t-newsletter" hidden>
@@ -159,7 +174,7 @@ document.addEventListener('ophir:ready', async () => {
   if (!acc || !acc.admin) return deny();
   document.title = 'Administration — Ophir Club';
   const s = document.createElement('script');
-  s.src = '/assets/admin.js?v=127';
+  s.src = '/assets/admin.js?v=128';
   s.onload = () => window.ophirAdminStart(sess.session.user, acc);
   document.body.appendChild(s);
 });

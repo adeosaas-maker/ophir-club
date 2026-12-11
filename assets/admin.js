@@ -43,7 +43,7 @@ window.ophirAdminStart = async (me, acc) => {
   /* ---------- Onglets ---------- */
   const tabs = [...document.querySelectorAll('.pro-tabs [role=tab]')];
   const loaded = {};
-  const LOADERS = { bord: loadStats, annonces: loadListings, membres: loadMembers, abonnements: loadSubs, verifications: loadVerifs, messages: loadMessages, newsletter: loadNewsletter, reglages: loadSettings };
+  const LOADERS = { bord: loadStats, annonces: loadListings, membres: loadMembers, abonnements: loadSubs, verifications: loadVerifs, messages: loadMessages, financements: loadFinancing, newsletter: loadNewsletter, reglages: loadSettings };
   function go(name) {
     const t = $('t-' + name);
     if (!t) return;
@@ -370,6 +370,100 @@ window.ophirAdminStart = async (me, acc) => {
       else { await rpc('admin_delete_message', { message_id: id }); flash('Message supprimé.'); }
       await loadMessages(); loaded.bord = false;
     } catch (err) { b.disabled = false; }
+  });
+
+  /* ---------- Financements ---------- */
+  const FIN_ST = { 'envoyée': 'Envoyée', 'contactée': 'Contactée', 'acceptée': 'Acceptée', 'signée': 'Signée', 'refusée': 'Refusée' };
+  const FIN_FILTER = { 'Envoyées': 'envoyée', 'Contactées': 'contactée', 'Acceptées': 'acceptée', 'Signées': 'signée', 'Refusées': 'refusée' };
+  const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  const monthKey = (d) => String(d).slice(0, 7);
+  const monthName = (k) => { const [y, m] = k.split('-'); return `${MONTHS[Number(m) - 1]} ${y}`; };
+  const money = (n, c) => (n == null ? '—' : Math.round(Number(n)).toLocaleString('fr-FR') + ' ' + (c === 'XOF' ? 'FCFA' : c));
+  let fins = [];
+  async function loadFinancing() {
+    fins = await rpc('admin_financing');
+    const months = [...new Set(fins.map((f) => monthKey(f.created_at)))].sort().reverse();
+    const dd = $('f-fin-month');
+    const opts = ['Tous les mois', ...months.map((k) => monthName(k).replace(/^./, (c) => c.toUpperCase()))];
+    if (dd.dataset.options !== JSON.stringify(opts)) {
+      const keep = dd.dataset.value;
+      dd.dataset.options = JSON.stringify(opts);
+      dd.innerHTML = '';
+      if (keep && opts.includes(keep)) dd.dataset.value = keep; else delete dd.dataset.value;
+      if (window.ophirInitDd) window.ophirInitDd(dd.parentElement);
+    }
+    paintFinancing();
+  }
+  function finRows() {
+    const m = ddv('f-fin-month'), st = FIN_FILTER[ddv('f-fin-status')];
+    return fins.filter((f) => (!m || m === 'Tous les mois' || monthName(monthKey(f.created_at)).toLowerCase() === m.toLowerCase()) && (!st || f.status === st));
+  }
+  function paintFinancing() {
+    const m = ddv('f-fin-month');
+    const scope = fins.filter((f) => !m || m === 'Tous les mois' || monthName(monthKey(f.created_at)).toLowerCase() === m.toLowerCase());
+    const count = (s) => scope.filter((f) => f.status === s).length;
+    $('fin-sum').innerHTML = `<div class="adm-fin-tiles">${[['Demandes', scope.length], ['Contactées', count('contactée')], ['Acceptées', count('acceptée')], ['Prêts signés', count('signée')], ['Refusées', count('refusée')]]
+      .map(([t, n]) => `<div class="adm-fin-tile"><strong class="serif">${n}</strong><span class="muted">${t}</span></div>`).join('')}</div>`;
+    const rows = finRows();
+    $('fin-list').innerHTML = rows.length ? rows.map((f) => `
+      <article class="pro-msg" data-id="${f.id}">
+        <div class="pro-row-top">
+          <span class="pill ${f.status === 'envoyée' ? 'pill-pending' : f.status === 'signée' ? 'pill-published' : ''}">${FIN_ST[f.status]}</span>
+          <span class="muted">${day(f.created_at)}</span>
+          ${f.listing_id ? `<a class="link-u" href="/annonce?id=${encodeURIComponent(f.listing_id)}" target="_blank" rel="noopener">${esc(f.listing_title || f.listing_id)}</a>` : `<span class="muted">${esc(f.listing_title || 'Annonce supprimée')}</span>`}
+          ${f.listing_amount ? `<span class="muted">· prix ${money(f.listing_amount, f.listing_cur)}</span>` : ''}
+        </div>
+        <p class="pro-msg-from"><strong>${esc(f.full_name)}</strong>${f.residence ? ` · ${esc(f.residence)}` : ''} · <a class="link-u" href="mailto:${esc(f.email)}">${esc(f.email)}</a>${f.phone ? ` · <a class="link-u" href="tel:${esc(f.phone.replace(/\s/g, ''))}">${esc(f.phone)}</a> · <a class="link-u" href="https://wa.me/${esc(f.phone.replace(/\D/g, ''))}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</p>
+        <p class="pro-msg-text"><strong>À emprunter : ${money(f.loan_amount, f.cur)}</strong>${f.down_payment ? ` · Apport : ${money(f.down_payment, f.cur)}` : ''}${f.duration_years ? ` · Durée : ${f.duration_years} ans` : ''}</p>
+        ${f.message ? `<p class="pro-msg-text">${esc(f.message)}</p>` : ''}
+        ${f.note ? `<p class="muted" style="margin:0;font-size:14px">Note : ${esc(f.note)}</p>` : ''}
+        <div class="adm-actions">
+          ${Object.keys(FIN_ST).filter((s) => s !== f.status).map((s) => `<button type="button" class="btn-ghost sm" data-fst="${s}">${FIN_ST[s]}</button>`).join('')}
+          <button type="button" class="btn-ghost sm" data-fact="note">${f.note ? 'Modifier la note' : 'Ajouter une note'}</button>
+          <button type="button" class="btn-ghost sm danger" data-fact="delete">Supprimer</button>
+        </div>
+      </article>`).join('') : empty(fins.length ? 'Aucune demande pour ce filtre.' : 'Aucune demande de financement.', fins.length ? '' : 'Les demandes envoyées depuis les annonces à vendre apparaîtront ici.');
+  }
+  $('f-fin-status').addEventListener('dd:change', paintFinancing);
+  $('f-fin-month').addEventListener('dd:change', paintFinancing);
+  $('fin-list').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-fst], [data-fact]');
+    if (!b) return;
+    const id = Number(b.closest('[data-id]').dataset.id);
+    const f = fins.find((x) => x.id === id);
+    if (b.dataset.fact === 'delete' && !confirmed(b, 'Confirmer la suppression')) return;
+    let note = null;
+    if (b.dataset.fact === 'note') {
+      const row = b.closest('[data-id]');
+      if (!row.querySelector('.adm-fin-note')) {
+        b.insertAdjacentHTML('beforebegin', `<form class="adm-inline adm-fin-note" style="width:100%"><input class="input" name="note" maxlength="2000" value="${esc(f.note || '')}" placeholder="Ex. Rappelé le 12, dossier transmis à la banque" aria-label="Note"><button type="submit" class="btn sm-btn">Enregistrer</button></form>`);
+        const nf = row.querySelector('.adm-fin-note');
+        nf.note.focus();
+        nf.addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          try { await rpc('admin_set_financing_status', { request: id, new_status: f.status, new_note: nf.note.value.trim() }); flash('Note enregistrée.'); await loadFinancing(); } catch (err) {}
+        });
+      }
+      return;
+    }
+    b.disabled = true;
+    try {
+      if (b.dataset.fst) await rpc('admin_set_financing_status', { request: id, new_status: b.dataset.fst, new_note: note });
+      else { await rpc('admin_delete_financing', { request: id }); flash('Demande supprimée.'); }
+      await loadFinancing();
+    } catch (err) { b.disabled = false; }
+  });
+  $('fin-export').addEventListener('click', () => {
+    const rows = finRows();
+    if (!rows.length) return flash('Aucune demande à exporter.', true);
+    const q = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+    const head = ['date', 'statut', 'annonce', 'prix_annonce', 'devise_annonce', 'montant_emprunte', 'apport', 'devise', 'duree_ans', 'nom', 'email', 'telephone', 'pays_residence', 'note'];
+    const csv = '﻿' + head.join(';') + '\n' + rows.map((f) => [f.created_at.slice(0, 10), FIN_ST[f.status], f.listing_title || f.listing_id, f.listing_amount, f.listing_cur, f.loan_amount, f.down_payment, f.cur, f.duration_years, f.full_name, f.email, f.phone, f.residence, f.note].map(q).join(';')).join('\n');
+    const m = ddv('f-fin-month');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = `ophir-club-financements-${m && m !== 'Tous les mois' ? norm(m).replace(/\s+/g, '-') : new Date().toISOString().slice(0, 10)}.csv`;
+    a.click(); URL.revokeObjectURL(a.href);
   });
 
   /* ---------- Newsletter ---------- */

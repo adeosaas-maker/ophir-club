@@ -1511,3 +1511,18 @@ p.fi-place { text-decoration: none; }
 .art-sources h2 { font-size: 15px !important; margin: 0 0 10px !important; font-family: inherit !important; }
 .art-sources ol { margin: 0; padding-left: 18px; color: var(--muted); }
 .art-sources li { margin-bottom: 6px; }
+
+/* Demande de financement (page d'une annonce à vendre) */
+.fi-fin { padding: 28px; border: 1px solid var(--line); border-radius: 10px; }
+.fi-fin-intro { margin: 0 0 18px; font-size: 15px; line-height: 1.6; max-width: 640px; }
+.fi-fin-form { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.fi-fin-form[hidden] { display: none; }
+.fi-fin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; width: 100%; }
+.fi-fin-grid .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.fi-fin-wide { grid-column: 1 / -1; }
+@media (max-width: 640px) { .fi-fin { padding: 22px 18px; } .fi-fin-grid { grid-template-columns: 1fr; } }
+.adm-fin-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0 0 24px; }
+.adm-fin-tile { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; }
+.adm-fin-tile strong { font-size: 28px; font-weight: 500; }
+.adm-fin-tile span { font-size: 13px; }
+@media (max-width: 720px) { .adm-fin-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
