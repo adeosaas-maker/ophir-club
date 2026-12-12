@@ -22,71 +22,103 @@
 <link rel="icon" href="/assets/icon-192.png?v=7" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#F4F4F1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=126">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=128">
 </head>
-<body data-page="accueil" data-overlay-header>
+<body data-page="accueil">
 <div id="site-header" data-nav="full"></div>
 
 <main>
-<section class="hero" aria-label="Biens à la une">
-  <div class="slides" aria-roledescription="carrousel" aria-label="Biens à la une">
-  <img class="slide on" src="https://images.unsplash.com/photo-1757924382007-7b3228526d09?auto=format&fit=crop&w=2000&q=75" alt="Piscine face à l’océan au coucher du soleil" fetchpriority="high">
-  <img class="slide" src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=2000&q=75" alt="Villa contemporaine blanche avec piscine" loading="lazy">
-  <img class="slide" src="https://images.unsplash.com/photo-1750859464437-b66433efd869?auto=format&fit=crop&w=2000&q=75" alt="Patio de riad avec bassin" loading="lazy">
-  </div>
-  <div class="wrap inner">
-    <h1 class="h1 serif" style="max-width:900px">L’exception africaine, réunie en un seul lieu.</h1>
-    <div class="hero-foot">
-      <p class="facts">Villas d’exception et voitures de prestige · Partout en Afrique</p>
-      <div class="stack" style="gap:12px;align-items:flex-end">
-        <div class="ctrls">
-          <div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
-          <button type="button" class="arrow" id="hero-prev" aria-label="Bien précédent">←</button>
-          <button type="button" class="arrow" id="hero-next" aria-label="Bien suivant">→</button>
-        </div>
-        <p class="caption" id="hero-caption" aria-live="polite">Almadies, Dakar · [Prix du bien]</p>
-      </div>
+<section class="wrap g-hero" aria-labelledby="g-title">
+  <figure class="g-work">
+    <a href="/annonce?id=i1" class="g-photo" tabindex="-1" aria-hidden="true"><img src="https://images.unsplash.com/photo-1758192838598-a1de4da5dcaf?auto=format&fit=crop&w=1600&q=80" alt="" width="1600" height="1900" fetchpriority="high"></a>
+  </figure>
+  <div class="g-side">
+    <h1 class="g-h1" id="g-title">Les plus belles maisons et voitures d’Afrique, sélectionnées.</h1>
+    <div class="g-label">
+      <a href="/annonce?id=i1" class="g-label-title">Villa face à l’océan</a>
+      <p>Almadies, Dakar · 650 m² · 6 chambres</p>
+      <p class="g-label-price"><span data-amount="850000000" data-cur="XOF"></span></p>
+      <p class="g-label-note">Annonce d’exemple · photo d’illustration</p>
     </div>
+    <form class="g-search" role="search" action="/immobilier" id="home-search">
+      <fieldset class="g-kind">
+        <legend class="sr-only">Que cherchez-vous ?</legend>
+        <label><input type="radio" name="kind" value="immobilier" checked><span>Immobilier</span></label>
+        <label><input type="radio" name="kind" value="automobiles"><span>Automobiles</span></label>
+        <label><input type="radio" name="kind" value="location"><span>Location</span></label>
+      </fieldset>
+      <div class="g-fields">
+        <label class="g-field"><span>Où</span><input type="text" name="q" placeholder="Ville, quartier, pays" autocomplete="off"></label>
+        <label class="g-field"><span>Type</span><select name="type" id="home-type"></select></label>
+        <button type="submit" class="g-go">Rechercher</button>
+      </div>
+    </form>
+    <p class="g-prelaunch">Ophir Club ouvre ses premières annonces. Celles que vous voyez aujourd’hui sont des exemples.</p>
   </div>
 </section>
 
-<section class="wrap section stack" style="gap:28px" aria-labelledby="cat-title">
-  <h2 class="h2 serif" id="cat-title">Catégories</h2>
-  <div class="cat-cards cat-small" id="immobilier">
-  <a href="/immobilier" class="cat-card"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=75" alt="" loading="lazy"><span class="name">Immobilier</span><span class="sub">Villas, penthouses, domaines<span aria-hidden="true">→</span></span></a>
-  <a href="/automobiles" class="cat-card" id="automobiles"><img src="https://images.unsplash.com/photo-1601929862217-f1bf94503333?auto=format&fit=crop&w=1200&q=75" alt="" loading="lazy"><span class="name">Automobiles</span><span class="sub">Sportives, SUV de prestige, collection<span aria-hidden="true">→</span></span></a>
+<section class="wrap section g-trust" aria-labelledby="trust-title">
+  <h2 class="h2 serif" id="trust-title">Une sélection, pas une petite annonce.</h2>
+  <dl class="g-labels">
+    <div><dt>Un prix minimum</dt><dd>Biens à partir de <span data-usd-amt="250000">250 000 $</span>, voitures à partir de <span data-usd-amt="80000">80 000 $</span>. Les annonces qui ne respectent pas nos règles sont retirées.</dd></div>
+    <div><dt>Des agences vérifiées</dt><dd>Nous contrôlons l’immatriculation de l’agence et l’identité de son gérant avant d’accorder le badge.</dd></div>
+    <div><dt>Aucune commission</dt><dd>Gratuit pour les acheteurs. Les vendeurs paient un abonnement ou une annonce, jamais un pourcentage.</dd></div>
+    <div><dt>Dans votre devise</dt><dd>Prix affichés dans votre devise et surfaces en m² ou en pieds carrés, où que vous viviez.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap g-cats" aria-labelledby="cat-title">
+  <h2 class="sr-only" id="cat-title">Catégories</h2>
+  <a href="/immobilier" class="g-cat"><img src="https://images.unsplash.com/photo-1596178067639-5c6e68aea6dc?auto=format&fit=crop&w=1200&q=75" alt="" loading="lazy" width="1200" height="800"><span class="g-cat-name">Immobilier</span><span class="g-cat-sub">Villas, penthouses, domaines</span></a>
+  <a href="/automobiles" class="g-cat"><img src="https://images.unsplash.com/photo-1758788047072-db1936ca3722?auto=format&fit=crop&w=1200&q=75" alt="" loading="lazy" width="1200" height="800"><span class="g-cat-name">Automobiles</span><span class="g-cat-sub">Sportives, SUV de prestige, collection</span></a>
+  <a href="/location" class="g-cat"><img src="https://images.unsplash.com/photo-1664876080601-acf03b40c5e3?auto=format&fit=crop&w=1200&q=75" alt="" loading="lazy" width="1200" height="800"><span class="g-cat-name">Location</span><span class="g-cat-sub">Maisons de vacances et voitures</span></a>
+</section>
+
+<section class="wrap section stack" style="gap:32px" aria-labelledby="une-title">
+  <div class="g-head">
+    <h2 class="h2 serif" id="une-title">La sélection</h2>
+    <p class="g-note">Annonces d’exemple</p>
+  </div>
+  <div class="listings g-grid" id="listings"></div>
+</section>
+
+<section class="g-abroad" aria-labelledby="abroad-title">
+  <div class="wrap section g-abroad-in">
+    <div class="g-abroad-head">
+      <h2 class="h2 serif" id="abroad-title">Acheter depuis l’étranger, en sécurité.</h2>
+      <p class="lead">Ophir Club ne détient jamais votre argent. Voici les étapes que nous recommandons pour un achat à distance.</p>
+      <a href="/acheter-en-toute-securite" class="link-u">Lire le guide complet</a>
+    </div>
+    <ol class="g-steps">
+      <li><strong>Visitez, ou faites visiter</strong><span>Par vous-même, un proche ou un professionnel de confiance. Ne payez jamais un bien que personne n’a vu.</span></li>
+      <li><strong>Vérifiez le titre</strong><span>Auprès du registre officiel du pays, avec l’état des droits réels : hypothèque, saisie ou litige.</span></li>
+      <li><strong>Passez par un notaire</strong><span>Il vérifie les titres, rédige l’acte et sécurise le paiement.</span></li>
+      <li><strong>Payez sur le compte du notaire</strong><span>Jamais sur le compte personnel d’un intermédiaire. Gardez les justificatifs de transfert.</span></li>
+    </ol>
   </div>
 </section>
 
-<section class="wrap stack" style="gap:28px;padding-bottom:64px" aria-labelledby="une-title">
-  <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end">
-    <h2 class="h2 serif" id="une-title">À la une</h2>
-    <span class="muted" style="font-size:13px">Annonces d’exemple</span>
-  </div>
-  <div class="listings" id="listings"></div>
-</section>
-
-<section id="magazine" aria-labelledby="mag-title">
-  <div class="wrap stack" style="gap:28px">
-    <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end">
+<section id="magazine" class="section" aria-labelledby="mag-title">
+  <div class="wrap stack" style="gap:32px">
+    <div class="g-head">
       <h2 class="h2 serif" id="mag-title">Magazine</h2>
-      <a href="/magazine" class="link-u" style="font-size:14px">Tous les articles</a>
+      <a href="/magazine" class="link-u">Tous les articles</a>
     </div>
     <div class="mag-grid" id="mag-grid"></div>
   </div>
 </section>
 
-<section class="wrap section" id="newsletter" style="display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between;scroll-margin-top:96px" aria-labelledby="nl-title">
-  <div class="stack" style="flex:1 1 420px;gap:16px">
-    <h2 class="h2 serif" id="nl-title">Les plus beaux biens, chaque semaine.</h2>
-    <p class="lead">Recevez notre sélection et les nouveautés du marché africain du luxe.</p>
+<section class="wrap section g-news" id="newsletter" aria-labelledby="nl-title">
+  <div class="stack" style="gap:16px">
+    <h2 class="h2 serif" id="nl-title">Soyez prévenu des premières annonces.</h2>
+    <p class="lead">Une sélection par semaine, et un message dès que les premiers biens réels sont en ligne. Désinscription en un clic.</p>
   </div>
-  <form class="stack" style="flex:1 1 420px;gap:16px" id="newsletter-form" novalidate>
-    <label class="field muted" style="font-size:13px">Adresse e-mail<input class="input" type="email" name="email" required autocomplete="email" placeholder="vous@exemple.com"></label>
-    <button type="submit" class="btn">S’abonner à la newsletter</button>
+  <form class="g-news-form" id="newsletter-form" novalidate>
+    <label class="g-field"><span>Adresse e-mail</span><input type="email" name="email" required autocomplete="email" placeholder="vous@exemple.com"></label>
+    <button type="submit" class="g-go">S’abonner</button>
     <p class="form-msg" id="newsletter-msg" role="status" hidden></p>
   </form>
 </section>
@@ -95,45 +127,46 @@
 <div id="site-footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/assets/i18n.js?v=126"></script>
-<script src="/assets/config.js?v=126"></script>
-<script src="/assets/magazine.js?v=126"></script>
-<script src="/assets/catalog.js?v=126"></script>
-<script src="/assets/listings.js?v=126"></script>
-<script src="/assets/app.js?v=126"></script>
+<script src="/assets/i18n.js?v=128"></script>
+<script src="/assets/config.js?v=128"></script>
+<script src="/assets/magazine.js?v=128"></script>
+<script src="/assets/catalog.js?v=128"></script>
+<script src="/assets/listings.js?v=128"></script>
+<script src="/assets/app.js?v=128"></script>
 <script>
 document.addEventListener('ophir:ready', () => {
   ophirMagGrid(document.getElementById('mag-grid'), OPHIR_MAG.slice(0, 5));
-  /* Carrousel */
-  const slides = [
-    { label: 'villa face à l’océan', place: 'Almadies, Dakar' },
-    { label: 'villa d’architecte sur la lagune', place: 'Cocody, Abidjan' },
-    { label: 'riad contemporain', place: 'Palmeraie, Marrakech' }
-  ];
-  let i = 0;
-  const dots = document.querySelectorAll('.hero .dots span');
-  function show(n) {
-    i = (n + slides.length) % slides.length;
-    document.querySelectorAll('.hero .slide').forEach((im, k) => im.classList.toggle('on', k === i));
-    document.getElementById('hero-caption').textContent = slides[i].place + ' · [Prix du bien]';
-    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+  /* Recherche : la catégorie choisit la page de résultats et la liste des types */
+  const slug = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const KINDS = {
+    immobilier: { action: '/immobilier', types: ['Villas', 'Appartements', 'Riads', 'Penthouses', 'Résidences de prestige'] },
+    automobiles: { action: '/automobiles', types: ['SUV de luxe', 'Berlines', 'Sportives', 'Voitures de collection'] },
+    location: { action: '/location-vacances', types: ['Villas', 'Appartements', 'Riads', 'Penthouses', 'Résidences de prestige'] }
+  };
+  const sForm = document.getElementById('home-search');
+  const sType = document.getElementById('home-type');
+  function setKind(k) {
+    sForm.action = KINDS[k].action;
+    sType.innerHTML = '<option value="">Tous les types</option>' + KINDS[k].types.map((t) => `<option value="${slug(t)}">${t}</option>`).join('');
   }
-  /* Défilement automatique toutes les 5 secondes, en fondu */
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let timer = null;
-  function start() { stop(); if (!still) timer = setInterval(() => show(i + 1), 5000); }
-  function stop() { clearInterval(timer); }
-  document.getElementById('hero-prev').addEventListener('click', () => { show(i - 1); start(); });
-  document.getElementById('hero-next').addEventListener('click', () => { show(i + 1); start(); });
-  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-  start();
+  sForm.addEventListener('change', (e) => { if (e.target.name === 'kind') setKind(e.target.value); });
+  sForm.addEventListener('submit', () => {
+    sForm.querySelectorAll('[name=kind]').forEach((r) => (r.disabled = true));
+    if (!sType.value) sType.disabled = true;
+    if (!sForm.q.value.trim()) sForm.q.disabled = true;
+    setTimeout(() => sForm.querySelectorAll('[disabled]').forEach((el) => (el.disabled = false)), 0);
+  });
+  setKind('immobilier');
+  const heroLabel = document.querySelector('.g-label');
+  window.ophirListings.paint(heroLabel);
+  document.addEventListener('ophir:currency', () => window.ophirListings.paint(heroLabel));
 
   /* « À la une » : annonces mises en avant (sinon les plus récentes) */
   const L = window.ophirListings;
   const box = document.getElementById('listings');
   L.bindFavs(box);
   const paint = () => L.paint(box);
-  L.featured(4).then((list) => { box.innerHTML = list.map((l) => L.card(l)).join(''); paint(); });
+  L.featured(6).then((list) => { box.innerHTML = list.map((l) => L.card(l)).join(''); paint(); });
   document.addEventListener('ophir:unit', paint);
   document.addEventListener('ophir:currency', paint);
 

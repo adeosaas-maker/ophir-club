@@ -10,7 +10,8 @@
   /* Ligne de la base → annonce */
   function fromRow(r) {
     const premium = active(r.premium_until);
-    const badges = [...(r.badges || [])];
+    /* Une annonce d'exemple (sans propriétaire) n'est jamais « Nouveau » */
+    const badges = (r.badges || []).filter((b) => r.owner_id || b !== 'Nouveau');
     if (premium && !badges.includes('Premium')) badges.unshift('Premium');
     if (!badges.includes('Nouveau') && Date.now() - new Date(r.created_at).getTime() < 14 * 864e5 && r.owner_id) badges.push('Nouveau');
     return {
@@ -78,11 +79,11 @@
   function detail(l) {
     if (l.kind === 'location-vacances') {
       const a = l.amen || [];
-      return `<span class="title">${l.beds} chambres · ${l.guests} voyageurs</span>${a.length ? `<span class="title amen-line">${a.slice(0, 3).map((x) => `<span>${esc(x)}</span>`).join(' · ')}${a.length > 3 ? ` · <span>+${a.length - 3}</span>` : ''}</span>` : ''}`;
+      return `<span class="spec">${l.beds} chambres · ${l.guests} voyageurs</span>${a.length ? `<span class="spec amen-line">${a.slice(0, 3).map((x) => `<span>${esc(x)}</span>`).join(' · ')}${a.length > 3 ? ` · <span>+${a.length - 3}</span>` : ''}</span>` : ''}`;
     }
-    if (l.kind === 'immobilier') return l.area ? `<span class="title" data-area="${l.area}" data-beds="${l.beds || 0}"></span>` : '';
-    if (l.kind === 'location-vehicules') return `<span class="title">${l.driver ? 'Avec chauffeur' : 'Sans chauffeur'}</span>`;
-    return l.year ? `<span class="title">${l.year} · ${(l.km || 0).toLocaleString(window.OPHIR_LOCALE || 'fr-FR')} km</span>` : '';
+    if (l.kind === 'immobilier') return l.area ? `<span class="spec" data-area="${l.area}" data-beds="${l.beds || 0}"></span>` : '';
+    if (l.kind === 'location-vehicules') return `<span class="spec">${l.driver ? 'Avec chauffeur' : 'Sans chauffeur'}</span>`;
+    return l.year ? `<span class="spec">${l.year} · ${(l.km || 0).toLocaleString(window.OPHIR_LOCALE || 'fr-FR')} km</span>` : '';
   }
   function card(l, opts) {
     const o = opts || {};
@@ -90,14 +91,16 @@
     return `<article class="listing">
       <div class="pic">
         <img src="${esc(img(l.img, 900))}" alt="${esc(l.title)}, ${esc(l.place)}" loading="lazy">
-        ${l.badges && l.badges.length ? `<div class="badges">${l.badges.map((b) => `<span${b === 'Premium' ? ' class="b-premium"' : ''}>${esc(b)}</span>`).join('')}</div>` : ''}
-        ${o.noFav ? '' : `<button type="button" class="fav" data-id="${esc(l.id)}" aria-label="Sauvegarder" aria-pressed="${f.includes(l.id)}">
+      </div>
+      <a class="title stretch" id="lt-${esc(l.id)}" href="/annonce?id=${encodeURIComponent(l.id)}">${esc(l.title)} · ${esc(l.place)}</a>
+      ${detail(l)}
+      <div class="price-row">
+        <span class="price"><span data-amount="${l.amount}" data-cur="${l.cur}"></span>${PER[l.kind] ? `<span class="per"> ${PER[l.kind]}</span>` : ''}</span>
+        ${o.noFav ? '' : `<button type="button" class="fav" data-id="${esc(l.id)}" aria-label="Sauvegarder" aria-describedby="lt-${esc(l.id)}" aria-pressed="${f.includes(l.id)}">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
         </button>`}
       </div>
-      <span class="price"><span data-amount="${l.amount}" data-cur="${l.cur}"></span>${PER[l.kind] ? `<span class="per"> ${PER[l.kind]}</span>` : ''}</span>
-      <a class="title stretch" href="/annonce?id=${encodeURIComponent(l.id)}">${esc(l.title)} · ${esc(l.place)}</a>
-      ${detail(l)}
+      ${l.badges && l.badges.length ? `<span class="badges">${l.badges.map((b) => `<span${b === 'Premium' ? ' class="b-premium"' : ''}>${esc(b)}</span>`).join(' · ')}</span>` : ''}
       ${l.logo || l.verified ? `<span class="card-logo">${l.logo ? `<img src="${esc(l.logo)}" alt="${esc(l.seller || '')}" loading="lazy">` : ''}${l.verified ? verifiedBadge(!l.logo) : ''}</span>` : ''}
     </article>`;
   }

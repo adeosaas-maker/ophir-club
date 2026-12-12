@@ -1,3 +1,7 @@
 supabase/
 README.md
 .vercelignore
+.claude/
+.impeccable/
+PRODUCT.md
+DESIGN.md

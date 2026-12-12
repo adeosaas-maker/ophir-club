@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T12:00:00Z",
+  "title": "Design System: Ophir Club",
+  "extensions": {
+    "colorMeta": {
+      "wall": { "role": "neutral", "displayName": "Gallery Wall", "canonical": "#F4F4F1", "cssVar": "--bg (light)", "tonalRamp": ["#262624", "#3D3D3A", "#5A5A56", "#7C7C77", "#A0A09B", "#C6C6C1", "#E2E2DD", "#F4F4F1"] },
+      "wall-alt": { "role": "neutral", "displayName": "Wall Alt", "canonical": "#EAEAE5", "cssVar": "--alt, --hover (light)" },
+      "field-white": { "role": "neutral", "displayName": "Field White", "canonical": "#FFFFFF", "cssVar": "--field (light)" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#141414", "cssVar": "--text (light), --ink", "tonalRamp": ["#141414", "#2A2A2A", "#424242", "#5E5E5A", "#80807B", "#A6A6A0", "#D9D9D4", "#F4F4F1"] },
+      "label-grey": { "role": "neutral", "displayName": "Label Grey", "canonical": "#5E5E5A", "cssVar": "--muted (light)" },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#D9D9D4", "cssVar": "--line (light)" },
+      "image-ground": { "role": "neutral", "displayName": "Image Ground", "canonical": "#E2E2DD", "cssVar": "--img (light)" },
+      "action-indigo": { "role": "primary", "displayName": "Action Indigo", "canonical": "#1B3A6B", "cssVar": "--indigo, --btn, --accent (light)", "tonalRamp": ["#0E1A30", "#142A4E", "#1B3A6B", "#2E5290", "#4E70AE", "#7895CA", "#A9BEE6", "#E3EAF7"] },
+      "after-hours-wall": { "role": "neutral", "displayName": "After-hours Wall", "canonical": "#17181A", "cssVar": "--bg (dark)" },
+      "after-hours-alt": { "role": "neutral", "displayName": "After-hours Alt", "canonical": "#1E1F22", "cssVar": "--alt, --field (dark)" },
+      "after-hours-text": { "role": "neutral", "displayName": "After-hours Text", "canonical": "#ECECE8", "cssVar": "--text (dark)" },
+      "after-hours-label": { "role": "neutral", "displayName": "After-hours Label", "canonical": "#A6A6A0", "cssVar": "--muted (dark)" },
+      "after-hours-hairline": { "role": "neutral", "displayName": "After-hours Hairline", "canonical": "#34363A", "cssVar": "--line (dark)" },
+      "after-hours-indigo": { "role": "primary", "displayName": "After-hours Indigo", "canonical": "#A9BEE6", "cssVar": "--btn, --accent (dark)" },
+      "after-hours-on-indigo": { "role": "primary", "displayName": "On-indigo", "canonical": "#0E1A30", "cssVar": "--on-btn (dark)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Homepage H1 only (.g-h1). Phones: clamp(38px, 10.5vw, 52px)." },
+      "headline": { "displayName": "Headline", "purpose": "Section H2s (.h2.serif)." },
+      "feature-title": { "displayName": "Feature title", "purpose": "Lead magazine article title." },
+      "category-title": { "displayName": "Category title", "purpose": "Category tile names." },
+      "listing-title": { "displayName": "Listing title", "purpose": "Name of a work on a card: Title · Place." },
+      "lead": { "displayName": "Lead", "purpose": "Section intros, Label Grey, max 62ch." },
+      "body": { "displayName": "Body", "purpose": "Default text." },
+      "wall-label": { "displayName": "Wall label", "purpose": "Hero label and trust labels; title line at 600." },
+      "price": { "displayName": "Price", "purpose": "Prices on cards and labels, tabular figures." },
+      "note": { "displayName": "Note", "purpose": "Sample notes, pre-launch line, magazine meta." },
+      "field-label": { "displayName": "Field label", "purpose": "Uppercase caption inside an input cell only." }
+    },
+    "shadows": [
+      { "name": "dropdown", "value": "0 18px 40px rgba(20, 20, 20, 0.12)", "purpose": "Dropdown panels only (light). Dark: 0 18px 40px rgba(0, 0, 0, 0.4)." }
+    ],
+    "motion": [
+      { "name": "theme-fade", "value": "background-color 300ms ease, color 300ms ease", "purpose": "Theme switch on body, links and buttons." },
+      { "name": "chevron-turn", "value": "transform 200ms ease", "purpose": "Dropdown chevron rotation." },
+      { "name": "hover-filter", "value": "filter: brightness(1.15) / brightness(1.18)", "purpose": "Indigo button and search submit hover." },
+      { "name": "no-press", "value": "transform: none; opacity: 1", "purpose": "No press-scale or opacity fades on links and buttons in this world." }
+    ],
+    "breakpoints": [
+      { "name": "phone", "value": "640px" },
+      { "name": "tablet", "value": "960px" },
+      { "name": "nav-full", "value": "1100px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Wall Label",
+      "kind": "custom",
+      "refersTo": "wall-label",
+      "description": "Museum label beside a work: ink rule, title, facts, price, sample note.",
+      "html": "<div class=\"ds-label\"><a href=\"#\" class=\"ds-label-title\">Oceanfront villa</a><p>Almadies, Dakar · 650 m² · 6 bedrooms</p><p class=\"ds-label-price\">$1,403,000</p><p class=\"ds-label-note\">Sample listing · illustrative photo</p></div>",
+      "css": ".ds-label { border-top: 1px solid #141414; padding-top: 14px; max-width: 360px; font: 400 15px/1.55 'Hanken Grotesk', system-ui, sans-serif; color: #141414; } .ds-label p { margin: 0; } .ds-label-title { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; } .ds-label-title:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; } .ds-label-title:focus-visible { outline: 2px solid #1B3A6B; outline-offset: 3px; } .ds-label-price { font-variant-numeric: tabular-nums; } .ds-label-note { color: #5E5E5A; font-size: 14px; }"
+    },
+    {
+      "name": "Listing Card",
+      "kind": "card",
+      "refersTo": "listing-photo",
+      "description": "Photo with nothing on it, then title, specs, price row with square save button, quiet badges.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-pic\"></div><a class=\"ds-card-title\" href=\"#\">Architect-designed villa · Ikoyi, Lagos</a><span class=\"ds-card-spec\">5 bedrooms · 480 m²</span><div class=\"ds-card-row\"><span class=\"ds-card-price\">$2,400,000</span><button type=\"button\" class=\"ds-save\" aria-label=\"Save\" aria-pressed=\"false\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z\"/></svg></button></div><span class=\"ds-card-badges\"><span class=\"ds-premium\">Premium</span> · Video</span></article>",
+      "css": ".ds-card { max-width: 380px; font-family: 'Hanken Grotesk', system-ui, sans-serif; color: #141414; } .ds-card-pic { aspect-ratio: 4 / 5; background: #E2E2DD; border-radius: 0; } .ds-card-title { display: block; margin-top: 14px; font: 400 21px/1.2 Gloock, Georgia, serif; color: #141414; text-decoration: none; } .ds-card-title:hover { text-decoration: underline; text-decoration-thickness: 1px; } .ds-card-title:focus-visible { outline: 2px solid #1B3A6B; outline-offset: 3px; } .ds-card-spec { display: block; margin-top: 4px; font-size: 15px; color: #5E5E5A; font-variant-numeric: tabular-nums; } .ds-card-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #D9D9D4; } .ds-card-price { font-weight: 600; font-size: 17px; font-variant-numeric: tabular-nums; } .ds-save { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #D9D9D4; border-radius: 2px; background: transparent; color: #141414; cursor: pointer; } .ds-save:hover { border-color: #141414; } .ds-save:focus-visible { outline: 2px solid #1B3A6B; outline-offset: 3px; } .ds-save:active { border-color: #141414; } .ds-save[aria-pressed=\"true\"] svg { fill: currentColor; } .ds-card-badges { display: block; margin-top: 6px; font-size: 13px; color: #5E5E5A; } .ds-premium { color: #1B3A6B; font-weight: 600; }"
+    },
+    {
+      "name": "Search Cluster",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Kind tabs over one ink-bordered box: Where, Type, flush indigo submit.",
+      "html": "<form class=\"ds-search\" role=\"search\"><div class=\"ds-tabs\"><label><input type=\"radio\" name=\"k\" checked><span>Real estate</span></label><label><input type=\"radio\" name=\"k\"><span>Cars</span></label><label><input type=\"radio\" name=\"k\"><span>Rentals</span></label></div><div class=\"ds-fields\"><label class=\"ds-field\"><span>Where</span><input type=\"text\" placeholder=\"City, neighbourhood, country\"></label><label class=\"ds-field\"><span>Type</span><input type=\"text\" placeholder=\"All types\"></label><button type=\"submit\" class=\"ds-go\">Search</button></div></form>",
+      "css": ".ds-search { font-family: 'Hanken Grotesk', system-ui, sans-serif; color: #141414; max-width: 560px; } .ds-tabs { display: flex; margin-bottom: -1px; } .ds-tabs label { position: relative; cursor: pointer; } .ds-tabs input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .ds-tabs span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid transparent; border-bottom: 0; font-size: 15px; color: #5E5E5A; } .ds-tabs input:checked + span { color: #141414; border-color: #141414; background: #FFFFFF; font-weight: 600; } .ds-tabs input:focus-visible + span { outline: 2px solid #1B3A6B; outline-offset: 2px; } .ds-fields { display: grid; grid-template-columns: 1.7fr 1fr auto; border: 1px solid #141414; background: #FFFFFF; } .ds-field { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-right: 1px solid #D9D9D4; min-width: 0; } .ds-field span { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5E5A; } .ds-field input { border: 0; padding: 2px 0; background: transparent; color: #141414; font: 400 17px 'Hanken Grotesk', system-ui, sans-serif; min-width: 0; } .ds-field input:focus { outline: none; } .ds-field:focus-within { box-shadow: inset 0 -2px 0 #1B3A6B; } .ds-go { border: 0; border-radius: 0; background: #1B3A6B; color: #FFFFFF; font: 600 16px 'Hanken Grotesk', system-ui, sans-serif; padding: 0 28px; min-height: 64px; cursor: pointer; } .ds-go:hover { filter: brightness(1.18); } .ds-go:focus-visible { outline: 2px solid #1B3A6B; outline-offset: 3px; } .ds-go:active { filter: brightness(1.05); }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single filled indigo action in view.",
+      "html": "<button type=\"button\" class=\"ds-btn\">Subscribe</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border: 0; border-radius: 2px; background: #1B3A6B; color: #FFFFFF; font: 600 15px 'Hanken Grotesk', system-ui, sans-serif; letter-spacing: 0.01em; cursor: pointer; } .ds-btn:hover { filter: brightness(1.15); } .ds-btn:focus-visible { outline: 2px solid #1B3A6B; outline-offset: 3px; } .ds-btn:active { filter: brightness(1.05); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Ink outline that inverts on hover; secondary actions such as Log in.",
+      "html": "<button type=\"button\" class=\"ds-ghost\">Log in or sign up</button>",
+      "css": ".ds-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 1px solid #141414; border-radius: 2px; background: transparent; color: #141414; font: 400 15px 'Hanken Grotesk', system-ui, sans-serif; cursor: pointer; } .ds-ghost:hover { background: #141414; color: #F4F4F1; } .ds-ghost:focus-visible { outline: 2px solid #1B3A6B; outline-offset: 3px; } .ds-ghost:active { background: #141414; color: #F4F4F1; }"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "description": "Underlined link, thickens on hover; no opacity fade.",
+      "html": "<a href=\"#\" class=\"ds-link\">Read the full guide</a>",
+      "css": ".ds-link { color: #141414; font: 400 16px 'Hanken Grotesk', system-ui, sans-serif; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; } .ds-link:hover { text-decoration-thickness: 2px; } .ds-link:focus-visible { outline: 2px solid #1B3A6B; outline-offset: 3px; } .ds-link:active { text-decoration-thickness: 2px; }"
+    },
+    {
+      "name": "Category Tile",
+      "kind": "card",
+      "description": "3:2 photo, Gloock name, grey subline; name underlines on hover.",
+      "html": "<a href=\"#\" class=\"ds-cat\"><span class=\"ds-cat-pic\"></span><span class=\"ds-cat-name\">Real estate</span><span class=\"ds-cat-sub\">Villas, penthouses, estates</span></a>",
+      "css": ".ds-cat { display: flex; flex-direction: column; gap: 4px; max-width: 380px; color: #141414; text-decoration: none; font-family: 'Hanken Grotesk', system-ui, sans-serif; } .ds-cat-pic { display: block; aspect-ratio: 3 / 2; background: #E2E2DD; margin-bottom: 14px; } .ds-cat-name { font: 400 30px/1.1 Gloock, Georgia, serif; } .ds-cat-sub { color: #5E5E5A; font-size: 15px; } .ds-cat:hover .ds-cat-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; } .ds-cat:focus-visible { outline: 2px solid #1B3A6B; outline-offset: 3px; } .ds-cat:active .ds-cat-name { text-decoration: underline; }"
+    },
+    {
+      "name": "Category Navigation",
+      "kind": "nav",
+      "description": "Header category links at 44px tap height; current page underlined.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Real estate</a><a href=\"#\">Cars</a><a href=\"#\">Rentals</a><a href=\"#\">Buying safely</a><a href=\"#\">Magazine</a></nav>",
+      "css": ".ds-nav { display: flex; flex-wrap: wrap; gap: 8px 28px; font: 400 15px 'Hanken Grotesk', system-ui, sans-serif; background: #F4F4F1; border-bottom: 1px solid #D9D9D4; padding: 0 24px; } .ds-nav a { display: inline-flex; align-items: center; min-height: 44px; color: #141414; text-decoration: none; } .ds-nav a[aria-current=\"page\"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; } .ds-nav a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; } .ds-nav a:focus-visible { outline: 2px solid #1B3A6B; outline-offset: 3px; } .ds-nav a:active { text-decoration-thickness: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Gallery",
+    "overview": "Ophir Club is a gallery, not a classifieds board. Each home or car is hung alone on a cool white wall, and next to it sits a museum label that states what it is, where it is, how big it is and who vouches for it. The visitor reads the photograph first and the label second; nothing is ever painted over the picture. The world deliberately refuses the category default of a full-bleed photo carousel with a headline laid across it.\n\nThe materials are few and fixed: gallery-white walls, ink type, a label grey, hairline rules, and one deep indigo that only ever means \"do something\". Headlines and the names of works are set in Gloock; every other word is Hanken Grotesk. Corners are square. Dark mode is the gallery after hours: charcoal walls, the same labels, a paler indigo.\n\nScope of this record: the homepage (`index.html`) is the only rebuilt surface. Every other page already inherits the tokens at the top of `assets/style.css` and the shared header, footer, card and magazine layers, but has not yet been composed in this world. Treat their current layouts as legacy, not as precedent.",
+    "keyCharacteristics": [
+      "Photographs stand alone; text sits below or beside them, never on them.",
+      "A wall label (1px ink rule on top, 14px gap, then title, facts, price, note) is the signature unit.",
+      "One indigo, reserved for actions and the verified seal.",
+      "Square corners: 0 on photographs and the search cluster, 2px on standalone controls.",
+      "Flat walls; depth comes from rules and tone, not shadows.",
+      "Everything that is a sample says so, in plain words."
+    ],
+    "rules": [
+      { "name": "The One Indigo Rule", "body": "Indigo means action. It fills at most one control per view (the search or subscribe submit) and otherwise appears only as focus, selection, Premium text and the verified seal. Never use it for headings, decoration, links in running text or backgrounds.", "section": "colors" },
+      { "name": "The Single Ink Rule", "body": "The footer and the inverted band use the same ink as the type (#141414 via `--ink` / `--text`); do not introduce a second near-black.", "section": "colors" },
+      { "name": "The Two Voices Rule", "body": "Gloock for headlines and names of works; Hanken Grotesk for everything else, including prices, specs, buttons and navigation. Gloock is never bold, never body text, never a button.", "section": "typography" },
+      { "name": "The Sentence Case Rule", "body": "Meta lines (category and date, specs) are sentence case in Label Grey, set below the title. No spaced capitals above headings.", "section": "typography" },
+      { "name": "The Flat Wall Rule", "body": "If an element sits on the wall, it has no shadow. Only floating menus lift.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do set every photograph alone, with its title, facts and price below or beside it (the wall label or card label).",
+      "Do keep indigo (#1B3A6B, dark #A9BEE6) for the one filled action in view, focus, selection, Premium text and the verified seal.",
+      "Do use Gloock 400 for headlines and names of works, Hanken Grotesk for everything else, with prices in tabular figures.",
+      "Do keep corners square: 0 on photographs and form clusters, 2px (`--r`) on standalone controls.",
+      "Do draw a 1px Ink rule above a label and a 1px Hairline (#D9D9D4) above a price row or between sections, aligned to the content column.",
+      "Do label every sample in plain words next to it (\"Sample listing · illustrative photo\", \"Sample listings\" beside the grid heading, the pre-launch line under search). Never present sample content as real inventory.",
+      "Do put meta (category, date, specs) below the title, in sentence case, 14 to 15px Label Grey."
+    ],
+    "donts": [
+      "Don't put text, badges, buttons, gradients or scrims on a photograph.",
+      "Don't use indigo for headings, decorative fills, backgrounds or more than one filled button per view.",
+      "Don't add rounded cards, pill buttons or soft radii beyond 2px.",
+      "Don't add drop shadows or blur to anything that sits on the wall; only dropdown panels use `--shadow`.",
+      "Don't place spaced-capital kickers or eyebrows above headlines; tracked uppercase is limited to field labels inside inputs.",
+      "Don't introduce a second near-black; footer and inverted band use Ink (#141414).",
+      "Don't reuse a photograph for a different subject on the same page (category tiles each have their own); the hero work may reappear only as its own listing card."
+    ]
+  }
+}

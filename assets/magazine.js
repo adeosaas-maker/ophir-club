@@ -152,8 +152,8 @@ window.ophirMagGrid = function (box, list) {
     <a class="mag-lead" href="${url(lead)}">
       <img src="${ophirMagImg(lead.img, 1600)}" alt="${lead.alt}" loading="lazy">
       <span class="mag-lead-text">
-        <span class="mag-date">${ophirMagDate(lead.date)} · ${lead.cat}</span>
         <span class="mag-lead-title serif">${lead.title}</span>
+        <span class="mag-date">${lead.cat} · ${ophirMagDate(lead.date)}</span>
         <span class="mag-lead-sum">${lead.summary}</span>
       </span>
     </a>
@@ -161,8 +161,8 @@ window.ophirMagGrid = function (box, list) {
       ${rest.map((a) => `
       <a class="mag-item" href="${url(a)}">
         <span class="pic"><img src="${ophirMagImg(a.img, 800)}" alt="${a.alt}" loading="lazy"></span>
-        <span class="mag-date">${ophirMagDate(a.date)} · ${a.cat}</span>
         <span class="mag-title">${a.title}</span>
+        <span class="mag-date">${a.cat} · ${ophirMagDate(a.date)}</span>
       </a>`).join('')}
     </div>`;
 };
